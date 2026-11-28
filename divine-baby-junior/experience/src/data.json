@@ -297,13 +297,13 @@
      "id": "glance",
      "kind": "facts",
      "label": "At A Glance",
-     "title": "Your child's mattress at a glance"
+     "title": "Your child's mattress **at a glance**"
     },
     {
      "id": "who",
      "kind": "read",
      "label": "Made For Your Family",
-     "title": "Made for your child, from the first cot to the first bed",
+     "title": "Made for your child, **from the first cot to the first bed**",
      "groups": [
       {
        "h": null,
@@ -333,7 +333,7 @@
      "id": "promise",
      "kind": "read",
      "label": "Our Promise",
-     "title": "What we promise you",
+     "title": "What we **promise** you",
      "groups": [
       {
        "h": null,
@@ -370,7 +370,7 @@
      "id": "milk",
      "kind": "video",
      "label": "From Tree To Foam",
-     "title": "Where your child's natural latex begins",
+     "title": "Where your child's **natural latex** begins",
      "video": "origin",
      "text": [
       "Before it is a mattress, natural latex is the **milk of a rubber tree**, a plant that keeps growing after it is tapped. It is gathered, and **Dunlop Technology** turns it into foam.",
@@ -381,7 +381,7 @@
      "id": "plant",
      "kind": "points",
      "label": "Plant-Based",
-     "title": "Your child sleeps on a plant, not on petroleum",
+     "title": "Your child sleeps on **a plant**, not on petroleum",
      "items": [
       {
        "t": "Made from a plant",
@@ -409,7 +409,7 @@
      "id": "dunlop",
      "kind": "read",
      "label": "Dunlop Technology",
-     "title": "One piece, made with Dunlop Technology",
+     "title": "**One piece**, made with Dunlop Technology",
      "groups": [
       {
        "h": null,
@@ -437,7 +437,7 @@
      "id": "means",
      "kind": "points",
      "label": "A Natural Environment",
-     "title": "A natural environment for your child to sleep in",
+     "title": "A **natural environment** for your child to sleep in",
      "items": [
       {
        "t": "100% natural latex core",
@@ -465,7 +465,7 @@
      "id": "clean",
      "kind": "read",
      "label": "A Clean Sleep",
-     "title": "A clean, hypoallergenic sleep environment",
+     "title": "A clean, **hypoallergenic** sleep environment",
      "groups": [
       {
        "h": null,
@@ -496,7 +496,7 @@
      "id": "air",
      "kind": "read",
      "label": "Air And Dryness",
-     "title": "Air, warmth and dryness for your child",
+     "title": "**Air, warmth and dryness** for your child",
      "groups": [
       {
        "h": null,
@@ -526,7 +526,7 @@
      "id": "even",
      "kind": "read",
      "label": "Even Support",
-     "title": "Stable support for your child",
+     "title": "**Stable support** for your child",
      "groups": [
       {
        "h": null,
@@ -547,7 +547,7 @@
      "id": "around",
      "kind": "read",
      "label": "The Whole Sleep Space",
-     "title": "The mattress is one part of a healthy sleep space",
+     "title": "The mattress is one part of a **healthy sleep space**",
      "groups": [
       {
        "h": null,
@@ -575,7 +575,7 @@
      "id": "expect",
      "kind": "read",
      "label": "Your Child's Comfort",
-     "title": "The comfort your child will feel",
+     "title": "The **comfort** your child will feel",
      "groups": [
       {
        "h": null,
@@ -605,7 +605,7 @@
      "id": "need",
      "kind": "read",
      "label": "Support And Adaptation",
-     "title": "Support and adaptation need each other",
+     "title": "**Support and adaptation** need each other",
      "groups": [
       {
        "h": null,
@@ -635,7 +635,7 @@
      "id": "support",
      "kind": "points",
      "label": "Support",
-     "title": "Stable support, from density",
+     "title": "**Stable support**, from density",
      "items": [
       {
        "t": "Dense, not hard",
@@ -663,7 +663,7 @@
      "id": "adapt",
      "kind": "points",
      "label": "Adaptation",
-     "title": "Instant, natural adaptation",
+     "title": "**Instant**, natural adaptation",
      "items": [
       {
        "t": "An instant response",
@@ -691,7 +691,7 @@
      "id": "top",
      "kind": "read",
      "label": "Always On Top",
-     "title": "Your child stays on top of the mattress",
+     "title": "Your child stays **on top** of the mattress",
      "groups": [
       {
        "h": null,
@@ -721,7 +721,7 @@
      "id": "calm",
      "kind": "read",
      "label": "Calm Nights",
-     "title": "A calmer night for your child, and for you",
+     "title": "A **calmer night** for your child, and for you",
      "groups": [
       {
        "h": null,
@@ -736,9 +736,11 @@
         }
        ]
       }
-     ]
+     ],
+     "moons": true
     }
-   ]
+   ],
+   "moon": true
   },
   {
    "id": "firmness",
@@ -749,7 +751,7 @@
      "id": "medium",
      "kind": "read",
      "label": "Medium",
-     "title": "Medium, chosen for your growing child",
+     "title": "**Medium**, chosen for your growing child",
      "groups": [
       {
        "h": null,
@@ -770,7 +772,7 @@
      "id": "growing",
      "kind": "read",
      "label": "Support For A Growing Body",
-     "title": "Support that grows with your child",
+     "title": "Support that **grows** with your child",
      "groups": [
       {
        "h": null,
@@ -800,7 +802,7 @@
      "id": "why",
      "kind": "read",
      "label": "Nothing To Choose",
-     "title": "Why you do not have to choose a firmness",
+     "title": "Why you do not have to **choose a firmness**",
      "groups": [
       {
        "h": null,
@@ -817,7 +819,8 @@
       }
      ]
     }
-   ]
+   ],
+   "moon": true
   },
   {
    "id": "ventilation",
@@ -828,7 +831,7 @@
      "id": "airflow",
      "kind": "video",
      "label": "Airflow",
-     "title": "Air moving through your child's mattress",
+     "title": "**Air** moving through your child's mattress",
      "video": "vent",
      "text": [
       "The open-cell structure of natural latex, together with the **ventilation channels** formed in the core, lets air move through your child's mattress.",
@@ -839,7 +842,7 @@
      "id": "channels",
      "kind": "points",
      "label": "Breathing Channels",
-     "title": "Built to breathe, for your child",
+     "title": "Built to **breathe**, for your child",
      "items": [
       {
        "t": "Open cells",
@@ -867,7 +870,7 @@
      "id": "why",
      "kind": "read",
      "label": "Why It Matters",
-     "title": "Why ventilation matters for your child",
+     "title": "Why **ventilation** matters for your child",
      "groups": [
       {
        "h": null,
@@ -897,7 +900,7 @@
      "id": "flow",
      "kind": "flow",
      "label": "How It Works",
-     "title": "From the structure to a fresher surface for your child",
+     "title": "From the structure to a **fresher surface** for your child",
      "steps": [
       "Open-cell latex",
       "Ventilation channels",
@@ -917,7 +920,7 @@
      "id": "cotton",
      "kind": "cover",
      "label": "100% Cotton",
-     "title": "Your child's cover: 100% cotton",
+     "title": "Your child's cover: **100% cotton**",
      "text": [
       "The cover is **100% cotton**, a natural fibre, and it is the part of the mattress closest to your child. It is quilted in wide transverse waves and closes with a zip along the side.",
       "The cover and the latex core are made together as one mattress: the cover is not a separate choice, and there are no other materials inside."
@@ -927,7 +930,7 @@
      "id": "zip",
      "kind": "read",
      "label": "Comes Off, Washes Easily",
-     "title": "Your child's cover comes off",
+     "title": "Your child's cover **comes off**",
      "groups": [
       {
        "h": null,
@@ -948,7 +951,7 @@
      "id": "clean",
      "kind": "points",
      "label": "Cleaner Sleep",
-     "title": "Hygiene of your child's mattress",
+     "title": "**Hygiene** of your child's mattress",
      "items": [
       {
        "t": "Dry by design",
@@ -976,7 +979,7 @@
      "id": "care",
      "kind": "read",
      "label": "Keeping It Fresh",
-     "title": "Easy to look after",
+     "title": "**Easy** to look after",
      "groups": [
       {
        "h": null,
@@ -1013,7 +1016,7 @@
      "id": "grow",
      "kind": "points",
      "label": "A Healthy Place To Grow",
-     "title": "A healthy environment for your child to grow up in",
+     "title": "A **healthy environment** for your child to grow up in",
      "items": [
       {
        "t": "A natural, plant-based material",
@@ -1041,7 +1044,7 @@
      "id": "why",
      "kind": "points",
      "label": "Why Latex",
-     "title": "Why natural latex is different for your child",
+     "title": "Why **natural latex** is different for your child",
      "items": [
       {
        "t": "Different from memory foam",
@@ -1069,7 +1072,7 @@
      "id": "last",
      "kind": "read",
      "label": "Made To Last",
-     "title": "A mattress for the years, not only the first months",
+     "title": "A mattress for **the years**, not only the first months",
      "groups": [
       {
        "h": null,
@@ -1097,7 +1100,7 @@
      "id": "order",
      "kind": "read",
      "label": "Delivery",
-     "title": "Delivery of your child's mattress",
+     "title": "**Delivery** of your child's mattress",
      "groups": [
       {
        "h": null,
@@ -1118,7 +1121,7 @@
      "id": "pack",
      "kind": "read",
      "label": "Special Packaging",
-     "title": "A special package for your child's mattress",
+     "title": "A **special package** for your child's mattress",
      "groups": [
       {
        "h": null,
@@ -1139,7 +1142,7 @@
      "id": "pillow",
      "kind": "read",
      "label": "A Gift For Your Child",
-     "title": "A gift for your child: our natural latex pillow",
+     "title": "A **gift** for your child: our natural latex pillow",
      "groups": [
       {
        "h": null,
@@ -1169,7 +1172,7 @@
      "id": "use",
      "kind": "read",
      "label": "Using The Pillow",
-     "title": "How and when to use the pillow",
+     "title": "How and when to **use the pillow**",
      "groups": [
       {
        "h": null,
@@ -1207,7 +1210,7 @@
      "id": "two",
      "kind": "duo",
      "label": "Two Collections",
-     "title": "One natural philosophy. Two collections.",
+     "title": "One natural **philosophy**. Two **collections**.",
      "cols": [
       {
        "kicker": "Baby Cot",
@@ -1235,7 +1238,7 @@
      "id": "depths",
      "kind": "read",
      "label": "Why 10, 12, 14 And 16",
-     "title": "Why there are four depths",
+     "title": "Why there are **four depths**",
      "groups": [
       {
        "h": null,
@@ -1265,7 +1268,7 @@
      "id": "which",
      "kind": "read",
      "label": "Which One Is Right?",
-     "title": "Baby Cot or Junior?",
+     "title": "**Baby Cot** or **Junior**?",
      "groups": [
       {
        "h": null,
@@ -1306,7 +1309,7 @@
      "id": "fit",
      "kind": "read",
      "label": "Fit",
-     "title": "Find the right fit for your cot or bed",
+     "title": "Find the **right fit** for your cot or bed",
      "groups": [
       {
        "h": null,
@@ -1332,7 +1335,7 @@
      "id": "before",
      "kind": "read",
      "label": "Before Use",
-     "title": "Before it goes in your child's cot",
+     "title": "**Before** it goes in your child's cot",
      "groups": [
       {
        "h": null,
@@ -1353,7 +1356,7 @@
      "id": "latex",
      "kind": "read",
      "label": "Latex & Safer Sleep",
-     "title": "Latex and safer sleep",
+     "title": "**Latex** and safer sleep",
      "groups": [
       {
        "h": "Contains natural rubber latex",

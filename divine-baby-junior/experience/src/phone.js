@@ -8,9 +8,9 @@ function pageStylePhone() {
   if (!doc.getElementById('ddp-font')) {
     var f = doc.createElement('style'); f.id = 'ddp-font';
     f.textContent = '@font-face{font-family:"DBJChillax";font-style:normal;font-weight:400;font-display:swap;src:url(' + FONT400 + ') format("woff2")}@font-face{font-family:"DBJChillax";font-style:normal;font-weight:600;font-display:swap;src:url(' + FONT600 + ') format("woff2")}' +
-      '#ddp-cta{display:block;width:100%;margin:14px 0 6px;padding:16px 18px;border:2px solid #5F5D32;border-radius:16px;background:#5F5D32;color:#fff;font:600 18px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 3px #fff,0 0 0 5px #5F5D32}' +
-      '#ddp-cta:active{background:#5F5D32}' +
-      '#ddp-note{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(95,93,50,.18);border-radius:12px;background:#E9F8EC;color:#5F5D32;font:400 14.5px/1.45 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif}' +
+      '#ddp-cta{display:block;width:100%;margin:14px 0 6px;padding:16px 18px;border:2px solid #504A51;border-radius:16px;background:#504A51;color:#fff;font:600 18px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 3px #fff,0 0 0 5px #504A51}' +
+      '#ddp-cta:active{background:#504A51}' +
+      '#ddp-note{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(80,74,81,.18);border-radius:12px;background:#E9F8EC;color:#504A51;font:400 14.5px/1.45 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif}' +
       '#ddp-note b{font-weight:600}' +
       'html.ddp-lock,html.ddp-lock body{overflow:hidden!important}';
     (doc.head || doc.documentElement).appendChild(f);
@@ -26,7 +26,7 @@ function grpP(g, inner) {
 function phSheetHtml(U) {
   var idx = PSTEPS.indexOf(U.step) + 1, body = '', foot = '';
   if (U.step === 'size') {
-    body = '<h2 class="q">Select your size</h2><p class="sub">What size is your child&#39;s cot or bed? Every size in centimetres and in inches. You can also start with the depth.</p>' + DATA.groups.map(function (g) {
+    body = '<h2 class="q">Select your <b>size</b></h2><p class="sub">What size is your child&#39;s cot or bed? Every size in centimetres and in inches. You can also start with the depth.</p>' + DATA.groups.map(function (g) {
       return grpP(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(function (z) {
         var on = X.S.size === sizeKey(z), av = shopHas('size', sizeKey(z));
         return '<button type="button" class="card sz' + (on ? ' on' : '') + '" data-pick-size="' + sizeKey(z) + '"' + (av === false ? ' disabled' : '') + '><span class="cm">' + z.w + ' × ' + z.l + ' cm</span><span class="in">' + inch(z.w) + ' × ' + inch(z.l) + ' in</span>' + selP(on) + '</button>'; }).join('') + '</div>');
@@ -35,7 +35,7 @@ function phSheetHtml(U) {
     foot = '<button type="button" class="btn" data-go="depth">Select your depth</button>';
   } else if (U.step === 'depth') {
     var z = X.S.size && sizeByKey(X.S.size), gs = z ? DATA.groups.filter(function (g) { return g.key === z.g; }) : DATA.groups;
-    body = '<h2 class="q">Select your depth</h2><p class="sub">' + (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows. A deeper mattress is not automatically a better one.</p>' + gs.map(function (g) {
+    body = '<h2 class="q">Select your <b>depth</b></h2><p class="sub">' + (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows. A deeper mattress is not automatically a better one.</p>' + gs.map(function (g) {
       return grpP(g, '<p class="selh">Select a depth</p><div class="cards">' + DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }).map(function (h) {
         var p = z ? priceOf(z, h) : '', on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
         return '<button type="button" class="card hc' + (on ? ' on' : '') + '" data-pick-height="' + h.cm + '"' + (av === false ? ' disabled' : '') + '><span class="cm">' + h.cm + ' cm</span><span class="in">' + inch(h.cm) + ' in</span>' + (p ? '<span class="pr">' + esc(p) + '</span>' : '') + '<span class="dsc">' + esc(h.desc) + '</span>' + selP(on) + '</button>'; }).join('') + '</div>');
@@ -43,7 +43,7 @@ function phSheetHtml(U) {
     foot = '<button type="button" class="btn ghost" data-go="size">Select your size</button><button type="button" class="btn" data-go="review"' + (complete() ? '' : ' disabled') + '>Review</button>';
   } else {
     var fc = bagFace();
-    body = '<h2 class="q">Review your order</h2><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b></li>'; }).join('') +
+    body = '<h2 class="q">Review <b>your order</b></h2><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b></li>'; }).join('') +
       '</ul><p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in the description; there is nothing to select.</p><div class="rvp"><span>Price</span><b>' + (complete() && priceNow() ? esc(priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="guide">' + esc(fc.guide) + '</p>';
     foot = '<button type="button" class="btn ghost" data-go="depth">Back</button><button type="button" class="btn big' + (fc.ready ? ' ready' : '') + '" data-bag="1"' + (fc.enabled ? '' : ' disabled') + '>' + fc.text + '</button>';
   }

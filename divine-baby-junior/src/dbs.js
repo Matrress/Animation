@@ -540,12 +540,12 @@
     if (zoomOn) { return; }
     var i = start, prevFocus = document.activeElement, html = document.documentElement, was = html.style.overflow;
     var v = el('div'); v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'Photographs, enlarged');
-    v.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.985);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:DBJChillax,system-ui,sans-serif;color:#5F5D32';
+    v.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.985);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:DBJChillax,system-ui,sans-serif;color:#504A51';
     var im = el('img'); im.style.cssText = 'display:block;max-width:min(94vw,1500px);max-height:84vh;width:auto;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;margin:0;touch-action:pan-y';
     var cap = el('p'); cap.style.cssText = 'position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.02em';
     function btn(lbl, path, pos) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', lbl);
-      b.style.cssText = 'position:absolute;' + pos + ';width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(95,93,50,.18);background:#fff;color:#5F5D32;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(95,93,50,.10)';
+      b.style.cssText = 'position:absolute;' + pos + ';width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(80,74,81,.18);background:#fff;color:#504A51;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(80,74,81,.10)';
       b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
       return b;
     }

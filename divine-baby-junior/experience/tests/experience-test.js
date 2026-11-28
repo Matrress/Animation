@@ -87,8 +87,8 @@ const q = (code) => '(' + SR + ').' + code;
   ok(!/\bHeight\b/.test(shown), 'the word Height is not used: it is Depth');
   const tvJs = fs.readFileSync(path.resolve(__dirname, '../dist/' + fs.readdirSync(path.resolve(__dirname, '../dist')).find(f => /^baby-tv-/.test(f))), 'utf8');
   const css = (/var TV_CSS = ("(?:[^"\\]|\\.)*");/.exec(tvJs) || [])[1]; const hex = new Set(((css ? JSON.parse(css) : '').match(/(?:#|%23)[0-9A-Fa-f]{3,8}\b/g) || []).map(h => h.toUpperCase().replace('%23', '').replace('#', '')));
-  const allowed = new Set(['5F5D32', 'FFFFFF', 'FFF', 'E9F8EC', 'F6FBF7', '59C493']);
-  ok([...hex].every(h => allowed.has(h)), 'palette guard: olive (5F5D32) and mint (E9F8EC), its lighter shade (F6FBF7), white, and the leaf green (59C493) only, in the television CSS ' + [...hex].filter(h => !allowed.has(h)).join(','));
+  const allowed = new Set(['504A51', 'FFFFFF', 'FFF', 'E9F8EC', 'F6FBF7', '59C493']);
+  ok([...hex].every(h => allowed.has(h)), 'palette guard: olive (504A51) and mint (E9F8EC), its lighter shade (F6FBF7), white, and the leaf green (59C493) only, in the television CSS ' + [...hex].filter(h => !allowed.has(h)).join(','));
   const content = JSON.stringify(JSON.parse(/var DATA = (\{.*?\});\nvar /s.exec(tvJs)[1]).chapters);
   ok(!/coir|coconut/i.test(tvJs) && !/organic|waterproof|medically|newborn|SIDS|clinically|safest|healthiest|best for (your )?baby|anti-?bacterial|dust ?mite|customi[sz]|made[- ]to[- ]order|custom[- ]made/i.test(content), 'no coir, organic, waterproof, superlative, customisation, made-to-order or medical wording in the content');
 

@@ -20,7 +20,7 @@ function ico(name) {
   };
   return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[name] || '') + '</svg>';
 }
-function bleaf() { return '<span class="bleaf" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" fill="currentColor"/><path d="M5 19C9 14 12 11 16 8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span>'; }
+function bleaf(moon) { if (moon) { return '<span class="bleaf moon" aria-hidden="true"></span>'; } return '<span class="bleaf" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" fill="currentColor"/><path d="M5 19C9 14 12 11 16 8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span>'; }
 function nat(name) {
   var p = {
     leaf: '<path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path d="M5 19c4-5 7-8 11-11"/>',
@@ -44,6 +44,8 @@ function nat(name) {
   };
   return '<svg class="nt" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[name] || p.leaf) + '</svg>';
 }
+function hx(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+function phasesHtml() { return '<div class="moonrow"><svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 144 24\' class=\'moonsvg\' role=\'img\' aria-label=\'Moon phases: from a thin crescent to the full moon\' width=\'144\' height=\'24\'><circle cx=\'12\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#504A51\' stroke-opacity=\'.45\' stroke-width=\'1.2\'/><path d=\'M12 3A9 9 0 0 1 12 21A5 9 0 0 0 12 3z\' fill=\'#504A51\'/><circle cx=\'42\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#504A51\' stroke-opacity=\'.45\' stroke-width=\'1.2\'/><path d=\'M42 3A9 9 0 0 1 42 21A3.4 9 0 0 0 42 3z\' fill=\'#504A51\'/><circle cx=\'72\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#504A51\' stroke-opacity=\'.45\' stroke-width=\'1.2\'/><path d=\'M72 3A9 9 0 0 1 72 21z\' fill=\'#504A51\'/><circle cx=\'102\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#504A51\' stroke-opacity=\'.45\' stroke-width=\'1.2\'/><path d=\'M102 3A9 9 0 0 1 102 21A4.6 9 0 0 1 102 3z\' fill=\'#504A51\'/><circle cx=\'132\' cy=\'12\' r=\'9\' fill=\'none\' stroke=\'#504A51\' stroke-opacity=\'.45\' stroke-width=\'1.2\'/><circle cx=\'132\' cy=\'12\' r=\'9\' fill=\'#504A51\'/></svg><p>Night after night, as your child grows.</p></div>'; }
 function leaf() { return '<svg class="lf" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" fill="currentColor"/></svg>'; }
 
 /* a mattress drawn in proportion, in isometric view: width, length and depth in cm */
@@ -164,7 +166,7 @@ function heroPicHtml() {
   return '<figure class="ph heropic"><div class="crop"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="420px"' : '') + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async" draggable="false"></div><figcaption>Asleep in a Baby Cot</figcaption></figure>';
 }
 function zipArt() {
-  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#5F5D32" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#5F5D32" stroke-width="2"/><path d="M30 99 L226 99" stroke="#5F5D32" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#5F5D32"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#59C493"/></svg>';
+  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#504A51" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#504A51" stroke-width="2"/><path d="M30 99 L226 99" stroke="#504A51" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#504A51"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#59C493"/></svg>';
 }
 function pricesMatrixHtml() {
   var out = '', total = 0;
@@ -192,13 +194,13 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A natural environment for your child, from 100% natural latex</h3><p class="lead">' + esc(DATA.product.intro) + '</p></div><div class="hero2r">' + vcardHtml('origin') + heroPicHtml() + '</div></div>' +
+    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div><div class="hero2r">' + vcardHtml('origin') + heroPicHtml() + '</div></div>' +
       '<ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
   }
   if (k === 'facts') {
     return '<div class="facts">' + DATA.facts.map(function (f) { return '<div class="fact"><p class="fl">' + esc(f.l) + '</p><p class="fv">' + esc(f.v) + '</p>' + (f.pills && f.pills.length ? '<p class="pills">' + f.pills.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') + '</div>'; }).join('') + '</div>';
   }
-  if (k === 'read') { return '<div class="read">' + blocksHtml(p.groups) + '</div>'; }
+  if (k === 'read') { return '<div class="read">' + blocksHtml(p.groups) + '</div>' + (p.moons ? phasesHtml() : ''); }
   if (k === 'points') { return '<div class="pts">' + p.items.map(function (it, i) { return '<div class="pt"><span class="pn">' + nat(it.ic || ['leaf', 'drop', 'cotton', 'sprout'][i % 4]) + '</span><b>' + esc(it.t) + '</b><p>' + esc(it.d) + '</p></div>'; }).join('') + '</div>'; }
   if (k === 'flow') { return '<ol class="flow">' + p.steps.map(function (s, i) { return '<li><span class="pn">' + nat(['layers', 'wind', 'sprout', 'sun'][i % 4]) + '</span>' + esc(s) + '</li>'; }).join('') + '</ol><p class="bp fc">' + esc(p.close) + '</p>'; }
   if (k === 'video') { return '<div class="vrow">' + vcardHtml(p.video) + '<div class="read">' + p.text.map(function (t) { return '<p class="bp">' + rich(t) + '</p>'; }).join('') + '</div></div>'; }
@@ -252,21 +254,21 @@ function railHtml(U) {
 /* one big block per collection: Baby Cot (mint green) above, Junior (grey) below, each with its own sizes and depths */
 function grpHtml(g, inner) {
   var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length;
-  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name) + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
+  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
 }
 function buyStageHtml(U) {
   var idx = { size: 1, depth: 2, review: 3, prices: 0 }[U.step];
   var head = function (q, sub) { return '<div class="banner">' + bleaf() + '<p class="crumb">' + leaf() + 'Select here · ' + (idx ? 'Step ' + idx + ' of 3 · ' : '') + { size: 'Size', depth: 'Depth', review: 'Review', prices: 'All prices' }[U.step] + '</p><h3 class="h3q">' + q + '</h3><p class="sub">' + sub + '</p></div>'; };
   var body = '', act = '';
   if (U.step === 'size') {
-    body = head('Select your size', 'What size is your child\'s cot or bed? Every size is shown in centimetres and in inches.');
+    body = head('Select your <b>size</b>', 'What size is your child\'s cot or bed? Every size is shown in centimetres and in inches.');
     body += DATA.groups.map(function (g) {
       return grpHtml(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(sizeCardHtml).join('') + '</div>');
     }).join('') + '<p class="need">Cot and bed sizes differ between manufacturers: measure the <b>inside</b> of the frame.</p>';
     act = '<button type="button" class="btn" data-next="depth">Select your depth</button>';
   } else if (U.step === 'depth') {
     var z = X.S.size && sizeByKey(X.S.size), gs = z ? DATA.groups.filter(function (g) { return g.key === z.g; }) : DATA.groups;
-    body = head('Select your depth', (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows, because a deeper mattress is not automatically a better one.');
+    body = head('Select your <b>depth</b>', (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows, because a deeper mattress is not automatically a better one.');
     body += gs.map(function (g) {
       return grpHtml(g, '<p class="selh">Select a depth</p><div class="hcards">' + DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }).map(function (h) {
         var p = z ? priceOf(z, h) : '', on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
@@ -274,11 +276,11 @@ function buyStageHtml(U) {
     }).join('');
     act = '<button type="button" class="btn ghost" data-next="size">Select your size</button><button type="button" class="btn" data-next="review"' + (complete() ? '' : ' disabled') + '>Review</button>';
   } else if (U.step === 'prices') {
-    body = head('Every size and depth, one price each', 'Each price is read from the store. Press one to choose that size and depth.') + '<div class="pm">' + pricesMatrixHtml() + '</div>';
+    body = head('Every <b>size</b> and <b>depth</b>, one price each', 'Each price is read from the store. Press one to choose that size and depth.') + '<div class="pm">' + pricesMatrixHtml() + '</div>';
     act = '<button type="button" class="btn ghost" data-next="size">Back to Size</button>';
   } else {
     var fc = bagFace();
-    body = head('Review your order', 'Everything you have chosen, with the price the store shows.');
+    body = head('Review <b>your order</b>', 'Everything you have chosen, with the price the store shows.');
     body += '<div class="pick"><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b></li>'; }).join('') + '</ul>' +
       '<div class="rvp"><span>Price</span><b>' + (priceNow() && complete() ? esc(priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="bp s">' + esc(fc.guide) + '</p>' +
       '<p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in Explore; there is nothing to select.</p></div>';
@@ -291,7 +293,7 @@ function exploreStageHtml(U) {
   all.forEach(function (x, i) { if (x.c.id === ch.id && x.p.id === p.id) { at = i; } });
   var nx = all[at + 1];
   var crumb = '<p class="crumb">' + leaf() + esc(ch.label) + ' <span class="ltr s">' + String.fromCharCode(65 + (ch.panels.indexOf(p))) + '</span> ' + esc(p.label) + '</p>';
-  var banner = '<div class="banner">' + bleaf() + '<h3 class="h3q">' + esc(p.title || ch.label) + '</h3><p class="sub">' + esc(ch.head) + '</p></div>';
+  var banner = '<div class="banner">' + bleaf(ch.moon) + '<h3 class="h3q">' + (p.title ? hx(p.title) : esc(ch.label)) + '</h3><p class="sub">' + esc(ch.head) + '</p></div>';
   var body = (p.kind === 'hero' ? '' : banner) + '<div class="panel" data-kind="' + p.kind + '">' + panelHtml(ch, p) + '</div>';
   var strip = '<ul class="natbar">' + [['leaf', 'A natural environment for your child'], ['drop', '100% natural latex core'], ['cotton', '100% cotton cover']].map(function (a) { return '<li>' + nat(a[0]) + esc(a[1]) + '</li>'; }).join('') + '</ul>';
   return { head: crumb, body: body, strip: strip, act: nx ? '<button type="button" class="btn dark" data-goto="' + nx.c.id + ':' + nx.i + '">Next: ' + esc(nx.p.label) + '</button>' : '<button type="button" class="btn" data-open-buy="size">Select &amp; Buy: select your size</button>' };
