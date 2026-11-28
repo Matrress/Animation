@@ -256,9 +256,10 @@ function railHtml(U) {
     (U.step === 'size' ? 'Select a size: every size is in centimetres and inches, straight from the shop. You can start with the depth instead.' : U.step === 'depth' ? 'Select a depth: 10 or 12 cm for Baby Cot, 14 or 16 cm for Junior. You can start with the depth, or with the size.' : U.step === 'prices' ? 'Each price is read from the shop.' : 'Check your order, then add it to the bag.') + '</p>';
 }
 /* one big block per collection: Baby Cot (mint green) above, Junior (grey) below, each with its own sizes and depths */
-function grpHtml(g, inner) {
+function grpHtml(g, inner, withPic) {
   var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length, pi = DATA.images[g.key === 'cot' ? 'pcot' : 'pjun'], cm = hs.map(function (h) { return h.cm; });
-  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gmain"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + cm.join(' or ') + ' cm deep</p>' + inner + '</div><aside class="gside"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="122" height="48">' + (pi ? '<img class="gpic" src="' + pi.src + '" alt="' + esc(g.name) + ': the two depths, ' + cm.join(' cm and ') + ' cm, side by side" loading="lazy" decoding="async">' : '') + '</aside></section>';
+  if (withPic && pi) { inner = inner.replace('<div class="cards">', '<div class="cards cp">').replace(/<\/div>\s*$/, '<figure class="cpic"><img src="' + pi.src + '" alt="' + esc(g.name) + ': the two depths, ' + cm.join(' cm and ') + ' cm, side by side" loading="lazy" decoding="async"></figure></div>'); }
+  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + cm.join(' or ') + ' cm deep</p>' + inner + '<div class="gfoot"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="118" height="46"></div></section>';
 }
 function buyStageHtml(U) {
   var idx = { size: 1, depth: 2, review: 3, prices: 0 }[U.step];
@@ -267,7 +268,7 @@ function buyStageHtml(U) {
   if (U.step === 'size') {
     body = head('Select your <b>size</b>', 'What size is your child\'s cot or bed? Every size is shown in centimetres and in inches.');
     body += DATA.groups.map(function (g) {
-      return grpHtml(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(sizeCardHtml).join('') + '</div>');
+      return grpHtml(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(sizeCardHtml).join('') + '</div>', true);
     }).join('') + '<p class="need">Cot and bed sizes differ between manufacturers: measure the <b>inside</b> of the frame.</p>';
     act = '<button type="button" class="btn" data-next="depth">Select your depth</button>';
   } else if (U.step === 'depth') {
@@ -304,8 +305,9 @@ function exploreStageHtml(U) {
 }
 function mineHtml(U) {
   var done = ORDER.filter(function (o) { return X.S[o[0]] != null; }).length, ns = nextStep(), fc = bagFace();
-  var prompt = complete() ? '<button type="button" class="start ok" data-step="review"><span class="s1">Ready</span><span class="s2">Review your order</span>' + ico('arrow') + '</button>' :
-    '<button type="button" class="start" data-step="' + ns.id + '"><span class="s1">Start here</span><span class="s2">Select your ' + ns.n.toLowerCase() + '</span>' + ico('arrow') + '</button>';
+  var zz = X.S.size && sizeByKey(X.S.size), sum = [zz ? zz.w + ' × ' + zz.l + ' cm' : '', X.S.height ? X.S.height + ' cm deep' : ''].filter(Boolean).join(' · '), s3 = sum ? '<span class="s3">' + esc(sum) + '</span>' : '';
+  var prompt = complete() ? '<button type="button" class="start ok" data-step="review"><span class="s1">Ready</span><span class="s2">Review your order</span>' + s3 + ico('arrow') + '</button>' :
+    '<button type="button" class="start" data-step="' + ns.id + '"><span class="s1">Start here</span><span class="s2">Select your ' + ns.n.toLowerCase() + '</span>' + s3 + ico('arrow') + '</button>';
   var pc = priceChosen() || (X.probing ? '' : priceNow()), none = cheapestAll(), price = (X.S.size && X.S.height && pc) ? '<b class="pv">' + esc(pc) + '</b><p class="bp s">The store\'s own price for this size and depth.</p>' : (X.S.size && X.S.height ? '<b class="pv">…</b><p class="bp s">Reading the price from the store…</p>' : '<b class="pv">' + (none ? 'from ' + esc(none) : '…') + '</b><p class="bp s">' + (X.S.size ? 'Choose a depth for your price.' : 'Choose a size and a depth for your price.') + '</p>');
   var seg = ORDER.map(function (o) { return '<i class="' + (X.S[o[0]] != null ? 'on' : '') + '"></i>'; }).join('');
   return '<p class="lab">' + leaf() + 'Your selection</p>' + prompt + '<div class="prog">' + seg + '</div><p class="pl"><span>' + done + ' of ' + ORDER.length + '</span><span>Your choices</span></p>' +

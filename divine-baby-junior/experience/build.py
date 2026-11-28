@@ -24,7 +24,7 @@ CDN = "https://cdn.jsdelivr.net/gh/Matrress/Animation@"
 FONT_COMMIT = "57479ca18f8e6bab02e2a4aa0ec4f0cf82578fad"
 FONT400 = f"{CDN}{FONT_COMMIT}/divine-hero/release/1.17.1/assets/chillax-400.woff2"
 FONT600 = f"{CDN}{FONT_COMMIT}/divine-hero/release/1.17.1/assets/chillax-600.woff2"
-ASSET = {"v1": ("c3cafc0705ba2ae2e9c8374bafa7ef7bed16bc63", "release/0.1.0/assets/"), "v2": ("b0c161a67ae725da9db1cfeaa2eae2b82d7e9b0f", "release/0.2.0/assets/"), "v3": ("4bb2bdb930c9c03f6ea5051c2d15e8a3e1253608", "experience/assets/")}
+ASSET = {"v1": ("c3cafc0705ba2ae2e9c8374bafa7ef7bed16bc63", "release/0.1.0/assets/"), "v2": ("b0c161a67ae725da9db1cfeaa2eae2b82d7e9b0f", "release/0.2.0/assets/"), "v3": ("053c22e7b2b22a5581b35ad9c716a4d539e1634b", "experience/assets/")}
 LOGO = f"{CDN}9d681f860c9dae7dd866236d6824f413443b8512/divine-home-discovery/assets/bio-dunlop.svg"
 
 
@@ -221,9 +221,9 @@ if __name__ == "__main__":
     harness(out)
     base_commit = sys.argv[1] if len(sys.argv) > 1 else "COMMIT"
     (dist / "loader-baby.js").write_text(LOADER % {"base": f"{CDN}{base_commit}/divine-baby-junior/experience/dist/"})
-    # the Standard Product View description (the approved look, 1.12.0) with the hidden pointer for the Experience in front of it
-    base_desc = top / "ecwid/description-1.12.0.html"
+    # the Standard Product View description (the approved look, 1.13.0) with the hidden pointer for the Experience in front of it
+    base_desc = top / "ecwid/description-1.13.0.html"
     if base_desc.exists():
-        (top / "ecwid/description-2.12.0.html").write_text(pointer + "\n" + base_desc.read_text())
+        (top / "ecwid/description-2.13.0.html").write_text(pointer + "\n" + base_desc.read_text())
     sizes = {k: (dist / v).stat().st_size for k, v in out.items()}
     print(json.dumps(out), sizes)

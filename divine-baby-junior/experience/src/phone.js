@@ -21,7 +21,7 @@ var PSTEPS = ['size', 'depth', 'review'];
 function selP(on) { return '<span class="sel">' + (on ? '✓ Selected' : 'Select') + '</span>'; }
 function grpP(g, inner) {
   var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length;
-  return '<section class="grp g-' + g.key + '"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="84" height="33"><h3 class="gt">' + esc(g.name) + '</h3><p class="gs">' + esc(g.sub) + '</p><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
+  return '<section class="grp g-' + g.key + '"><h3 class="gt">' + esc(g.name) + '</h3><p class="gs">' + esc(g.sub) + '</p><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '<div class="gfoot"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="84" height="33"></div></section>';
 }
 function phSheetHtml(U) {
   var idx = PSTEPS.indexOf(U.step) + 1, body = '', foot = '';
