@@ -1,5 +1,5 @@
 :host{all:initial;display:block;contain:layout style}
-:host{--w:#FFFFFF;--ink:#003A68;--ink2:rgba(0,58,104,.92);--line:rgba(0,58,104,.20);--pk:#F8F2FC;--lf:#009289;--line2:rgba(0,58,104,.10);--sky:#B2E3FB;--sky2:rgba(178,227,251,.55);--acc:#91E8F1;--surf:#E4E8F0;--strong:#006591;--r:12px;--rl:16px;--rx:22px;--f:'DBJChillax','Chillax','Helvetica Neue',Arial,system-ui,sans-serif}
+:host{--w:#FFFFFF;--ink:#003A68;--ink2:rgba(0,58,104,.92);--line:rgba(0,58,104,.20);--pk:#F8F2FC;--lf:#003A68;--line2:rgba(0,58,104,.10);--sky:#F8F2FC;--sky2:#F8F2FC;--acc:#003A68;--surf:#FCF9FE;--strong:#003A68;--r:12px;--rl:16px;--rx:22px;--f:'DBJChillax','Chillax','Helvetica Neue',Arial,system-ui,sans-serif}
 *{box-sizing:border-box}
 .ddx{-webkit-text-stroke:.2px currentColor;margin:0;background:var(--w);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;container-type:inline-size;container-name:ddx}
 button{font:inherit;color:inherit;cursor:pointer;margin:0}
@@ -171,7 +171,7 @@ b{font-weight:600}
 .prev{background:var(--w);border:1px solid var(--line);border-radius:var(--rl);padding:8px 10px 10px}
 .bag{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);border-radius:var(--rl);padding:15px 18px;font-weight:600;font-size:18px}
 .bag:disabled{opacity:1;color:var(--ink2);cursor:default}
-.bag.ready{background:var(--strong);border-color:var(--strong);color:#fff;box-shadow:0 0 0 4px var(--acc)}
+.bag.ready{background:var(--strong);border-color:var(--strong);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .bag.co{background:var(--ink);border-color:var(--ink);color:#fff}
 .guide{text-align:center;font-size:14px;line-height:1.4;font-weight:600;color:var(--ink2)}
 .brandc{display:flex;justify-content:center;padding:6px 0 0}.brandc img{display:block;width:120px;height:auto}
@@ -258,9 +258,9 @@ b{font-weight:600}
 
 span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:var(--ink2);border:1px dashed var(--line);border-radius:var(--r);padding:8px 6px}
 
-/* ---- Select: one big block per collection, Baby Cot lilac-pink above, Junior grey below ---- */
+/* ---- Select: one big block per collection, Baby Cot lilac-pink above, Junior in the lighter shade of the lilac below ---- */
 .grp{border:1px solid var(--line);border-radius:var(--rx);padding:26px 26px 24px;margin:0 0 16px}
-.g-cot{background:var(--pk)}.g-junior{background:var(--surf)}
+.g-cot{background:var(--pk)}.g-junior{background:var(--surf);border-color:var(--ink)}
 .gh{display:flex;align-items:center;gap:14px}.gh .nt{flex:0 0 40px;width:40px;height:40px;padding:8px;border-radius:50%;background:var(--lf);color:#fff}
 .gt{margin:0;font-size:34px;line-height:1.08;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
 .gs{margin:2px 0 0;font-size:17px;line-height:1.35;color:var(--ink)}
@@ -283,3 +283,7 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .card:hover:not(:disabled){border-color:var(--strong)}
 .cards{gap:12px}.pts{gap:12px}.facts{gap:12px}
 .gmodal .gclose:focus-visible,.gnav:focus-visible{outline:0;box-shadow:0 0 0 1px #fff,0 0 0 3px rgba(0,58,104,.35)}
+
+/* ---- two colours only: dark blue (all text, buttons, lines) on lilac-pink; the lighter shade of the lilac and white where a quieter surface is needed ---- */
+.card2.explore{background:var(--surf)}.card2.order{background:var(--pk);border-color:var(--ink)}
+.chip:hover,.stp:hover,.rev:hover,.allpr:hover,.btn:hover:not(:disabled),.tbtn:hover{outline:2px solid var(--ink);outline-offset:2px}

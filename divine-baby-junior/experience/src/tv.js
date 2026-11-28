@@ -158,7 +158,7 @@ function sizeCardHtml(z) {
 }
 /* a small sketch of the zip along the side of the cover (a drawing, not a photograph) */
 function zipArt() {
-  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#003A68" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#003A68" stroke-width="2"/><path d="M30 99 L226 99" stroke="#003A68" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#006591"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#009289"/></svg>';
+  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#003A68" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#003A68" stroke-width="2"/><path d="M30 99 L226 99" stroke="#003A68" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#003A68"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#003A68"/></svg>';
 }
 function pricesMatrixHtml() {
   var out = '', total = 0;

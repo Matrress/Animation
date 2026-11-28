@@ -1,8 +1,8 @@
 /* Divine DunlopDreams · Dunlop Baby & Junior · product description 1.1.0
    Built on the Bio Comfort system, read from its live description (--bc-* tokens):
-   ink #003A68 for ALL text (body at 92%); soft lilac-pink #F8F2FC cards; leaf green #009289 for the natural icons, surface #E4E8F0 with fine navy outlines, light-blue card #B2E3FB (55%),
-   accent #91E8F1, strong blue #006591 with white text only on small bars (label, chips, facts strip, toggles).
-   No dark panels, no gradients, no other greys. Radii 10 / 16 / 22. Chillax only.
+   TWO colours only: dark blue #003A68 (all text, icons, bars, buttons, lines) and lilac-pink #F8F2FC (cards).
+   The one lighter shade, of the lilac: #FCF9FE for quiet surfaces. White stays white.
+   No gradients, no other colours. Radii 10 / 16 / 22. Chillax only.
    The description column on the product page is about 730 px wide (the options sit beside it), so the layout
    follows the width of the description (container queries) and is capped at 760 px.
    Namespace: .dbj (every selector starts with it; no global rules). Motion is CSS only and off under reduced motion.
@@ -14,7 +14,7 @@
 /* ---------- tokens (same values as Bio Comfort) ---------- */
 .dbj{
   --ink:#003A68; --ink-s:rgba(0,58,104,.92); --line:#003A68; --line-s:rgba(0,58,104,.20); --line-f:rgba(0,58,104,.10);
-  --pk:#F8F2FC; --lf:#009289; --sky:#B2E3FB; --sky-s:rgba(178,227,251,.55); --acc:#91E8F1; --surf:#E4E8F0; --strong:#006591; --w:#FFFFFF;
+  --pk:#F8F2FC; --lf:#003A68; --sky:#F8F2FC; --sky-s:#F8F2FC; --acc:#003A68; --surf:#FCF9FE; --strong:#003A68; --w:#FFFFFF;
   --r-sm:10px; --r:16px; --r-lg:22px;
   font-family:"DBJChillax",system-ui,-apple-system,"Segoe UI",sans-serif;
   color:var(--ink); background:var(--w);

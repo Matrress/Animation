@@ -10,7 +10,7 @@ Usage: python3 build.py
 """
 import re, pathlib
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 JS_COMMIT = "b6d112e6d70c248eb6d5962439b45b6d2b9b43f2"
 CDN = "https://cdn.jsdelivr.net/gh/Matrress/Animation@"
 FONT_COMMIT = "57479ca18f8e6bab02e2a4aa0ec4f0cf82578fad"    # Chillax files already used by Hero 1.17.1 and Collection
@@ -113,8 +113,8 @@ css = build_css(css_src, keep_review=True)
 prod_html = build_html(html_src, remote=True, keep_review=False)
 assert "dbj-rv" not in prod_html and "REVIEW" not in prod_html and "dbj-rv" not in css_prod
 assert "coir" not in prod_html.lower() and "coconut" not in prod_html.lower() and "coir" not in css_prod.lower()
-# palette guard: only the six Bio Comfort colours may appear as hex values (shades come from rgba of the same colours)
-ALLOWED = {"003A68", "006591", "B2E3FB", "91E8F1", "E4E8F0", "FFFFFF", "FFF", "F8F2FC", "009289"}
+# palette guard: two colours only, dark blue 003A68 and lilac-pink F8F2FC, plus the lighter shade of the lilac FCF9FE and white (shades of the blue come from rgba of the same blue)
+ALLOWED = {"003A68", "FFFFFF", "FFF", "F8F2FC", "FCF9FE"}
 used = {h.upper().lstrip("#") for h in re.findall(r"#[0-9A-Fa-f]{3,8}\b", css_prod)}
 assert used <= ALLOWED, f"colours outside the palette: {sorted(used - ALLOWED)}"
 prod = (f"<!-- Divine DunlopDreams · Dunlop Baby & Junior description {VERSION} · scoped to .dbj · no JavaScript -->"
@@ -155,7 +155,7 @@ html#ecwid_html body#ecwid_body img{{border:4px solid #000;border-radius:0}}
 /* Prototype shell: an imitation of the Ecwid product page (gallery and description on the left, options on the right,
    the way Bio Comfort is laid out). It is not part of the Ecwid code. */
 body{{margin:0;background:#fff;font-family:system-ui,sans-serif;color:#003A68}}
-.proto-bar{{background:#006591;color:#fff;font:600 12.5px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;text-align:center}}
+.proto-bar{{background:#003A68;color:#fff;font:600 12.5px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;text-align:center}}
 .proto-pdp{{max-width:1180px;margin:0 auto;padding:32px 24px 8px;display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "buy" "desc"}}
 .proto-gallery{{grid-area:gal;display:grid;gap:10px}}
 .proto-main{{background:#fff;border:1px solid rgba(0,58,104,.18);border-radius:16px;overflow:hidden}}
@@ -168,7 +168,7 @@ body{{margin:0;background:#fff;font-family:system-ui,sans-serif;color:#003A68}}
 .proto-buy h1{{font:600 26px/1.2 "DBJChillax",system-ui,sans-serif;color:#003A68;margin:0 0 8px}}
 .proto-price{{font:600 14px/1.4 system-ui;color:rgba(0,58,104,.78);letter-spacing:.12em;text-transform:uppercase;margin:0 0 20px}}
 .details-product-option{{margin:0 0 16px}}
-.details-product-option__title{{font:600 12px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#006591;margin-bottom:8px}}
+.details-product-option__title{{font:600 12px/1 system-ui;letter-spacing:.14em;text-transform:uppercase;color:#003A68;margin-bottom:8px}}
 .form-control__select{{width:100%;appearance:auto;padding:13px 12px;border:1px solid rgba(0,58,104,.18);border-radius:10px;font:500 15px/1.2 system-ui;background:#fff;color:#003A68}}
 .details-product-price__value{{font:600 22px/1.2 system-ui;color:#003A68;margin:0 0 14px}}
 .proto-cta{{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:#003A68;color:#fff;border-radius:10px;padding:15px;font:600 14px/1 system-ui;letter-spacing:.12em;text-transform:uppercase}}
