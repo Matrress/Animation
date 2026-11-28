@@ -2,7 +2,7 @@
    Explore (the information, by topic) and Select & Buy (Size and Depth only) are different jobs: nothing is shown twice.
    The pictures of the mattress live in the "Your mattress" card, always beside the text, and follow the topic. */
 var TV = null;
-var hooksPlace = null;
+var hooksPlace = null, SHOWN = '';
 var DRAW_SLIDE = DATA.slides.length;                  /* the index of the "your size" drawing in the picture card: after the photographs */
 function rich(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 function ico(name) {
@@ -157,13 +157,15 @@ function sizeCardHtml(z) {
   var on = X.S.size === sizeKey(z);
   return '<button type="button" class="card sz' + (on ? ' on' : '') + '" data-pick-size="' + sizeKey(z) + '"' + (avail === false ? ' disabled' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
     '<span class="cm">' + z.w + ' × ' + z.l + ' cm</span><span class="in">' + inch(z.w) + ' × ' + inch(z.l) + ' in</span>' +
-    (cheapest ? '<span class="pr">' + (n > 1 && !same ? 'from ' : '') + esc(cheapest) + '</span>' : '') + (avail === false ? '<span class="na">Not available yet</span>' : sel(on)) + '</button>';
+    (cheapest ? '<span class="pr">' + (n > 1 && !same ? 'from ' : '') + esc(cheapest) + '</span>' : (avail === false || X.autoDone ? '' : '<span class="pr dim">…</span>')) + (avail === false ? '<span class="na">Not available yet</span>' : sel(on)) + '</button>';
 }
 /* a small sketch of the zip along the side of the cover (a drawing, not a photograph) */
 function heroPicHtml() {
-  var s = null, i; for (i = 0; i < DATA.slides.length; i++) { if (DATA.slides[i].id === 'cot') { s = DATA.slides[i]; } }
+  var want = ['cot', 'pillow', 'top'], id = '', s = null, i, k;
+  for (i = 0; i < want.length && !id; i++) { if (want[i] !== SHOWN) { id = want[i]; } }
+  for (k = 0; k < DATA.slides.length; k++) { if (DATA.slides[k].id === id) { s = DATA.slides[k]; } }
   var src = s && DATA.images[s.img]; if (!src) { return ''; }
-  return '<figure class="ph heropic"><div class="crop"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="420px"' : '') + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async" draggable="false"></div><figcaption>Asleep in a Baby Cot</figcaption></figure>';
+  return '<figure class="ph heropic"><div class="crop"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="420px"' : '') + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async" draggable="false"></div><figcaption>' + esc(s.label) + '</figcaption></figure>';
 }
 function zipArt() {
   var top = '', bot = '', i, x;
@@ -182,14 +184,13 @@ function pricesMatrixHtml() {
           total++;
           var p = priceOf(z, h), on = X.S.size === sizeKey(z) && X.S.height === String(h.cm), gone = !!X.gone[pkey(z, h)];
           if (gone) { return '<span class="mxb un">Not available</span>'; }
-          return '<button type="button" class="mxb' + (p ? '' : ' un') + '" data-pair="' + sizeKey(z) + ',' + h.cm + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (X.probing ? ' disabled' : '') + '>' + (p ? esc(p) : 'See price') + '</button>';
+          return '<button type="button" class="mxb' + (p ? '' : ' un') + '" data-pair="' + sizeKey(z) + ',' + h.cm + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (X.probing ? ' disabled' : '') + '>' + (p ? esc(p) : '…') + '</button>';
         }).join('') + '</div>';
     });
     out += '</div>';
   });
   var miss = missingCombos().length;
-  out += '<p class="bn">' + (miss === total ? 'Press a size and depth to see its price. Every price comes from the store.' : 'These prices are read from the store, not typed into this page.') + '</p>';
-  if (miss) { out += '<button type="button" class="btn ghost" data-readall' + (X.probing ? ' disabled' : '') + '>' + (X.probing ? 'Reading prices from the store…' : 'Show every price') + '</button>'; }
+  out += '<p class="bn">' + (miss ? 'Reading every price from the store…' : 'Every price is read from the store, never typed into this page. Press one to choose that size and depth.') + '</p>';
   return out;
 }
 
@@ -230,7 +231,7 @@ function stepDone(id) { return id === 'size' ? X.S.size != null : X.S.height != 
 function nextStep() { for (var i = 0; i < STEPS.length; i++) { if (!stepDone(STEPS[i].id)) { return STEPS[i]; } } return null; }
 function slideIx(id) { for (var i = 0; i < DATA.slides.length; i++) { if (DATA.slides[i].id === id) { return i; } } return 0; }
 /* Explore: the picture follows the topic. Select & Buy: the depth step opens the pictures of the depths; the others show the chosen size drawn in proportion */
-function slideFor(U) { return U.mode === 'buy' ? (U.step === 'depth' ? slideIx('nursery') : DRAW_SLIDE) : (DATA.topicSlide[U.topic] || 0); }
+function slideFor(U) { return U.mode === 'buy' ? DRAW_SLIDE : (DATA.topicSlide[U.topic] || 0); }
 
 function chbarHtml(U) {
   var seen = U.seen || {};
@@ -238,7 +239,7 @@ function chbarHtml(U) {
     return '<button type="button" class="chip' + (U.mode === 'explore' && U.topic === c.id ? ' on' : '') + (seen[c.id] ? ' seen' : '') + '" data-topic="' + c.id + '" aria-pressed="' + (U.mode === 'explore' && U.topic === c.id ? 'true' : 'false') + '"><i class="dotc"></i>' + esc(c.label) + '</button>'; }).join('') + '<button type="button" class="chip tile" id="allbtn" aria-pressed="' + (U.all ? 'true' : 'false') + '" aria-label="All topics: the whole list">' + ico('list') + 'All topics</button></div></section>';
   var buy = '<section class="card2 order" aria-label="Select and Buy: your order"><p class="lab">' + leaf() + 'Select &amp; Buy · Your order</p><div class="steps">' + STEPS.map(function (s, i) {
     var on = U.mode === 'buy' && U.step === s.id, v = stepValue(s.id);
-    return '<button type="button" class="stp' + (on ? ' on' : '') + (stepDone(s.id) ? ' done' : '') + '" data-step="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + ico(s.icon) + '<span class="st1">Select ' + s.n.toLowerCase() + '</span><span class="st2">' + (v ? esc(v) : 'Tap to select') + '</span><span class="num">' + (i + 1) + '</span></button>';
+    return '<button type="button" class="stp' + (on ? ' on' : '') + (stepDone(s.id) ? ' done' : '') + '" data-step="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + ico(s.icon) + '<span class="st1">Select ' + s.n.toLowerCase() + '</span><span class="st2">' + (v ? esc(v) : 'Tap to select') + '</span>' + (v ? '<span class="st3">Change</span>' : '') + '<span class="num">' + (i + 1) + '</span></button>';
   }).join('') + '<button type="button" class="rev' + (U.mode === 'buy' && U.step === 'review' ? ' on' : '') + (complete() ? ' ready' : '') + '" data-step="review">' + ico('bag') + '<span class="st1">Review</span><span class="st2">Your order</span></button></div>' +
     '<button type="button" class="allpr' + (U.mode === 'buy' && U.step === 'prices' ? ' on' : '') + '" data-step="prices">' + ico('tag') + '<span>All sizes and prices</span></button></section>';
   return ex + buy;
@@ -256,8 +257,8 @@ function railHtml(U) {
 }
 /* one big block per collection: Baby Cot (mint green) above, Junior (grey) below, each with its own sizes and depths */
 function grpHtml(g, inner) {
-  var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length;
-  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="122" height="48"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
+  var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length, pi = DATA.images[g.key === 'cot' ? 'pcot' : 'pjun'], cm = hs.map(function (h) { return h.cm; });
+  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gmain"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + cm.join(' or ') + ' cm deep</p>' + inner + '</div><aside class="gside"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="122" height="48">' + (pi ? '<img class="gpic" src="' + pi.src + '" alt="' + esc(g.name) + ': the two depths, ' + cm.join(' cm and ') + ' cm, side by side" loading="lazy" decoding="async">' : '') + '</aside></section>';
 }
 function buyStageHtml(U) {
   var idx = { size: 1, depth: 2, review: 3, prices: 0 }[U.step];
@@ -274,8 +275,8 @@ function buyStageHtml(U) {
     body = head('Select your <b>depth</b>', (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows, because a deeper mattress is not automatically a better one.');
     body += gs.map(function (g) {
       return grpHtml(g, '<p class="selh">Select a depth</p><div class="hcards">' + DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }).map(function (h) {
-        var p = z ? priceOf(z, h) : '', on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
-        return '<button type="button" class="card hc' + (on ? ' on' : '') + '" data-pick-height="' + h.cm + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (av === false ? ' disabled' : '') + '><span class="bar" style="--h:' + h.cm + '"></span><span class="cm">' + h.cm + ' cm</span><span class="in">' + inch(h.cm) + ' in</span>' + (p ? '<span class="pr">' + esc(p) + '</span>' : '') + '<span class="dsc">' + esc(h.desc) + '</span>' + sel(on) + '</button>'; }).join('') + '</div>');
+        var p = z ? priceOf(z, h) : fromDepth(h, g), on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
+        return '<button type="button" class="card hc' + (on ? ' on' : '') + '" data-pick-height="' + h.cm + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (av === false ? ' disabled' : '') + '>' + depthImg(h) + '<span class="cm">' + h.cm + ' cm</span><span class="in">' + inch(h.cm) + ' in</span>' + (p ? '<span class="pr">' + (z ? '' : 'from ') + esc(p) + '</span>' : (X.autoDone ? '' : '<span class="pr dim">…</span>')) + '<span class="dsc">' + esc(h.desc) + '</span>' + sel(on) + '</button>'; }).join('') + '</div>');
     }).join('');
     act = '<button type="button" class="btn ghost" data-next="size">Select your size</button><button type="button" class="btn" data-next="review"' + (complete() ? '' : ' disabled') + '>Review</button>';
   } else if (U.step === 'prices') {
@@ -284,18 +285,18 @@ function buyStageHtml(U) {
   } else {
     var fc = bagFace();
     body = head('Review <b>your order</b>', 'Everything you have chosen, with the price the store shows.');
-    body += '<div class="pick"><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b></li>'; }).join('') + '</ul>' +
-      '<div class="rvp"><span>Price</span><b>' + (priceNow() && complete() ? esc(priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="bp s">' + esc(fc.guide) + '</p>' +
+    body += '<div class="pick"><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b><button type="button" class="chg" data-step="' + (o[0] === 'size' ? 'size' : 'depth') + '">' + (chosenLabel(o[0]) ? 'Change' : 'Select') + '</button></li>'; }).join('') + '</ul>' +
+      '<div class="rvp"><span>Price</span><b>' + (complete() && (priceChosen() || priceNow()) ? esc(priceChosen() || priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="bp s">' + esc(fc.guide) + '</p>' +
       '<p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in Explore; there is nothing to select.</p></div>';
     act = '<button type="button" class="btn" data-bag="1"' + (fc.enabled ? '' : ' disabled') + '>' + fc.text + '</button>';
   }
   return { head: '', body: body, strip: '', act: act };
 }
 function exploreStageHtml(U) {
-  var ch = chapterOf(U.topic), p = ch.panels[U.part] || ch.panels[0], all = flat(), at = -1;
+  var ch = chapterOf(U.topic), p = ch.panels[U.part] || ch.panels[0], all = flat(), at = -1; SHOWN = (DATA.slides[slideFor(U)] || {}).id || '';
   all.forEach(function (x, i) { if (x.c.id === ch.id && x.p.id === p.id) { at = i; } });
   var nx = all[at + 1];
-  var crumb = '<p class="crumb">' + leaf() + esc(ch.label) + ' <span class="ltr s">' + String.fromCharCode(65 + (ch.panels.indexOf(p))) + '</span> ' + esc(p.label) + '</p>';
+  var crumb = '<p class="crumb">' + leaf() + '<span class="cl">' + esc(ch.label) + '</span><span class="ltr s">' + String.fromCharCode(65 + (ch.panels.indexOf(p))) + '</span><span class="cl">' + esc(p.label) + '</span></p>';
   var banner = '<div class="banner">' + bleaf(ch.moon) + '<h3 class="h3q">' + (p.title ? hx(p.title) : esc(ch.label)) + '</h3><p class="sub">' + esc(ch.head) + '</p></div>';
   var body = (p.kind === 'hero' ? '' : banner) + '<div class="panel" data-kind="' + p.kind + '">' + panelHtml(ch, p) + '</div>';
   var strip = '<ul class="natbar">' + [['leaf', 'A natural environment for your child'], ['drop', '100% natural latex core'], ['cotton', '100% cotton cover']].map(function (a) { return '<li>' + nat(a[0]) + esc(a[1]) + '</li>'; }).join('') + '</ul>';
@@ -305,7 +306,7 @@ function mineHtml(U) {
   var done = ORDER.filter(function (o) { return X.S[o[0]] != null; }).length, ns = nextStep(), fc = bagFace();
   var prompt = complete() ? '<button type="button" class="start ok" data-step="review"><span class="s1">Ready</span><span class="s2">Review your order</span>' + ico('arrow') + '</button>' :
     '<button type="button" class="start" data-step="' + ns.id + '"><span class="s1">Start here</span><span class="s2">Select your ' + ns.n.toLowerCase() + '</span>' + ico('arrow') + '</button>';
-  var price = X.probing ? '<b class="pv">…</b><p class="bp s">Reading the prices from the store…</p>' : (priceNow() && X.S.size && X.S.height ? '<b class="pv">' + esc(priceNow()) + '</b><p class="bp s">The store\'s own price for this size and depth.</p>' : '<b class="pv">–</b><p class="bp s">' + (X.S.size ? 'Choose a depth to see the price.' : 'Choose a size and a depth to see the price.') + '</p>');
+  var pc = priceChosen() || (X.probing ? '' : priceNow()), none = cheapestAll(), price = (X.S.size && X.S.height && pc) ? '<b class="pv">' + esc(pc) + '</b><p class="bp s">The store\'s own price for this size and depth.</p>' : (X.S.size && X.S.height ? '<b class="pv">…</b><p class="bp s">Reading the price from the store…</p>' : '<b class="pv">' + (none ? 'from ' + esc(none) : '…') + '</b><p class="bp s">' + (X.S.size ? 'Choose a depth for your price.' : 'Choose a size and a depth for your price.') + '</p>');
   var seg = ORDER.map(function (o) { return '<i class="' + (X.S[o[0]] != null ? 'on' : '') + '"></i>'; }).join('');
   return '<p class="lab">' + leaf() + 'Your selection</p>' + prompt + '<div class="prog">' + seg + '</div><p class="pl"><span>' + done + ' of ' + ORDER.length + '</span><span>Your choices</span></p>' +
     '<div class="pricec"><p class="lab2">Price</p>' + price + '</div>' +
@@ -330,14 +331,14 @@ function buildTv(R, hooks) {
     el.chbar.innerHTML = chbarHtml(U); el.mine.innerHTML = mineHtml(U); wireSliders(R, U);
   }
   var FILL = { origin: ['core', 'open'], healthy: ['cot', 'pillow'], comfort: ['top', 'pillow'], firmness: ['top', 'cot'], ventilation: ['open', 'quilt'], cover: ['open', 'zip'], benefits: ['pillow', 'cot'], delivery: ['open', 'pillow'], collections: ['nursery', 'cot'], care: ['cot', 'closed'], discover: ['open', 'cot'] };
-  function fillGap() {                                      /* a photograph in the empty part of the stage, never white space */
+  function fillGap() {                                      /* a photograph in the empty part of the stage: shown whole, at its own proportions */
     var old = $('.fillpic', R); if (old && old.parentNode) { old.parentNode.removeChild(old); }
     var review = U.mode === 'buy' && U.step === 'review'; if (U.mode !== 'explore' && !review) { return; }
-    var lastEl = el.answer.lastElementChild, gap = el.act.getBoundingClientRect().top - (lastEl ? lastEl.getBoundingClientRect().bottom : 0) - 14; if (gap < 210) { return; }
+    var lastEl = el.answer.lastElementChild, gap = el.act.getBoundingClientRect().top - (lastEl ? lastEl.getBoundingClientRect().bottom : 0) - 14, aw = el.answer.getBoundingClientRect().width, w = Math.min(aw, Math.floor((gap - 8) * 4 / 3)); if (w < 300) { return; }
     var shown = DATA.slides[slideFor(U)] ? DATA.slides[slideFor(U)].id : '', want = review ? ['cot', 'top'] : (FILL[U.topic] || ['open']), id = '', i, k;
     for (i = 0; i < want.length && !id; i++) { if (want[i] !== shown) { id = want[i]; } }
     for (k = 0; k < DATA.slides.length; k++) { if (DATA.slides[k].id === id) { var sl = DATA.slides[k], src = DATA.images[sl.img]; if (!src) { return; }
-      el.answer.insertAdjacentHTML('beforeend', '<figure class="fillpic"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="720px"' : '') + ' alt="' + esc(sl.alt) + '" loading="lazy" decoding="async" draggable="false" style="object-position:' + (sl.pos || '50%') + ' 50%"><figcaption>' + esc(sl.label) + '</figcaption></figure>'); return; } }
+      el.answer.insertAdjacentHTML('beforeend', '<figure class="fillpic" style="width:' + w + 'px"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="720px"' : '') + ' alt="' + esc(sl.alt) + '" loading="lazy" decoding="async" draggable="false"><figcaption>' + esc(sl.label) + '</figcaption></figure>'); return; } }
   }
   function placeModals() {                                  /* the viewers cover the visible part of the screen, so their Close is always in view */
     var mon = $('.monitor', R); if (!mon) { return; } var r = mon.getBoundingClientRect(), vh = win.innerHeight || 800, top = Math.max(0, -r.top), bot = Math.min(r.height, vh - r.top), h = Math.max(260, bot - top);
@@ -355,6 +356,7 @@ function buildTv(R, hooks) {
   function live() { if (U.mode === 'buy') { draw(); } else { drawLive(); } }
   function go(mode, o) { U.mode = mode; if (o) { for (var k in o) { U[k] = o[k]; } } if (mode === 'explore') { U.seen[U.topic] = 1; } U.slide = slideFor(U); U.all = false; draw(); }
   function choose(role, key) {
+    if (X.probing) { X.S[role] = key; X.last = role; X.queued = true; go('buy', { step: X.S.size == null ? 'size' : X.S.height == null ? 'depth' : 'review' }); return; }
     var prev = rawPrice(); X.S[role] = key; X.last = role; push();
     go('buy', { step: X.S.size == null ? 'size' : X.S.height == null ? 'depth' : 'review' });         /* complete the configuration: the other choice, or the review */
     if (X.S.size && X.S.height) {
@@ -393,6 +395,11 @@ function buildTv(R, hooks) {
   W.addEventListener('keydown', function (e) {
     if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
   hooksPlace = placeModals; win.addEventListener('scroll', placeModals, true); win.addEventListener('resize', placeModals);
+  win.setTimeout(function autoRead() {                      /* every price is read from the store once, so that none is ever hidden behind a button */
+    if (!TV) { return; } if (X.probing) { win.setTimeout(autoRead, 800); return; }
+    var miss = missingCombos(), hostEl = R.host || R; if (!miss.length) { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); live(); return; }
+    readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { live(); draw(); }); }); draw();
+  }, 1200);
   X.hooks.draw = function () { if (TV) { live(); } }; X.hooks.prices = function () { if (TV) { live(); } }; X.hooks.state = function () { if (TV) { live(); } };
   draw();
   TV = { R: R, W: W, U: U, draw: draw, live: live, go: go };

@@ -14,9 +14,11 @@ const idle = (p) => p.waitForFunction(() => document.querySelector('.dbs').getAt
   ok((await p.$$('.dbs-btn')).length === 2 + 10 + 4, 'all buttons created (2 groups, 10 sizes, 4 depths)');
   ok(await p.evaluate(() => !!document.querySelector('.dbs[data-pending="true"]')), 'starts pending, nothing selected');
   ok((await p.$$('.dbs-tab')).length === 7, 'seven presentation tabs (Detail, Size, Height, Prices, Inside, Materials, Firmness)');
-  await p.waitForTimeout(1500);
-  ok(await p.evaluate(() => document.querySelector('.details-product-option--SIZE select').selectedIndex === 0 && document.querySelector('.dbs').getAttribute('data-probing') !== 'true'), 'nothing is selected or read on load (Ecwid dropdowns untouched)');
-  ok(await p.evaluate(() => [...document.querySelectorAll('.dbs-pr')].every(e => e.hidden)) && (await p.$$('.dbs-mx-b[data-known="false"]')).length === 20, 'no price is shown before the customer acts; the matrix has 20 cells waiting');
+  await p.waitForTimeout(600);
+  ok(await p.evaluate(() => document.querySelector('.details-product-option--SIZE select').selectedIndex === 0 && document.querySelector('.dbs').getAttribute('data-probing') !== 'true'), 'nothing is selected for the customer on load (Ecwid dropdowns untouched)');
+  await p.waitForFunction(() => document.querySelector('.dbs').getAttribute('data-probing') !== 'true' && [...document.querySelectorAll('.dbs-mx-b')].every(b => b.getAttribute('data-known') === 'true'), null, { timeout: 90000 }); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => document.querySelector('.details-product-option--SIZE select').selectedIndex === 0 && document.querySelector('.details-product-option--HEIGHT select').selectedIndex === 0 && document.querySelector('.details-product-price').style.visibility !== 'hidden'), 'every price was read automatically, and the dropdowns are back at Please choose');
+  ok((await p.$$('.dbs-mx-b[data-known="true"]')).length === 20 && (await p.$$('.dbs-mx-b[data-known="false"]')).length === 0, 'all 20 prices are in the matrix without any button: none waits behind See price');
 
   const lay = await p.evaluate(() => { const l = document.querySelector('.dbs-sel').getBoundingClientRect(), r = document.querySelector('.dbs-pres').getBoundingClientRect(); return { l: Math.round(l.width), r: Math.round(r.width), lx: Math.round(l.left), rx: Math.round(r.left) }; });
   console.log('cubes', JSON.stringify(lay));
@@ -54,9 +56,8 @@ const idle = (p) => p.waitForFunction(() => document.querySelector('.dbs').getAt
   await p.click('.dbs-tab:has-text("Prices")');
   ok(await p.evaluate(() => document.querySelector('[data-panel="prices"]').hidden === false && document.querySelectorAll('.dbs-mx-g').length === 2), 'Prices tab opens the matrix, split into the two groups');
   ok(await p.evaluate(() => document.querySelectorAll('.dbs-mx-b[aria-pressed="true"]').length === 1 && document.querySelector('.dbs-mx-b[aria-pressed="true"]').textContent === '£499'), 'matrix marks the chosen combination');
-  await p.click('.dbs-loadall');
-  ok(await p.evaluate(() => document.querySelector('.dbs').getAttribute('data-probing') === 'true'), 'while every price is read the block is busy (buttons blocked)');
-  ok(await p.evaluate(() => document.querySelector('.details-product-price').style.visibility === 'hidden' && document.getElementById('proto-add').style.pointerEvents === 'none' && document.querySelector('.details-product-option--SIZE').style.pointerEvents === 'none'), 'while it is read Ecwid\'s price, Add to Bag and dropdowns are blocked');
+  await p.waitForFunction(() => document.querySelector('.dbs').getAttribute('data-probing') !== 'true' && [...document.querySelectorAll('.dbs-mx-b')].every(b => b.getAttribute('data-known') === 'true'), null, { timeout: 90000 });
+  ok(await p.evaluate(() => !document.querySelector('.dbs-loadall') || document.querySelector('.dbs-loadall').hidden), 'there is no Show every price button: every price is read automatically');
   await p.waitForTimeout(300); await idle(p); await p.waitForTimeout(300);
   const cells = await p.evaluate(() => [...document.querySelectorAll('.dbs-mx-b')].map(b => b.textContent));
   const want = []; Object.keys(PRICE).forEach(k => PRICE[k].forEach(n => want.push(fmt(n))));

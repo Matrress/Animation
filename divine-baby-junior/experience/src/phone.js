@@ -8,7 +8,7 @@ function pageStylePhone() {
   if (!doc.getElementById('ddp-font')) {
     var f = doc.createElement('style'); f.id = 'ddp-font';
     f.textContent = '@font-face{font-family:"DBJChillax";font-style:normal;font-weight:400;font-display:swap;src:url(' + FONT400 + ') format("woff2")}@font-face{font-family:"DBJChillax";font-style:normal;font-weight:600;font-display:swap;src:url(' + FONT600 + ') format("woff2")}' +
-      '#ddp-cta{display:block;width:100%;margin:14px 0 6px;padding:16px 18px;border:2px solid #504A51;border-radius:16px;background:#504A51;color:#fff;font:600 18px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 3px #59C493}' +
+      '#ddp-cta{display:block;width:100%;margin:14px 0 6px;padding:16px 18px;border:2px solid #4FAF82;border-radius:16px;background:#504A51;color:#fff;font:600 18px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif;text-align:center;cursor:pointer}' +
       '#ddp-cta:active{background:#504A51}' +
       '#ddp-note{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(80,74,81,.18);border-radius:12px;background:#E9F8EC;color:#504A51;font:400 14.5px/1.45 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif}' +
       '#ddp-note b{font-weight:600}' +
@@ -29,7 +29,7 @@ function phSheetHtml(U) {
     body = '<h2 class="q">Select your <b>size</b></h2><p class="sub">What size is your child&#39;s cot or bed? Every size in centimetres and in inches. You can also start with the depth.</p>' + DATA.groups.map(function (g) {
       return grpP(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(function (z) {
         var on = X.S.size === sizeKey(z), av = shopHas('size', sizeKey(z));
-        return '<button type="button" class="card sz' + (on ? ' on' : '') + '" data-pick-size="' + sizeKey(z) + '"' + (av === false ? ' disabled' : '') + '><span class="cm">' + z.w + ' × ' + z.l + ' cm</span><span class="in">' + inch(z.w) + ' × ' + inch(z.l) + ' in</span>' + selP(on) + '</button>'; }).join('') + '</div>');
+        return '<button type="button" class="card sz' + (on ? ' on' : '') + '" data-pick-size="' + sizeKey(z) + '"' + (av === false ? ' disabled' : '') + '><span class="cm">' + z.w + ' × ' + z.l + ' cm</span><span class="in">' + inch(z.w) + ' × ' + inch(z.l) + ' in</span>' + (fromSize(z) ? '<span class="pr">from ' + esc(fromSize(z)) + '</span>' : '') + selP(on) + '</button>'; }).join('') + '</div>');
     }).join('');
     body += '<p class="need">Cot and bed sizes differ between manufacturers: measure the <b>inside</b> of the frame.</p>';
     foot = '<button type="button" class="btn" data-go="depth">Select your depth</button>';
@@ -37,14 +37,14 @@ function phSheetHtml(U) {
     var z = X.S.size && sizeByKey(X.S.size), gs = z ? DATA.groups.filter(function (g) { return g.key === z.g; }) : DATA.groups;
     body = '<h2 class="q">Select your <b>depth</b></h2><p class="sub">' + (z ? esc(groupByKey(z.g).name) + ' comes in ' + heightsFor(z).map(function (h) { return h.cm; }).join(' or ') + ' cm. ' : 'Baby Cot comes in 10 or 12 cm, Junior in 14 or 16 cm. ') + 'Length and width stay the same: check the maximum mattress depth your cot or bed allows. A deeper mattress is not automatically a better one.</p>' + gs.map(function (g) {
       return grpP(g, '<p class="selh">Select a depth</p><div class="cards">' + DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }).map(function (h) {
-        var p = z ? priceOf(z, h) : '', on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
-        return '<button type="button" class="card hc' + (on ? ' on' : '') + '" data-pick-height="' + h.cm + '"' + (av === false ? ' disabled' : '') + '><span class="cm">' + h.cm + ' cm</span><span class="in">' + inch(h.cm) + ' in</span>' + (p ? '<span class="pr">' + esc(p) + '</span>' : '') + '<span class="dsc">' + esc(h.desc) + '</span>' + selP(on) + '</button>'; }).join('') + '</div>');
+        var p = z ? priceOf(z, h) : fromDepth(h, g), on = X.S.height === String(h.cm), av = shopHas('height', String(h.cm));
+        return '<button type="button" class="card hc' + (on ? ' on' : '') + '" data-pick-height="' + h.cm + '"' + (av === false ? ' disabled' : '') + '>' + depthImg(h) + '<span class="cm">' + h.cm + ' cm</span><span class="in">' + inch(h.cm) + ' in</span>' + (p ? '<span class="pr">' + (z ? '' : 'from ') + esc(p) + '</span>' : '') + '<span class="dsc">' + esc(h.desc) + '</span>' + selP(on) + '</button>'; }).join('') + '</div>');
     }).join('');
     foot = '<button type="button" class="btn ghost" data-go="size">Select your size</button><button type="button" class="btn" data-go="review"' + (complete() ? '' : ' disabled') + '>Review</button>';
   } else {
     var fc = bagFace();
-    body = '<h2 class="q">Review <b>your order</b></h2><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b></li>'; }).join('') +
-      '</ul><p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in the description; there is nothing to select.</p><div class="rvp"><span>Price</span><b>' + (complete() && priceNow() ? esc(priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="guide">' + esc(fc.guide) + '</p>';
+    body = '<h2 class="q">Review <b>your order</b></h2><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b><button type="button" class="chg" data-go="' + (o[0] === 'size' ? 'size' : 'depth') + '">' + (chosenLabel(o[0]) ? 'Change' : 'Select') + '</button></li>'; }).join('') +
+      '</ul><p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in the description; there is nothing to select.</p><div class="rvp"><span>Price</span><b>' + (complete() && (priceChosen() || priceNow()) ? esc(priceChosen() || priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="guide">' + esc(fc.guide) + '</p>';
     foot = '<button type="button" class="btn ghost" data-go="depth">Back</button><button type="button" class="btn big' + (fc.ready ? ' ready' : '') + '" data-bag="1"' + (fc.enabled ? '' : ' disabled') + '>' + fc.text + '</button>';
   }
   return '<header class="hd"><div class="hdt"><span class="stp">Step ' + idx + ' of 3</span><b>' + esc(DATA.product.name) + '</b></div><button type="button" class="x xl" data-close aria-label="Close the configuration">Close ×</button></header><div class="prog">' + PSTEPS.map(function (s, i) { return '<i class="' + (i < idx ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="bd"><p class="natl"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" fill="currentColor"/></svg>A natural environment for your child · 100% natural latex · 100% cotton cover</p>' + body + '</div><footer class="ft">' + foot + '</footer>';
@@ -65,16 +65,18 @@ function openSheet() {
     if (t.hasAttribute('data-close')) { close(); return; }
     if ((v = t.getAttribute('data-go'))) { U.step = v; draw.keep = 0; draw(); return; }
     if ((v = t.getAttribute('data-pick-size'))) {
+      if (X.probing) { X.S.size = v; X.last = 'size'; X.queued = true; U.step = X.S.height == null ? 'depth' : 'review'; draw.keep = 0; draw(); return; }
       var prev = rawPrice(); X.S.size = v; X.last = 'size'; push(); U.step = X.S.height == null ? 'depth' : 'review'; draw.keep = 0; draw();
       if (X.S.height) { awaitPrice(prev, function () { draw(); readOthers(); }); }
       return;
     }
-    if ((v = t.getAttribute('data-pick-height'))) { var prev2 = rawPrice(); X.S.height = v; X.last = 'height'; push(); U.step = X.S.size == null ? 'size' : 'review'; draw.keep = 0; draw(); if (X.S.size) { awaitPrice(prev2, function () { draw(); readOthers(); }); } return; }
+    if ((v = t.getAttribute('data-pick-height'))) { if (X.probing) { X.S.height = v; X.last = 'height'; X.queued = true; U.step = X.S.size == null ? 'size' : 'review'; draw.keep = 0; draw(); return; } var prev2 = rawPrice(); X.S.height = v; X.last = 'height'; push(); U.step = X.S.size == null ? 'size' : 'review'; draw.keep = 0; draw(); if (X.S.size) { awaitPrice(prev2, function () { draw(); readOthers(); }); } return; }
     if (t.hasAttribute('data-bag')) { var f = bagFace(); if (f.face === 'checkout') { close(); openCart(); } else if (f.enabled) { if (addToBag()) { say('Added to your bag'); } else { say('The store\'s bag button is not ready yet. Please try again.'); } } draw(); return; }
   });
   function readOthers() { var z = X.S.size && sizeByKey(X.S.size); if (!z) { return; } var miss = missingCombos(z); if (miss.length) { win.setTimeout(function () { readCombos(miss, null, function () { draw(); }); }, 150); } }
   X.hooks.draw = draw; X.hooks.prices = draw; X.hooks.state = draw;
   doc.documentElement.classList.add('ddp-lock'); PH = { host: hostEl, draw: draw, close: close }; draw();
+  win.setTimeout(function () { var miss = missingCombos(); if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing || !PH) { return; } readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);
   var fb = $('.btn:not(:disabled)', sh); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { /* ok */ } }
 }
 function nextStepP() { return X.S.size == null ? 'size' : X.S.height == null ? 'depth' : 'review'; }

@@ -372,7 +372,8 @@
       loadBtn.addEventListener('click', function () {
         readCombos(missingCombos(), function (i, n) { loadBtn.textContent = 'Reading prices from the store… ' + i + ' of ' + n; }, function () { renderPrices(); render(); });
       });
-      mx.parentNode.insertBefore(loadBtn, mxNote || mx.nextSibling);
+      mx.parentNode.insertBefore(loadBtn, mxNote || mx.nextSibling); loadBtn.hidden = true;
+      window.setTimeout(function auto() { if (probing) { window.setTimeout(auto, 800); return; } if (missingCombos().length) { loadBtn.click(); } }, 1500);   /* every price is read once, so none is hidden behind a button */
     }
     function renderPrices() {
       sizes.forEach(function (z) {
@@ -393,12 +394,12 @@
       var known = 0;
       mxBtns.forEach(function (c) {
         var p = prices[pkey(c.z, c.h)]; if (p) { known++; }
-        c.b.textContent = gone[pkey(c.z, c.h)] ? 'Not available' : (p || 'See price'); c.b.disabled = !!gone[pkey(c.z, c.h)]; c.b.setAttribute('data-known', p ? 'true' : 'false');
-        c.b.setAttribute('aria-label', c.z.w + ' by ' + c.z.l + ' centimetres, ' + c.h.h + ' centimetres deep' + (p ? ', ' + p : ': press to choose it and see the price'));
+        c.b.textContent = gone[pkey(c.z, c.h)] ? 'Not available' : (p || '…'); c.b.disabled = !!gone[pkey(c.z, c.h)]; c.b.setAttribute('data-known', p ? 'true' : 'false');
+        c.b.setAttribute('aria-label', c.z.w + ' by ' + c.z.l + ' centimetres, ' + c.h.h + ' centimetres deep' + (p ? ', ' + p : ': reading the price from the store'));
       });
       var nGone = 0; mxBtns.forEach(function (c) { if (gone[pkey(c.z, c.h)]) { nGone++; } });
-      if (loadBtn && !probing) { loadBtn.hidden = known + nGone === mxBtns.length; loadBtn.textContent = 'Show every price'; }
-      if (mxNote) { mxNote.textContent = known ? 'These prices are read from the store, not typed into this page.' : 'Press a size and depth to see its price. Every price comes from the store.'; }
+      if (loadBtn) { loadBtn.hidden = true; }
+      if (mxNote) { mxNote.textContent = known ? 'These prices are read from the store, not typed into this page.' : 'Reading every price from the store…'; }
       highlightMatrix();
     }
     /* Select each combination in Ecwid's own dropdowns, wait for Ecwid's price to change, remember it, then put the

@@ -24,7 +24,7 @@ CDN = "https://cdn.jsdelivr.net/gh/Matrress/Animation@"
 FONT_COMMIT = "57479ca18f8e6bab02e2a4aa0ec4f0cf82578fad"
 FONT400 = f"{CDN}{FONT_COMMIT}/divine-hero/release/1.17.1/assets/chillax-400.woff2"
 FONT600 = f"{CDN}{FONT_COMMIT}/divine-hero/release/1.17.1/assets/chillax-600.woff2"
-ASSET = {"v1": ("c3cafc0705ba2ae2e9c8374bafa7ef7bed16bc63", "release/0.1.0/assets/"), "v2": ("b0c161a67ae725da9db1cfeaa2eae2b82d7e9b0f", "release/0.2.0/assets/"), "v3": ("04a88f44070fb3a9df6482f9545563ce06ba5a79", "experience/assets/")}
+ASSET = {"v1": ("c3cafc0705ba2ae2e9c8374bafa7ef7bed16bc63", "release/0.1.0/assets/"), "v2": ("b0c161a67ae725da9db1cfeaa2eae2b82d7e9b0f", "release/0.2.0/assets/"), "v3": ("4bb2bdb930c9c03f6ea5051c2d15e8a3e1253608", "experience/assets/")}
 LOGO = f"{CDN}9d681f860c9dae7dd866236d6824f413443b8512/divine-home-discovery/assets/bio-dunlop.svg"
 
 
@@ -50,6 +50,12 @@ def build_data(local=False):
         "top": img3("baby-on-pillow-mattress-top-view"),
         "nursery": img3("baby-and-junior-depths-nursery"),
         "quilt": {"src": u("v2", "dunlop-baby-junior-cotton-cover-quilting-detail-660.webp")},
+        **{"g_" + n: {"src": u("v3", f"dunlop-baby-junior-gallery-{n}-1600.webp"), "srcset": f"{u('v3', f'dunlop-baby-junior-gallery-{n}-800.webp')} 800w, {u('v3', f'dunlop-baby-junior-gallery-{n}-1600.webp')} 1600w"} for n in ("closed", "open", "core", "cot", "pillow", "top", "nursery")},
+        "g_quilt": {"src": u("v3", "dunlop-baby-junior-gallery-quilt-800.webp")},
+        "g_zip": {"src": u("v3", "dunlop-baby-junior-gallery-zip-800.webp")},
+        **{"d" + n: {"src": u("v3", f"dunlop-baby-junior-depth-{n}-480.webp")} for n in ("10", "12", "14", "16")},
+        "pcot": {"src": u("v3", "dunlop-baby-junior-panel-cot-420.webp")},
+        "pjun": {"src": u("v3", "dunlop-baby-junior-panel-junior-420.webp")},
         "zip": {"src": u("v2", "dunlop-baby-junior-cotton-cover-zip-detail-340.webp")},
     }
     data["videos"]["origin"]["poster"] = u("v3", "dunlop-natural-latex-origin-film-poster-960.webp")
@@ -99,7 +105,7 @@ def bundle(kind, local=False, bio=False):
     var = "".join(f"var {k} = {v};\n" for k, v in consts.items())
     # palette guard: olive 504A51 and mint E9F8EC, the lighter mint F6FBF7, white, and the leaf green 59C493 (leaves only)
     used = {h.upper().replace("%23", "").lstrip("#") for h in re.findall(r"(?:#|%23)[0-9A-Fa-f]{3,8}\b", var + "\n".join(parts))}
-    bad = used - {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493"}
+    bad = used - {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493", "4FAF82"}
     assert not bad, f"colours outside the two-colour palette: {sorted(bad)}"
     body = (f"(function () {{\n  'use strict';\n  if (/[?&]ddtv=off\\b/.test(location.search) || window.{guard}) {{ return; }}\n  window.{guard} = 1;\n"
             + var + "\n".join(parts) + "\n}());\n")
@@ -215,9 +221,9 @@ if __name__ == "__main__":
     harness(out)
     base_commit = sys.argv[1] if len(sys.argv) > 1 else "COMMIT"
     (dist / "loader-baby.js").write_text(LOADER % {"base": f"{CDN}{base_commit}/divine-baby-junior/experience/dist/"})
-    # the Standard Product View description (the approved look, 1.11.0) with the hidden pointer for the Experience in front of it
-    base_desc = top / "ecwid/description-1.11.0.html"
+    # the Standard Product View description (the approved look, 1.12.0) with the hidden pointer for the Experience in front of it
+    base_desc = top / "ecwid/description-1.12.0.html"
     if base_desc.exists():
-        (top / "ecwid/description-2.11.0.html").write_text(pointer + "\n" + base_desc.read_text())
+        (top / "ecwid/description-2.12.0.html").write_text(pointer + "\n" + base_desc.read_text())
     sizes = {k: (dist / v).stat().st_size for k, v in out.items()}
     print(json.dumps(out), sizes)

@@ -144,65 +144,55 @@
  "slides": [
   {
    "id": "closed",
-   "img": "closed",
-   "pos": "53%",
+   "img": "g_closed",
    "label": "Closed",
    "alt": "Dunlop Baby & Junior mattress with its cotton cover closed, showing the wide quilted waves and the zip along the side"
   },
   {
    "id": "open",
-   "img": "open",
-   "pos": "55%",
+   "img": "g_open",
    "label": "Open",
    "alt": "Dunlop Baby & Junior mattress with the cotton cover unzipped and folded back to reveal the one-piece natural latex core"
   },
   {
    "id": "core",
-   "img": "latexcore",
+   "img": "g_core",
    "label": "Latex core",
    "alt": "Cross-section of natural latex foam showing its rows of ventilation channels"
   },
   {
    "id": "quilt",
-   "img": "closed",
-   "pos": "40%",
-   "k": 2,
-   "oy": "40%",
+   "img": "g_quilt",
    "label": "Quilting",
    "alt": "Close-up of the quilted 100% cotton cover with its wide transverse waves"
   },
   {
    "id": "zip",
-   "img": "closed",
-   "pos": "28%",
-   "k": 2.1,
-   "oy": "68%",
+   "img": "g_zip",
    "label": "Zip",
    "alt": "Close-up of the zip puller and the side panel of the cotton cover"
   },
   {
    "id": "cot",
-   "img": "cot",
+   "img": "g_cot",
    "label": "In the cot",
    "alt": "A baby asleep in a wooden cot"
   },
   {
    "id": "pillow",
-   "img": "pillow",
+   "img": "g_pillow",
    "label": "Sleeping",
    "alt": "A baby asleep, resting on a white pillow"
   },
   {
    "id": "top",
-   "img": "top",
-   "fit": "contain",
+   "img": "g_top",
    "label": "From above",
    "alt": "A mattress seen from above with a baby asleep on a pillow under a cream blanket"
   },
   {
    "id": "nursery",
-   "img": "nursery",
-   "fit": "contain",
+   "img": "g_nursery",
    "label": "Baby Cot and Junior",
    "alt": "Baby Cot 10 and 12 cm and Junior 14 and 16 cm in a nursery setting"
   }

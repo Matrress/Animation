@@ -125,6 +125,12 @@ function priceNow() {
 function numOf(t) { var n = parseFloat(String(t).replace(/,/g, '').replace(/[^\d.]/g, '')); return isNaN(n) ? null : n; }
 function pkey(z, h) { return sizeKey(z) + '|' + h.cm; }
 function priceOf(z, h) { return X.prices[pkey(z, h)] || ''; }
+function priceChosen() { var z = X.S.size && sizeByKey(X.S.size), h = X.S.height && heightByKey(X.S.height); return z && h ? (priceOf(z, h) || '') : ''; }
+function fromDepth(h, g) { var best = null, out = ''; DATA.sizes.forEach(function (z) { if (z.g !== g.key) { return; } var p = priceOf(z, h), v = p ? numOf(p) : null; if (v !== null && (best === null || v < best)) { best = v; out = p; } }); return out; }
+function fromSize(z) { var best = null, out = ''; heightsFor(z).forEach(function (h) { var p = priceOf(z, h), v = p ? numOf(p) : null; if (v !== null && (best === null || v < best)) { best = v; out = p; } }); return out; }
+function cheapestAll() { var best = null, out = ''; DATA.sizes.forEach(function (z) { heightsFor(z).forEach(function (h) { var p = priceOf(z, h), v = p ? numOf(p) : null; if (v !== null && (best === null || v < best)) { best = v; out = p; } }); }); return out; }
+function depthImg(h) { var i = DATA.images && DATA.images['d' + h.cm]; return i ? '<img class="dimg" src="' + i.src + '" alt="A mattress ' + h.cm + ' cm deep, with its depth marked" loading="lazy" decoding="async">' : '<span class="bar" style="--h:' + h.cm + '"></span>'; }
+function afterProbe(cb) { if (X.queued) { X.queued = false; var prev = rawPrice(); push(); awaitPrice(prev, function () { if (cb) { cb(); } }); } else if (cb) { cb(); } }
 /* Ecwid now also holds the blocked combinations as Out of stock variations: a price is never taken from one, and it never goes into the tables */
 function soldOut() { var r = shopRoot(); return !!r && !shopBagButton() && /out\s+of\s+stock|sold\s+out/i.test(r.textContent || ''); }
 function remember() {

@@ -10,7 +10,7 @@ Usage: python3 build.py
 """
 import re, pathlib
 
-VERSION = "1.11.0"
+VERSION = "1.12.0"
 JS_COMMIT = "b6d112e6d70c248eb6d5962439b45b6d2b9b43f2"
 CDN = "https://cdn.jsdelivr.net/gh/Matrress/Animation@"
 FONT_COMMIT = "57479ca18f8e6bab02e2a4aa0ec4f0cf82578fad"    # Chillax files already used by Hero 1.17.1 and Collection
@@ -114,7 +114,7 @@ prod_html = build_html(html_src, remote=True, keep_review=False)
 assert "dbj-rv" not in prod_html and "REVIEW" not in prod_html and "dbj-rv" not in css_prod
 assert "coir" not in prod_html.lower() and "coconut" not in prod_html.lower() and "coir" not in css_prod.lower()
 # palette guard: olive 504A51 and mint E9F8EC, the lighter mint F6FBF7, white, and the leaf green 59C493 (leaves only); shades of the olive come from rgba of the same olive
-ALLOWED = {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493"}
+ALLOWED = {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493", "4FAF82"}
 used = {h.upper().replace("%23", "").lstrip("#") for h in re.findall(r"(?:#|%23)[0-9A-Fa-f]{3,8}\b", css_prod)}
 assert used <= ALLOWED, f"colours outside the palette: {sorted(used - ALLOWED)}"
 prod = (f"<!-- Divine DunlopDreams · Dunlop Baby & Junior description {VERSION} · scoped to .dbj · no JavaScript -->"
