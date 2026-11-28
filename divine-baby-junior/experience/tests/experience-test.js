@@ -32,7 +32,7 @@ const q = (code) => '(' + SR + ').' + code;
   const sections = {};
   for (const t of ['origin', 'healthy', 'comfort', 'firmness', 'ventilation', 'cover', 'benefits', 'delivery', 'collections', 'care']) {
     await click(p, '[data-topic="' + t + '"]'); await p.waitForTimeout(120);
-    sections[t] = await ev(p, '({n:' + q('querySelectorAll("[data-part]")') + '.length, imgs:' + q('querySelectorAll(".answer img")') + '.length, vid:[...' + q('querySelectorAll("video[data-vkey]")') + '].map(v=>v.dataset.vkey).join(), txt:' + q('querySelector(".answer")') + '.textContent.length, all:' + q('querySelector(".answer")') + '.textContent + ' + q('querySelector(".natbar")') + '.textContent})');
+    sections[t] = await ev(p, '({n:' + q('querySelectorAll("[data-part]")') + '.length, imgs:' + q('querySelectorAll(".answer .panel img")') + '.length, vid:[...' + q('querySelectorAll("video[data-vkey]")') + '].map(v=>v.dataset.vkey).join(), txt:' + q('querySelector(".answer")') + '.textContent.length, all:' + q('querySelector(".answer")') + '.textContent + ' + q('querySelector(".natbar")') + '.textContent})');
   }
   ok(Object.values(sections).every(s => s.n >= 2 && s.txt > 150), 'every topic has two or more parts with real content: ' + Object.keys(sections).map(k => k + ':' + sections[k].n).join(' '));
   ok(Object.values(sections).every(s => /your child/i.test(s.all) && !/your baby/i.test(s.all)), 'every topic speaks to the parent about "your child" (never "your baby"): ' + Object.keys(sections).filter(k => !/your (baby|child)/i.test(sections[k].all)).join(','));
@@ -184,6 +184,34 @@ const q = (code) => '(' + SR + ').' + code;
   await p.click('#ddtv-fold, .ddtv-fold'); await p.waitForTimeout(300);
   ok(await ev(p, 'document.documentElement.classList.contains("ddtv-desc-open") && getComputedStyle(document.querySelector(".product-details__description")).maxHeight !== "0px"'), 'Read the full description opens the folded description');
   ok(errs.length === 0, 'no page errors ' + errs.join('|'));
+  /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
+  const tvCss2 = css ? JSON.parse(css) : '';
+  ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');
+  await click(p, '[data-topic="delivery"]'); await p.waitForTimeout(300);
+  ok(await ev(p, q('querySelectorAll(".fillpic img")') + '.length === 1 && ' + q('querySelector(".fillpic")') + '.getBoundingClientRect().height > 190'), 'the empty space of a short topic carries a photograph, never white space');
+  const bleaf = await ev(p, '(() => { const c = getComputedStyle(' + q('querySelector(".bleaf")') + '); return { bg: c.backgroundColor, sh: c.boxShadow, br: c.borderTopWidth }; })()');
+  ok(/rgba\(0, 0, 0, 0\)|transparent/.test(bleaf.bg) && bleaf.sh === 'none' && bleaf.br === '0px', 'the banner carries one leaf, with no circle and no outline ' + JSON.stringify(bleaf));
+  ok(await ev(p, q('querySelectorAll(".banner svg")') + '.length === 1'), 'one leaf in the banner');
+  await p.evaluate('window.scrollTo(0, 450)'); await p.waitForTimeout(150);
+  await ev(p, q('querySelector("[data-open]")') + '.click()'); await p.waitForTimeout(350);
+  const gc = await ev(p, '[...' + q('querySelectorAll(".gclose")') + '].map(e => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim(), top: r.top, bottom: r.bottom, vh: innerHeight }; })');
+  ok(gc.length === 2 && gc.every(x => x.t === 'Close' && x.top >= 0 && x.bottom <= x.vh), 'the gallery has two labelled Close buttons, in view although the page is scrolled ' + JSON.stringify(gc));
+  await click(p, '.gclose'); await p.waitForTimeout(200);
+  ok(await ev(p, q('getElementById("gmodal")') + '.hidden'), 'Close closes the gallery');
+  await click(p, '#allbtn'); await p.waitForTimeout(250);
+  ok(await ev(p, '/Close/.test(' + q('querySelector("[data-close-all]")') + '.textContent)'), 'the list of topics has a Close with its label');
+  await click(p, '[data-close-all]'); await p.waitForTimeout(200);
+  ok(await ev(p, q('getElementById("all")') + '.hidden'), 'Close closes the list of topics');
+  await click(p, '[data-step="size"]'); await p.waitForTimeout(200); await click(p, '[data-pick-size]'); await p.waitForTimeout(300); await click(p, '[data-pick-height]'); await p.waitForTimeout(1200);
+  const ring = await ev(p, '(() => { const c = getComputedStyle(' + q('querySelector(".bag")') + '); return { cls: ' + q('querySelector(".bag")') + '.className, sh: c.boxShadow }; })()');
+  ok(/ready/.test(ring.cls) && /rgb\(89, 196, 147\) 0px 0px 0px 3px/.test(ring.sh) && !/255, 255, 255/.test(ring.sh), 'Add to Bag, ready, has one green outline (no double ring) ' + JSON.stringify(ring));
+  ok(await ev(p, '/rgb\\(89, 196, 147\\)/.test(getComputedStyle(' + q('querySelector(".rev")') + ').boxShadow) && /rgb\\(89, 196, 147\\)/.test(getComputedStyle(' + q('querySelector(".start")') + ').boxShadow)'), 'Review and the next-action card carry the same green outline when the selection is complete');
+  ok(await ev(p, q('querySelectorAll(".grp .glogo")') + '.length === 0'), 'the logo belongs to the select step (not in the review)');
+  await click(p, '[data-step="size"]'); await p.waitForTimeout(250);
+  ok(await ev(p, q('querySelectorAll(".grp .glogo")') + '.length === 2'), 'the Bio Dunlop logo is in both collection blocks');
+  const ltr = await ev(p, '(() => { const c = getComputedStyle(' + q('querySelector(".stp .num")') + '); return c.borderTopWidth + "|" + c.borderRadius; })()');
+  ok(/^0px\|[1-9]/.test(ltr) && !/50%/.test(ltr), 'the step numbers are squares with soft corners, no outlined circles ' + ltr);
+
   await ctx.close();
 
   /* ?ddtv=off switches everything off */

@@ -45,10 +45,15 @@ b{font-weight:600}
 .g-cot{background:var(--pk)}.g-junior{background:var(--surf)}
 .gt{margin:0;font-size:28px;line-height:1.1;font-weight:600;color:var(--ink)}
 .gs{margin:2px 0 0;font-size:16px;color:var(--ink)}
-.gm{display:inline-block;margin:12px 0 12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:15px}
+.gm{display:inline-block;margin:12px 0 12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 14px;font-weight:600;font-size:15px}
 .selh{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--strong)}
-.sel{display:inline-block;align-self:flex-start;margin-top:8px;border:1.5px solid var(--strong);color:var(--strong);background:#fff;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.sel{display:inline-block;align-self:flex-start;margin-top:8px;border:1.5px solid var(--strong);color:var(--strong);background:#fff;border-radius:8px;padding:3px 12px;font-size:14px;font-weight:600}
 .card.on .sel{background:#fff;color:var(--strong);border-color:#fff}
 
 /* ---- big headings: regular with the key words in bold ---- */
 .q{-webkit-text-stroke:0}.q b{font-weight:600;-webkit-text-stroke:.3px currentColor}
+
+/* ---- the next action carries one green outline; a labelled Close; the logo in the collection blocks ---- */
+.btn:not(.ghost){box-shadow:0 0 0 3px var(--lf)}
+.x.xl{flex:0 0 auto;width:auto;padding:0 16px;font-size:16px;font-weight:600;line-height:1;white-space:nowrap}
+.grp{position:relative}.glogo{position:absolute;right:14px;top:14px;width:84px;height:auto}

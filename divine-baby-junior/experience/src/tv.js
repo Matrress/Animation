@@ -2,6 +2,7 @@
    Explore (the information, by topic) and Select & Buy (Size and Depth only) are different jobs: nothing is shown twice.
    The pictures of the mattress live in the "Your mattress" card, always beside the text, and follow the topic. */
 var TV = null;
+var hooksPlace = null;
 var DRAW_SLIDE = DATA.slides.length;                  /* the index of the "your size" drawing in the picture card: after the photographs */
 function rich(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
 function ico(name) {
@@ -114,7 +115,6 @@ function vcardHtml(key) {
     '<button type="button" class="vplay" data-play="' + key + '">' + ico('play') + '<span>Watch the film</span></button></div><p class="vcap">' + esc(v.label) + '</p></div>';
 }
 function wireVideos(R) {
-  $$('.swatch[data-tex]', R).forEach(function (e) { e.style.backgroundImage = 'url(https://media.divinedunlop.com/covers/' + e.getAttribute('data-tex') + ')'; });
   $$('video.vid', R).forEach(function (v) {
     if (v.__w) { return; } v.__w = 1;
     var end = +v.getAttribute('data-end') || 0;
@@ -126,14 +126,14 @@ function wireVideos(R) {
 }
 function openFilm(R, key) {
   var vm = $('#vmodal', R), fv = $('#vfull', R), v = DATA.videos[key], end = v.end || 0;
-  fv.poster = v.poster; fv.src = v.url; vm.hidden = false; vm.setAttribute('data-key', key);
+  fv.poster = v.poster; fv.src = v.url; vm.hidden = false; vm.setAttribute('data-key', key); if (hooksPlace) { hooksPlace(); }
   fv.ontimeupdate = function () { if (end && fv.currentTime >= end) { fv.pause(); fv.currentTime = 0.05; } };
   var p = fv.play && fv.play(); if (p && p.catch) { p.catch(function () { /* the viewer presses play */ }); }
   $('.vclose', vm).focus();
 }
 function openGallery(R, i) {
   var gm = $('#gmodal', R), n = DATA.slides.length; i = (i + n) % n; var s = DATA.slides[i], src = DATA.images[s.img];
-  gm.setAttribute('data-i', i); gm.hidden = false;
+  gm.setAttribute('data-i', i); gm.hidden = false; if (hooksPlace) { hooksPlace(); }
   var im = $('#gimg', R); im.src = (src.full || src.src); im.alt = s.alt;
   $('#gcap', R).textContent = s.label + ' · ' + (i + 1) + ' of ' + n;
   var f = $('.gclose', gm); if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { /* ok */ } }
@@ -166,7 +166,10 @@ function heroPicHtml() {
   return '<figure class="ph heropic"><div class="crop"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="420px"' : '') + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async" draggable="false"></div><figcaption>Asleep in a Baby Cot</figcaption></figure>';
 }
 function zipArt() {
-  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#504A51" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#504A51" stroke-width="2"/><path d="M30 99 L226 99" stroke="#504A51" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#504A51"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#59C493"/></svg>';
+  var top = '', bot = '', i, x;
+  for (i = 0; i < 17; i++) { x = 14 + i * 12; top += '<rect x="' + x + '" y="21" width="8" height="9" rx="2"/>'; bot += '<rect x="' + (x + 6) + '" y="30" width="8" height="9" rx="2"/>'; }
+  for (i = 0; i < 11; i++) { x = 232 + i * 12; top += '<rect x="' + x + '" y="17" width="8" height="9" rx="2"/>'; bot += '<rect x="' + (x + 2) + '" y="34" width="8" height="9" rx="2"/>'; }
+  return '<svg class="zsk" viewBox="0 0 372 60" role="img" aria-label="A zip" preserveAspectRatio="xMidYMid meet"><rect x="2" y="6" width="368" height="15" rx="4" fill="#E9F8EC" stroke="#504A51" stroke-opacity=".5"/><rect x="2" y="39" width="368" height="15" rx="4" fill="#E9F8EC" stroke="#504A51" stroke-opacity=".5"/><g fill="#504A51">' + top + bot + '<rect x="206" y="14" width="30" height="32" rx="7"/></g><rect x="214" y="44" width="14" height="14" rx="4" fill="#504A51"/><rect x="217" y="48" width="8" height="6" rx="2" fill="#fff"/></svg>';
 }
 function pricesMatrixHtml() {
   var out = '', total = 0;
@@ -209,7 +212,7 @@ function panelHtml(ch, p) {
       return '<div class="colc"><p class="eyebrow">' + leaf() + esc(c.kicker) + '</p><h4 class="gh4">' + esc(c.h) + '</h4><p class="bp s">' + esc(c.d) + '</p><ul class="bl">' + c.list.map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
   }
   if (k === 'cover') {
-    return '<div class="zipart">' + zipArt() + '<p>The cover opens with a zip along the side, so the one-piece latex core can be seen.</p></div><div class="read cvr">' + p.text.map(function (t) { return '<p class="bp">' + rich(t) + '</p>'; }).join('') + '</div><div class="facts f3"><div class="fact fx"><div><p class="fl">Fabric</p><p class="fv">100% cotton</p></div><span class="swatch" role="img" aria-label="Close view of the cotton cover fabric" data-tex="natural-cotton-cover-texture.webp"></span></div><div class="fact"><p class="fl">Finish</p><p class="fv">Wide transverse quilting waves</p></div><div class="fact"><p class="fl">Closure</p><p class="fv">Zip along the side</p></div></div>';
+    return '<div class="zipart">' + zipArt() + '<p>The cover opens with a zip along the side, so the one-piece latex core can be seen.</p></div><div class="read cvr">' + p.text.map(function (t) { return '<p class="bp">' + rich(t) + '</p>'; }).join('') + '</div><div class="facts f3"><div class="fact fx"><div><p class="fl">Fabric</p><p class="fv">100% cotton</p></div><span class="cotton" role="img" aria-label="Cotton bolls on the quilted cotton cover"></span></div><div class="fact"><p class="fl">Finish</p><p class="fv">Wide transverse quilting waves</p></div><div class="fact"><p class="fl">Closure</p><p class="fv">Zip along the side</p></div></div>';
   }
   return '';
 }
@@ -254,7 +257,7 @@ function railHtml(U) {
 /* one big block per collection: Baby Cot (mint green) above, Junior (grey) below, each with its own sizes and depths */
 function grpHtml(g, inner) {
   var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length;
-  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
+  return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><img class="glogo" src="' + DATA.logo + '" alt="Bio Dunlop" width="122" height="48"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name).replace(/ (\S+)$/, ' <b>$1</b>') + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';
 }
 function buyStageHtml(U) {
   var idx = { size: 1, depth: 2, review: 3, prices: 0 }[U.step];
@@ -311,7 +314,7 @@ function mineHtml(U) {
     '<div class="brandc"><img src="' + DATA.logo + '" alt="Bio Dunlop" width="120" height="47"></div>';
 }
 function allHtml() {
-  return '<div class="allw"><div class="allh"><p class="lab">' + leaf() + 'All topics</p><button type="button" class="x" data-close-all aria-label="Close the list">' + ico('close') + '</button></div><div class="allg">' + DATA.chapters.map(function (c) {
+  return '<div class="allw"><div class="allh"><p class="lab">' + leaf() + 'All topics</p><button type="button" class="closebtn" data-close-all aria-label="Close the list">' + ico('close') + '<span>Close</span></button></div><div class="allg">' + DATA.chapters.map(function (c) {
     return '<div class="allc"><b>' + esc(c.label) + '</b>' + c.panels.map(function (p, i) { return '<button type="button" data-goto="' + c.id + ':' + i + '"><span class="ltr s">' + String.fromCharCode(65 + i) + '</span>' + esc(p.label) + '</button>'; }).join('') + '</div>'; }).join('') + '</div></div>';
 }
 
@@ -326,12 +329,26 @@ function buildTv(R, hooks) {
   function drawLive() {                                    /* the choices and the price changed: the stage and its films are not redrawn */
     el.chbar.innerHTML = chbarHtml(U); el.mine.innerHTML = mineHtml(U); wireSliders(R, U);
   }
+  var FILL = { origin: ['core', 'open'], healthy: ['cot', 'pillow'], comfort: ['top', 'pillow'], firmness: ['top', 'cot'], ventilation: ['open', 'quilt'], cover: ['open', 'zip'], benefits: ['pillow', 'cot'], delivery: ['open', 'pillow'], collections: ['nursery', 'cot'], care: ['cot', 'closed'], discover: ['open', 'cot'] };
+  function fillGap() {                                      /* a photograph in the empty part of the stage, never white space */
+    var old = $('.fillpic', R); if (old && old.parentNode) { old.parentNode.removeChild(old); }
+    var review = U.mode === 'buy' && U.step === 'review'; if (U.mode !== 'explore' && !review) { return; }
+    var lastEl = el.answer.lastElementChild, gap = el.act.getBoundingClientRect().top - (lastEl ? lastEl.getBoundingClientRect().bottom : 0) - 14; if (gap < 210) { return; }
+    var shown = DATA.slides[slideFor(U)] ? DATA.slides[slideFor(U)].id : '', want = review ? ['cot', 'top'] : (FILL[U.topic] || ['open']), id = '', i, k;
+    for (i = 0; i < want.length && !id; i++) { if (want[i] !== shown) { id = want[i]; } }
+    for (k = 0; k < DATA.slides.length; k++) { if (DATA.slides[k].id === id) { var sl = DATA.slides[k], src = DATA.images[sl.img]; if (!src) { return; }
+      el.answer.insertAdjacentHTML('beforeend', '<figure class="fillpic"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="720px"' : '') + ' alt="' + esc(sl.alt) + '" loading="lazy" decoding="async" draggable="false" style="object-position:' + (sl.pos || '50%') + ' 50%"><figcaption>' + esc(sl.label) + '</figcaption></figure>'); return; } }
+  }
+  function placeModals() {                                  /* the viewers cover the visible part of the screen, so their Close is always in view */
+    var mon = $('.monitor', R); if (!mon) { return; } var r = mon.getBoundingClientRect(), vh = win.innerHeight || 800, top = Math.max(0, -r.top), bot = Math.min(r.height, vh - r.top), h = Math.max(260, bot - top);
+    ['#all', '#gmodal', '#vmodal'].forEach(function (q) { var m = $(q, R); if (m && !m.hidden) { m.style.top = top + 'px'; m.style.height = h + 'px'; m.style.bottom = 'auto'; } });
+  }
   function draw() {
     el.chbar.innerHTML = chbarHtml(U); el.rail.innerHTML = railHtml(U);
     var st = U.mode === 'buy' ? buyStageHtml(U) : exploreStageHtml(U);
     el.stageh.innerHTML = st.head; el.answer.innerHTML = st.body; el.act.innerHTML = st.strip + st.act; el.mine.innerHTML = mineHtml(U);
-    el.galbtn.setAttribute('aria-pressed', U.mode === 'buy' ? 'true' : 'false'); $('.stage', R).setAttribute('data-mode', U.mode); $('.stage', R).setAttribute('data-short', el.answer.getBoundingClientRect().height < 480 ? '1' : '0');
-    el.all.hidden = !U.all; if (U.all) { el.all.innerHTML = allHtml(); }
+    el.galbtn.setAttribute('aria-pressed', U.mode === 'buy' ? 'true' : 'false'); $('.stage', R).setAttribute('data-mode', U.mode); fillGap(); placeModals();
+    el.all.hidden = !U.all; if (U.all) { el.all.innerHTML = allHtml(); placeModals(); }
     $$('[data-view]', R).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === U.view ? 'true' : 'false'); });
     wireSliders(R, U); wireVideos(R);
   }
@@ -375,6 +392,7 @@ function buildTv(R, hooks) {
   });
   W.addEventListener('keydown', function (e) {
     if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
+  hooksPlace = placeModals; win.addEventListener('scroll', placeModals, true); win.addEventListener('resize', placeModals);
   X.hooks.draw = function () { if (TV) { live(); } }; X.hooks.prices = function () { if (TV) { live(); } }; X.hooks.state = function () { if (TV) { live(); } };
   draw();
   TV = { R: R, W: W, U: U, draw: draw, live: live, go: go };

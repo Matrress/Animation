@@ -543,13 +543,13 @@
     v.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.985);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-family:DBJChillax,system-ui,sans-serif;color:#504A51';
     var im = el('img'); im.style.cssText = 'display:block;max-width:min(94vw,1500px);max-height:84vh;width:auto;height:auto;object-fit:contain;border:0;border-radius:0;box-shadow:none;margin:0;touch-action:pan-y';
     var cap = el('p'); cap.style.cssText = 'position:absolute;left:0;right:0;bottom:18px;margin:0;text-align:center;font-size:15px;line-height:1.4;font-weight:600;letter-spacing:.02em';
-    function btn(lbl, path, pos) {
+    function btn(lbl, path, pos, text) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', lbl);
-      b.style.cssText = 'position:absolute;' + pos + ';width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(80,74,81,.18);background:#fff;color:#504A51;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(80,74,81,.10)';
-      b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+      b.style.cssText = 'position:absolute;' + pos + ';' + (text ? 'min-width:46px;padding:0 18px;gap:8px;font:600 16px/1 inherit;' : 'width:46px;padding:0;') + 'height:46px;border-radius:10px;border:1px solid ' + (text ? '#504A51' : 'rgba(80,74,81,.18)') + ';background:' + (text ? '#504A51' : '#fff') + ';color:' + (text ? '#fff' : '#504A51') + ';display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 12px rgba(80,74,81,.10)';
+      b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>' + (text ? '<span>' + text + '</span>' : '');
       return b;
     }
-    var bc = btn('Close', 'M6 6l12 12M18 6L6 18', 'right:18px;top:18px'), bp = btn('Previous photograph', 'M15 5l-7 7 7 7', 'left:18px;top:50%;margin-top:-23px'), bn = btn('Next photograph', 'M9 5l7 7-7 7', 'right:18px;top:50%;margin-top:-23px');
+    var bc = btn('Close', 'M6 6l12 12M18 6L6 18', 'right:18px;top:18px', 'Close'), bp = btn('Previous photograph', 'M15 5l-7 7 7 7', 'left:18px;top:50%;margin-top:-23px'), bn = btn('Next photograph', 'M9 5l7 7-7 7', 'right:18px;top:50%;margin-top:-23px');
     [im, cap, bc, bp, bn].forEach(function (n) { v.appendChild(n); });
     function show(k) { i = (k + list.length) % list.length; im.src = list[i].src; im.alt = list[i].alt; cap.textContent = list[i].label + ' · ' + (i + 1) + ' of ' + list.length; }
     function close() { document.removeEventListener('keydown', key, true); if (v.parentNode) { v.parentNode.removeChild(v); } html.style.overflow = was; zoomOn = null; if (prevFocus && prevFocus.focus) { try { prevFocus.focus({ preventScroll: true }); } catch (e6) { /* ok */ } } }
