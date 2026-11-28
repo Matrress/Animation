@@ -10,7 +10,7 @@ function pageStylePhone() {
     f.textContent = '@font-face{font-family:"DBJChillax";font-style:normal;font-weight:400;font-display:swap;src:url(' + FONT400 + ') format("woff2")}@font-face{font-family:"DBJChillax";font-style:normal;font-weight:600;font-display:swap;src:url(' + FONT600 + ') format("woff2")}' +
       '#ddp-cta{display:block;width:100%;margin:14px 0 6px;padding:16px 18px;border:2px solid #003A68;border-radius:16px;background:#003A68;color:#fff;font:600 18px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 3px #fff,0 0 0 5px #003A68}' +
       '#ddp-cta:active{background:#003A68}' +
-      '#ddp-note{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(0,58,104,.18);border-radius:12px;background:#F8F2FC;color:#003A68;font:400 14.5px/1.45 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif}' +
+      '#ddp-note{margin:0 0 12px;padding:10px 14px;border:1px solid rgba(0,58,104,.18);border-radius:12px;background:#E9F8EC;color:#003A68;font:400 14.5px/1.45 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif}' +
       '#ddp-note b{font-weight:600}' +
       'html.ddp-lock,html.ddp-lock body{overflow:hidden!important}';
     (doc.head || doc.documentElement).appendChild(f);

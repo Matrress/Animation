@@ -243,7 +243,7 @@ function railHtml(U) {
   return '<p class="lab">' + leaf() + 'You are choosing</p><div class="tree"><div class="tnode on step">' + ico(nm[1]) + '<b>' + nm[0] + '</b><span>' + esc(st) + '</span></div></div><p class="hint">' +
     (U.step === 'size' ? 'Select a size: every size is in centimetres and inches, straight from the shop. You can start with the depth instead.' : U.step === 'depth' ? 'Select a depth: 10 or 12 cm for Baby Cot, 14 or 16 cm for Junior. You can start with the depth, or with the size.' : U.step === 'prices' ? 'Each price is read from the shop.' : 'Check your order, then add it to the bag.') + '</p>';
 }
-/* one big block per collection: Baby Cot (lilac-pink) above, Junior (grey) below, each with its own sizes and depths */
+/* one big block per collection: Baby Cot (mint green) above, Junior (grey) below, each with its own sizes and depths */
 function grpHtml(g, inner) {
   var hs = DATA.heights.filter(function (h) { return h.g == null || h.g === g.key; }), ns = DATA.sizes.filter(function (z) { return z.g === g.key; }).length;
   return '<section class="grp g-' + g.key + '" aria-label="' + esc(g.name) + '"><div class="gh">' + nat(g.key === 'cot' ? 'moon' : 'sprout') + '<div><h4 class="gt">' + esc(g.name) + '</h4><p class="gs">' + esc(g.sub) + '</p></div></div><p class="gm">' + ns + ' sizes · ' + hs.map(function (h) { return h.cm; }).join(' or ') + ' cm deep</p>' + inner + '</section>';

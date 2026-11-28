@@ -1,7 +1,7 @@
 /* Divine DunlopDreams · Dunlop Baby & Junior · product description 1.1.0
    Built on the Bio Comfort system, read from its live description (--bc-* tokens):
-   TWO colours only: dark blue #003A68 (all text, icons, bars, buttons, lines) and lilac-pink #F8F2FC (cards).
-   The one lighter shade, of the lilac: #FCF9FE for quiet surfaces. White stays white.
+   TWO colours only: dark blue #003A68 (all text, icons, bars, buttons, lines) and mint green #E9F8EC (cards).
+   The one lighter shade, of the mint: #F4FBF6 for quiet surfaces. White stays white.
    No gradients, no other colours. Radii 10 / 16 / 22. Chillax only.
    The description column on the product page is about 730 px wide (the options sit beside it), so the layout
    follows the width of the description (container queries) and is capped at 760 px.
@@ -14,7 +14,7 @@
 /* ---------- tokens (same values as Bio Comfort) ---------- */
 .dbj{
   --ink:#003A68; --ink-s:rgba(0,58,104,.92); --line:#003A68; --line-s:rgba(0,58,104,.20); --line-f:rgba(0,58,104,.10);
-  --pk:#F8F2FC; --lf:#003A68; --sky:#F8F2FC; --sky-s:#F8F2FC; --acc:#003A68; --surf:#FCF9FE; --strong:#003A68; --w:#FFFFFF;
+  --pk:#E9F8EC; --lf:#003A68; --sky:#E9F8EC; --sky-s:#E9F8EC; --acc:#003A68; --surf:#F4FBF6; --strong:#003A68; --w:#FFFFFF;
   --r-sm:10px; --r:16px; --r-lg:22px;
   font-family:"DBJChillax",system-ui,-apple-system,"Segoe UI",sans-serif;
   color:var(--ink); background:var(--w);

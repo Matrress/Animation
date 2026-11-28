@@ -10,7 +10,7 @@ var PAGE_CSS =
   hideRule('html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share,html.ddtv-on .product-details__product-title,html.ddtv-on .product-details__top') +
   'html.ddtv-on #tile-product-details .ins-tile__wrap{margin-top:14px!important}' +
   'html.ddtv-on:not(.ddtv-desc-open) .product-details__description{max-height:0;overflow:hidden;padding:0!important;margin:0!important}' +
-  '.ddtv-info{display:block!important;clear:both!important;float:none!important;box-sizing:border-box!important;max-width:100%!important;margin:18px 0 10px!important;padding:16px 18px!important;border:1px solid rgba(0,58,104,.18)!important;border-left:4px solid #003A68!important;border-radius:16px!important;background:#F8F2FC!important;color:#003A68!important;font:400 15px/1.55 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important}' +
+  '.ddtv-info{display:block!important;clear:both!important;float:none!important;box-sizing:border-box!important;max-width:100%!important;margin:18px 0 10px!important;padding:16px 18px!important;border:1px solid rgba(0,58,104,.18)!important;border-left:4px solid #003A68!important;border-radius:16px!important;background:#E9F8EC!important;color:#003A68!important;font:400 15px/1.55 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important}' +
   '.ddtv-info p{margin:0 0 8px!important;color:#003A68!important;font:inherit!important}' +
   '.ddtv-info .ddtv-info__h{margin:0 0 10px!important;font:600 17px/1.3 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important}' +
   '.ddtv-info__g{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;gap:10px!important;margin:0 0 10px!important}' +
