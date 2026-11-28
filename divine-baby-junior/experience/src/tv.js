@@ -112,6 +112,7 @@ function vcardHtml(key) {
     '<button type="button" class="vplay" data-play="' + key + '">' + ico('play') + '<span>Watch the film</span></button></div><p class="vcap">' + esc(v.label) + '</p></div>';
 }
 function wireVideos(R) {
+  $$('.swatch[data-tex]', R).forEach(function (e) { e.style.backgroundImage = 'url(https://media.divinedunlop.com/covers/' + e.getAttribute('data-tex') + ')'; });
   $$('video.vid', R).forEach(function (v) {
     if (v.__w) { return; } v.__w = 1;
     var end = +v.getAttribute('data-end') || 0;
@@ -157,8 +158,13 @@ function sizeCardHtml(z) {
     (cheapest ? '<span class="pr">' + (n > 1 && !same ? 'from ' : '') + esc(cheapest) + '</span>' : '') + (avail === false ? '<span class="na">Not available yet</span>' : sel(on)) + '</button>';
 }
 /* a small sketch of the zip along the side of the cover (a drawing, not a photograph) */
+function heroPicHtml() {
+  var s = null, i; for (i = 0; i < DATA.slides.length; i++) { if (DATA.slides[i].id === 'cot') { s = DATA.slides[i]; } }
+  var src = s && DATA.images[s.img]; if (!src) { return ''; }
+  return '<figure class="ph heropic"><div class="crop"><img src="' + src.src + '"' + (src.srcset ? ' srcset="' + src.srcset + '" sizes="420px"' : '') + ' alt="' + esc(s.alt) + '" loading="lazy" decoding="async" draggable="false"></div><figcaption>Asleep in a Baby Cot</figcaption></figure>';
+}
 function zipArt() {
-  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#003A68" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#003A68" stroke-width="2"/><path d="M30 99 L226 99" stroke="#003A68" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#003A68"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#003A68"/></svg>';
+  return '<svg viewBox="0 0 360 120" role="img" aria-label="Sketch of the zip along the side of the cotton cover" class="zsk"><path d="M12 84 L120 36 L348 36 L348 66 L240 114 L12 114 Z" fill="#fff" stroke="#5F5D32" stroke-width="2" stroke-linejoin="round"/><path d="M12 84 L240 84 L348 36" fill="none" stroke="#5F5D32" stroke-width="2"/><path d="M30 99 L226 99" stroke="#5F5D32" stroke-width="2.500" stroke-dasharray="3 4"/><rect x="196" y="88" width="14" height="30" rx="4" fill="#5F5D32"/><circle cx="203" cy="108" r="3" fill="#fff"/><path d="M290 30c6-12 18-16 30-14-2 12-14 18-30 14z" fill="#59C493"/></svg>';
 }
 function pricesMatrixHtml() {
   var out = '', total = 0;
@@ -186,7 +192,7 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A natural environment for your child, from 100% natural latex</h3><p class="lead">' + esc(DATA.product.intro) + '</p></div>' + vcardHtml('origin') + '</div>' +
+    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A natural environment for your child, from 100% natural latex</h3><p class="lead">' + esc(DATA.product.intro) + '</p></div><div class="hero2r">' + vcardHtml('origin') + heroPicHtml() + '</div></div>' +
       '<ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
   }
   if (k === 'facts') {
@@ -201,7 +207,7 @@ function panelHtml(ch, p) {
       return '<div class="colc"><p class="eyebrow">' + leaf() + esc(c.kicker) + '</p><h4 class="gh4">' + esc(c.h) + '</h4><p class="bp s">' + esc(c.d) + '</p><ul class="bl">' + c.list.map(function (t) { return '<li>' + rich(t) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>';
   }
   if (k === 'cover') {
-    return '<div class="zipart">' + zipArt() + '<p>The cover opens with a zip along the side, so the one-piece latex core can be seen.</p></div><div class="read cvr">' + p.text.map(function (t) { return '<p class="bp">' + rich(t) + '</p>'; }).join('') + '</div><div class="facts f3"><div class="fact"><p class="fl">Fabric</p><p class="fv">100% cotton</p></div><div class="fact"><p class="fl">Finish</p><p class="fv">Wide transverse quilting waves</p></div><div class="fact"><p class="fl">Closure</p><p class="fv">Zip along the side</p></div></div>';
+    return '<div class="zipart">' + zipArt() + '<p>The cover opens with a zip along the side, so the one-piece latex core can be seen.</p></div><div class="read cvr">' + p.text.map(function (t) { return '<p class="bp">' + rich(t) + '</p>'; }).join('') + '</div><div class="facts f3"><div class="fact fx"><div><p class="fl">Fabric</p><p class="fv">100% cotton</p></div><span class="swatch" role="img" aria-label="Close view of the cotton cover fabric" data-tex="natural-cotton-cover-texture.webp"></span></div><div class="fact"><p class="fl">Finish</p><p class="fv">Wide transverse quilting waves</p></div><div class="fact"><p class="fl">Closure</p><p class="fv">Zip along the side</p></div></div>';
   }
   return '';
 }
@@ -322,7 +328,7 @@ function buildTv(R, hooks) {
     el.chbar.innerHTML = chbarHtml(U); el.rail.innerHTML = railHtml(U);
     var st = U.mode === 'buy' ? buyStageHtml(U) : exploreStageHtml(U);
     el.stageh.innerHTML = st.head; el.answer.innerHTML = st.body; el.act.innerHTML = st.strip + st.act; el.mine.innerHTML = mineHtml(U);
-    el.galbtn.setAttribute('aria-pressed', U.mode === 'buy' ? 'true' : 'false');
+    el.galbtn.setAttribute('aria-pressed', U.mode === 'buy' ? 'true' : 'false'); $('.stage', R).setAttribute('data-mode', U.mode); $('.stage', R).setAttribute('data-short', el.answer.getBoundingClientRect().height < 480 ? '1' : '0');
     el.all.hidden = !U.all; if (U.all) { el.all.innerHTML = allHtml(); }
     $$('[data-view]', R).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === U.view ? 'true' : 'false'); });
     wireSliders(R, U); wireVideos(R);
