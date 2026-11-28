@@ -22,6 +22,7 @@ async function open(b, opt, cfg, code) {
   /* ---------- desktop: the television ---------- */
   let { ctx, p, errs } = await open(b, { viewport: { width: 1440, height: 1000 } }, 'window.__DDTVX_CONFIG={products:[644897086]};', TV);
   await p.waitForSelector('#ddtv-experience', { timeout: 15000 }); await p.waitForTimeout(1500);
+  const t00 = Date.now(); await p.waitForFunction(() => document.getElementById('ddtv-experience').getAttribute('data-prices') === 'ready', null, { timeout: 150000 }); await p.waitForTimeout(500); console.log('every price was read automatically in', Date.now() - t00, 'ms');
   ok(await p.evaluate(() => { const h = document.getElementById('ddtv-experience'); return !!h && !!h.shadowRoot && h.nextElementSibling && h.nextElementSibling.classList.contains('product-details') && document.documentElement.classList.contains('ddtv-on'); }), 'the television is mounted before Ecwid\'s product block and the page is in television mode');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('.product-details__sidebar')).width === '1px'), 'Ecwid\'s own sidebar is out of sight (still in the page)');
   ok(await p.evaluate(() => !!document.getElementById('ddtv-info') && getComputedStyle(document.querySelector('.product-details__description')).maxHeight === '0px'), 'the two-ways information block is shown and the description is folded');
@@ -44,8 +45,7 @@ async function open(b, opt, cfg, code) {
   /* every price, checked one by one against Ecwid */
   await p.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('[data-step="prices"]').click()); await p.waitForTimeout(300);
   const t0 = Date.now();
-  await p.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('[data-readall]').click());
-  await p.waitForFunction(() => { const r = document.getElementById('ddtv-experience').shadowRoot; return !r.querySelector('[data-readall]') && r.querySelectorAll('.mxb').length > 0; }, null, { timeout: 90000 }); await p.waitForTimeout(1200);
+  await p.waitForFunction(() => { const r = document.getElementById('ddtv-experience').shadowRoot; return !r.querySelector('[data-readall]') && r.querySelectorAll('.mxb').length > 0 && ![...r.querySelectorAll('.mxb')].some(b => b.textContent === '…'); }, null, { timeout: 90000 }); await p.waitForTimeout(600);
   console.log('every price took', Date.now() - t0, 'ms');
   const cells = await p.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('.mxb')].map(b => b.getAttribute('data-pair') + ' = ' + b.textContent));
   console.log(cells.join('\n'));
@@ -81,6 +81,7 @@ async function open(b, opt, cfg, code) {
   await p.waitForSelector('#ddp-cta', { timeout: 15000 });
   ok(await p.evaluate(() => { const c = document.getElementById('ddp-cta'), o = document.querySelector('.details-product-option'); return !!c && c.parentNode === o.parentNode && c.compareDocumentPosition(o) & 4; }), 'the Configure button sits above Ecwid\'s own options');
   await p.click('#ddp-cta'); await p.waitForTimeout(500);
+  await p.waitForFunction(() => { const h = document.getElementById('ddp-sheet'); return h && h.getAttribute('data-prices') === 'ready'; }, null, { timeout: 150000 }); await p.waitForTimeout(400);
   await p.evaluate(() => document.getElementById('ddp-sheet').shadowRoot.querySelector('[data-pick-size="90x200"]').click()); await p.waitForTimeout(500);
   ok(/Special Single 90x200/.test(await p.evaluate(() => document.querySelector('.details-product-option--SIZE select').value)), 'phone: choosing a size sets Ecwid\'s SIZE dropdown');
   await p.waitForTimeout(300);
