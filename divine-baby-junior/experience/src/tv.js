@@ -201,7 +201,7 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><div class="h2txt"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p></div></div><figure class="hpic">' + heroImg('g_pillow', 'Your child asleep on a pillow, on the mattress', 'pillow') + '</figure></div>' +
+    return '<div class="hero2"><div class="hero2t"><div class="h2txt"><h3 class="h3x">A <b>natural environment</b> for your child</h3><p class="lead">' + esc(DATA.product.intro) + '</p></div></div><figure class="hpic">' + heroImg('g_pillow', 'Your child asleep on a pillow, on the mattress', 'pillow') + '</figure></div>' +
       '<div class="hero2b"><ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul><figure class="hpic">' + heroImg('milk', 'Natural latex milk running from the cut in a rubber tree into the collecting bowl', 'milk') + '</figure></div>';
   }
   if (k === 'facts') {
@@ -304,7 +304,7 @@ function exploreStageHtml(U) {
   var banner = '<div class="banner">' + bleaf(ch.moon) + '<h3 class="h3q">' + (p.title ? hx(p.title) : esc(ch.label)) + '</h3><p class="sub">' + esc(ch.head) + '</p></div>';
   var body = (p.kind === 'hero' ? '' : banner) + '<div class="panel" data-kind="' + p.kind + '">' + panelHtml(ch, p) + '</div>';
   var strip = '<ul class="natbar">' + [['leaf', 'A natural environment for your child'], ['drop', '100% natural latex core'], ['cotton', '100% cotton cover']].map(function (a) { return '<li>' + nat(a[0]) + esc(a[1]) + '</li>'; }).join('') + '</ul>';
-  return { head: crumb, body: body, strip: strip, act: nx ? '<button type="button" class="btn dark" data-goto="' + nx.c.id + ':' + nx.i + '">Next: ' + esc(nx.p.label) + '</button>' : '<button type="button" class="btn" data-open-buy="size">Select &amp; Buy: select your size</button>' };
+  return { head: crumb, body: body, strip: p.kind === 'hero' ? '' : strip, act: nx ? '<button type="button" class="btn dark" data-goto="' + nx.c.id + ':' + nx.i + '">Next: ' + esc(nx.p.label) + '</button>' : '<button type="button" class="btn" data-open-buy="size">Select &amp; Buy: select your size</button>' };
 }
 function mineHtml(U) {
   var done = ORDER.filter(function (o) { return X.S[o[0]] != null; }).length, ns = nextStep(), fc = bagFace();
@@ -333,7 +333,7 @@ function buildTv(R, hooks) {
   var el = { chbar: $('#chbar', R), rail: $('#rail', R), stageh: $('#stageh', R), answer: $('#answer', R), act: $('#act', R), mine: $('#mine', R), all: $('#all', R), galbtn: $('#galbtn', R), toast: $('#toast', R) };
   function toast(t) { el.toast.textContent = t; el.toast.classList.add('on'); win.clearTimeout(toast.t); toast.t = win.setTimeout(function () { el.toast.classList.remove('on'); }, 2600); }
   function drawLive() {                                    /* the choices and the price changed: the stage and its films are not redrawn */
-    el.chbar.innerHTML = chbarHtml(U); el.mine.innerHTML = mineHtml(U); wireSliders(R, U);
+    el.chbar.innerHTML = chbarHtml(U); el.mine.innerHTML = mineHtml(U); wireSliders(R, U); alignHero();
   }
   var FILL = { origin: ['core', 'open'], healthy: ['cot', 'pillow'], comfort: ['top', 'pillow'], firmness: ['top', 'cot'], ventilation: ['open', 'quilt'], cover: ['open', 'zip'], benefits: ['pillow', 'cot'], delivery: ['open', 'pillow'], collections: ['nursery', 'cot'], care: ['cot', 'closed'], discover: ['open', 'cot'] };
   function fillGap() {                                      /* a photograph in the empty part of the stage: shown whole, at its own proportions */
@@ -356,11 +356,22 @@ function buildTv(R, hooks) {
     el.galbtn.setAttribute('aria-pressed', U.mode === 'buy' ? 'true' : 'false'); $('.stage', R).setAttribute('data-mode', U.mode); fillGap(); placeModals();
     el.all.hidden = !U.all; if (U.all) { el.all.innerHTML = allHtml(); placeModals(); }
     $$('[data-view]', R).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === U.view ? 'true' : 'false'); });
-    wireSliders(R, U); wireVideos(R);
+    wireSliders(R, U); wireVideos(R); alignHero(); win.requestAnimationFrame(alignHero);
+  }
+  function alignHero() {                                    /* row 1 = from the top of Start here to the bottom of Price; row 2 = the Your mattress card: measured, so that every edge meets */
+    var h1 = $('.hero2', R), h2 = $('.hero2b', R); if (!h1 || !h2) { return; }
+    var st = $('.mine .start', R), pc = $('.mine .pricec', R), pm = $('.mine .picc', R); if (!st || !pc || !pm) { return; }
+    var s = st.getBoundingClientRect(), p = pc.getBoundingClientRect(), m = pm.getBoundingClientRect(), ans = el.answer.getBoundingClientRect(), mine = el.mine.getBoundingClientRect(), cols = '', hp = $$('.hpic', R);
+    if (mine.left < ans.right - 4) { h1.style.height = h2.style.height = h2.style.marginTop = h1.style.gridTemplateColumns = h2.style.gridTemplateColumns = ''; hp.forEach(function (e) { e.style.height = e.style.width = e.style.aspectRatio = ''; }); return; }
+    cols = 'minmax(0,1fr) ' + Math.round(s.width) + 'px';
+    h1.style.height = Math.round(p.bottom - s.top) + 'px'; h2.style.marginTop = Math.round(m.top - p.bottom) + 'px'; h2.style.height = Math.round(m.bottom - m.top) + 'px';
+    h1.style.gridTemplateColumns = h2.style.gridTemplateColumns = cols;
+    hp.forEach(function (e) { e.style.width = Math.round(s.width) + 'px'; e.style.height = '100%'; e.style.aspectRatio = 'auto'; });
   }
   function patchPrice() {                                  /* the prices arrived while the customer was reading: only the price card changes, nothing flickers */
     var tmp = doc.createElement('div'); tmp.innerHTML = mineHtml(U); var np = $('.pricec', tmp), op = $('.pricec', el.mine);
     if (np && op) { op.innerHTML = np.innerHTML; } else { live(); }
+    alignHero();
   }
   function live() { if (U.mode === 'buy') { draw(); } else { drawLive(); } }
   function go(mode, o) { U.mode = mode; if (o) { for (var k in o) { U[k] = o[k]; } } if (mode === 'explore') { U.seen[U.topic] = 1; } U.slide = slideFor(U); U.all = false; draw(); }
@@ -403,6 +414,7 @@ function buildTv(R, hooks) {
   });
   W.addEventListener('keydown', function (e) {
     if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
+  if (win.ResizeObserver) { try { new win.ResizeObserver(function () { alignHero(); }).observe(el.mine); } catch (e1) { /* the draws keep it aligned */ } } if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(function () { alignHero(); }); } win.addEventListener('resize', alignHero);
   hooksPlace = placeModals; win.addEventListener('scroll', placeModals, true); win.addEventListener('resize', placeModals);
   win.setTimeout(function autoRead(n) {                      /* every price is read from the store, so that none is ever hidden behind a button; a combination that did not answer is asked again */
     n = n || 0; if (!TV) { return; } if (X.probing) { win.setTimeout(function () { autoRead(n); }, 800); return; }
