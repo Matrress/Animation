@@ -198,8 +198,8 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div><div class="hero2r">' + vcardHtml('origin') + '</div></div>' +
-      '<ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+    return '<div class="hero2"><div class="hero2t"><div class="h2txt"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p></div><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div></div>' +
+      '<div class="hero2b"><ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul><div class="hero2r">' + vcardHtml('origin') + '</div></div>';
   }
   if (k === 'facts') {
     return '<div class="facts">' + DATA.facts.map(function (f) { return '<div class="fact"><p class="fl">' + esc(f.l) + '</p><p class="fv">' + esc(f.v) + '</p>' + (f.pills && f.pills.length ? '<p class="pills">' + f.pills.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') + '</div>'; }).join('') + '</div>';
@@ -355,6 +355,10 @@ function buildTv(R, hooks) {
     $$('[data-view]', R).forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === U.view ? 'true' : 'false'); });
     wireSliders(R, U); wireVideos(R);
   }
+  function patchPrice() {                                  /* the prices arrived while the customer was reading: only the price card changes, nothing flickers */
+    var tmp = doc.createElement('div'); tmp.innerHTML = mineHtml(U); var np = $('.pricec', tmp), op = $('.pricec', el.mine);
+    if (np && op) { op.innerHTML = np.innerHTML; } else { live(); }
+  }
   function live() { if (U.mode === 'buy') { draw(); } else { drawLive(); } }
   function go(mode, o) { U.mode = mode; if (o) { for (var k in o) { U[k] = o[k]; } } if (mode === 'explore') { U.seen[U.topic] = 1; } U.slide = slideFor(U); U.all = false; draw(); }
   function choose(role, key) {
@@ -400,9 +404,9 @@ function buildTv(R, hooks) {
   win.setTimeout(function autoRead() {                      /* every price is read from the store once, so that none is ever hidden behind a button */
     if (!TV) { return; } if (X.probing) { win.setTimeout(autoRead, 800); return; }
     var miss = missingCombos(), hostEl = R.host || R; if (!miss.length) { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); live(); return; }
-    readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { live(); draw(); }); }); draw();
+    readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (U.mode === 'buy') { draw(); } else { patchPrice(); } }); });
   }, 1200);
-  X.hooks.draw = function () { if (TV) { live(); } }; X.hooks.prices = function () { if (TV) { live(); } }; X.hooks.state = function () { if (TV) { live(); } };
+  X.hooks.draw = function () { if (TV && !X.probing) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing) { live(); } }; X.hooks.state = function () { if (TV && !X.probing) { live(); } };
   draw();
   TV = { R: R, W: W, U: U, draw: draw, live: live, go: go };
   return TV;

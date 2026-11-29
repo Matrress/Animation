@@ -338,7 +338,7 @@ function openSheet() {
     if (t.hasAttribute('data-bag')) { var f = bagFace(); if (f.face === 'checkout') { close(); openCart(); } else if (f.enabled) { if (addToBag()) { say('Added to your bag'); } else { say('The store\'s bag button is not ready yet. Please try again.'); } } draw(); return; }
   });
   function readOthers() { var z = X.S.size && sizeByKey(X.S.size); if (!z) { return; } var miss = missingCombos(z); if (miss.length) { win.setTimeout(function () { readCombos(miss, null, function () { draw(); }); }, 150); } }
-  X.hooks.draw = draw; X.hooks.prices = draw; X.hooks.state = draw;
+  X.hooks.draw = function () { if (!X.probing) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
   doc.documentElement.classList.add('ddp-lock'); PH = { host: hostEl, draw: draw, close: close }; draw();
   win.setTimeout(function () { var miss = missingCombos(); if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing || !PH) { return; } readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);
   var fb = $('.btn:not(:disabled)', sh); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { /* ok */ } }

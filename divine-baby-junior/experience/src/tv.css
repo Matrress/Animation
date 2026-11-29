@@ -401,9 +401,6 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .start .s3{grid-column:1;margin-top:2px;font-size:15.5px;font-weight:400;line-height:1.3;color:var(--ink2)}
 .start.ok .s3{color:#fff}
 /* ---- the topic chips can never overflow: as many columns as fit, each at least 150 px wide ---- */
-.chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
-.chip{min-width:0;overflow:hidden}.chip{overflow-wrap:anywhere}
-@container ddx (max-width:560px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---- the size step: compact blocks, four cards in a row (Baby Cot) and three (Junior), so that both collections show on one screen ---- */
 .grp{padding:16px 20px 14px;margin:0 0 12px}
 .gh .nt{flex:0 0 34px;width:34px;height:34px;padding:7px}
@@ -435,3 +432,29 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .stage[data-mode="buy"] .banner .sub{margin-top:3px;font-size:15.5px}
 .grp .gm{margin:8px 14px 10px 0}
 .grp .selh{display:inline-block;margin:0 0 0 0;vertical-align:middle}
+
+/* ---- 2.15.0: Explore is on two rows at every width (six columns); when the card is narrow the chips tighten instead of changing the number of rows ---- */
+.card2.explore{container-type:inline-size;container-name:ex}
+@container ddx (min-width:561px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.chip{min-width:0}.chip>span,.chip{overflow-wrap:normal}
+@container ex (max-width:820px){.chip{padding:6px 7px;gap:6px;font-size:14.5px}.chip .dotc{flex:0 0 14px;width:14px;height:14px}}
+@container ex (max-width:640px){.chip{font-size:14px;padding:6px 5px}.chip .dotc{display:none}}
+/* ---- Discover: the text runs across the card; the film is a small television beside the bullets ---- */
+.hero2{display:block}
+.hero2t{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:stretch;padding:18px 22px}
+.hero2t .h2txt{min-width:0}
+.hero2t .eyebrow{margin:0 0 6px}
+.hero2t .h3x{font-size:30px;line-height:1.12;margin:0 0 8px}
+.hero2t .lead{font-size:16.5px;line-height:1.55}
+.hero2t .pinsband{margin:0;min-height:120px;align-self:stretch}
+.hero2b{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;align-items:start;margin-top:12px}
+.hero2b .keys{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hero2b .keys li{position:relative;border-left:1px solid var(--line);padding:10px 12px 10px 34px;font-size:15.5px;line-height:1.3}
+.hero2b .keys li::before{content:"";position:absolute;left:11px;top:11px;width:16px;height:16px;background:var(--leaf-f) center/contain no-repeat}
+.hero2r{display:block}
+.hero2r .vcard{flex:none;display:block}.hero2r .vbox{flex:none;aspect-ratio:16 / 9;min-height:0;border:2px solid var(--ink);border-radius:var(--rl)}
+.hero2r .vcap{margin:6px 4px 0;font-size:14px}
+@container ddx (max-width:860px){.hero2t{grid-template-columns:minmax(0,1fr)}.hero2t .pinsband{display:none}.hero2b{grid-template-columns:minmax(0,1fr)}}
+@container ddx (max-width:560px){.hero2b .keys{grid-template-columns:minmax(0,1fr)}.hero2t .h3x{font-size:26px}}
+
+@container ex (max-width:560px){.chip{font-size:12.5px;padding:6px 3px}.chip .dotc{display:none}}

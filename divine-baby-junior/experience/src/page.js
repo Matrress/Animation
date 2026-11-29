@@ -88,7 +88,7 @@ function bleed() {
   if (Math.abs(-natural - cur) > 0.5) { host.style.marginLeft = (-natural) + 'px'; }
 }
 var onResize = function () { clearTimeout(onResize.t); onResize.t = setTimeout(bleed, 60); };
-function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
+function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (X.probing) { return; } if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
 function priceSig() { return rawPrice(); }
 function mount(pid) {
   if (host && doc.body.contains(host)) { return host; }
@@ -107,7 +107,7 @@ function mount(pid) {
   ensureFold();
   mo = new MutationObserver(schedule); mo.observe(pd, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'selected', 'disabled'] });
   doc.addEventListener('change', onNativeChange, true);
-  pollT2 = setInterval(function () { if (!doc.hidden) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
+  pollT2 = setInterval(function () { if (!doc.hidden && !X.probing) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
   lastPid = pid; carousels(); keep(); return host;
 }
 function keep() {                                         /* the page's state is asserted, not assumed */
