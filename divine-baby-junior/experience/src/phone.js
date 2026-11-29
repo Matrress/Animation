@@ -74,7 +74,7 @@ function openSheet() {
     if (t.hasAttribute('data-bag')) { var f = bagFace(); if (f.face === 'checkout') { close(); openCart(); } else if (f.enabled) { if (addToBag()) { say('Added to your bag'); } else { say('The store\'s bag button is not ready yet. Please try again.'); } } draw(); return; }
   });
   function readOthers() { var z = X.S.size && sizeByKey(X.S.size); if (!z) { return; } var miss = missingCombos(z); if (miss.length) { win.setTimeout(function () { readCombos(miss, null, function () { draw(); }); }, 150); } }
-  X.hooks.draw = function () { if (!X.probing) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
+  X.hooks.draw = function () { if (!X.probing && !X.foreign()) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
   doc.documentElement.classList.add('ddp-lock'); PH = { host: hostEl, draw: draw, close: close }; draw();
   win.setTimeout(function autoP(n) { n = n || 0; var miss = missingCombos(); if (!PH) { return; } if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing) { win.setTimeout(function () { autoP(n); }, 800); return; }
     readCombos(miss, null, function () { if (missingCombos().length && n < 3) { win.setTimeout(function () { autoP(n + 1); }, 500); return; } X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);

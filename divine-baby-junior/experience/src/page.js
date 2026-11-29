@@ -7,7 +7,8 @@ var host = null, infoBox = null, foldBtn = null, mo = null, pollT2 = null, ro = 
 var HIDE = { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', 'clip-path': 'inset(50%)', 'white-space': 'nowrap', opacity: '0', 'pointer-events': 'none', border: '0', padding: '0', margin: '0' };
 function hideRule(sel) { var s = sel + '{'; for (var k in HIDE) { s += k + ':' + HIDE[k] + '!important;'; } return s + '}'; }
 var PAGE_CSS =
-  hideRule('html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share,html.ddtv-on .product-details__product-title,html.ddtv-on .product-details__top') +
+  hideRule('html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share,html.ddtv-on .product-details__product-title,html.ddtv-on .product-details__top,html.ddtv-on .product-details__top-active-navigation,html.ddtv-on .product-details__gallery') +
+  hideRule('html:not(.ddtv-classic):has(#ddtv-experience) .product-details__top,html:not(.ddtv-classic):has(#ddtv-experience) .product-details__gallery,html:not(.ddtv-classic):has(#ddtv-experience) .ec-breadcrumbs') +
   'html.ddtv-on #tile-product-details .ins-tile__wrap{margin-top:14px!important}' +
   'html.ddtv-on:not(.ddtv-desc-open) .product-details__description{max-height:0;overflow:hidden;padding:0!important;margin:0!important}' +
   '.ddtv-info{display:block!important;clear:both!important;float:none!important;box-sizing:border-box!important;max-width:100%!important;margin:18px 0 10px!important;padding:16px 18px!important;border:1px solid rgba(80,74,81,.18)!important;border-left:4px solid #504A51!important;border-radius:16px!important;background:#E9F8EC!important;color:#504A51!important;font:400 15px/1.55 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important}' +
@@ -88,7 +89,7 @@ function bleed() {
   if (Math.abs(-natural - cur) > 0.5) { host.style.marginLeft = (-natural) + 'px'; }
 }
 var onResize = function () { clearTimeout(onResize.t); onResize.t = setTimeout(bleed, 60); };
-function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (X.probing) { return; } if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
+function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (X.probing || X.foreign()) { return; } if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
 function priceSig() { return rawPrice(); }
 function mount(pid) {
   if (host && doc.body.contains(host)) { return host; }
@@ -107,7 +108,7 @@ function mount(pid) {
   ensureFold();
   mo = new MutationObserver(schedule); mo.observe(pd, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'selected', 'disabled'] });
   doc.addEventListener('change', onNativeChange, true);
-  pollT2 = setInterval(function () { if (!doc.hidden && !X.probing) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
+  pollT2 = setInterval(function () { if (!doc.hidden && !X.probing && !X.foreign()) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
   lastPid = pid; carousels(); keep(); return host;
 }
 function keep() {                                         /* the page's state is asserted, not assumed */

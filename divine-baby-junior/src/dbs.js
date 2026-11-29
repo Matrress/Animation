@@ -111,6 +111,7 @@
     var state = { range: null, size: null, h: null, unit: 'cm', synced: 'none' };
     try { var u = window.localStorage.getItem('dbs-unit'); if (u === 'in' || u === 'cm') { state.unit = u; } } catch (e1) { /* storage may be blocked */ }
     var busy = false;
+    var tvOn = function () { return !!document.getElementById('ddtv-experience') && document.documentElement.classList.contains('ddtv-on'); }, wasTv = false;
     var prices = {}, gone = {}, probing = false;                         /* prices: combination -> the text Ecwid showed */
     var mx = $('[data-matrix]', root), mxNote = $('.dbs-pnote', root), mxBtns = [], loadBtn = null;
 
@@ -373,7 +374,12 @@
         readCombos(missingCombos(), function (i, n) { loadBtn.textContent = 'Reading prices from the store… ' + i + ' of ' + n; }, function () { renderPrices(); render(); });
       });
       mx.parentNode.insertBefore(loadBtn, mxNote || mx.nextSibling); loadBtn.hidden = true;
-      window.setTimeout(function auto(n) { n = n || 0; if (probing) { window.setTimeout(function () { auto(n); }, 800); return; } if (missingCombos().length && n < 4) { loadBtn.click(); window.setTimeout(function () { auto(n + 1); }, 1200); } }, 1500);   /* every price is read once, so none is hidden behind a button */
+      window.setTimeout(function auto(n) {
+        n = n || 0;
+        if (probing || tvOn() || (window.__ddProbe && window.__ddProbe !== 'dbs')) { wasTv = wasTv || tvOn(); window.setTimeout(function () { auto(n); }, 1000); return; }     /* while the television is on it reads the prices, not this selector */
+        if (wasTv) { wasTv = false; if (typeof fromNative === 'function') { fromNative(); } }                                                                                         /* back in the Standard view: take over Ecwid's current selection */
+        if (missingCombos().length && n < 4) { loadBtn.click(); window.setTimeout(function () { auto(n + 1); }, 1200); }
+      }, document.getElementById('ddtv-pointer') ? 5000 : 1500);   /* every price is read once, so none is hidden behind a button */
     }
     function renderPrices() {
       sizes.forEach(function (z) {
@@ -404,11 +410,12 @@
     }
     /* Select each combination in Ecwid's own dropdowns, wait for Ecwid's price to change, remember it, then put the
        customer's selection back. Ecwid changes its price in one step, 250 to 480 ms after the change. */
-    function readCombos(list, progress, finish) {
+    function readCombos(list, progress, finish, tries) {
       var ss = findSelect(nameSize), hs = findSelect(nameHeight), buy = nativeAddToBag(root);
       list = list.filter(function (c) { return ss && hs && indexIn(ss, matchSize(c.z)) > -1 && indexIn(hs, matchHeight(c.h)) > -1; });
+      if (window.__ddProbe && window.__ddProbe !== 'dbs' && (tries || 0) < 90) { window.setTimeout(function () { readCombos(list, progress, finish, (tries || 0) + 1); }, 700); return; }   /* one reader at a time */
       if (probing || !ss || !hs || !buy || !list.length) { if (finish) { finish(false); } return; }
-      probing = true; root.setAttribute('data-probing', 'true'); root.setAttribute('aria-busy', 'true');
+      window.__ddProbe = 'dbs'; probing = true; root.setAttribute('data-probing', 'true'); root.setAttribute('aria-busy', 'true');
       var box = $('.details-product-price'), blocks = [ss, hs].map(function (s0) { return s0.closest ? s0.closest('.details-product-option') : null; });
       var keep = { s: ss.selectedIndex, h: hs.selectedIndex, raw: rawPrice(), vis: box ? box.style.visibility : '', pe: buy.style.pointerEvents, bp: blocks.map(function (x) { return x ? x.style.pointerEvents : ''; }) };
       if (box) { box.style.visibility = 'hidden'; }
@@ -420,7 +427,7 @@
         if (box) { box.style.visibility = keep.vis; }
         buy.style.pointerEvents = keep.pe;
         blocks.forEach(function (x, k) { if (x) { x.style.pointerEvents = keep.bp[k]; } });
-        busy = false; probing = false; root.setAttribute('data-probing', 'false'); root.removeAttribute('aria-busy');
+        busy = false; probing = false; window.__ddProbe = 0; root.setAttribute('data-probing', 'false'); root.removeAttribute('aria-busy');
         if (finish) { finish(true); }
       }
       function restore() {
@@ -525,7 +532,7 @@
       var zq = sizeObj(), hq3 = heightObj(); if (zq && hq3 && !fits(hq3, zq.range)) { state.h = null; changed = true; }
       if (changed) { openPanel(m ? 'size' : 'height'); state.synced = (sizeObj() && heightObj() && ss && hs) ? 'ok' : 'none'; if (state.synced === 'ok') { pricePoll(readPrice(), '', 0); } render(); }
     }
-    document.addEventListener('change', function (e) { var t = e.target; if (t && t.tagName === 'SELECT' && t.closest && t.closest('.details-product-option')) { fromNative(); } }, true);
+    document.addEventListener('change', function (e) { var t = e.target; if (tvOn() || (window.__ddProbe && window.__ddProbe !== 'dbs')) { return; } if (t && t.tagName === 'SELECT' && t.closest && t.closest('.details-product-option')) { fromNative(); } }, true);
 
     root.className += ' dbs--on';
     openPanel(panels.length ? panels[0].key : '');

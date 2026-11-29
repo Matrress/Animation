@@ -162,10 +162,13 @@ function missingCombos(only) {
 }
 /* Select each combination in Ecwid's own dropdowns, wait for the price to change, remember it, then put the customer's selection back.
    While it runs, Ecwid's price, its Add to Bag button and its dropdowns are blocked, so nothing wrong can be bought. */
-function readCombos(list, progress, finish) {
+X.foreign = function () { return !!(win.__ddProbe && win.__ddProbe !== 'tv'); };       /* another reader (the description's selector) is working on Ecwid's dropdowns */
+function readCombos(list, progress, finish, tries) {
+  tries = tries || 0;
+  if (X.foreign() && tries < 90) { win.setTimeout(function () { readCombos(list, progress, finish, tries + 1); }, 700); return; }     /* only one reader at a time */
   var ss = selectFor('size'), hs = selectFor('height'), buy = shopBagButton();
   if (X.probing || !ss || !hs || !buy || !list.length) { if (finish) { finish(false); } return; }
-  X.probing = true; X.busy = true; if (X.hooks.state) { X.hooks.state(); }
+  win.__ddProbe = 'tv'; X.probing = true; X.busy = true; if (X.hooks.state) { X.hooks.state(); }
   var root = shopRoot(), box = $('.details-product-price', root), blocks = [ss, hs].map(function (s0) { return s0.closest ? s0.closest('.details-product-option') : null; });
   var keep = { s: ss.selectedIndex, h: hs.selectedIndex, raw: rawPrice(), vis: box ? box.style.visibility : '', pe: buy.style.pointerEvents, bp: blocks.map(function (x) { return x ? x.style.pointerEvents : ''; }) };
   if (box) { box.style.visibility = 'hidden'; }
@@ -175,7 +178,7 @@ function readCombos(list, progress, finish) {
   function leave() {
     if (box) { box.style.visibility = keep.vis; } buy.style.pointerEvents = keep.pe;
     blocks.forEach(function (x, k) { if (x) { x.style.pointerEvents = keep.bp[k]; } });
-    X.busy = false; X.probing = false; enforceOptions(); if (X.hooks.state) { X.hooks.state(); } if (finish) { finish(true); }
+    X.busy = false; X.probing = false; win.__ddProbe = 0; enforceOptions(); if (X.hooks.state) { X.hooks.state(); } if (finish) { finish(true); }
   }
   function restore() {
     var s2 = selectFor('size'), h2 = selectFor('height');
@@ -338,7 +341,7 @@ function openSheet() {
     if (t.hasAttribute('data-bag')) { var f = bagFace(); if (f.face === 'checkout') { close(); openCart(); } else if (f.enabled) { if (addToBag()) { say('Added to your bag'); } else { say('The store\'s bag button is not ready yet. Please try again.'); } } draw(); return; }
   });
   function readOthers() { var z = X.S.size && sizeByKey(X.S.size); if (!z) { return; } var miss = missingCombos(z); if (miss.length) { win.setTimeout(function () { readCombos(miss, null, function () { draw(); }); }, 150); } }
-  X.hooks.draw = function () { if (!X.probing) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
+  X.hooks.draw = function () { if (!X.probing && !X.foreign()) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
   doc.documentElement.classList.add('ddp-lock'); PH = { host: hostEl, draw: draw, close: close }; draw();
   win.setTimeout(function autoP(n) { n = n || 0; var miss = missingCombos(); if (!PH) { return; } if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing) { win.setTimeout(function () { autoP(n); }, 800); return; }
     readCombos(miss, null, function () { if (missingCombos().length && n < 3) { win.setTimeout(function () { autoP(n + 1); }, 500); return; } X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);

@@ -163,10 +163,13 @@ function missingCombos(only) {
 }
 /* Select each combination in Ecwid's own dropdowns, wait for the price to change, remember it, then put the customer's selection back.
    While it runs, Ecwid's price, its Add to Bag button and its dropdowns are blocked, so nothing wrong can be bought. */
-function readCombos(list, progress, finish) {
+X.foreign = function () { return !!(win.__ddProbe && win.__ddProbe !== 'tv'); };       /* another reader (the description's selector) is working on Ecwid's dropdowns */
+function readCombos(list, progress, finish, tries) {
+  tries = tries || 0;
+  if (X.foreign() && tries < 90) { win.setTimeout(function () { readCombos(list, progress, finish, tries + 1); }, 700); return; }     /* only one reader at a time */
   var ss = selectFor('size'), hs = selectFor('height'), buy = shopBagButton();
   if (X.probing || !ss || !hs || !buy || !list.length) { if (finish) { finish(false); } return; }
-  X.probing = true; X.busy = true; if (X.hooks.state) { X.hooks.state(); }
+  win.__ddProbe = 'tv'; X.probing = true; X.busy = true; if (X.hooks.state) { X.hooks.state(); }
   var root = shopRoot(), box = $('.details-product-price', root), blocks = [ss, hs].map(function (s0) { return s0.closest ? s0.closest('.details-product-option') : null; });
   var keep = { s: ss.selectedIndex, h: hs.selectedIndex, raw: rawPrice(), vis: box ? box.style.visibility : '', pe: buy.style.pointerEvents, bp: blocks.map(function (x) { return x ? x.style.pointerEvents : ''; }) };
   if (box) { box.style.visibility = 'hidden'; }
@@ -176,7 +179,7 @@ function readCombos(list, progress, finish) {
   function leave() {
     if (box) { box.style.visibility = keep.vis; } buy.style.pointerEvents = keep.pe;
     blocks.forEach(function (x, k) { if (x) { x.style.pointerEvents = keep.bp[k]; } });
-    X.busy = false; X.probing = false; enforceOptions(); if (X.hooks.state) { X.hooks.state(); } if (finish) { finish(true); }
+    X.busy = false; X.probing = false; win.__ddProbe = 0; enforceOptions(); if (X.hooks.state) { X.hooks.state(); } if (finish) { finish(true); }
   }
   function restore() {
     var s2 = selectFor('size'), h2 = selectFor('height');
@@ -689,7 +692,7 @@ function buildTv(R, hooks) {
       X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (U.mode === 'buy') { draw(); } else { patchPrice(); } });
     });
   }, 1200);
-  X.hooks.draw = function () { if (TV && !X.probing) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing) { live(); } }; X.hooks.state = function () { if (TV && !X.probing) { live(); } };
+  X.hooks.draw = function () { if (TV && !X.probing && !X.foreign()) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing && !X.foreign()) { live(); } }; X.hooks.state = function () { if (TV && !X.probing && !X.foreign()) { live(); } };
   draw();
   TV = { R: R, W: W, U: U, draw: draw, live: live, go: go };
   return TV;
@@ -704,7 +707,8 @@ var host = null, infoBox = null, foldBtn = null, mo = null, pollT2 = null, ro = 
 var HIDE = { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', 'clip-path': 'inset(50%)', 'white-space': 'nowrap', opacity: '0', 'pointer-events': 'none', border: '0', padding: '0', margin: '0' };
 function hideRule(sel) { var s = sel + '{'; for (var k in HIDE) { s += k + ':' + HIDE[k] + '!important;'; } return s + '}'; }
 var PAGE_CSS =
-  hideRule('html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share,html.ddtv-on .product-details__product-title,html.ddtv-on .product-details__top') +
+  hideRule('html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share,html.ddtv-on .product-details__product-title,html.ddtv-on .product-details__top,html.ddtv-on .product-details__top-active-navigation,html.ddtv-on .product-details__gallery') +
+  hideRule('html:not(.ddtv-classic):has(#ddtv-experience) .product-details__top,html:not(.ddtv-classic):has(#ddtv-experience) .product-details__gallery,html:not(.ddtv-classic):has(#ddtv-experience) .ec-breadcrumbs') +
   'html.ddtv-on #tile-product-details .ins-tile__wrap{margin-top:14px!important}' +
   'html.ddtv-on:not(.ddtv-desc-open) .product-details__description{max-height:0;overflow:hidden;padding:0!important;margin:0!important}' +
   '.ddtv-info{display:block!important;clear:both!important;float:none!important;box-sizing:border-box!important;max-width:100%!important;margin:18px 0 10px!important;padding:16px 18px!important;border:1px solid rgba(80,74,81,.18)!important;border-left:4px solid #504A51!important;border-radius:16px!important;background:#E9F8EC!important;color:#504A51!important;font:400 15px/1.55 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important}' +
@@ -785,7 +789,7 @@ function bleed() {
   if (Math.abs(-natural - cur) > 0.5) { host.style.marginLeft = (-natural) + 'px'; }
 }
 var onResize = function () { clearTimeout(onResize.t); onResize.t = setTimeout(bleed, 60); };
-function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (X.probing) { return; } if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
+function schedule() { if (pending) { return; } pending = setTimeout(function () { pending = null; if (X.probing || X.foreign()) { return; } if (pull() && TV) { TV.draw(); } else if (TV && priceSig() !== schedule.ps) { schedule.ps = priceSig(); TV.draw(); } ensureFold(); carousels(); bleed(); }, 80); }
 function priceSig() { return rawPrice(); }
 function mount(pid) {
   if (host && doc.body.contains(host)) { return host; }
@@ -804,7 +808,7 @@ function mount(pid) {
   ensureFold();
   mo = new MutationObserver(schedule); mo.observe(pd, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'selected', 'disabled'] });
   doc.addEventListener('change', onNativeChange, true);
-  pollT2 = setInterval(function () { if (!doc.hidden && !X.probing) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
+  pollT2 = setInterval(function () { if (!doc.hidden && !X.probing && !X.foreign()) { keep(); if (pull() && TV) { TV.draw(); } } }, 1500);
   lastPid = pid; carousels(); keep(); return host;
 }
 function keep() {                                         /* the page's state is asserted, not assumed */

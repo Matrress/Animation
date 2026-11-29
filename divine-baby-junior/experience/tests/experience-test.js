@@ -234,6 +234,16 @@ const q = (code) => '(' + SR + ').' + code;
 
   const segc = await ev(p, 'getComputedStyle(' + SR + '.querySelector(".seg button[aria-pressed=true]")).backgroundColor');
   ok(segc === 'rgb(80, 74, 81)', 'the selected Optimised Preview switch stays dark, it does not turn olive ' + segc);
+  /* 2.20.0: Ecwid's own gallery and top navigation (breadcrumbs, product arrows) are not shown in the television view, and come back in the Standard view */
+  await ev(p, '(() => { const d = document.querySelector(".product-details"); const g = document.createElement("div"); g.className = "product-details__gallery"; g.id = "t-gal"; g.style.height = "300px"; g.textContent = "gallery"; d.appendChild(g); const n = document.createElement("div"); n.className = "product-details__top-active-navigation"; n.id = "t-nav"; n.textContent = "Home / Store / Latex Mattresses Collection"; d.insertBefore(n, d.firstChild); return 1; })()');
+  const shownEl = id => ev(p, '(() => { const e = document.getElementById("' + id + '"), r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.height > 10 && +c.opacity > 0; })()');
+  ok(!(await shownEl('t-gal')) && !(await shownEl('t-nav')), 'television view: Ecwid\'s own gallery and its top navigation are not shown');
+  await ev(p, SR + '.querySelector("[data-view=std]").click()'); await p.waitForTimeout(500);
+  ok((await shownEl('t-gal')) && (await shownEl('t-nav')), 'Standard Product View: the gallery and the navigation are back');
+  await ev(p, 'document.getElementById("ddtv-back").click()'); await p.waitForTimeout(700);
+  ok(!(await shownEl('t-gal')) && !(await shownEl('t-nav')), 'back in the television view they are hidden again');
+  await ev(p, 'document.getElementById("t-gal").remove(); document.getElementById("t-nav").remove(); 1');
+
   /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
   const tvCss2 = css ? JSON.parse(css) : '';
   ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');

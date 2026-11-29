@@ -424,7 +424,7 @@ function buildTv(R, hooks) {
       X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (U.mode === 'buy') { draw(); } else { patchPrice(); } });
     });
   }, 1200);
-  X.hooks.draw = function () { if (TV && !X.probing) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing) { live(); } }; X.hooks.state = function () { if (TV && !X.probing) { live(); } };
+  X.hooks.draw = function () { if (TV && !X.probing && !X.foreign()) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing && !X.foreign()) { live(); } }; X.hooks.state = function () { if (TV && !X.probing && !X.foreign()) { live(); } };
   draw();
   TV = { R: R, W: W, U: U, draw: draw, live: live, go: go };
   return TV;
