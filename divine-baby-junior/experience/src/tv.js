@@ -160,6 +160,9 @@ function sizeCardHtml(z) {
     (cheapest ? '<span class="pr">' + (n > 1 && !same ? 'from ' : '') + esc(cheapest) + '</span>' : (avail === false || X.autoDone ? '' : '<span class="pr dim">…</span>')) + (avail === false ? '<span class="na">Not available yet</span>' : sel(on)) + '</button>';
 }
 /* a small sketch of the zip along the side of the cover (a drawing, not a photograph) */
+function heroImg(key, alt, cls) {
+  var s = DATA.images[key]; return s ? '<img class="hi-' + cls + '" src="' + s.src + '"' + (s.srcset ? ' srcset="' + s.srcset + '" sizes="340px"' : '') + ' alt="' + esc(alt) + '" loading="lazy" decoding="async" draggable="false">' : '';
+}
 function heroPicHtml() {
   var want = ['cot', 'pillow', 'top'], id = '', s = null, i, k;
   for (i = 0; i < want.length && !id; i++) { if (want[i] !== SHOWN) { id = want[i]; } }
@@ -198,8 +201,8 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><div class="h2txt"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p></div><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div></div>' +
-      '<div class="hero2b"><ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul><div class="hero2r">' + vcardHtml('origin') + '</div></div>';
+    return '<div class="hero2"><div class="hero2t"><div class="h2txt"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p></div></div><figure class="hpic">' + heroImg('g_pillow', 'Your child asleep on a pillow, on the mattress', 'pillow') + '</figure></div>' +
+      '<div class="hero2b"><ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul><figure class="hpic">' + heroImg('milk', 'Natural latex milk running from the cut in a rubber tree into the collecting bowl', 'milk') + '</figure></div>';
   }
   if (k === 'facts') {
     return '<div class="facts">' + DATA.facts.map(function (f) { return '<div class="fact"><p class="fl">' + esc(f.l) + '</p><p class="fv">' + esc(f.v) + '</p>' + (f.pills && f.pills.length ? '<p class="pills">' + f.pills.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</p>' : '') + '</div>'; }).join('') + '</div>';
