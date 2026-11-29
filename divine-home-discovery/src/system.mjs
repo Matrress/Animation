@@ -19,7 +19,7 @@ export function systemHtml({ M, T, FIRM, routes, ranges, esc, tc, ownAssets, bio
 
   // ---- 2. Comfort & Regulation: the weight ranges are the Hero's own, read at build time ----
   const weight = ranges.map((r) => `<li class="dsys__w">${fdot(r.k)}<b>${esc(r.n)}</b><span>${esc(r.r)}</span></li>`).join('');
-  const depths = M.models.filter((m) => m.id !== 'hotel').map((m) => `<li><b>${esc(m.name)}</b><span>${m.depth.items.map(esc).join('  ·  ')}</span></li>`).join('');
+  const depths = M.models.filter((m) => m.id !== 'hotel' && m.id !== 'baby').map((m) => `<li><b>${esc(m.name)}</b><span>${m.depth.items.map(esc).join('  ·  ')}</span></li>`).join('');
   const pairsOf = (id) => byId[id].firm.pairs;
   const partnerSplits = byId.partners.firm.split.map(([a, b]) => `${FIRM[a]} + ${FIRM[b]}`).join(', ');
 
@@ -28,7 +28,7 @@ export function systemHtml({ M, T, FIRM, routes, ranges, esc, tc, ownAssets, bio
   const dpFig = dpUnique.map(([t, b]) => `<li class="dsys__dpv"><img src="${ownAssets}dual-plush-${t}-${b}.svg" width="246" height="100" loading="lazy" decoding="async" alt="${esc(FIRM[t])} latex topper above ${/^[aeiou]/i.test(FIRM[b]) ? 'an' : 'a'} ${esc(FIRM[b])} latex mattress"><span>${esc(FIRM[t])} Topper <em>on</em> ${esc(FIRM[b])} Mattress</span></li>`).join('');
 
   // ---- 3. materials: what each model is made of is its own approved "type" line ----
-  const typeRows = M.models.filter((m) => m.id !== 'hotel').map((m) => `<li><b>${esc(m.name)}</b><span>${esc(m.type)}</span></li>`).join('');
+  const typeRows = M.models.filter((m) => m.id !== 'hotel' && m.id !== 'baby').map((m) => `<li><b>${esc(m.name)}</b><span>${esc(m.type)}</span></li>`).join('');
   const noList = M.principles.find(([h]) => /pure latex/i.test(h));   // "No springs, no memory foam, no synthetic foam core."
   const madeList = M.principles.find(([h]) => /made to order/i.test(h));
   if (!noList || !madeList) throw new Error('system: the Collection principles moved');

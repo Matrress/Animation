@@ -17,14 +17,15 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { systemHtml } from './src/system.mjs';
 
-const VERSION = '0.7.4';
+const VERSION = '0.7.5';
+// 0.7.5: Collection 3.14.0 (Baby & Junior replaces Hotel Line; Botanic on its current product URL). Layout and styles unchanged from 0.7.4.
 // 0.7.4: same as 0.7.3 but the tile keeps its original outer layout; only the heading/lede pair is sized to one width.
 // 0.7.3: the lede is exactly as wide as the heading (heading sets the width, lede fills it, justified). Replaces the 0.7.2 justified heading.
 // 0.7.2: heading text-align:justify;text-align-last:justify — the h2 now spans the full container width, matching the lede paragraph below it.
 // 0.7.1: the navigator stands alone. The System tile (0.7.0) stays in the repository but is only built and linked when DHD_SYSTEM_LINK=1.
 const WITH_SYSTEM = process.env.DHD_SYSTEM_LINK === '1';
-const SOURCE_VERSION = '3.13.2';
-const SOURCE_REF = process.env.DHD_SOURCE_REF || 'f4d9318a14f32ede544936f332f3ff4e5e800768';
+const SOURCE_VERSION = '3.14.0';
+const SOURCE_REF = process.env.DHD_SOURCE_REF || '4047c5b1932faefd475410c82aa16d73e5077754';
 const REF = process.env.DHD_REF || 'main-preview';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: here, encoding: 'utf8' }).trim();
