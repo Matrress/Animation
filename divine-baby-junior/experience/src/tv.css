@@ -569,3 +569,5 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .dot:hover::before{filter:none}
 /* ---- 2.19.0: the ghost and dark variants of the button take the same cocoa hover (their own hover rules were more specific) ---- */
 .btn.ghost:hover:not(:disabled),.btn.dark:hover:not(:disabled),.btn.add:hover:not(:disabled),.act .btn.ghost:hover:not(:disabled){background:var(--cocoa);border-color:var(--cocoa);color:#fff;filter:none}
+/* ---- 2.19.1: the Optimised Preview / Standard Product View switch keeps its dark selected face (it does not turn olive) ---- */
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}

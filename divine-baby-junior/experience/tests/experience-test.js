@@ -232,6 +232,8 @@ const q = (code) => '(' + SR + ').' + code;
   ok([hchip, hbtn, hstep].every(h => h === 'rgb(126, 107, 99)|rgb(255, 255, 255)'), 'every button has a cocoa-with-milk hover with white lettering: chip, Next button, step ' + [hchip, hbtn, hstep].join(' / '));
   await p.mouse.move(5, 5);
 
+  const segc = await ev(p, 'getComputedStyle(' + SR + '.querySelector(".seg button[aria-pressed=true]")).backgroundColor');
+  ok(segc === 'rgb(80, 74, 81)', 'the selected Optimised Preview switch stays dark, it does not turn olive ' + segc);
   /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
   const tvCss2 = css ? JSON.parse(css) : '';
   ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');
