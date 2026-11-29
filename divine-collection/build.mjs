@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { collections, FIRM, HERO_ASSETS } from './src/data.mjs';
 import { navMarkup, navData, ROUTES } from './src/nav.mjs';
 
-const VERSION = '3.13.2';
+const VERSION = '3.14.0';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REF = process.env.DDC_REF || 'main-preview';
 const CDN = `https://cdn.jsdelivr.net/gh/Matrress/Animation@${REF}/divine-collection/release/${VERSION}/`;
@@ -84,7 +84,7 @@ ${c.key === 'mattress' ? navMarkup(c.models) + '\n' : ''}</div>
 }
 
 // ---------- rules the owner set; the build refuses to write anything that breaks them ----------
-const expected = { mattress: ['Botanic', 'Botanic Dual Plush', 'Bio Comfort', 'Bio Comfort Dual Plush', 'Orthopaedic Coconut Coir', 'Ambient', 'Hotel Line', 'Mattress for Partners'], topper: ['Bio Support', 'Bio Support Dual', 'Latex Topper for Partners'] };
+const expected = { mattress: ['Botanic', 'Botanic Dual Plush', 'Bio Comfort', 'Bio Comfort Dual Plush', 'Orthopaedic Coconut Coir', 'Ambient', 'Baby & Junior Mattress', 'Mattress for Partners'], topper: ['Bio Support', 'Bio Support Dual', 'Latex Topper for Partners'] };
 function guard(c, html) {
   const names = c.models.map((m) => m.name);
   if (JSON.stringify([...names].sort()) !== JSON.stringify([...expected[c.key]].sort())) throw new Error(`${c.key}: models ${names.join(', ')}`);

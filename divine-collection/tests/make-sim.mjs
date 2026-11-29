@@ -12,13 +12,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, '..');
 const frag = (k) => fs.readFileSync(path.join(root, `preview/fragment-${k}.html`), 'utf8');
 const grid = {
-  mattress: [['PREMIUM', 'BOTANIC- 100% Organic Latex Mattress -Dunlop Technology', '£0'], ['PREMIUM', 'BOTANIC DUAL PLUSH 100% Organic Latex Mattress + Organic Latex topper- Dunlop Technology', '£0'], ['EXCLUSIVE', 'BIO COMFORT 100% Organic Latex Mattress Innovation Cloud Comfort', '£0'], ['INNOVATION', 'BIO COMFORT DUAL PLUSH 100% Organic Latex Mattress + Organic Latex Topper- Premium Latest Design- Cloud Comfort', '£0'], ['Orthopaedic', 'ORTHOPAEDIC Coconut Coirs + 100% Organic Latex Dunlop Technology', '£0'], ['Best Price', 'AMBIENT- Optimised Value 100% Natural Dunlop latex mattress', '£0'], ['Best Price', 'HOTEL LINE Optimised Value 100% Dunlop latex mattress', '£0.90'], ['', 'Dunlop Natural Latex Mattress for PARTNERS (product name as published)', '£0']],
+  mattress: [['PREMIUM', 'BOTANIC- 100% Organic Latex Mattress -Dunlop Technology', '£0'], ['PREMIUM', 'BOTANIC DUAL PLUSH 100% Organic Latex Mattress + Organic Latex topper- Dunlop Technology', '£0'], ['EXCLUSIVE', 'BIO COMFORT 100% Organic Latex Mattress Innovation Cloud Comfort', '£0'], ['INNOVATION', 'BIO COMFORT DUAL PLUSH 100% Organic Latex Mattress + Organic Latex Topper- Premium Latest Design- Cloud Comfort', '£0'], ['Orthopaedic', 'ORTHOPAEDIC Coconut Coirs + 100% Organic Latex Dunlop Technology', '£0'], ['Best Price', 'AMBIENT- Optimised Value 100% Natural Dunlop latex mattress', '£0'], ['', 'Dunlop 100% Natural Baby & Junior Mattress', '£0'], ['', 'Dunlop Natural Latex Mattress for PARTNERS (product name as published)', '£0']],
   topper: [['', 'BIO SUPPORT 100% Organic Latex Topper Dunlop Technology', '£0'], ['', 'BIO SUPPORT DUAL 100% Organic Latex Topper', '£0'], ['', 'Latex Topper for Partners - FIRM & MEDIUM 100% Natural Rubber Foam', '£0']],
 };
 const pages = {
   mattress: { title: 'Latex Mattresses Collection', desc: frag('mattress'), grid: grid.mattress, cat: 101 },
   topper: { title: 'Latex Toppers Collection', desc: frag('topper'), grid: grid.topper, cat: 102 },
-  probe: { title: 'DDC Test (probe)', desc: fs.readFileSync(path.join(root, 'ecwid/probe-3.13.2.html'), 'utf8'), grid: [], cat: 199 },
+  probe: { title: 'DDC Test (probe)', desc: fs.readFileSync(path.join(root, 'ecwid/probe-3.14.0.html'), 'utf8'), grid: [], cat: 199 },
 };
 const html = `<!DOCTYPE html><html lang="en" id="ecwid_html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ecwid category imitation · Divine DunlopDreams Collection</title>
@@ -62,8 +62,8 @@ html#ecwid_html body#ecwid_body .ec-size .ec-store .grid-product__price{font-wei
   var q=new URLSearchParams(location.search), mode=q.get('mode')||'js', w=q.get('w');
   if(w) document.documentElement.style.setProperty('--descw', w+'px');
   var cbs=[]; window.Ecwid={OnPageLoaded:{add:function(f){cbs.push(f)}},_renders:0};
-  if(mode==='js'||mode==='css'){var l=document.createElement('link');l.rel='stylesheet';l.href='../release/3.13.2/ddc.css';document.head.appendChild(l);}
-  if(mode==='js'){document.documentElement.classList.add('ddc-js');var s=document.createElement('script');s.src='../release/3.13.2/ddc.js';s.defer=true;document.head.appendChild(s);}
+  if(mode==='js'||mode==='css'){var l=document.createElement('link');l.rel='stylesheet';l.href='../release/3.14.0/ddc.css';document.head.appendChild(l);}
+  if(mode==='js'){document.documentElement.classList.add('ddc-js');var s=document.createElement('script');s.src='../release/3.14.0/ddc.js';s.defer=true;document.head.appendChild(s);}
   function render(page){
     var st=document.getElementById('store'), p=P[page];
     if(!p){st.innerHTML='<div class="pp"><p class="ec-breadcrumbs"><a href="?page=mattress" data-route="mattress">Latex Mattresses Collection</a> / Product</p><h1 class="page-title">Product page</h1><p>Configuration and purchase happen here. Use the browser Back button.</p></div>';}

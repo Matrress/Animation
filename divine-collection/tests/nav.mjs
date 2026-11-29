@@ -9,7 +9,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; log.push('FAIL ' + m); } };
 const br = await browser();
 const URL_ = (q = '') => `${BASE}sim.html?page=mattress${q}`;
 const C = collections.mattress, byId = Object.fromEntries(C.models.map((m) => [m.id, m]));
-const desc = fs.readFileSync(new URL('../ecwid/description-mattress-3.13.2.html', import.meta.url), 'utf8');
+const desc = fs.readFileSync(new URL('../ecwid/description-mattress-3.14.0.html', import.meta.url), 'utf8');
 const hero = JSON.parse(fs.readFileSync(new URL('../../divine-hero/src/sizes.json', import.meta.url), 'utf8'));
 const st = (p) => p.evaluate(() => { const o = document.querySelector('.ddc-ov'); if (!o) return null; return { open: o.classList.contains('is-open'), pinned: o.classList.contains('is-pinned'), view: o.getAttribute('data-view'), lock: document.documentElement.style.overflow === 'hidden', inCard: !!document.activeElement && !!document.activeElement.closest('.ddc-ov__card'), exp: [...document.querySelectorAll('[aria-controls]')].map((b) => b.getAttribute('aria-expanded')) }; });
 const ready = async (p, q) => { await p.goto(URL_(q)); await p.waitForSelector('.ddc.ddc--js .ddc__qb'); await p.evaluate(() => document.fonts.ready); await sleep(150); };
@@ -26,7 +26,18 @@ for (const r of ROUTES) {
     ok(desc.split(`<a class="ddc__m-a" href="${u}">`).length === times + 1, `${m.id}: one link card in the navigator (${times}x)`);
   }
 }
-ok(!/Hotel Line/.test(desc.slice(desc.indexOf('class="ddc__nv"'))), 'Hotel Line is not part of the navigator');
+ok(!/Hotel Line/i.test(desc) && !desc.includes('hotel-line'), 'Hotel Line is gone from the description (tile, card, Buy links, navigator)');
+{
+  const BABY = 'https://divinedunlop.com/products/dunlop-100-natural-baby--junior-mattress';
+  ok(byId.baby && byId.baby.url === BABY && desc.split('href="' + BABY + '"').length - 1 === 3, 'Baby & Junior has its own tile, Buy now and card links (3), the exact product URL');
+  ok(!/Baby & Junior|Baby &amp; Junior Mattress/.test(desc.slice(desc.indexOf('class="ddc__nv"'))), 'Baby & Junior is not part of the navigator routes (it stays a collection tile)');
+  ok(desc.includes('ddc__fam--baby') && desc.includes('ddc-m-baby ddc-f-baby') && desc.includes('m-baby-junior.webp'), 'Baby & Junior sits in its own family with its own picture');
+  ok(C.models.length === 8 && !byId.hotel && C.families.every((fa) => fa.models.length >= 1), 'still eight models, no empty family');
+  const OLD_BOTANIC = 'botanic-100-organic-latex-mattress-dunlop-technology-831592302', NEW_BOTANIC = 'https://divinedunlop.com/products/botanic-original-100-organic-latex-mattress-dunlop';
+  ok(!desc.includes(OLD_BOTANIC) && byId.botanic.url === NEW_BOTANIC && desc.split('href="' + NEW_BOTANIC + '"').length - 1 === 4, 'Botanic uses the current product URL everywhere (tile, Buy now, card, navigator); the old URL is gone');
+  const nav0 = await import('../src/nav.mjs'); const fm0 = JSON.stringify(nav0.heroFirmness());
+  ok(fm0.includes(NEW_BOTANIC) && !fm0.includes(OLD_BOTANIC), 'the Firmness view (read from the unchanged hero card) is remapped to the current Botanic URL');
+}
 ok(ROUTES.length === 6 && (desc.match(/<li class="ddc__r ddc__r--\d">/g) || []).length === 6, 'six routes in the description HTML');
 ok(ROUTES[2].title === 'Newest and most technologically advanced', 'the technology route is route 3 with its question');
 const idsIn = (n) => ROUTES[n].models.map((m) => m.id).join();
@@ -266,7 +277,7 @@ for (const [w, h] of [[1024, 768], [1180, 820], [1366, 1024]]) {
   const nav = await import('../src/nav.mjs');
   const fm = nav.heroFirmness(), sz = nav.heroSizes();
   ok(fm.ranges.every((r) => heroSheets.includes(r.r) && heroSheets.includes(r.n)), 'firmness ranges come from the hero card (' + fm.ranges.map((r) => r.r) + ')');
-  ok([...fm.soloModels, ...fm.topperModels, ...fm.dpModels, ...fm.partnerModels].every((m) => heroSheets.includes(`href="${m.u}"`)), 'every firmness link is a link of the hero card');
+  ok([...fm.soloModels, ...fm.topperModels, ...fm.dpModels, ...fm.partnerModels].every((m) => heroSheets.includes(`href="${Object.keys(nav.URL_REMAP).find((k) => nav.URL_REMAP[k] === m.u) || m.u}"`)), 'every firmness link is a link of the hero card (the one Botanic address is remapped to the current URL)');
   ok(sz.sizes.length === hero.sizes.length && sz.sizes.every((s, i) => s.n === hero.sizes[i].name && s.cm[0] === hero.sizes[i].cm[0] && s.cm[1] === hero.sizes[i].cm[1]), 'the size list is the hero sizes.json (no second list)');
   const srcJs = fs.readFileSync(new URL('../src/nav.js', import.meta.url), 'utf8') + fs.readFileSync(new URL('../src/nav.mjs', import.meta.url), 'utf8');
   ok(!/Small Single|Super King|47–83|85–110/.test(srcJs), 'no hand-typed copy of sizes or firmness ranges in the navigator sources');

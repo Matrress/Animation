@@ -11,11 +11,11 @@
 9. **Rows of mattresses are clearly separated** (gap and a divider bar) so a heading never reads as belonging to the row above.
 10. **Organic badge** (leaf + word) is a clear mark in the preview card, not a faint watermark behind text.
 11. No prices; no "Firm for Him / Soft for Her"; no "No layers"; no unverified product facts or medical claims.
-12. **Badge word follows the product:** "Organic" in the preview card, but "Natural" on Ambient and Hotel Line (the Best Value models).
+12. **Badge word follows the product:** "Organic" in the preview card, but "Natural" on Ambient and Baby & Junior (natural latex and cotton).
 13. **Preview card text is near-black (#0b0f14), at least 16.5 px for reading text, on solid boxes.** Contrast and clarity before decoration.
 14. **Every model shows its function line** (what it is for) in the small card and in the big card, with the same words. It is an orientation, not decoration.
 
 15. **Every model states what it is** ("... latex mattress") above its other lines, in the small and the big card, so a customer is always sure they get a latex mattress; this also serves SEO. Older key lines are never deleted: they stay below the newer lines (where space allows in the small card, always in the big card).
-16. "Organic" stands before "latex mattress" / "latex topper" everywhere; "Natural" only on Ambient and Hotel Line.
+16. "Organic" stands before "latex mattress" / "latex topper" everywhere; "Natural" only on Ambient and Baby & Junior.
 17. Family labels use the exact edge colour of their family; row gaps stay clear enough that every button reads as belonging to the model above it.
 18. Family names (Premium, Innovation, Best Value, Orthopaedic, Partners) are secondary markers in the navigator: small, after the model name, never in front of the customer's need. Bio Comfort is never "Essential".

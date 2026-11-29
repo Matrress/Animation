@@ -17,7 +17,7 @@ const onProduct = (p) => p.evaluate(() => /page=product/.test(location.search));
 // ---------- 1. content in the HTML itself (no CSS, no script) ----------
 for (const kind of ['mattress', 'topper']) {
   const c = collections[kind];
-  const html = fs.readFileSync(new URL(`../ecwid/description-${kind}-3.13.2.html`, import.meta.url), 'utf8');
+  const html = fs.readFileSync(new URL(`../ecwid/description-${kind}-3.14.0.html`, import.meta.url), 'utf8');
   const p = await page(br);
   await p.goto(S(kind, '&mode=none'));
   const d = await p.evaluate(() => ({ tiles: [...document.querySelectorAll('.ddc__ra')].map((a) => [a.querySelector('.ddc__rn').firstChild.textContent.trim(), a.href]), links: [...document.querySelectorAll('.ddc__tiles a')].map((a) => a.href), text: document.querySelector('.ddc').textContent, imgs: [...document.querySelectorAll('.ddc img')].map((i) => [i.getAttribute('src'), i.alt]), tags: [...document.querySelectorAll('.ddc__row')].map((li) => [(li.className.match(/ddc-m-(\w+)/) || [])[1], li.querySelector('.ddc__lab').textContent.trim(), li.querySelector('.ddc__go').textContent.trim().replace(/\s+/g, ' '), li.querySelector('.ddc__cta').textContent.trim().replace(/\s+/g, ' ')]) }));
@@ -111,9 +111,9 @@ for (const [w, h] of [[1440, 900], [1280, 720], [1920, 1080]]) {
   ok(await openId(p) === null, `${w}: fast crossing does not open a card (hover intent)`);
   await p.mouse.move(w - 4, 4); await sleep(400);
   // second row tile: the card still fits on screen (opens above when there is no room below)
-  await moveTo(p, '.ddc-m-hotel .ddc__ra'); await sleep(350);
+  await moveTo(p, '.ddc-m-baby .ddc__ra'); await sleep(350);
   r = await popRect(p);
-  ok(await openId(p) === 'hotel' && r.l >= 0 && r.r <= r.w && r.t >= 0 && r.ctaB <= r.h, `${w}: second-row card fits on screen ${JSON.stringify(r)}`);
+  ok(await openId(p) === 'baby' && r.l >= 0 && r.r <= r.w && r.t >= 0 && r.ctaB <= r.h, `${w}: second-row card fits on screen ${JSON.stringify(r)}`);
   // switching tiles
   await moveTo(p, '.ddc-m-ambient .ddc__ra', 3); await sleep(300);
   if (await openId(p) !== 'ambient') { // the card covers the neighbour on short windows: leave the card, then enter the other model (the realistic path)
@@ -201,11 +201,11 @@ for (const [w, h] of [[1180, 820], [1366, 1024], [820, 1180], [768, 1024], [390,
     ok(first === 'partners' && await onProduct(p), `${w}x${h} touch: second tap on the same tile opens the model page`);
     await p.goBack(); await p.waitForSelector('.ddc--js'); await toTop(p); await sleep(300);
   }
-  await p.tap('.ddc-m-hotel .ddc__bd'); await sleep(350);
+  await p.tap('.ddc-m-baby .ddc__bd'); await sleep(350);
   await p.tap('.ddc__row.is-open .ddc__cta'); await sleep(300);
   ok(await onProduct(p), `${w}x${h} touch: View model opens the model page`);
   await p.goBack(); await p.waitForSelector('.ddc--js'); await toTop(p); await sleep(300);
-  await p.tap('.ddc-m-hotel .ddc__bd'); await sleep(350);
+  await p.tap('.ddc-m-baby .ddc__bd'); await sleep(350);
   await p.touchscreen.tap(w - 6, 6); await sleep(250);
   ok(await openId(p) === null, `${w}x${h} touch: a tap elsewhere closes the card`);
   ok(p.errors.length === 0, `${w}x${h} touch: errors ${p.errors}`);

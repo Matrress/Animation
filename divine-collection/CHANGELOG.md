@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.14.0
+
+- Hotel Line is removed from the Latex Mattresses Collection (tile, preview card, Buy links, picture). In its place: the Baby & Junior Mattress (https://divinedunlop.com/products/dunlop-100-natural-baby--junior-mattress), in its own family "Baby & Junior" (warm natural tone), still eight models and a four-column grid. Ambient now stands alone in Best Value.
+- Baby & Junior facts are read from its live product page: one-piece core of 100% natural Dunlop latex with ventilation channels, quilted 100% cotton cover that comes off, Medium firmness only, depths Baby Cot 10 / 12 cm and Junior 14 / 16 cm. Not claimed here: certificates, safety or cot-compatibility wording (the page's own meta text still says "safety and cot compatibility pending").
+- The lead picture is the photograph of the child asleep with their head on the pillow (from the product's own gallery), cropped to the tile shape: `release/3.14.0/assets/m-baby-junior.webp` (640 x 240, 8 KB).
+- Botanic: the model URL is now https://divinedunlop.com/products/botanic-original-100-organic-latex-mattress-dunlop everywhere (tile, Buy now, card, navigator, Firmness view). The hero stays untouched: the Firmness view reads the hero card and remaps that one address in src/nav.mjs (URL_REMAP).
+- The decision navigator is unchanged (six routes; Baby & Junior is not a route yet).
+
 ## 3.13.2
 
 - Navigator redesigned to fit ONE screen (desktop, laptop, iPad landscape): every route is a single row. The route title is the question (uppercase, wide letter-spacing, its own colour per route); the answer is the model buttons beside it (name, markers, View). The repeated "Your need" / "Our answer" sentences, the model descriptions, the intro paragraph and the connector arrow are removed. One link per model card.

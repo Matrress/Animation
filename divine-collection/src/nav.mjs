@@ -28,11 +28,11 @@ export const LABELS = {
   ambient: ['Best Value'],
   ortho: ['Orthopaedic', 'Extra Firm'],
   partners: ['Partners', 'Individual Firmness'],
-  hotel: ['Hotel Line'],
+  baby: ['Baby & Junior'],
 };
-const FAMILY = { botanic: 'classic', botanic_dp: 'classic', bio: 'innov', bio_dp: 'innov', ortho: 'ortho', partners: 'partners', ambient: 'value', hotel: 'value' };
+const FAMILY = { botanic: 'classic', botanic_dp: 'classic', bio: 'innov', bio_dp: 'innov', ortho: 'ortho', partners: 'partners', ambient: 'value', baby: 'baby' };
 
-// six real customer routes, in this order. Model ids refer to src/data.mjs (url and name come from there). Hotel Line is not part of the navigator.
+// six real customer routes, in this order. Model ids refer to src/data.mjs (url and name come from there). Baby & Junior is not part of the navigator yet.
 export const ROUTES = [
   {
     title: 'Balanced support and comfort',
@@ -120,6 +120,10 @@ export function heroSizes() {
   return { sizes: j.sizes.map((s) => ({ n: s.name, cm: s.cm, in: s.in })), contactUrl: j.contactUrl || null };
 }
 
+// the hero (kept untouched) still links the old Botanic page; the collection always uses the current product URL from src/data.mjs
+export const URL_REMAP = { 'https://divinedunlop.com/products/botanic-100-organic-latex-mattress-dunlop-technology-831592302': 'https://divinedunlop.com/products/botanic-original-100-organic-latex-mattress-dunlop' };
+const remap = (u) => URL_REMAP[u] || u;
+
 export function heroFirmness() {
   const s = fs.readFileSync(path.join(heroSrc, 'sheets.html'), 'utf8');
   const i = s.indexOf('id="ddh-hc-weight"');
@@ -137,7 +141,8 @@ export function heroFirmness() {
   const par = ['Mattress for Partners', 'Partners Topper'].map((n) => ({ n, u: (byName(n) || {}).u }));
   const combos = [...blk.matchAll(/<!--ISO:(\w):(\w)-->/g)].map((m) => [m[1], m[2]]);
   if (rows.length !== 5 || dpm.some((m) => !m.u) || par.some((m) => !m.u) || combos.length !== 3) throw new Error('hero firmness card: structure changed, update src/nav.mjs');
-  return { ranges, soloModels: rows.slice(0, 4), topperModels: rows.slice(4), dpModels: dpm, partnerModels: par, combos };
+  const fix = (l) => l.map((m) => ({ ...m, u: remap(m.u) }));
+  return { ranges, soloModels: fix(rows.slice(0, 4)), topperModels: fix(rows.slice(4)), dpModels: fix(dpm), partnerModels: fix(par), combos };
 }
 
 // ---------- static markup that lives inside the mattress description (real text, real links, visible without JavaScript;

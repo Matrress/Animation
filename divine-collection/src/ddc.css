@@ -1,4 +1,4 @@
-/* Divine DunlopDreams Collection 3.13.2 — one-screen collection map for the Latex Mattresses and Latex Toppers category descriptions.
+/* Divine DunlopDreams Collection 3.14.0 — one-screen collection map for the Latex Mattresses and Latex Toppers category descriptions.
    Namespace: .ddc / .ddc__* only. Nothing here selects an Ecwid element or anything outside .ddc.
    The build adds !important to every declaration: the Ecwid storefront styles description content with id-prefixed selectors
    (html#ecwid_html body#ecwid_body …) that would otherwise win over any class selector.
@@ -36,6 +36,7 @@
 .ddc :is(.ddc__fam--innov,.ddc-f-innov){--fam:#2b719d;--fl:#2b719d}
 .ddc :is(.ddc__fam--ortho,.ddc-f-ortho){--fam:#4a5664;--fl:#4a5664}
 .ddc :is(.ddc__fam--value,.ddc-f-value){--fam:#6a579b;--fl:#6a579b}
+.ddc :is(.ddc__fam--baby,.ddc-f-baby){--fam:#7d5f33;--fl:#7d5f33}
 .ddc :is(.ddc__fam--partners,.ddc-f-partners,.ddc__fam--tpartners,.ddc-f-tpartners){--fam:#1f7a86;--fl:#1f7a86}
 .ddc :is(.ddc__fam--single,.ddc-f-single){--fam:#2e7a68;--fl:#2e7a68}
 .ddc :is(.ddc__fam--dual,.ddc-f-dual){--fam:#2b719d;--fl:#2b719d}
@@ -324,6 +325,7 @@
 .ddc :is(.ddc__fam--innov,.ddc-f-innov,.ddc__fam--dual,.ddc-f-dual){--famd:#1f5f87}
 .ddc :is(.ddc__fam--ortho,.ddc-f-ortho){--famd:#3a4450}
 .ddc :is(.ddc__fam--value,.ddc-f-value){--famd:#55447f}
+.ddc :is(.ddc__fam--baby,.ddc-f-baby){--famd:#6e5532}
 .ddc :is(.ddc__fam--partners,.ddc-f-partners,.ddc__fam--tpartners,.ddc-f-tpartners){--famd:#17606a}
 .ddc .ddc__fam-n{color:var(--famd)}
 .ddc .ddc__tag{letter-spacing:.1em}
@@ -347,7 +349,10 @@
 }
 
 /* ---------- 3.5.0: "Natural" badge on Ambient and Hotel Line (the Best Value models); clearer, higher-contrast text in the preview card ---------- */
-.ddc .ddc-f-value .ddc__ph::after{content:"Natural"}
+.ddc :is(.ddc-f-value,.ddc-f-baby) .ddc__ph::after{content:"Natural"}
+/* the Baby & Junior picture is a photograph (a child asleep on a pillow): it fills the panel like the Orthopaedic photo, with no drop shadow */
+.ddc :is(.ddc-m-baby .ddc__th img,.ddc-f-baby .ddc__pfig img){filter:none}
+.ddc .ddc-m-baby .ddc__th--photo img{object-position:50% 45%}
 /* text of the preview card: near-black, larger, on solid boxes */
 .ddc .ddc__pop{color:#0b0f14;-webkit-font-smoothing:antialiased}
 .ddc .ddc__pn{font-size:28px;color:#0b0f14}
