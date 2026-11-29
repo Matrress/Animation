@@ -390,33 +390,48 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @container ddx (max-width:860px){.cards.cp{grid-template-columns:repeat(2,minmax(0,1fr))}.cpic{display:none}.glogo{width:84px}}
 @container ddx (max-width:560px){.cards.cp{grid-template-columns:minmax(0,1fr)}.cards.cp .card:nth-child(n){grid-column:1}}
-/* ---- a shallower top layer: slim chips, slim step buttons, the chosen size written in the Your selection card ---- */
-.chbar{padding:8px 12px;gap:10px}
-.card2{padding:8px 12px 10px}
-.lab{margin:0 0 6px}
-.chips{gap:6px}
-.chip{padding:6px 10px;min-height:36px;font-size:15px;gap:7px}.chip .dotc{flex:0 0 16px;width:16px;height:16px}
-.allpr{padding:6px 12px;margin-top:6px}
+/* ---- 2.14.0: the Select & Buy card is back at its old level: thick, short buttons; "Change" under a chosen step; the chosen size is written in the Your selection card ---- */
 .stp .st2,.rev .st2{display:none}
-@container ddx (min-width:1181px){.chbar{grid-template-columns:minmax(0,1fr) 560px}}
-@container ddx (min-width:861px){
-  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 96px;gap:6px}
-  .stp{grid-template-columns:auto 1fr auto;grid-template-rows:auto;padding:5px 34px 5px 10px;min-height:40px;column-gap:8px}
-  .stp svg{grid-row:1}
-  .stp .st1{font-size:14.5px;line-height:1.1;white-space:nowrap}
-  .stp .st3{grid-column:3;grid-row:1;align-self:center;white-space:nowrap}
-  .stp .num{top:50%;margin-top:-11px}
-  .rev{flex-direction:row;gap:6px;padding:5px 8px;min-height:40px}.rev .st1{font-size:14.5px}
-}
+.stp{grid-template-rows:auto auto;min-height:56px;padding:9px 34px 9px 10px}
+.stp .st1{font-size:15.5px;line-height:1.15}
+.stp .st3{grid-column:2;font-size:13px;line-height:1.2;color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+.stp:not(.done) .st3{display:none}
+.stp.on .st3{color:#fff}
 .start{grid-template-rows:auto auto auto}
 .start .s3{grid-column:1;margin-top:2px;font-size:15.5px;font-weight:400;line-height:1.3;color:var(--ink2)}
 .start.ok .s3{color:#fff}
-
-/* ---- the collection picture keeps its own proportion (nothing cut) and sits in the corner of the cards ---- */
-.cpic{position:static;align-self:start;overflow:hidden;background:none}
-.cpic img{position:static;display:block;width:100%;height:auto;object-fit:contain;border-radius:var(--rl)}
-.cards.cp .cpic{border:0}
-/* ---- thin step buttons: a chosen step shows Change instead of its number, so nothing overlaps ---- */
-@container ddx (min-width:861px){.stp.done .num{display:none}.stp.done{padding-right:10px}}
-
-@container ddx (min-width:861px){.stp .st3{font-size:12px}.steps{grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) 100px}.stp.done .st1{overflow:hidden;text-overflow:ellipsis}}
+/* ---- the topic chips can never overflow: as many columns as fit, each at least 150 px wide ---- */
+.chips{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.chip{min-width:0;overflow:hidden}.chip{overflow-wrap:anywhere}
+@container ddx (max-width:560px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ---- the size step: compact blocks, four cards in a row (Baby Cot) and three (Junior), so that both collections show on one screen ---- */
+.grp{padding:16px 20px 14px;margin:0 0 12px}
+.gh .nt{flex:0 0 34px;width:34px;height:34px;padding:7px}
+.gt{font-size:28px}.gs{font-size:15.5px}
+.gm{margin:10px 0 12px;padding:5px 14px;font-size:14.5px}
+.selh{margin:0 0 8px}
+.grp .cards{gap:10px}
+.g-cot .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-junior .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grp .card.sz{padding:11px 14px 12px}
+.grp .card.sz .cm{font-size:20px}.grp .card.sz .in{font-size:14.5px}
+.grp .card.sz .pr{margin-top:2px}
+.grp .card.sz .sel{margin-top:8px;padding:3px 12px;font-size:14px}
+.gfoot{margin-top:8px}.glogo{width:96px}
+.grp .hcards .card{padding:12px 14px}
+@container ddx (max-width:860px){.g-cot .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.g-junior .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ddx (max-width:560px){.g-cot .cards,.g-junior .cards{grid-template-columns:minmax(0,1fr)}}
+/* ---- the three natural statements: plain text in one row, a small leaf in front, no boxes ---- */
+.natbar{gap:6px 22px}
+.natbar li{background:none;border:0;border-radius:0;padding:0;font-weight:600;font-size:15px}
+.natbar .nt{width:16px;height:16px}
+/* ---- the film fills the right column of the Discover hero ---- */
+.hero2r{display:flex;flex-direction:column}
+.hero2r .vcard{flex:1;display:flex;flex-direction:column}.hero2r .vbox{flex:1;aspect-ratio:auto;min-height:260px}
+.hero2r .vcap{margin-top:8px}
+/* ---- the size step: a lower banner, and the depth pill and "Select a size" on one row, so Junior Size shows under Baby Cot Size ---- */
+.stage[data-mode="buy"] .banner{padding:14px 100px 12px 22px}
+.stage[data-mode="buy"] .h3q{font-size:32px}
+.stage[data-mode="buy"] .banner .sub{margin-top:3px;font-size:15.5px}
+.grp .gm{margin:8px 14px 10px 0}
+.grp .selh{display:inline-block;margin:0 0 0 0;vertical-align:middle}

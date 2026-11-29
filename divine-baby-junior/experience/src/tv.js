@@ -198,7 +198,7 @@ function pricesMatrixHtml() {
 function panelHtml(ch, p) {
   var k = p.kind;
   if (k === 'hero') {
-    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div><div class="hero2r">' + vcardHtml('origin') + heroPicHtml() + '</div></div>' +
+    return '<div class="hero2"><div class="hero2t"><p class="eyebrow">' + leaf() + '100% natural latex · 100% cotton cover</p><h3 class="h3x">A <b>natural environment</b> for your child, from <b>100% natural latex</b></h3><p class="lead">' + esc(DATA.product.intro) + '</p><div class="pinsband" role="img" aria-label="Close view of the natural latex with its pin holes"></div></div><div class="hero2r">' + vcardHtml('origin') + '</div></div>' +
       '<ul class="keys">' + DATA.keyFeatures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
   }
   if (k === 'facts') {
@@ -268,7 +268,7 @@ function buyStageHtml(U) {
   if (U.step === 'size') {
     body = head('Select your <b>size</b>', 'What size is your child\'s cot or bed? Every size is shown in centimetres and in inches.');
     body += DATA.groups.map(function (g) {
-      return grpHtml(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(sizeCardHtml).join('') + '</div>', true);
+      return grpHtml(g, '<p class="selh">Select a size</p><div class="cards">' + DATA.sizes.filter(function (z) { return z.g === g.key; }).map(sizeCardHtml).join('') + '</div>');
     }).join('') + '<p class="need">Cot and bed sizes differ between manufacturers: measure the <b>inside</b> of the frame.</p>';
     act = '<button type="button" class="btn" data-next="depth">Select your depth</button>';
   } else if (U.step === 'depth') {

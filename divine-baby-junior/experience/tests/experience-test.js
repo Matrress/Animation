@@ -106,7 +106,7 @@ const q = (code) => '(' + SR + ').' + code;
   await click(p, '[data-step="size"]'); await p.waitForTimeout(200);
   const gt = await ev(p, '({h:' + q('querySelector(".banner h3")') + '.textContent, n:' + q('querySelectorAll(".sz .sel")') + '.length, t:[...' + q('querySelectorAll(".grp .gt")') + '].map(e => e.textContent + ":" + getComputedStyle(e).fontSize + ":" + getComputedStyle(e.closest(".grp")).backgroundColor).join("|")})');
   ok(gt.h === 'Select your size' && gt.n === 10, 'Select your size: the banner says it and every size card carries a Select button (' + gt.n + ')');
-  ok(/^Baby Cot Size:3\dpx:rgb\(233, 248, 236\)\|Junior Size:3\dpx:rgb\(246, 251, 247\)$/.test(gt.t), 'Baby Cot Size and Junior Size are two large blocks, mint green above and its lighter shade below: ' + gt.t);
+  ok(/^Baby Cot Size:(2[6-9]|3\d)px:rgb\(233, 248, 236\)\|Junior Size:(2[6-9]|3\d)px:rgb\(246, 251, 247\)$/.test(gt.t), 'Baby Cot Size and Junior Size are two large blocks, mint green above and its lighter shade below: ' + gt.t);
   await click(p, '[data-step="depth"]'); await p.waitForTimeout(150);
   ok(await ev(p, q('querySelector(".banner h3")') + '.textContent === "Select your depth"'), 'Select your depth');
   ok(await slideAt() === 9 && await ev(p, q('querySelectorAll(".hc .dimg")') + '.length === 4'), 'Select your depth: each depth card carries its own picture (the mattress and its depth, cut from the depths picture) and the card on the right draws the size');
@@ -196,7 +196,16 @@ const q = (code) => '(' + SR + ').' + code;
   const crumbH = await ev(p, q('getElementById("stageh")') + '.getBoundingClientRect().height');
   ok(crumbH <= 31, 'the crumb is on one line (' + crumbH + ' px)');
   await click(p, '[data-topic="discover"]'); await p.waitForTimeout(300);
-  ok(await ev(p, q('querySelectorAll(".heropic")') + '.length === 1'), 'the Discover hero has one photograph of its own');
+  ok(await ev(p, q('querySelectorAll(".heropic")') + '.length === 0 && ' + q('querySelectorAll(".hero2r .vcard")') + '.length === 1'), 'the Discover hero has the film only: no photograph under it');
+  /* ---------- 2.14.0: compact size step, no pills, no overflow ---------- */
+  await click(p, '[data-step="size"]'); await p.waitForTimeout(300);
+  const lay = await ev(p, '(() => { const R = ' + SR + ', c = [...R.querySelectorAll(".g-cot .sz")].map(e => Math.round(e.getBoundingClientRect().top)), j = R.querySelector(".g-junior").getBoundingClientRect(), m = R.querySelector(".monitor").getBoundingClientRect(); return { cotRow: new Set(c).size, n: c.length, juniorTop: Math.round(j.top - m.top), pics: R.querySelectorAll(".cpic, .gpic").length }; })()');
+  ok(lay.n === 4 && lay.cotRow === 1 && lay.pics === 0, 'the four Baby Cot sizes are on one row and there is no picture in the size step ' + JSON.stringify(lay));
+  ok(lay.juniorTop < 740, 'the Junior Size block starts high enough to be seen under Baby Cot Size (' + lay.juniorTop + ' px from the top of the screen)');
+  const nat = await ev(p, '(() => { const li = ' + q('querySelector(".natbar li")') + '; if (!li) { return null; } const c = getComputedStyle(li); return c.backgroundColor + "|" + c.borderTopWidth; })()');
+  ok(nat === null || /rgba\(0, 0, 0, 0\)\|0px/.test(nat), 'the three natural statements are plain text, no boxes ' + nat);
+  ok(await ev(p, '[...' + q('querySelectorAll(".chip")') + '].every(c => c.scrollWidth <= c.clientWidth + 1)'), 'no topic chip has text running out of it');
+
   /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
   const tvCss2 = css ? JSON.parse(css) : '';
   ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');
