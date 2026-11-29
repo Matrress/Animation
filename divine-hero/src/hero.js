@@ -1,9 +1,9 @@
-/*! Divine DunlopDreams Hero 1.20.13 | vanilla, no dependencies | window.DDHero = {init, destroy, boot, version} */
+/*! Divine DunlopDreams Hero 1.20.14 | vanilla, no dependencies | window.DDHero = {init, destroy, boot, version} */
 (function (w, d) {
   'use strict';
   if (w.DDHero && w.DDHero.boot) { w.DDHero.boot(); return; } // script re-executed by a section re-render
 
-  var VERSION = '1.20.13';
+  var VERSION = '1.20.14';
   var TRANSLATED = /(^|\s)translated-(ltr|rtl)(\s|$)/;
   // Proximity radii (fraction of artwork width) and the back-zone rectangle — unchanged from v26.
   var R = { shoulder: .075, back: .06, zones: .085, head: .085, system: .09, firmness: .062, temperature: .062, sizes: .055, weight: .06, night: .07, bio: .055 };
@@ -451,7 +451,7 @@
     function eager(el) { [].forEach.call(el.querySelectorAll('img'), function (im) { if (im.loading !== 'eager' && !im.closest('[data-ddh-pv][hidden]')) { im.setAttribute('fetchpriority', 'low'); im.loading = 'eager'; } }); }
     function lock(on) { var s = d.documentElement.style; if (on) { if (!root.hasAttribute('data-ddh-lock')) { root.setAttribute('data-ddh-lock', s.overflow || ''); s.overflow = 'hidden'; } } else if (root.hasAttribute('data-ddh-lock')) { s.overflow = root.getAttribute('data-ddh-lock'); root.removeAttribute('data-ddh-lock'); } }
     function openSheet(name, mode, from, via) {
-      if (phoneMQ.matches && name !== SYS) return;   // 1.20.5: on a phone only the explanation of the system opens
+      if (phoneMQ.matches) return;   // 1.20.14: nothing opens on a phone (the wheel window is a tablet / computer point; its invitation is hidden there)
       if (!sheetBox) { sheetWait = function () { openSheet(name, mode, from, via); }; loadSheets(); return; }
       var el = sheetBox.querySelector('#ddh-sheet-' + name); if (!el) return;
       w.clearTimeout(hoverT);
@@ -849,7 +849,7 @@
     on(d, 'click', function (ev) { if (szEl && !szEl.hidden && !szEl.contains(ev.target) && !(szBtn && szBtn.contains(ev.target))) szClose(); });
     on(d, 'keydown', function (ev) { if (sheet && (ev.key === 'Escape' || ev.key === 'Esc')) closeSheet(); });
     on(d, 'click', function (ev) { if (sheet && sheetMode === 'modal' && Date.now() - openedAt > 300 && !sheet.contains(ev.target) && !(sheetFrom && sheetFrom.contains(ev.target)) && !(bioPoint && bioPoint.contains(ev.target))) closeSheet(true); });
-    on(w, 'resize', function () { if (sheet && ((phoneMQ.matches && sheet.id !== 'ddh-sheet-' + SYS) || (sheetMode === 'hover' && !deskMQ.matches))) closeSheet(true); if (active) placeCard(active); if (orbOn) { orbLayout(); orbPrep(); } }, { passive: true });
+    on(w, 'resize', function () { if (sheet && (phoneMQ.matches || (sheetMode === 'hover' && !deskMQ.matches))) closeSheet(true); if (active) placeCard(active); if (orbOn) { orbLayout(); orbPrep(); } }, { passive: true });
     // 1.10.1 loading in two stages: the first paint is the plain scene (photo, lettering, buttons) and nothing else.
     // Once the page has loaded and the browser is idle, the other modes follow at low priority: the screens' text
     // (every device: it is what search engines index), then on tablets/computers the hotspot graphics, the night

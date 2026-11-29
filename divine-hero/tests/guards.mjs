@@ -40,7 +40,7 @@ const removed = ['Mattresses', 'Toppers', 'Pillows']; // 1.2.0: duplicate menu b
   // 1.19.6: the certification point's screen-reader name describes its new card (owner's wording)
   { const i = a2.indexOf('Pillow: certified latex rubber foam'); if (i > -1) a2[i] = 'Natural latex origin, Dunlop technology and EU-UK certified production'; }
   // 1.15.0: the invitation to explore the points (upper left)
-  a2.push('Explore the sleep system', 'Hover over the glowing points', 'Tap the glowing points');
+  a2.push('Explore the sleep system', 'Hover over the glowing points', 'Tap the glowing points', 'Opens the explanation of our sleep system');   // 1.20.5 hover label of the button
   const A = JSON.stringify(a2.slice().sort()), C = JSON.stringify(c.slice().sort()); // 1.2.0 reorders markup (visible parts first)
   ok(A === C, `copy identical to v26 apart from the removed menu bar, the 1.4.1 SEO heading, the 1.5.0 points, the 1.6.0 Dual Plush line and 1.7.0 night mode (${c.length} text nodes, order-independent)` + (A === C ? "" : "\n" + a2.filter((x) => !c.includes(x)).concat(c.filter((x) => !a2.includes(x))).join(' / ')));
 ok(!c.some((s) => /No More Overheating/i.test(s)), '"No More Overheating" absent');

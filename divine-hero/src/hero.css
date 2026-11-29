@@ -380,7 +380,7 @@ html:has(.ddh[data-ddh-state=night]) .ins-tile--header svg{color:#e8edf3!importa
 .ddh .ddh__chip--ortho{background:#f0dfca;color:#764b20}
 .ddh .ddh__chip--part{background:#f2dcd7;color:#834335}
 .ddh .ddh__chip--val{background:#dfe5ee;color:#394a66}
-.ddh .ddh__chip--hotel{background:#e7e2dc;color:#544e47}
+.ddh .ddh__chip--baby{background:#f1e8dc;color:#6b5334}
 .ddh .ddh__card-t{padding:0 3px;font-size:clamp(15px,1.06vw,17.5px);font-weight:600;line-height:1.25;color:var(--sh-ink)}
 .ddh .ddh__card-s{padding:2px 3px 0;font-size:13px;line-height:1.4;color:var(--sh-mute)}
 .ddh .ddh__card-d{padding:6px 3px 0;font-size:12.5px;line-height:1.5;color:var(--sh-mute)}
@@ -1494,7 +1494,7 @@ html:has(.ddh[data-ddh-state=night]) .ins-tile--header svg{color:#e8edf3!importa
 .ddh [data-fam=ortho]{--fam-c:#838c95;--fam-b:#838c95;--fam-t:#eff1f2;--fam-ink:#1f4568}
 .ddh [data-fam=partners]{--fam-c:#8ab1c0;--fam-b:linear-gradient(90deg,#8ab1c0 0 50%,#4a5664 50% 100%);--fam-t:#eef4f6;--fam-ink:#1f4568}
 .ddh [data-fam=value]{--fam-c:#9fa8af;--fam-b:#9fa8af;--fam-t:#f0f2f3;--fam-ink:#1f4568}
-.ddh [data-fam=hotel]{--fam-c:#4a5664;--fam-b:#4a5664;--fam-t:#eff1f2;--fam-ink:#1f4568}
+.ddh [data-fam=baby]{--fam-c:#c4ae8e;--fam-b:#c4ae8e;--fam-t:#f7f2ea;--fam-ink:#1f4568}
 /* --- 1.17.0 preview buttons: "View model" and "Back to the overview" side by side under the text, never on the picture --- */
 .ddh .ddh__pv-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:auto}
 .ddh.ddh .ddh__pv-acts .ddh__pv-back{position:static;order:2;display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.5em 1.1em;border-radius:999px;background:#fff;color:#14223b;box-shadow:inset 0 0 0 1.5px #1f4f78;font-size:15px;font-weight:600}
@@ -1981,126 +1981,84 @@ html:has(.ddh[data-ddh-cards][data-ddh-state=head]:not([data-ddh-noorb])) .ins-t
 }
 @media (forced-colors:active){.ddh .ddh__hint{border:1px solid CanvasText}}
 
-/* ===== 1.20.9 the window "Full customisation means luxury": one mattress, every choice shapes it. Static (no script, no motion): an inline drawing, plain text, nothing to load. ===== */
+/* ===== 1.20.14 the window "Full customisation means luxury" as a wheel: the mattress is the hub, seven steps are the spokes, "100% Natural" and "100% Bio" are the two ends of the axle. Static (no script, no motion): one inline drawing and plain text. ===== */
 .ddh .ddh__sheet--sys{--sy-ink:#22292a;--sy-line:#1d4f74}
-.ddh .ddh__sheet--sys .ddh__sh-in{background:#f9f6f0}
-.ddh .ddh__sheet--sys .ddh__sh-in{display:grid;align-content:start;gap:clamp(14px,2.2vh,22px);box-sizing:border-box}
-.ddh .ddh__sheet--sys .ddh__sh-in>:not(.ddh__sh-x){width:100%;max-width:1180px;margin-inline:auto}
-.ddh .ddh__sy-head{display:grid;gap:6px;padding-right:46px}
+.ddh .ddh__sheet--sys .ddh__sh-in{display:grid;align-content:start;justify-items:center;gap:clamp(10px,1.8vh,18px);box-sizing:border-box;background:#f9f6f0}
+.ddh .ddh__sy-head{display:grid;justify-items:center;gap:4px;max-width:46em;padding:0 46px;text-align:center}
 .ddh .ddh__sy-h{margin:0;font-size:clamp(26px,2.6vw,40px);line-height:1.1}
-.ddh .ddh__sy-h span,.ddh .ddh__sy-h em{display:block}
+.ddh .ddh__sy-h span,.ddh .ddh__sy-h em{display:inline}
 .ddh .ddh__sy-h em{color:#25799f;font-style:normal}
-.ddh .ddh__sy-lede{max-width:50em;margin-top:.3em;font-size:clamp(15px,1.15vw,17px);line-height:1.5;color:var(--sy-ink)}
-.ddh .ddh__sy-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
-.ddh .ddh__sy-lc{display:grid;gap:14px;align-content:start;min-width:0}
-/* the drawing: topper and mattress as two slabs under a lifted cover, size arrows, height bracket; the group label on the left names the two products and the system they form */
-.ddh .ddh__sy-fig{position:relative;margin:0;aspect-ratio:820/424;width:100%}
-.ddh .ddh__sy-d{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ddh .ddh__sy-d .d-ct{fill:#3b84ae}.ddh .ddh__sy-d .d-cl{fill:#25648a}.ddh .ddh__sy-d .d-cr{fill:#1f5575}
-.ddh .ddh__sy-d .d-tt{fill:#bcd9e6}.ddh .ddh__sy-d .d-tl{fill:#8fbcd3}.ddh .ddh__sy-d .d-tr{fill:#7aaec9}
-.ddh .ddh__sy-d .d-cov{fill:#fffdf9;fill-opacity:.7;stroke:#7f8f92;stroke-width:2;stroke-dasharray:7 6;vector-effect:non-scaling-stroke}
-.ddh .ddh__sy-d .d-dim path,.ddh .ddh__sy-d .d-hgt,.ddh .ddh__sy-d .d-ldr{fill:none;stroke:#1d4f74;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.ddh .ddh__sy-grp{position:absolute;left:0;top:30%;height:42%;width:29%;display:flex;align-items:stretch;gap:8px;z-index:1}
-.ddh .ddh__sy-gl{flex:none;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:clamp(11px,.9vw,13px);font-weight:600;letter-spacing:.04em;color:#14323a}
-.ddh .ddh__sy-gb{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:6px;border-left:2px solid #1d4f74;padding-left:10px;font-size:clamp(11.5px,.95vw,14px);line-height:1.2;font-weight:600;color:#1c2a2c;border-radius:2px}
-.ddh .ddh__sheet--sys:not(:lang(en)) .ddh__sy-gb{font-size:clamp(10px,.8vw,11.5px)}
-.ddh .ddh__sy-lt{margin-top:7%}.ddh .ddh__sy-lm{margin-bottom:7%}
-/* the three things we make, side by side: the mattress on its own, the topper on its own, both together as the Dual Plush system */
-.ddh .ddh__sy-eq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
-.ddh .ddh__sy-eq li{display:grid;justify-items:center;gap:2px;padding:4px 6px;text-align:center;border-left:1px solid rgba(29,79,116,.22)}
-.ddh .ddh__sy-eq li:first-child{border-left:0}
-.ddh .ddh__sy-eq .ddh__sy-k{width:54px;height:41px}
-.ddh .ddh__sy-eq b{font-size:15px;font-weight:700;line-height:1.2;color:#1c2a2c}
-.ddh .ddh__sy-eq span{font-size:13.5px;line-height:1.25;color:#3a4647}
-.ddh .ddh__sy-list{display:grid;gap:12px;min-width:0;container-type:inline-size}
-.ddh .ddh__sy-k{flex:none;width:44px;height:34px;overflow:visible}
-.ddh .ddh__sy-k .k-lt,.ddh .ddh__sy-k .k-ct{fill:#bcd9e6}.ddh .ddh__sy-k .k-ll,.ddh .ddh__sy-k .k-cl{fill:#8fbcd3}.ddh .ddh__sy-k .k-lr,.ddh .ddh__sy-k .k-cr{fill:#7aaec9}
-.ddh .ddh__sy-k .k-cl{fill:#25648a}.ddh .ddh__sy-k .k-cr{fill:#1f5575}.ddh .ddh__sy-k .k-ct{fill:#3b84ae}
-.ddh .ddh__sy-rows .k-ct{fill:#3b84ae}
-.ddh .ddh__sy-k .k-dash{fill:#fffdf9;stroke:#7f8f92;stroke-width:1.6;stroke-dasharray:3 3}
-.ddh .ddh__sy-k .k-ln{fill:none;stroke:#1d4f74;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ddh .ddh__sy-k .k-s{fill:#2f7da8}.ddh .ddh__sy-k .k-m{fill:#25648a}.ddh .ddh__sy-k .k-f{fill:#4a5664}.ddh .ddh__sy-k .k-x{fill:#313d4c}
-/* the one regulated thing: deep slate, white type, the four firmness colours outlined in white */
-.ddh .ddh__sy-reg{display:flex;gap:16px;align-items:flex-start;padding:16px 20px 18px;border-radius:20px;background:linear-gradient(165deg,#3b4959 0,#27313e 100%);color:#fff;box-shadow:0 18px 40px -26px rgba(10,18,30,.75)}
-.ddh .ddh__sy-reg .ddh__sy-k{margin-top:4px;padding:6px;box-sizing:content-box;border-radius:12px;background:rgba(255,255,255,.14);width:44px}
-.ddh .ddh__sy-reg .ddh__sy-k rect{stroke:#fff;stroke-width:1.5}
-.ddh .ddh__sy-rb{display:grid;gap:5px;min-width:0}
-.ddh .ddh__sy-rk{margin:0;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#cfe3f0}
-.ddh .ddh__sy-rt{margin:0;font-size:clamp(19px,1.65vw,24px);font-weight:600;line-height:1.2;color:#fff}
-.ddh .ddh__sy-rd{margin:0;font-size:15.5px;line-height:1.45;color:#f4f7fa}
-.ddh .ddh__sy-fw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
-.ddh .ddh__sy-fw li{padding:7px 14px;border-radius:9px;font-size:15px;font-weight:600;line-height:1.2;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
-.ddh .ddh__sy-fw .fs{background:#2f7da8}.ddh .ddh__sy-fw .fm{background:#25648a}.ddh .ddh__sy-fw .ff{background:#4a5664}.ddh .ddh__sy-fw .fx{background:#313d4c}
-.ddh .ddh__sy-free{--ls:1.49;display:block;margin:10px calc(var(--ls) * -1cqw) 2px 0;font-size:clamp(14px,2.9cqw,22px);font-weight:700;line-height:1.25;letter-spacing:calc(var(--ls) * 1cqw);text-transform:uppercase;text-align:justify;text-align-last:justify;color:#0f2f3a}
-/* the tracking is set per language so the line fills the whole width of the card above it (measured, not scripted) */
-.ddh .ddh__sheet--sys:lang(de) .ddh__sy-free{--ls:1.68}.ddh .ddh__sheet--sys:lang(fr) .ddh__sy-free{--ls:1.62}.ddh .ddh__sheet--sys:lang(es) .ddh__sy-free{--ls:1.66}.ddh .ddh__sheet--sys:lang(it) .ddh__sy-free{--ls:1.14}.ddh .ddh__sheet--sys:lang(pt) .ddh__sy-free{--ls:1.93}.ddh .ddh__sheet--sys:lang(sv) .ddh__sy-free{--ls:2.01}.ddh .ddh__sheet--sys:lang(fi) .ddh__sy-free{--ls:1.6}.ddh .ddh__sheet--sys:lang(el) .ddh__sy-free{--ls:0.73}
-.ddh .ddh__sy-rows{display:grid;gap:4px;margin:0;padding:0;list-style:none}
-.ddh .ddh__sy-rows>li{display:flex;gap:14px;align-items:flex-start;padding:10px 4px 10px 0;border-top:1px solid rgba(29,79,116,.2)}
-.ddh .ddh__sy-rows h3{margin:0 0 1px;font-size:17.5px;font-weight:700;line-height:1.25;color:#1c2a2c}
-.ddh .ddh__sy-rows p{margin:0;font-size:15.5px;line-height:1.45;color:#26302f}
-.ddh .ddh__sy-cvs{display:flex;flex-wrap:wrap;margin:6px 0 0;padding:0;list-style:none;font-size:14px;font-weight:600;line-height:1.45;color:#1c2a2c}
-.ddh .ddh__sy-cvs li:not(:last-child)::after{content:"·";margin:0 .55em;font-weight:700;color:#1d4f74}
-/* the confidence band */
-.ddh .ddh__sy-band{display:grid;gap:12px;align-items:center;padding:16px 22px;border-radius:20px;background:linear-gradient(165deg,#2a76a3 0,#1f5b82 100%);color:#fff;box-shadow:0 18px 40px -26px rgba(12,40,64,.7)}
-.ddh .ddh__sy-bt{margin:0;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.2;color:#fff}
-.ddh .ddh__sy-facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.ddh .ddh__sy-facts li{position:relative;padding-left:16px;font-size:14px;line-height:1.35;color:#f1f7fb}
-.ddh .ddh__sy-facts li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:#fff}
-.ddh .ddh__sy-facts b{display:block;font-size:16px;font-weight:600;color:#fff}
-@media (min-width:900px){
-.ddh .ddh__sy-main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,2.4vw,36px)}
-.ddh .ddh__sy-band{grid-template-columns:auto minmax(0,1fr);column-gap:32px}
-.ddh .ddh__sy-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (max-width:700px){
-.ddh .ddh__sheet--sys .ddh__sh-in{padding:56px 16px 28px}
-.ddh .ddh__sy-head{padding-right:0}
-.ddh .ddh__sy-reg{padding:16px 16px 18px;gap:12px}
-.ddh .ddh__sy-lede,.ddh .ddh__sy-rd,.ddh .ddh__sy-rows p{font-size:15.5px}
-.ddh .ddh__sheet--sys .ddh__sy-free{text-align-last:auto;letter-spacing:.22em;margin-right:0;font-size:14px}
-.ddh .ddh__sy-grp{gap:4px}
-.ddh .ddh__sy-gl{font-size:10.5px;letter-spacing:0}
-.ddh .ddh__sy-gb{padding:0 4px 0 6px;font-size:10.5px}
-}
-/* the window over the picture (desktop with a pointer): it rises over the header like the other screens; the head and the drawing share the left column so the list gets the full height */
-@media (min-width:1051px) and (any-hover:hover){
-.ddh .ddh__sheet--sys .ddh__sh-in{gap:clamp(12px,1.8vh,18px);padding:clamp(18px,2.4vh,28px) clamp(24px,2.6vw,44px)}
-.ddh .ddh__sheet--sys .ddh__sy-head{padding-right:0}
-.ddh .ddh__sheet--sys .ddh__sy-h{font-size:clamp(26px,2.4vw,36px)}
-.ddh .ddh__sheet--sys .ddh__sy-lc{grid-template-rows:auto minmax(0,1fr);align-self:stretch}
-.ddh .ddh__sheet--sys .ddh__sy-fig{align-self:center}
-.ddh .ddh__sheet--sys .ddh__sy-lede{margin:.2em 0 0;font-size:clamp(14.5px,1.05vw,16px)}
-.ddh .ddh__sheet--sys .ddh__sy-reg{padding:12px 18px 14px}
-.ddh .ddh__sheet--sys .ddh__sy-rows>li{padding:5px 4px 5px 0}
-.ddh .ddh__sheet--sys .ddh__sy-band{padding:14px 22px}
-}
-@container ddsh (max-height:700px){
-.ddh .ddh__sheet--sys .ddh__sy-rd,.ddh .ddh__sheet--sys .ddh__sy-rows p{font-size:14px;line-height:1.4}
-.ddh .ddh__sheet--sys .ddh__sy-rows h3{font-size:15px}
-.ddh .ddh__sheet--sys .ddh__sy-list{gap:8px}
-.ddh .ddh__sheet--sys .ddh__sh-in{gap:12px;padding-top:16px;padding-bottom:14px}
-.ddh .ddh__sheet--sys .ddh__sy-reg{padding:12px 18px 14px}
-.ddh .ddh__sheet--sys .ddh__sy-rows>li{padding:5px 4px 5px 0}
-.ddh .ddh__sheet--sys .ddh__sy-band{padding:10px 22px}
-.ddh .ddh__sheet--sys .ddh__sy-bt{font-size:19px}
-}
-/* hover (pointer devices, CSS only, instant): a row or the regulated block lights up the part of the drawing it changes and quiets the rest */
+.ddh .ddh__sy-lede{max-width:40em;text-wrap:balance;margin:.2em 0 0;font-size:clamp(14px,1.05vw,16.5px);line-height:1.45;color:var(--sy-ink)}
+/* the wheel: one stage (1000 x 470 units) that scales as a whole; the drawing and the axle words sit in it, the seven labels are an ordered list laid over it */
+.ddh .ddh__wh{--wh-h:190px;container-type:inline-size;position:relative;display:grid;width:min(100%,1180px,calc((100cqh - var(--wh-h)) * 2.12));min-width:0;color:var(--sy-ink)}
+.ddh .ddh__wh-st{grid-area:1/1;position:relative;aspect-ratio:1000/470;width:100%}
+.ddh .ddh__wh-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;font-family:inherit}
+.ddh .ddh__wh-svg .wa{fill:none;stroke:#1d4f74;stroke-width:1.5;stroke-opacity:.55}
+.ddh .ddh__wh-svg .wc{fill:#f9f6f0;stroke:#1d4f74;stroke-width:1.5}
+.ddh .ddh__wh-svg .wj{fill:#1d4f74}
+.ddh .ddh__wh-svg .wr{fill:none;stroke:#1d4f74;stroke-width:1.5;stroke-opacity:.5}
+.ddh .ddh__wh-svg .ws{fill:none;stroke:#1d4f74;stroke-width:1;stroke-opacity:.3}
+.ddh .ddh__wh-svg .wh{fill:#fffdf9;stroke:#1d4f74;stroke-width:1.5;stroke-opacity:.5}
+.ddh .ddh__wh-svg .wh2{fill:none;stroke:#1d4f74;stroke-width:1;stroke-opacity:.18}
+.ddh .ddh__wh-svg .d-ct{fill:#3b84ae}.ddh .ddh__wh-svg .d-cl{fill:#25648a}.ddh .ddh__wh-svg .d-cr{fill:#1f5575}
+.ddh .ddh__wh-svg .d-tt{fill:#bcd9e6}.ddh .ddh__wh-svg .d-tl{fill:#8fbcd3}.ddh .ddh__wh-svg .d-tr{fill:#7aaec9}
+.ddh .ddh__wh-svg .d-cov{fill:#fffdf9;fill-opacity:.7;stroke:#7f8f92;stroke-width:5;stroke-dasharray:20 17}
+.ddh .ddh__wh-svg .wn circle{fill:#fff;stroke:#1d4f74;stroke-width:1.5}
+.ddh .ddh__wh-svg .wn text{font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:#1d4f74}
+.ddh .ddh__wh-svg .n4 circle{stroke-dasharray:3.4 3}
+.ddh .ddh__wh-svg .n7 circle{fill:#1d4f74}.ddh .ddh__wh-svg .n7 text{fill:#fff}
+/* the two ends of the axle */
+.ddh .ddh__wh-ax{position:absolute;top:53.19%;margin:0;display:grid;gap:.5cqw;transform:translateY(-50%);line-height:1}
+.ddh .ddh__wh-ax--l{left:0;justify-items:start;text-align:left}.ddh .ddh__wh-ax--r{right:0;justify-items:end;text-align:right}
+.ddh .ddh__wh-ax b{font-size:clamp(26px,4.6cqw,52px);font-weight:400;letter-spacing:-.01em;color:#1d4f74}
+.ddh .ddh__wh-ax span{font-size:clamp(10px,1.25cqw,14px);font-weight:600;letter-spacing:.34em;margin-right:-.34em;text-transform:uppercase;color:#14323a}
+.ddh .ddh__wh-ax--l span{margin-right:0}
+/* the seven steps */
+.ddh .ddh__wh-l{grid-area:1/1;position:relative;margin:0;padding:0;list-style:none}
+.ddh .ddh__wh-l li{position:absolute;display:grid;gap:.25em;width:max-content;max-width:17cqw}
+.ddh .ddh__wh-l b{font-size:clamp(12.5px,1.62cqw,18px);font-weight:700;line-height:1.2;color:#1c2a2c}
+.ddh .ddh__wh-l span{font-size:clamp(11.5px,1.38cqw,15.5px);line-height:1.32;color:#3a4647}
+.ddh .ddh__wh-l .r{transform:translate(2.5cqw,-50%)}
+.ddh .ddh__wh-l .l{transform:translate(calc(-100% - 2.5cqw),-50%);text-align:right}
+.ddh .ddh__wh-l .t{transform:translate(-50%,calc(-100% - 2.4cqw));text-align:center;max-width:22cqw}
+.ddh .ddh__wh-l .r.b{transform:translate(2.5cqw,-26%)}
+.ddh .ddh__wh-l .l.b{transform:translate(calc(-100% - 2.5cqw),-26%)}
+/* hover (pointer devices, CSS only): the step you rest on lights up its spoke and its number */
 @media (hover:hover){
-.ddh .ddh__sy-rows>li:hover,.ddh .ddh__sy-reg:hover{box-shadow:inset 3px 0 0 #25799f}
-.ddh .ddh__sy-rows>li:hover{background:rgba(37,121,159,.07)}
-.ddh .ddh__sy-main:has(.ddh__sy-eq li:nth-child(1):hover) :is(.d-top,.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-eq li:nth-child(2):hover) :is(.d-core,.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-eq li:nth-child(3):hover) :is(.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-reg:hover) :is(.d-top,.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(1):hover) :is(.d-core,.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(2):hover) :is(.d-cov,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(3):hover) :is(.d-core,.d-top,.d-cov,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(3):hover) .d-dim path{stroke-width:3.4}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(4):hover) :is(.d-core,.d-top,.d-cov,.d-dim){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(4):hover) .d-hgt{stroke-width:3.4}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(5):hover) :is(.d-core,.d-top,.d-dim,.d-hgt){opacity:.28}
-.ddh .ddh__sy-main:has(.ddh__sy-rows>li:nth-child(5):hover) .d-cov{fill-opacity:1;stroke:#1d4f74;stroke-dasharray:none}
+.ddh .ddh__wh-l li{transition:color .2s}
+.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(1):hover) .s1,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(2):hover) .s2,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(3):hover) .s3,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(4):hover) .s4,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(5):hover) .s5,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(6):hover) .s6,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(7):hover) .s7{stroke-opacity:.9;stroke-width:2}
+.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(1):hover) .n1 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(2):hover) .n2 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(3):hover) .n3 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(4):hover) .n4 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(5):hover) .n5 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(6):hover) .n6 circle,.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(7):hover) .n7 circle{stroke-width:3;fill:#e6f0f6}
+.ddh .ddh__wh:has(.ddh__wh-l li:nth-child(7):hover) .n7 circle{fill:#1d4f74}
 }
-@media (forced-colors:active){.ddh .ddh__sy-reg,.ddh .ddh__sy-band{border:1px solid CanvasText}}
+/* a narrow window (a tablet held upright): the wheel keeps its hub and numbers, the seven steps become a list beneath it */
+@container (max-width:900px){
+.ddh .ddh__wh{grid-template-columns:minmax(0,1fr)}
+.ddh .ddh__wh-l{grid-area:2/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin-top:18px;counter-reset:wh;align-items:start}
+.ddh .ddh__wh-l li{position:static;left:auto!important;top:auto!important;transform:none!important;width:auto;max-width:none;text-align:left!important;counter-increment:wh;padding-left:38px;position:relative;grid-template-columns:minmax(0,1fr);align-content:start}
+.ddh .ddh__wh-l li::before{content:counter(wh);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-sizing:border-box;border:1.5px solid #1d4f74;display:grid;place-items:center;font-size:13px;font-weight:700;color:#1d4f74;background:#fff}
+.ddh .ddh__wh-l li:nth-child(4)::before{border-style:dashed}
+.ddh .ddh__wh-l li:nth-child(7)::before{background:#1d4f74;color:#fff}
+.ddh .ddh__wh-l b{font-size:16px}.ddh .ddh__wh-l span{font-size:14.5px}
+.ddh .ddh__wh-ax b{font-size:clamp(20px,5.4cqw,34px)}.ddh .ddh__wh-ax span{font-size:10.5px}
+}
+.ddh .ddh__sheet--sys .ddh__sh-in{padding:56px 22px 28px}
+/* the window over the picture (desktop with a pointer): it rises over the header like the other screens; the wheel is sized by the window's height */
+@media (min-width:1051px) and (any-hover:hover){
+.ddh .ddh__sheet--sys .ddh__sh-in{padding:clamp(16px,2.2vh,26px) clamp(24px,2.6vw,44px);align-content:center}
+.ddh .ddh__sheet--sys .ddh__sy-h{font-size:clamp(26px,2.4vw,36px)}
+}
+@container ddsh (max-height:640px){
+.ddh .ddh__sheet--sys .ddh__sh-in{gap:6px;padding-top:12px;padding-bottom:12px}
+.ddh .ddh__sheet--sys .ddh__sh-eye{display:none}
+.ddh .ddh__sheet--sys .ddh__wh{--wh-h:112px}
+.ddh .ddh__sheet--sys .ddh__sy-lede{font-size:13.5px;line-height:1.35}
+}
+@container ddsh (max-height:540px){
+.ddh .ddh__sheet--sys .ddh__sy-lede{display:none}
+.ddh .ddh__sheet--sys .ddh__wh{--wh-h:70px}
+}
+@media (forced-colors:active){.ddh .ddh__wh-svg *{stroke:CanvasText}.ddh .ddh__wh-svg text{fill:CanvasText}}
+/* phones: this point does not exist (the invitation button and the window are removed there) */
+@media (max-width:700px),(max-height:500px) and (pointer:coarse){.ddh.ddh .ddh__hint,.ddh.ddh .ddh__hint[data-on]{display:none}}
 /* hover-opened window: the button underneath keeps its place (the pointer rests on it), only dimmed */
 .ddh.ddh[data-ddh-open-sheet=sys] .ddh__hint[data-on]{pointer-events:auto;visibility:visible}

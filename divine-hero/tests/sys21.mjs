@@ -54,25 +54,42 @@ const open = (p) => p.evaluate(() => document.querySelector('.ddh').getAttribute
   const r = await p.evaluate(() => { const i = document.querySelector('#ddh-sheet-sys .ddh__sh-in'); return { h1: document.querySelector('.ddh__sy-h span').textContent, sw: i.scrollWidth, cw: i.clientWidth, sh: i.scrollHeight, ch: i.clientHeight, sr: document.querySelector('.ddh__hint small').textContent }; });
   ok(r.h1 === 'Vollständige Individualisierung' && r.sw <= r.cw + 1, 'German text, no sideways overflow ' + JSON.stringify(r));
 }
-{ // 1.20.9 "Full customisation means luxury": drawing, one regulated block, five choices, confidence band; static (no motion), no trial claim; fits at 1440x900
-  const p = await page({ width: 1440, height: 900 }); await p.click('.ddh__hint'); await p.waitForTimeout(900);
-  const r = await p.evaluate(() => { const sh = document.querySelector('#ddh-sheet-sys'), i = sh.querySelector('.ddh__sh-in'), f = sh.querySelector('.ddh__sy-fig'), d = sh.querySelector('.ddh__sy-d').getBoundingClientRect(); const anim = [...sh.querySelectorAll('*')].filter((e) => getComputedStyle(e).animationName !== 'none').length; const t = sh.textContent; return { fig: f.getAttribute('aria-hidden') === 'true' && d.width > 250, chips: sh.querySelectorAll('.ddh__sy-fw li').length, rows: sh.querySelectorAll('.ddh__sy-rows > li').length, facts: sh.querySelectorAll('.ddh__sy-facts li').length, anim, trial: /trial/i.test(t), warranty: /15-year warranty/.test(t), days: /20 working days/.test(t), guar: /guarantee/i.test(t), sh: i.scrollHeight, ch: i.clientHeight }; });
-  ok(r.fig && r.chips === 4 && r.rows === 5 && r.facts === 3, 'drawing hidden from readers, 4 firmness chips, 5 choices, 3 facts ' + JSON.stringify(r));
-  ok(r.anim === 0, 'no animation in the window');
-  ok(!r.trial && r.warranty && r.days && !r.guar, 'no trial claim, no guarantee wording, 15-year warranty and ~20 working days present');
-  ok(r.sh <= r.ch + 1, 'whole window fits at 1440x900 without scrolling ' + JSON.stringify(r));
+{ // 1.20.14 the wheel: hub drawing, seven steps in order, the two ends of the axle, slogan kept, no firmness explanation, static, fits at 1440x900 and 1366x768
+  for (const vp of [{ width: 1440, height: 900 }, { width: 1366, height: 768 }]) {
+    const p = await page(vp); await p.click('.ddh__hint'); await p.waitForTimeout(900);
+    const r = await p.evaluate(() => { const sh = document.querySelector('#ddh-sheet-sys'), i = sh.querySelector('.ddh__sh-in'), tx = sh.textContent, lis = [...sh.querySelectorAll('.ddh__wh-l li')], ax = [...sh.querySelectorAll('.ddh__wh-ax')]; const anim = [...sh.querySelectorAll('*')].filter((e) => { const c = getComputedStyle(e); return c.animationName !== 'none' && parseFloat(c.animationDuration) > 0; }).length;
+      const bx = lis.map((l) => l.getBoundingClientRect()), ib = i.getBoundingClientRect(); let ov = 0; for (let a = 0; a < bx.length; a++) for (let c = a + 1; c < bx.length; c++) { const A = bx[a], B = bx[c]; if (A.left < B.right && B.left < A.right && A.top < B.bottom && B.top < A.bottom) ov++; }
+      const out = bx.filter((r) => r.left < ib.left || r.right > ib.right || r.top < ib.top || r.bottom > ib.bottom).length;
+      return { h1: sh.querySelector('.ddh__sy-h').textContent.replace(/\s+/g, ' ').trim(), steps: lis.map((l) => l.querySelector('b').textContent), ax: ax.map((a) => a.textContent), hub: !!sh.querySelector('.ddh__wh-svg .d-core') && !!sh.querySelector('.ddh__wh-svg .d-top') && !!sh.querySelector('.ddh__wh-svg .d-cov'), nodes: sh.querySelectorAll('.ddh__wh-svg .wn').length, svgHidden: sh.querySelector('.ddh__wh-svg').getAttribute('aria-hidden') === 'true', ol: sh.querySelector('ol.ddh__wh-l') !== null, anim, ov, out, price: /£|€\d|\$\d/.test(tx), firmExpl: /weight|body proportion/i.test(tx), sh: i.scrollHeight, ch: i.clientHeight, sw: i.scrollWidth, cw: i.clientWidth }; });
+    ok(/Full customisation\s+means luxury\./.test(r.h1), 'slogan kept: ' + r.h1);
+    ok(r.steps.length === 7 && r.nodes === 7 && r.ol, 'seven steps in an ordered list, seven nodes on the wheel');
+    ok(/model/i.test(r.steps[0]) && /size/i.test(r.steps[1]) && /Firmness/.test(r.steps[2]) && /Dual Plush/.test(r.steps[3]) && /height/i.test(r.steps[4]) && /cover/i.test(r.steps[5]) && /delivered/i.test(r.steps[6]), 'steps in the order: model, size, firmness, Dual Plush, height, cover, made and delivered ' + JSON.stringify(r.steps));
+    ok(r.ax.length === 2 && /^100%\s*Natural$/.test(r.ax[0]) && /^100%\s*Bio$/.test(r.ax[1]), 'axle ends: 100% Natural left, 100% Bio right ' + JSON.stringify(r.ax));
+    ok(r.hub && r.svgHidden, 'mattress drawing (core, topper, cover) is the hub; decorative drawing hidden from readers');
+    ok(r.anim === 0 && !r.price && !r.firmExpl, 'static, no prices, no firmness explanation');
+    ok(r.ov === 0 && r.out === 0, 'no step label overlaps another or leaves the window ' + JSON.stringify({ ov: r.ov, out: r.out }));
+    ok(r.sh <= r.ch + 1 && r.sw <= r.cw + 1, `whole window fits at ${vp.width}x${vp.height} ` + JSON.stringify(r));
+    await p.context().close();
+  }
 }
-{ // 1.20.10: the label spans the whole regulated card, tracked bold caps; covers are one line of names (no swatches); hovering a row lights up its part of the drawing
-  const p = await page({ width: 1440, height: 900 }); await p.click('.ddh__hint'); await p.waitForTimeout(900);
-  const r = await p.evaluate(() => { const sh = document.querySelector('#ddh-sheet-sys'), f = sh.querySelector('.ddh__sy-free'), reg = sh.querySelector('.ddh__sy-reg'), cs = getComputedStyle(f), fr = f.getBoundingClientRect(), rr = reg.getBoundingClientRect(); return { dw: Math.abs((fr.width + parseFloat(cs.marginRight || 0) * 0) - rr.width), ls: parseFloat(cs.letterSpacing), up: cs.textTransform, fw: +cs.fontWeight, sw: sh.querySelectorAll('.ddh__sy-cvs .ddh__sw, .ddh__sy-cvs i').length, cv: sh.querySelectorAll('.ddh__sy-cvs li').length }; });
-  ok(r.dw <= 40 && r.ls > 6 && r.up === 'uppercase' && r.fw >= 700, 'label: full card width, tracked bold caps ' + JSON.stringify(r));
-  ok(r.sw === 0 && r.cv === 4, 'covers: one line of four names, no swatches');
-  const tp = await p.evaluate(() => { const sh = document.querySelector('#ddh-sheet-sys'); return { eq: [...sh.querySelectorAll('.ddh__sy-eq li b')].map((b) => b.textContent), rows: sh.querySelector('.ddh__sy-rows').textContent }; });
-  ok(tp.eq.length === 3 && /topper/i.test(tp.eq[1]) && /mattress/i.test(tp.eq[0]) && /Dual Plush/.test(tp.eq[2]) && /toppers/.test(tp.rows), 'the topper is shown on its own beside the mattress and the Dual Plush system ' + JSON.stringify(tp.eq));
-  const row = await p.evaluate(() => { const r = document.querySelector('#ddh-sheet-sys .ddh__sy-rows > li:nth-child(3)').getBoundingClientRect(); return [r.left + 200, r.top + r.height / 2]; });
-  await p.mouse.move(row[0], row[1]); await p.waitForTimeout(150);
-  const h = await p.evaluate(() => { const g = (q) => getComputedStyle(document.querySelector('#ddh-sheet-sys ' + q)).opacity; return { core: g('.d-core'), top: g('.d-top'), dim: g('.d-dim path') }; });
-  ok(+h.core < 1 && +h.top < 1 && +h.dim === 1, 'hover on "Your size" quiets the slabs and keeps the size arrows ' + JSON.stringify(h));
+{ // the other languages: texts present, nothing overflows (the wheel keeps its labels apart)
+  for (const lang of ['de', 'el', 'fi', 'sv']) {
+    const p = await page({ width: 1440, height: 900 }, {}, '&ddh-lang=' + lang); await p.waitForTimeout(800); await p.click('.ddh__hint'); await p.waitForTimeout(800);
+    const r = await p.evaluate(() => { const sh = document.querySelector('#ddh-sheet-sys'), i = sh.querySelector('.ddh__sh-in'), lis = [...sh.querySelectorAll('.ddh__wh-l li')], bx = lis.map((l) => l.getBoundingClientRect()); let ov = 0; for (let a = 0; a < bx.length; a++) for (let c = a + 1; c < bx.length; c++) { const A = bx[a], B = bx[c]; if (A.left < B.right && B.left < A.right && A.top < B.bottom && B.top < A.bottom) ov++; } return { ov, sh: i.scrollHeight, ch: i.clientHeight, sw: i.scrollWidth, cw: i.clientWidth, n: lis.length, empty: lis.filter((l) => !l.textContent.trim()).length, en: /Chosen by your needs|Your model/.test(sh.textContent) }; });
+    ok(r.n === 7 && r.empty === 0 && !r.en && r.ov === 0 && r.sh <= r.ch + 1 && r.sw <= r.cw + 1, lang + ': translated, no overlap, fits ' + JSON.stringify(r));
+    await p.context().close();
+  }
+}
+{ // tablet held upright: the steps become a list under the wheel, nothing sideways
+  const p = await page({ width: 820, height: 1180 }, { hasTouch: true }); await p.tap('.ddh__hint'); await p.waitForTimeout(800);
+  const r = await p.evaluate(() => { const i = document.querySelector('#ddh-sheet-sys .ddh__sh-in'), l = document.querySelector('#ddh-sheet-sys .ddh__wh-l'); return { sw: i.scrollWidth, cw: i.clientWidth, pos: getComputedStyle(l.querySelector('li')).position, n: l.children.length }; });
+  ok(r.sw <= r.cw + 1 && r.pos !== 'absolute' && r.n === 7, 'portrait tablet: list of seven, no sideways overflow ' + JSON.stringify(r));
+}
+{ // phone: this point is removed: no invitation, nothing opens
+  const p = await page({ width: 390, height: 844 }, { hasTouch: true });
+  ok(await p.evaluate(() => getComputedStyle(document.querySelector('.ddh__hint')).display) === 'none', 'phone: the invitation button is not shown');
+  await p.evaluate(() => document.querySelector('.ddh__hint').click()); await p.waitForTimeout(600);
+  ok(await open(p) === null, 'phone: the window never opens');
 }
 { // tablet touch, landscape: full-screen window
   const p = await page({ width: 1180, height: 820 }, { hasTouch: true });

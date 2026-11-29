@@ -361,46 +361,49 @@
       }
     },
     {
-      "id": "hotel",
+      "id": "baby",
       "group": "mattress",
-      "name": "Hotel Line Shredded Latex",
-      "url": "https://divinedunlop.com/products/hotel-line-optimised-value-100-dunlop-latex-mattress",
+      "name": "Baby & Junior Latex Mattress",
+      "url": "https://divinedunlop.com/products/dunlop-100-natural-baby--junior-mattress",
       "image": {
-        "src": "assets/m-hotel.webp",
+        "src": "assets/m-baby.webp",
         "width": 560,
-        "height": 292
+        "height": 314
       },
       "positioning": {
-        "key": "p_hotel",
-        "en": "Optimised value for practical comfort"
+        "key": "p_baby",
+        "en": "Natural latex comfort for babies and juniors"
       },
       "benefits": [
         {
-          "key": "b1_hotel",
-          "en": "Shredded Dunlop latex"
+          "key": "b1_baby",
+          "en": "100% natural Dunlop latex core"
         },
         {
-          "key": "b2_hotel",
-          "en": "Designed for hospitality"
+          "key": "b2_baby",
+          "en": "Zipped cotton cover"
         },
         {
-          "key": "b3_hotel",
-          "en": "18 cm, supportive feel"
+          "key": "b3_baby",
+          "en": "Four heights, 10 to 16 cm"
         }
       ],
       "row": "purpose",
       "explanation": {
-        "key": "x_hotel",
-        "en": "Shredded Dunlop latex in a practical, optimised construction, designed for hospitality and hard-working rooms."
+        "key": "x_baby",
+        "en": "A natural Dunlop latex core in a zipped cotton cover, made for babies and juniors."
       },
-      "claimNote": "No seven-zone claim: not every Hotel Line configuration has the same zoned structure.",
-      "family": "value",
+      "family": "baby",
       "tag": {
-        "key": "c_hotel"
+        "key": "c_baby"
       },
       "facts": {
-        "heights": "18 cm",
-        "firmness": {}
+        "heights": "10 · 12 · 14 · 16 cm",
+        "firmness": {
+          "levels": [
+            "m"
+          ]
+        }
       }
     },
     {
