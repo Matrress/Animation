@@ -404,10 +404,13 @@ function buildTv(R, hooks) {
   W.addEventListener('keydown', function (e) {
     if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
   hooksPlace = placeModals; win.addEventListener('scroll', placeModals, true); win.addEventListener('resize', placeModals);
-  win.setTimeout(function autoRead() {                      /* every price is read from the store once, so that none is ever hidden behind a button */
-    if (!TV) { return; } if (X.probing) { win.setTimeout(autoRead, 800); return; }
-    var miss = missingCombos(), hostEl = R.host || R; if (!miss.length) { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); live(); return; }
-    readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (U.mode === 'buy') { draw(); } else { patchPrice(); } }); });
+  win.setTimeout(function autoRead(n) {                      /* every price is read from the store, so that none is ever hidden behind a button; a combination that did not answer is asked again */
+    n = n || 0; if (!TV) { return; } if (X.probing) { win.setTimeout(function () { autoRead(n); }, 800); return; }
+    var miss = missingCombos(), hostEl = R.host || R; if (!miss.length) { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); return; }
+    readCombos(miss, null, function () {
+      if (missingCombos().length && n < 3) { win.setTimeout(function () { autoRead(n + 1); }, 500); return; }
+      X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (U.mode === 'buy') { draw(); } else { patchPrice(); } });
+    });
   }, 1200);
   X.hooks.draw = function () { if (TV && !X.probing) { live(); } }; X.hooks.prices = function () { if (TV && !X.probing) { live(); } }; X.hooks.state = function () { if (TV && !X.probing) { live(); } };
   draw();

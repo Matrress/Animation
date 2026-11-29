@@ -373,7 +373,7 @@
         readCombos(missingCombos(), function (i, n) { loadBtn.textContent = 'Reading prices from the store… ' + i + ' of ' + n; }, function () { renderPrices(); render(); });
       });
       mx.parentNode.insertBefore(loadBtn, mxNote || mx.nextSibling); loadBtn.hidden = true;
-      window.setTimeout(function auto() { if (probing) { window.setTimeout(auto, 800); return; } if (missingCombos().length) { loadBtn.click(); } }, 1500);   /* every price is read once, so none is hidden behind a button */
+      window.setTimeout(function auto(n) { n = n || 0; if (probing) { window.setTimeout(function () { auto(n); }, 800); return; } if (missingCombos().length && n < 4) { loadBtn.click(); window.setTimeout(function () { auto(n + 1); }, 1200); } }, 1500);   /* every price is read once, so none is hidden behind a button */
     }
     function renderPrices() {
       sizes.forEach(function (z) {

@@ -340,7 +340,8 @@ function openSheet() {
   function readOthers() { var z = X.S.size && sizeByKey(X.S.size); if (!z) { return; } var miss = missingCombos(z); if (miss.length) { win.setTimeout(function () { readCombos(miss, null, function () { draw(); }); }, 150); } }
   X.hooks.draw = function () { if (!X.probing) { draw(); } }; X.hooks.prices = X.hooks.draw; X.hooks.state = X.hooks.draw;
   doc.documentElement.classList.add('ddp-lock'); PH = { host: hostEl, draw: draw, close: close }; draw();
-  win.setTimeout(function () { var miss = missingCombos(); if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing || !PH) { return; } readCombos(miss, null, function () { X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);
+  win.setTimeout(function autoP(n) { n = n || 0; var miss = missingCombos(); if (!PH) { return; } if (!miss.length) { hostEl.setAttribute('data-prices', 'ready'); return; } if (X.probing) { win.setTimeout(function () { autoP(n); }, 800); return; }
+    readCombos(miss, null, function () { if (missingCombos().length && n < 3) { win.setTimeout(function () { autoP(n + 1); }, 500); return; } X.autoDone = true; hostEl.setAttribute('data-prices', 'ready'); afterProbe(function () { if (PH) { draw(); } }); }); draw(); }, 500);
   var fb = $('.btn:not(:disabled)', sh); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { /* ok */ } }
 }
 function nextStepP() { return X.S.size == null ? 'size' : X.S.height == null ? 'depth' : 'review'; }
