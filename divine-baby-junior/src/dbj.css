@@ -393,3 +393,12 @@
 .dbj .dbj-display,.dbj .dbj-h2{-webkit-text-stroke:0}
 .dbj .dbj-display b,.dbj .dbj-h2 b{font-weight:600;-webkit-text-stroke:.3px currentColor}
 .dbj .dbj-h2#dbj-cm::after{content:"";display:block;width:144px;height:24px;margin-top:14px;background:var(--moons) left center/contain no-repeat}
+
+/* ---------- 2.19.0 buttons: pressed = olive green, white lettering; hover = cocoa with milk; the add-to-bag proxy in the olive green ---------- */
+.dbj{--olive:#ACB157;--cocoa:#7E6B63}
+.dbj .dbs-tab[aria-selected="true"],.dbj .dbs-u[aria-checked="true"],.dbj .dbs-btn[aria-checked="true"],.dbj .dbs-mx-b[aria-pressed="true"],.dbj .dbs-group[data-group="range"] li .dbs-btn[aria-checked="true"]{background:var(--olive);background-color:var(--olive);border-color:var(--olive);color:#fff}
+.dbj .dbs-btn[aria-checked="true"] .dbs-glyph{background:var(--olive)}
+.dbj .dbs-cta{background:var(--olive)}
+.dbj .dbs-tab:not([aria-selected="true"]):hover,.dbj .dbs-u:not([aria-checked="true"]):hover,.dbj .dbs-btn:not([aria-checked="true"]):hover,.dbj .dbs-mx-b:not([aria-pressed="true"]):not([disabled]):hover,.dbj .dbs-loadall:hover,.dbj .dbs-see:hover,.dbj .dbs-cta:hover,.dbj .dbj-car__z:hover{background:var(--cocoa);background-color:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.dbj .dbs-btn:not([aria-checked="true"]):hover *{color:#fff}
+.dbj .dbs-see:hover::after{border-color:#fff}

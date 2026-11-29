@@ -19,9 +19,9 @@ var PAGE_CSS =
   '.ddtv-info__a{display:flex!important;flex-wrap:wrap!important;gap:10px!important;margin:12px 0 0!important}' +
   '.ddtv-btn,.ddtv-fold,#ddtv-back{display:inline-block!important;float:none!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;margin:0!important;padding:11px 20px!important;border-radius:12px!important;font:600 15px/1.2 DBJChillax,Chillax,"Helvetica Neue",Arial,sans-serif!important;text-align:center!important;cursor:pointer!important}' +
   '.ddtv-btn,#ddtv-back{border:1.5px solid #504A51!important;background:#504A51!important;color:#FFFFFF!important}' +
-  '.ddtv-btn:hover,#ddtv-back:hover{background:#504A51!important;border-color:#504A51!important}' +
+  '.ddtv-btn:hover,#ddtv-back:hover,.ddtv-fold:hover{background:#7E6B63!important;border-color:#7E6B63!important;color:#FFFFFF!important}' +
   '.ddtv-fold{border:1.5px solid rgba(80,74,81,.18)!important;background:#FFFFFF!important;color:#504A51!important}' +
-  '.ddtv-fold:hover{border-color:#504A51!important}' +
+  '.ddtv-fold:hover{}' +
   'html.ddtv-classic #ddtv-info{display:none!important}' +
   'html.ddtv-on,html.ddtv-on body{overflow-x:hidden}@supports (overflow:clip){html.ddtv-on,html.ddtv-on body{overflow-x:clip}}' +
   '#ddtv-experience{display:block;width:100%;margin:0 0 24px;clear:both}' +

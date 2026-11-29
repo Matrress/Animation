@@ -507,3 +507,65 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .hpic img{width:100%;height:100%;object-fit:cover;display:block}
 .hero2b .keys li{background:#fff}
 .keys li{background:#fff}
+
+/* ---- 2.19.0: the Select & Buy card has dark buttons; a pressed or current button is the olive green with white lettering ---- */
+:host{--olive:#ACB157;--cocoa:#7E6B63}
+.stp,.rev,.allpr{background:var(--ink);border-color:var(--ink);color:#fff}
+.stp svg,.rev svg,.allpr svg,.stp .st1,.rev .st1,.stp .st2,.stp .st3{color:#fff}
+.stp .num,.stp.done .num{background:#fff;color:var(--ink);border:0}
+.stp.on,.rev.on,.allpr.on,.chip.on,.kid.on,.seg button[aria-pressed="true"],.tbtn[aria-pressed="true"],.card.on,.mxb[aria-pressed="true"],.chip.tile[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+.stp.on .num{background:#fff;color:var(--ink)}
+.chip.on .dotc{filter:brightness(0) invert(1)}
+.kid.on .ltr{background:#fff;color:var(--ink)}
+.card.on .sel{background:#fff;color:var(--ink);border-color:#fff}
+.card.on .in,.card.on .pr,.card.on .dsc,.card.on .cm{color:#fff}
+.rev.ready{border:2px solid var(--ring)}.rev.on.ready{border-color:var(--olive)}
+/* ---- Add to Bag: the olive green, white lettering ---- */
+.bag.ready,.act .btn.add{background:var(--olive);border:2px solid var(--olive);color:#fff;box-shadow:none}
+.bag.ready{font-size:22px;padding:15px 18px}.bag.ready span{color:#fff}
+.act .btn.add{font-size:17px}
+/* ---- every button has a hover: cocoa with milk, with white lettering ---- */
+.chip:not(.on):not([aria-pressed="true"]):hover,
+.stp:not(.on):hover,
+.rev:not(.on):hover,
+.allpr:not(.on):hover,
+.tbtn:not([aria-pressed="true"]):hover,
+.btn:hover:not(:disabled),
+.seg button:not([aria-pressed="true"]):hover,
+.kid:not(.on):hover,
+.card:hover:not(:disabled):not(.on),
+.mxb:hover:not(:disabled):not([aria-pressed="true"]),
+.start:hover,
+.closebtn:hover,
+.chg:hover,
+.vplay:hover,
+.bag:hover:not(:disabled),
+.x:hover,
+.gnav:hover,
+.zm:hover,
+.dot:hover{background:var(--cocoa);border-color:var(--cocoa);color:#fff;outline:0;filter:none}
+.chip:not(.on):not([aria-pressed="true"]):hover *,
+.stp:not(.on):hover *,
+.rev:not(.on):hover *,
+.allpr:not(.on):hover *,
+.tbtn:not([aria-pressed="true"]):hover *,
+.btn:hover:not(:disabled) *,
+.seg button:not([aria-pressed="true"]):hover *,
+.kid:not(.on):hover *,
+.mxb:hover:not(:disabled):not([aria-pressed="true"]) *,
+.start:hover *,
+.closebtn:hover *,
+.chg:hover *,
+.vplay:hover *,
+.bag:hover:not(:disabled) *,
+.x:hover *,
+.gnav:hover *,
+.zm:hover *{color:#fff}
+.card:hover:not(:disabled):not(.on) *{color:#fff}
+.card:hover:not(:disabled):not(.on) .sel{background:#fff;color:var(--ink);border-color:#fff}
+.card:hover:not(:disabled):not(.on) .bar{background:#fff}
+.start:hover .s1,.start:hover .s2,.start:hover .s3{color:#fff}
+.chip:hover .dotc{filter:brightness(0) invert(1)}
+.dot:hover::before{filter:none}
+/* ---- 2.19.0: the ghost and dark variants of the button take the same cocoa hover (their own hover rules were more specific) ---- */
+.btn.ghost:hover:not(:disabled),.btn.dark:hover:not(:disabled),.btn.add:hover:not(:disabled),.act .btn.ghost:hover:not(:disabled){background:var(--cocoa);border-color:var(--cocoa);color:#fff;filter:none}

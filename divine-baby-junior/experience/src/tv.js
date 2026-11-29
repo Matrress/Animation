@@ -292,7 +292,7 @@ function buyStageHtml(U) {
     body += '<div class="pick"><ul class="rv">' + ORDER.map(function (o) { return '<li><span>' + o[1] + '</span><b>' + (chosenLabel(o[0]) ? esc(chosenLabel(o[0])) : '<i>Not chosen yet</i>') + '</b><button type="button" class="chg" data-step="' + (o[0] === 'size' ? 'size' : 'depth') + '">' + (chosenLabel(o[0]) ? 'Change' : 'Select') + '</button></li>'; }).join('') + '</ul>' +
       '<div class="rvp"><span>Price</span><b>' + (complete() && (priceChosen() || priceNow()) ? esc(priceChosen() || priceNow()) : '<i>Choose a size and a depth</i>') + '</b></div><p class="bp s">' + esc(fc.guide) + '</p>' +
       '<p class="bp s incl">Every mattress is <b>Medium</b> firmness with a <b>100% cotton</b> cover. Both are explained in Explore; there is nothing to select.</p></div>';
-    act = '<button type="button" class="btn" data-bag="1"' + (fc.enabled ? '' : ' disabled') + '>' + fc.text + '</button>';
+    act = '<button type="button" class="btn ' + (fc.face === 'checkout' ? 'co' : 'add') + '" data-bag="1"' + (fc.enabled ? '' : ' disabled') + '>' + fc.text + '</button>';
   }
   return { head: '', body: body, strip: '', act: act };
 }

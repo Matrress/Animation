@@ -66,3 +66,15 @@ b{font-weight:600}
 .btn:disabled{border-color:var(--line)}
 
 .glogo{position:static;width:84px;height:auto}.gfoot{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* ---- 2.19.0: pressed = olive green with white lettering; Add to Bag in the olive green; hover = cocoa with milk ---- */
+:host{--olive:#ACB157;--cocoa:#7E6B63}
+.card.on{background:var(--olive);border-color:var(--olive);color:#fff}
+.card.on .in,.card.on .pr,.card.on .dsc,.card.on .cm{color:#fff}
+.card.on .sel{background:#fff;color:var(--ink);border-color:#fff}
+.btn[data-bag]:not(:disabled){background:var(--olive);border:2px solid var(--olive);color:#fff;box-shadow:none}
+.btn.big.ready{box-shadow:none}
+.btn:hover:not(:disabled),.card:hover:not(:disabled):not(.on),.chg:hover,.x:hover{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.card:hover:not(:disabled):not(.on) *{color:#fff}
+.card:hover:not(:disabled):not(.on) .sel{background:#fff;color:var(--ink)}
+.btn.ghost:hover:not(:disabled),.btn.dark:hover:not(:disabled){background:var(--cocoa);border-color:var(--cocoa);color:#fff}

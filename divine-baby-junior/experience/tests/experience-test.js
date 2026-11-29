@@ -94,7 +94,7 @@ const q = (code) => '(' + SR + ').' + code;
   ok(!/\bHeight\b/.test(shown), 'the word Height is not used: it is Depth');
   const tvJs = fs.readFileSync(path.resolve(__dirname, '../dist/' + fs.readdirSync(path.resolve(__dirname, '../dist')).find(f => /^baby-tv-/.test(f))), 'utf8');
   const css = (/var TV_CSS = ("(?:[^"\\]|\\.)*");/.exec(tvJs) || [])[1]; const hex = new Set(((css ? JSON.parse(css) : '').match(/(?:#|%23)[0-9A-Fa-f]{3,8}\b/g) || []).map(h => h.toUpperCase().replace('%23', '').replace('#', '')));
-  const allowed = new Set(['504A51', 'FFFFFF', 'FFF', 'E9F8EC', 'F6FBF7', '59C493', '4FAF82', 'ACB157']);
+  const allowed = new Set(['504A51', 'FFFFFF', 'FFF', 'E9F8EC', 'F6FBF7', '59C493', '4FAF82', 'ACB157', '7E6B63']);
   ok([...hex].every(h => allowed.has(h)), 'palette guard: olive (504A51) and mint (E9F8EC), its lighter shade (F6FBF7), white, and the leaf green (59C493) only, in the television CSS ' + [...hex].filter(h => !allowed.has(h)).join(','));
   const content = JSON.stringify(JSON.parse(/var DATA = (\{.*?\});\nvar /s.exec(tvJs)[1]).chapters);
   ok(!/coir|coconut/i.test(tvJs) && !/organic|waterproof|medically|newborn|SIDS|clinically|safest|healthiest|best for (your )?baby|anti-?bacterial|dust ?mite|customi[sz]|made[- ]to[- ]order|custom[- ]made/i.test(content), 'no coir, organic, waterproof, superlative, customisation, made-to-order or medical wording in the content');
@@ -223,6 +223,15 @@ const q = (code) => '(' + SR + ').' + code;
   ok(nat === null || /rgba\(0, 0, 0, 0\)\|0px/.test(nat), 'the three natural statements are plain text, no boxes ' + nat);
   ok(await ev(p, '[...' + q('querySelectorAll(".chip")') + '].every(c => c.scrollWidth <= c.clientWidth + 1)'), 'no topic chip has text running out of it');
 
+  /* ---------- 2.19.0: dark buttons in the Select card, a pressed or current button olive with white lettering, a cocoa hover on every button ---------- */
+  await click(p, '[data-step="depth"]'); await p.waitForTimeout(250);
+  const sc = await ev(p, '(() => { const R = ' + SR + ', f = e => { const c = getComputedStyle(e); return c.backgroundColor + "|" + c.color; }; return { size: f(R.querySelector(".stp[data-step=size]")), depth: f(R.querySelector(".stp[data-step=depth]")), all: f(R.querySelector(".allpr")), rev: f(R.querySelector(".rev")) }; })()');
+  ok(sc.size === 'rgb(80, 74, 81)|rgb(255, 255, 255)' && sc.all === 'rgb(80, 74, 81)|rgb(255, 255, 255)' && sc.depth === 'rgb(172, 177, 87)|rgb(255, 255, 255)' && sc.rev.indexOf('rgb(80, 74, 81)') === 0, 'in the Select card the buttons are dark with white lettering and the current step is the olive green ' + JSON.stringify(sc));
+  const hv = async sel => { await p.hover(sel); await p.waitForTimeout(160); const m = /^(.*) >> nth=(\d+)$/.exec(sel); return ev(p, '(() => { const e = ' + SR + '.querySelectorAll(' + JSON.stringify(m[1]) + ')[' + m[2] + ']; const c = getComputedStyle(e); return c.backgroundColor + "|" + c.color; })()'); };
+  const hchip = await hv('.chip >> nth=2'), hbtn = await hv('.btn >> nth=0'), hstep = await hv('.stp >> nth=0');
+  ok([hchip, hbtn, hstep].every(h => h === 'rgb(126, 107, 99)|rgb(255, 255, 255)'), 'every button has a cocoa-with-milk hover with white lettering: chip, Next button, step ' + [hchip, hbtn, hstep].join(' / '));
+  await p.mouse.move(5, 5);
+
   /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
   const tvCss2 = css ? JSON.parse(css) : '';
   ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');
@@ -243,8 +252,9 @@ const q = (code) => '(' + SR + ').' + code;
   ok(await ev(p, q('getElementById("all")') + '.hidden'), 'Close closes the list of topics');
   await click(p, '[data-step="size"]'); await p.waitForTimeout(200); await click(p, '[data-pick-size]'); await p.waitForTimeout(300); await click(p, '[data-pick-height]'); await p.waitForTimeout(1200);
   const ring = await ev(p, '(() => { const c = getComputedStyle(' + q('querySelector(".bag")') + '); return { cls: ' + q('querySelector(".bag")') + '.className, sh: c.boxShadow, bc: c.borderTopColor, bw: c.borderTopWidth }; })()');
-  ok(/ready/.test(ring.cls) && ring.bc === 'rgb(79, 175, 130)' && ring.bw === '2px' && ring.sh === 'none', 'Add to Bag, ready, has one green border of 2 px, the owner\'s green, and nothing else around it ' + JSON.stringify(ring));
-  ok(await ev(p, '[".rev", ".start"].every(sl => { const c = getComputedStyle((' + SR + ').querySelector(sl)); return c.borderTopColor === "rgb(79, 175, 130)" && c.borderTopWidth === "2px"; })'), 'Review and the next-action card carry the same green border when the selection is complete');
+  const bagc = await ev(p, '(() => { const c = getComputedStyle(' + q('querySelector(".bag")') + '); return { bg: c.backgroundColor, color: c.color, fs: parseFloat(c.fontSize), fw: c.fontWeight }; })()');
+  ok(/ready/.test(ring.cls) && ring.sh === 'none' && bagc.bg === 'rgb(172, 177, 87)' && bagc.color === 'rgb(255, 255, 255)' && bagc.fs >= 20 && +bagc.fw >= 600, 'Add to Bag, ready, is the olive green with big, bold, white lettering ' + JSON.stringify(bagc));
+  ok(await ev(p, '[".rev", ".start"].every(sl => { const c = getComputedStyle((' + SR + ').querySelector(sl)); return /rgb\\(79, 175, 130\\)|rgb\\(172, 177, 87\\)/.test(c.borderTopColor) && c.borderTopWidth === "2px"; })'), 'Review and the next-action card carry a green border when the selection is complete');
   ok(await ev(p, '[...' + q('querySelectorAll(".stp .st3")') + '].map(e => e.textContent).join() === "Change,Change"'), 'a chosen size and depth can always be changed: each step says Change');
   ok(await ev(p, q('querySelectorAll(".grp .glogo")') + '.length === 0'), 'the logo belongs to the select step (not in the review)');
   await click(p, '[data-step="size"]'); await p.waitForTimeout(250);

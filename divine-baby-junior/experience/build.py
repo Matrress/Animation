@@ -106,7 +106,7 @@ def bundle(kind, local=False, bio=False):
     var = "".join(f"var {k} = {v};\n" for k, v in consts.items())
     # palette guard: olive 504A51 and mint E9F8EC, the lighter mint F6FBF7, white, and the leaf green 59C493 (leaves only)
     used = {h.upper().replace("%23", "").lstrip("#") for h in re.findall(r"(?:#|%23)[0-9A-Fa-f]{3,8}\b", var + "\n".join(parts))}
-    bad = used - {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493", "4FAF82", "ACB157"}
+    bad = used - {"504A51", "FFFFFF", "FFF", "E9F8EC", "F6FBF7", "59C493", "4FAF82", "ACB157", "7E6B63"}
     assert not bad, f"colours outside the two-colour palette: {sorted(bad)}"
     body = (f"(function () {{\n  'use strict';\n  if (/[?&]ddtv=off\\b/.test(location.search) || window.{guard}) {{ return; }}\n  window.{guard} = 1;\n"
             + var + "\n".join(parts) + "\n}());\n")
@@ -222,9 +222,9 @@ if __name__ == "__main__":
     harness(out)
     base_commit = sys.argv[1] if len(sys.argv) > 1 else "COMMIT"
     (dist / "loader-baby.js").write_text(LOADER % {"base": f"{CDN}{base_commit}/divine-baby-junior/experience/dist/"})
-    # the Standard Product View description (the approved look, 1.18.0) with the hidden pointer for the Experience in front of it
-    base_desc = top / "ecwid/description-1.18.0.html"
+    # the Standard Product View description (the approved look, 1.19.0) with the hidden pointer for the Experience in front of it
+    base_desc = top / "ecwid/description-1.19.0.html"
     if base_desc.exists():
-        (top / "ecwid/description-2.18.0.html").write_text(pointer + "\n" + base_desc.read_text())
+        (top / "ecwid/description-2.19.0.html").write_text(pointer + "\n" + base_desc.read_text())
     sizes = {k: (dist / v).stat().st_size for k, v in out.items()}
     print(json.dumps(out), sizes)
