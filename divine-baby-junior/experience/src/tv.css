@@ -480,3 +480,20 @@ span.mxb{display:grid;place-items:center;min-height:44px;font-size:15px;color:va
 .hero2b .keys li{display:flex;align-items:center}
 .hero2b .keys li::before{top:50%;margin-top:-8px}
 @container ddx (max-width:860px){.hero2{grid-template-columns:minmax(0,1fr)}.hero2 .hpic{display:none}}
+
+/* ---- 2.17.0: all cards of the middle module are the light mint of the Explore card; dark stays in the top module, the right-hand cards and the topic tree ---- */
+.stage{--pk:#F6FBF7}
+.g-cot{background:var(--pk)}.g-junior{border-color:var(--line)}
+.banner{background:var(--pk)}
+/* ---- the Select & Buy button is the olive green of the owner's sample ---- */
+.tbtn{background:#ACB157;border-color:#ACB157;color:#fff}
+.tbtn:hover,.tbtn[aria-pressed="true"]{background:#ACB157;border-color:#ACB157;filter:brightness(.93)}
+/* ---- the two Discover photographs: one column, one size, the width of the right-hand cards ---- */
+.hero2,.hero2b{grid-template-columns:minmax(0,1fr) 292px}
+.hpic{width:292px;aspect-ratio:11 / 10}
+.hero2 .hpic{display:block}
+@container ddx (max-width:1180px){.hero2,.hero2b{grid-template-columns:minmax(0,1fr) 276px}.hpic{width:276px}}
+@container ddx (max-width:860px){.hero2,.hero2b{grid-template-columns:minmax(0,1fr) 230px}.hpic{width:230px}}
+@container ddx (max-width:560px){.hero2,.hero2b{grid-template-columns:minmax(0,1fr)}.hpic{width:100%;max-width:300px}}
+
+.keys li{background:var(--pk)}
