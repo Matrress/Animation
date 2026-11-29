@@ -244,6 +244,18 @@ const q = (code) => '(' + SR + ').' + code;
   ok(!(await shownEl('t-gal')) && !(await shownEl('t-nav')), 'back in the television view they are hidden again');
   await ev(p, 'document.getElementById("t-gal").remove(); document.getElementById("t-nav").remove(); 1');
 
+  /* 2.20.1: a gallery picture that cannot be loaded is not left as an empty place: it is skipped */
+  await p.evaluate(() => { const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'); window.__srcDesc = d; Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get: d.get, set(v) { d.set.call(this, /gallery-pillow/.test(v) ? 'data:image/webp;base64,AAAA' : v); } }); });   /* this picture can never be loaded */
+  await click(p, '[data-open="5"]'); await p.waitForTimeout(500);
+  await click(p, '.gnext'); await p.waitForTimeout(2500);
+  const skipRes = await ev(p, '(() => { const R = ' + SR + '; return { cap: R.querySelector("#gcap").textContent, ok: R.querySelector("#gimg").complete && R.querySelector("#gimg").naturalWidth > 0 }; })()');
+  ok(/From above/.test(skipRes.cap) && skipRes.ok, 'a gallery picture that does not load is skipped, no empty place: ' + JSON.stringify(skipRes));
+  await click(p, '.gprev'); await p.waitForTimeout(2500);
+  const backCap = await ev(p, SR + '.querySelector("#gcap").textContent');
+  ok(/In the cot/.test(backCap), 'going back skips it too: ' + backCap);
+  await click(p, '.gclose'); await p.waitForTimeout(300);
+  await p.evaluate(() => { Object.defineProperty(HTMLImageElement.prototype, 'src', window.__srcDesc); });
+
   /* ---------- 2.11.0: rounded corners, one leaf, Close in view, the green outline, a photograph in the empty space ---------- */
   const tvCss2 = css ? JSON.parse(css) : '';
   ok(!/999px/.test(tvCss2), 'no pill shapes: rounded corners only');

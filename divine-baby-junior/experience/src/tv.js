@@ -131,14 +131,24 @@ function openFilm(R, key) {
   var p = fv.play && fv.play(); if (p && p.catch) { p.catch(function () { /* the viewer presses play */ }); }
   $('.vclose', vm).focus();
 }
-function openGallery(R, i) {
-  var gm = $('#gmodal', R), n = DATA.slides.length; i = (i + n) % n; var s = DATA.slides[i], src = DATA.images[s.img];
+var BADIMG = {};                                             /* pictures that could not be loaded, even after asking again: the large gallery skips them */
+function openGallery(R, i, dir) {
+  var gm = $('#gmodal', R), n = DATA.slides.length, k = 0, im = $('#gimg', R); dir = dir || 1; i = (i + n) % n;
+  while (BADIMG[DATA.slides[i].img] && k < n) { i = (i + dir + n) % n; k++; }
+  if (k >= n) { im.onerror = null; gm.hidden = true; return; }                              /* nothing can be shown: the gallery closes instead of staying empty */
+  var s = DATA.slides[i], src = DATA.images[s.img], full = src.full || src.src, tried = 0;
   gm.setAttribute('data-i', i); gm.hidden = false; if (hooksPlace) { hooksPlace(); }
-  var im = $('#gimg', R); im.src = (src.full || src.src); im.alt = s.alt;
+  im.onerror = function () {
+    tried++;
+    if (tried === 1) { im.src = full.replace(/-1600\.webp/, '-800.webp') + '?r=1'; return; }    /* asked again: the smaller size, a new address */
+    if (tried === 2) { im.src = full + '?r=2'; return; }
+    BADIMG[s.img] = 1; im.onerror = null; openGallery(R, i + dir, dir);                      /* still not: this one is skipped */
+  };
+  im.src = full; im.alt = s.alt;
   $('#gcap', R).textContent = s.label + ' · ' + (i + 1) + ' of ' + n;
   var f = $('.gclose', gm); if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { /* ok */ } }
 }
-function closeGallery(R) { var gm = $('#gmodal', R); if (gm && !gm.hidden) { gm.hidden = true; $('#gimg', R).removeAttribute('src'); } }
+function closeGallery(R) { var gm = $('#gmodal', R); if (gm && !gm.hidden) { gm.hidden = true; $('#gimg', R).onerror = null; $('#gimg', R).removeAttribute('src'); } }
 function closeFilm(R) { var vm = $('#vmodal', R), fv = $('#vfull', R); if (!vm || vm.hidden) { return; } try { fv.pause(); } catch (e) { /* ok */ } fv.removeAttribute('src'); fv.load(); vm.hidden = true; }
 
 /* ---------- the content blocks ---------- */
@@ -405,15 +415,16 @@ function buildTv(R, hooks) {
     if (t.id === 'allbtn') { U.all = !U.all; draw(); return; }
   });
   $('#vmodal', R).addEventListener('click', function (e) { if (e.target === this) { closeFilm(R); } });
+  R.addEventListener('error', function (e) { var t = e.target; if (!t || t.nodeName !== 'IMG' || t.id === 'gimg' || t.__r) { return; } t.__r = 1; var u = t.currentSrc || t.src; if (!u) { return; } t.removeAttribute('srcset'); t.removeAttribute('sizes'); t.src = u.replace(/-1600\.webp/, '-800.webp') + (u.indexOf('?') < 0 ? '?r=1' : ''); }, true);
   var gmEl = $('#gmodal', R);
   gmEl.addEventListener('click', function (e) {
     if (e.target === this) { closeGallery(R); return; }
     var b = e.target.closest ? e.target.closest('button') : null; if (!b) { return; }
     var cur = +gmEl.getAttribute('data-i') || 0;
-    if (b.classList.contains('gclose')) { closeGallery(R); } else if (b.classList.contains('gprev')) { openGallery(R, cur - 1); } else if (b.classList.contains('gnext')) { openGallery(R, cur + 1); } 
+    if (b.classList.contains('gclose')) { closeGallery(R); } else if (b.classList.contains('gprev')) { openGallery(R, cur - 1, -1); } else if (b.classList.contains('gnext')) { openGallery(R, cur + 1, 1); } 
   });
   W.addEventListener('keydown', function (e) {
-    if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1)); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
+    if (!$('#gmodal', R).hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { openGallery(R, (+gmEl.getAttribute('data-i') || 0) + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 1 : -1); return; } if (e.key === 'Escape') { if (!$('#gmodal', R).hidden) { closeGallery(R); } else if (!$('#vmodal', R).hidden) { closeFilm(R); } else if (U.all) { U.all = false; draw(); } } });
   if (win.ResizeObserver) { try { new win.ResizeObserver(function () { alignHero(); }).observe(el.mine); } catch (e1) { /* the draws keep it aligned */ } } if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(function () { alignHero(); }); } win.addEventListener('resize', alignHero);
   hooksPlace = placeModals; win.addEventListener('scroll', placeModals, true); win.addEventListener('resize', placeModals);
   win.setTimeout(function autoRead(n) {                      /* every price is read from the store, so that none is ever hidden behind a button; a combination that did not answer is asked again */
