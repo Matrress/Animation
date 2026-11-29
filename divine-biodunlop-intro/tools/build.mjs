@@ -2,7 +2,7 @@
 // copy of the stable Hero 1.20.4 jsDelivr section with the intro additions inserted) and a local preview page.
 // usage: node tools/build.mjs            (JSDELIVR_REF=<sha> to pin the candidate's intro files to a commit)
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-const VER = '0.4.1-dev', HERO = '1.20.13', HERO_SHA = 'b743487e975acca31e6af6361734658366b3cf67';
+const VER = '0.4.1-dev', HERO = '1.20.14', HERO_SHA = 'f2128961b54736d50562ecf551f102a84fa17eed';
 const here = path.dirname(new URL(import.meta.url).pathname), mod = path.join(here, '..'), repo = path.join(mod, '..');
 const rel = path.join(mod, 'release', VER);
 fs.mkdirSync(path.join(rel, 'assets'), { recursive: true });
