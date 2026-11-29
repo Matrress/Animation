@@ -16,7 +16,7 @@ import pathlib, sys
 
 here = pathlib.Path(__file__).resolve().parent
 dbs_commit = sys.argv[1] if len(sys.argv) > 1 else '0' * 40
-live = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '876405767').split(',') if x]
+live = [int(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '876405767,876311857').split(',') if x]
 DDC = '08088112777cbf09aa9bf7dad1386cb474bd5eae/divine-collection/release/3.13.2-configB/'
 PRJ = f'{dbs_commit}/divine-baby-junior/'
 

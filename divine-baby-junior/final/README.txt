@@ -17,5 +17,8 @@ TWO places, nothing else is uploaded anywhere:
    Do NOT paste 2-SITE-LOADER.js into an HTML field: without <script> tags it is shown as text and the shop does not run it.
    2-SITE-LOADER.js is the same code without tags, only for a field that is JavaScript-only.
 
-Test: open the product with ?ddtv=test. Everyone else sees the standard view. ?ddtv=off switches the television off.
-Public launch (only after approval): add 876311857 to LIVE at the top of the loader, and enable the product.
+Both products are in LIVE in this loader (Botanic 876405767 and Baby & Junior 876311857), so both show the television with no ?ddtv=test, and one paste serves both.
+The Baby & Junior product itself stays DISABLED in Ecwid until the final approval: only you can open it (admin preview); visitors cannot reach it.
+When you enable the product, the television is shown to every visitor. Before that, to hide it again for the baby product: remove ",876311857" from LIVE=[...] at the top of the loader.
+
+Test: ?ddtv=off shows the standard view on any page. ?ddtv=test opens the television on a product that is on the test channel.
