@@ -65,15 +65,15 @@ pre{margin:0;background:#fff;padding:20px;overflow:auto;max-height:460px;font:40
   <section class="card">
     <div class="card-head"><h2>2 · Единен loader за целия сайт (3965 знака, лимит 4000)</h2><button class="copy" data-target="loader">Копирай loader-а</button></div>
     <pre id="loader">/*DDD site loader 1.0: Collection, selector, Experience. ?ddtv=test|off*/
-(function(w,d){var H=d.documentElement,q=w.location.search,G=&#x27;https://cdn.jsdelivr.net/gh/Matrress/Animation@&#x27;,P=G+&#x27;cd3a2c5832b94d2267a823186ef908070b8f7ec4/divine-baby-junior/&#x27;,B=&#x27;https://media.divinedunlop.com/ddtv/&#x27;,LIVE=[876405767],NM=/^[a-z][a-z0-9-]{0,45}-[0-9a-f]{20}\.js$/,M=/^[a-z0-9-]{1,40}$/,N={},Q=0,S,tm,on=0,sc=w.screen||{},CL=LIVE.map(function(i){return&#x27;ecwid-productBrowser-ProductPage-&#x27;+i});
+(function(w,d){var H=d.documentElement,q=w.location.search,G=&#x27;https://cdn.jsdelivr.net/gh/Matrress/Animation@&#x27;,P=G+&#x27;f75e58ff286f33c04bb3844c442d38b1b902201b/divine-baby-junior/&#x27;,B=&#x27;https://media.divinedunlop.com/ddtv/&#x27;,LIVE=[876405767,876311857],NM=/^[a-z][a-z0-9-]{0,45}-[0-9a-f]{20}\.js$/,M=/^[a-z0-9-]{1,40}$/,N={},Q=0,S,tm,on=0,sc=w.screen||{},CL=LIVE.map(function(i){return&#x27;ecwid-productBrowser-ProductPage-&#x27;+i});
 function js(u,o){var e=d.createElement(&#x27;script&#x27;),k;e.src=u;for(k in o||{})e[k]=o[k];d.head.appendChild(e);return e}
 if(!w.__ddcLoader){w.__ddcLoader=1;var C=G+&#x27;08088112777cbf09aa9bf7dad1386cb474bd5eae/divine-collection/release/3.13.2-configB/&#x27;,off=function(){H.classList.remove(&#x27;ddc-js&#x27;)},l=d.createElement(&#x27;link&#x27;);H.classList.add(&#x27;ddc-js&#x27;);l.rel=&#x27;stylesheet&#x27;;l.href=C+&#x27;ddc.css&#x27;;l.onerror=off;d.head.appendChild(l);js(C+&#x27;ddc.js&#x27;,{defer:true,onerror:off});setTimeout(function(){w.DDC||off()},8000)}
-if(!w.__dbsLoader){w.__dbsLoader=1;js(P+&#x27;release/1.19.0/dbs.js&#x27;,{defer:true})}
+if(!w.__dbsLoader){w.__dbsLoader=1;js(P+&#x27;release/1.20.0/dbs.js&#x27;,{defer:true})}
 if(/[?&amp;]ddtv=off\b/.test(q)||w.__ddtvLoader)return;w.__ddtvLoader=1;
 function ph(){var p=Math.min(sc.width||9999,sc.height||9999)&lt;600;if(/[?&amp;]ddtv=tv\b/.test(q))p=false;if(/[?&amp;]ddtv=phone\b/.test(q))p=true;return p}
 function F(){clearTimeout(tm);S.classList.add(&#x27;ddtv-go&#x27;)}
 function A(){if(!ph())S.classList.remove(&#x27;ddtv-go&#x27;)}
-function E(){var f=0,i;for(i=0;i&lt;CL.length;i++)if(d.getElementsByClassName(CL[i]).length)f=1;
+function E(){var f=0,i;for(i=0;CL.length&gt;i;i++)if(d.getElementsByClassName(CL[i]).length)f=1;
 if(f&amp;&amp;!on){on=1;A();clearTimeout(tm);tm=setTimeout(F,30000)}else if(!f&amp;&amp;on){on=0;clearTimeout(tm);A()}
 if(on&amp;&amp;d.getElementById(&#x27;ddtv-experience&#x27;))F()}
 function Z(x){return LIVE.map(function(i){return&#x27;html:not(.ddtv-go):has(.ecwid-productBrowser-ProductPage-&#x27;+i+&#x27;) &#x27;+x}).join()}
@@ -85,9 +85,9 @@ function pg(){var n=d.querySelector(&#x27;[class*=&quot;ecwid-productBrowser-Pro
 function U(e,id){var a=function(k){return e.getAttribute(&#x27;data-ddtv-&#x27;+k)||&#x27;&#x27;},c=a(&#x27;channel&#x27;),L,i;
 if(a(&#x27;v&#x27;)!==&#x27;1&#x27;||a(&#x27;product&#x27;)!==String(id)||!M.test(a(&#x27;model&#x27;)))return F();
 if(!(c===&#x27;test&#x27;&amp;&amp;T())&amp;&amp;!((c===&#x27;live&#x27;||c===&#x27;test&#x27;)&amp;&amp;LIVE.indexOf(id)&gt;=0))return F();
-L=(ph()?a(&#x27;phone&#x27;):a(&#x27;tv&#x27;)).split(&#x27; &#x27;);if(L.length&gt;4)return F();for(i=0;i&lt;L.length;i++)if(!NM.test(L[i]))return F();
+L=(ph()?a(&#x27;phone&#x27;):a(&#x27;tv&#x27;)).split(&#x27; &#x27;);if(L.length&gt;4)return F();for(i=0;L.length&gt;i;i++)if(!NM.test(L[i]))return F();
 w.__ddtvPage={type:&#x27;PRODUCT&#x27;,productId:id};w.__ddtvAllow=w.__ddtvAllow||[];if(w.__ddtvAllow.indexOf(id)&lt;0)w.__ddtvAllow.push(id);
-for(i=0;i&lt;L.length;i++)if(!N[L[i]]){N[L[i]]=1;js((a(&#x27;model&#x27;)===&#x27;baby&#x27;?P+&#x27;experience/dist/&#x27;:B)+L[i],{async:false,onerror:function(){S.setAttribute(&#x27;data-ddtv-load&#x27;,&#x27;failed&#x27;);F()}})}}
+for(i=0;L.length&gt;i;i++)if(!N[L[i]]){N[L[i]]=1;js((a(&#x27;model&#x27;)===&#x27;baby&#x27;?P+&#x27;experience/dist/&#x27;:B)+L[i],{async:false,onerror:function(){S.setAttribute(&#x27;data-ddtv-load&#x27;,&#x27;failed&#x27;);F()}})}}
 function go(id){var me=++Q,n=0;(function t(){if(me!==Q)return;var p=pg(),e=p&amp;&amp;p.id===id&amp;&amp;p.n.querySelector(&#x27;#ddtv-pointer&#x27;);if(e)return U(e,id);if(++n&lt;170&amp;&amp;(!p||p.id===id))setTimeout(t,150);else if(p&amp;&amp;p.id===id)F()})()}
 (function W(n){if(w.Ecwid&amp;&amp;w.Ecwid.OnPageLoaded){w.Ecwid.OnPageLoaded.add(function(g){if(g&amp;&amp;g.type===&#x27;PRODUCT&#x27;)try{go(+g.productId)}catch(e){F()}});var p=pg();if(p)try{go(p.id)}catch(e){F()}return}if(n&lt;300)setTimeout(function(){W(n+1)},100)})(0)})(window,document);</pre>
   </section>
