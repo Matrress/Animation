@@ -65,6 +65,17 @@ export const OWN = {
     { h: 'Held up, not wrapped', blocks: [{ k: 'p', t: 'Memory foam wraps around the body and lets it sink slowly. Botanic does not enclose you. It gives you a real feeling of being held up, and the comfort you feel comes from that support itself.' }] },
     { h: 'Support without heaviness', blocks: [{ k: 'p', t: 'There is no heaviness and no pressure building up underneath you, and no tension pushing back. The support is adaptive and balanced, and it keeps you on top of the mattress all night.' }] },
     { h: 'Free to move', blocks: [{ k: 'p', t: 'Because you lie on the mattress and not in it, turning over takes little effort, and you are never working your way out of a dip.' }] }] },
+  custommade: { title: 'What The Custom Process Includes', groups: [
+    { h: 'Choose your size', blocks: [{ k: 'p', t: 'Choose the size of your bed. Every size is shown in centimetres and in inches.' }] },
+    { h: 'Choose your height', blocks: [{ k: 'p', t: 'Choose how deep your mattress is: 20, 24 or 26 cm.' }] },
+    { h: 'Choose your firmness', blocks: [{ k: 'p', t: 'Your firmness follows our firmness regulation and an engineering selection, by your own body weight.' }] },
+    { h: 'Choose your cover', blocks: [{ k: 'p', t: 'Choose the cover that suits your preferences: Cotton, Cotton & Wool, Aloe Vera or Cashmere.' }] },
+    { h: 'For us, customisation means luxury', blocks: [{ k: 'p', t: 'A Botanic mattress is not taken from a shelf. It is made to order, to the choices you confirm. For us, customisation means luxury.' }] }] },
+  innercover: { title: 'Inner Protective Cover: Filter Function', groups: [
+    { h: 'What it is', blocks: [{ k: 'p', t: 'Inside the outer cover, the latex core has its own inner cover. It is about 1 mm thin, and it is made for the core only.' }] },
+    { h: 'Membrane and filter', blocks: [{ k: 'p', t: 'The inner cover works as a membrane and as a filter, and it has a protective function. It absorbs and protects the core fully, and it is breathable.' }] },
+    { h: 'It may darken', blocks: [{ k: 'p', t: 'After five years it may darken. That is the proof that the mattress breathes.' }] },
+    { h: 'Darker does not mean dirty', blocks: [{ k: 'p', t: 'Over the years the inner cover darkens. That does not mean that your mattress is dirty. It means that this filter is working.' }] }] },
   adaptwhy: { title: 'Why Adaptation Matters', groups: [
     { h: 'More than support', blocks: [{ k: 'p', t: 'Good sleep needs muscles that can relax, less strain on the nervous system and good blood circulation.' }] },
     { h: 'Pressure gets in the way', blocks: [{ k: 'p', t: 'When one body area takes too much pressure, it interferes with the body’s natural comfort and relaxation.' }] },

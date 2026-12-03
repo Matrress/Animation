@@ -31,12 +31,12 @@ D.covers = D.covers.map((c, i) => Object.assign(c, { mod: [0, 0, 0, 77][i] }));
 
 // ---- the information chapters: the approved description, broken into buttons (read from the source, never retyped) ----
 const SPEC = [
-  ['discover', 'Discover', [['intro', 'Introduction', 'hero'], ['glance', 'At a Glance', 'facts'], ['who', 'Who It Is For', 'copy:firmness/who'], ['promise', 'Honest Promise', 'own:promise']]],
+  ['discover', 'Discover', [['intro', 'Introduction', 'hero'], ['custom', 'Custom Made', 'own:custommade'], ['glance', 'At a Glance', 'facts'], ['who', 'Who It Is For', 'copy:firmness/who'], ['promise', 'Honest Promise', 'own:promise']]],
   ['firmness', 'Firmness', [['choose', 'Select Your Firmness', 'step:firmness'], ['principle', 'Correct vs Softer', 'read:0'], ['regulation', 'How It Works', 'read:1'], ['who', 'Who It Is For', 'read:2'], ['lying', 'Lying, Not Sitting', 'own:lying'], ['balance', 'Firmer Is Not Always Better', 'own:balance']]],
   ['comfort', 'Comfort', [['expect', 'What To Expect', 'article'], ['who', 'Who It Is For', 'own:whocomfort'], ['first', 'Your First Ten Days', 'own:first'], ['surface', 'Keeps You On The Surface', 'own:surface'], ['behaviour', 'Latex Behaviour', 'read:0'], ['density', 'How Density Works', 'density']]],
   ['height', 'Height', [['sizes', 'Select Your Size', 'step:size'], ['heights', 'Select Your Depth', 'step:depth'], ['why', 'Why Height Matters', 'read:0'], ['cover', 'Core And Cover', 'copy:covers/fit']]],
-  ['covers', 'Covers', [['choose', 'Select Your Cover', 'step:cover'], ['fit', 'How The Cover Fits', 'coverfit'], ['care', 'Zip And Washing', 'covercare'], ['warranty', 'Covers And Warranty', 'coverwarranty'], ['system', 'Cover System', 'read:4']]],
-  ['benefits', 'Benefits', [['origin', 'Origin', 'points'], ['why', 'Why Latex', 'own:whylatex']]],
+  ['covers', 'Covers', [['choose', 'Select Your Cover', 'step:cover'], ['fit', 'How The Cover Fits', 'coverfit'], ['inner', 'Inner Protective Cover', 'own:innercover'], ['care', 'Zip And Washing', 'covercare'], ['warranty', 'Covers And Warranty', 'coverwarranty'], ['system', 'Cover System', 'read:4']]],
+  ['benefits', 'Benefits', [['origin', 'Origin', 'points'], ['why', 'Why Latex', 'own:whylatex'], ['custom', 'Custom Made', 'own:custommade']]],
   ['support', 'Support', [['bearing', 'Bearing Force', 'points'], ['feel', 'How Support Feels', 'own:supportfeel'], ['surface', 'Keeps You On The Surface', 'own:surface'], ['together', 'Support + Adaptation', 'own:highboth'], ['density', 'How Density Works', 'density']]],
   ['adaptation', 'Adaptation', [['elasticity', 'Elasticity', 'points'], ['why', 'Why It Matters', 'own:adaptwhy'], ['together', 'Support + Adaptation', 'copy:support/together'], ['feel', 'How It Feels', 'read:0'], ['adjustable', 'Adjustable Beds', 'adjust']]],
   ['zones', '7-Zone', [['map', 'Zone Map', 'zones'], ['how', 'How 7 Zones Work', 'own:zoneswork'], ['detail', 'Zone By Zone', 'read:0']]],
@@ -46,6 +46,9 @@ const SPEC = [
   ['warranty', 'Warranty', [['cover', 'Warranty + Gift', 'numerals'], ['covers', 'Covers And Warranty', 'copy:covers/warranty'], ['conditions', 'Conditions', 'read:0']]],
   ['delivery', 'Delivery', [['prep', 'What To Expect', 'prep'], ['install', 'Installation', 'own:install'], ['made', 'Made To Order', 'read:0'], ['journey', 'Delivery Journey', 'journey'], ['yours', 'Your Botanic', 'step:review']]]
 ];
+// owner, 3 Dec: Eurogarant stands beside the other certificates. It is not in the approved description, so it is added here, with the owner's own definition and nothing else:
+// a general control that guarantees European origin, production, processes and guarantees. No logo has been supplied: it is shown by its name, as ECO-Institut is.
+const EUROGARANT = { m: 'Eurogarant', s: 'One general control', d: 'Eurogarant guarantees the European origin, the European production, the European processes and the European guarantees of the mattress.', pts: ['European origin', 'European production', 'European processes', 'European guarantees'] };
 const ROOTS = { discover: '#bp-top', firmness: '#bp-firmness', comfort: '#bp-comfort', height: '#bp-height', covers: '#bp-covers', benefits: '#bp-benefits', support: '#bp-support', adaptation: '#bp-adaptation', zones: '#bp-zones', ventilation: '#bp-ventilation', hygiene: '#bp-hygiene', certs: '#bp-certs', warranty: '#bp-warranty', delivery: '#bp-delivery' };
 const MEDIA_CAP = { benefits: 'Milk to foam: where latex begins', adaptation: 'Elasticity: the instant response', zones: 'Seven zones, head to feet', ventilation: 'Airflow through the channels', certs: 'Durability under pressure' };
 {
@@ -105,7 +108,7 @@ const MEDIA_CAP = { benefits: 'Milk to foam: where latex begins', adaptation: 'E
         else if (kind.startsWith('read:')) { const d = x.details[+kind.slice(5)]; o.title = d.q; o.groups = d.groups; }
         else if (kind === 'article') { o.title = x.head.title; o.groups = [{ h: null, blocks: X.comfortParas.map((t) => ({ k: 'p', t })) }]; }
         else if (kind === 'points') o.items = x.points;
-        else if (kind === 'certs') o.items = x.certs;
+        else if (kind === 'certs') o.items = x.certs.concat([EUROGARANT]);
         else if (kind === 'zones') o.items = x.zones;
         else if (kind === 'numerals') o.items = x.warranty;
         return o;

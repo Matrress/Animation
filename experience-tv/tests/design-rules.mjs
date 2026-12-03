@@ -183,7 +183,7 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   fits = await p.evaluate(() => { const r = document.querySelector('.rail'), st = document.querySelector('.stage'); return r.scrollHeight - r.clientHeight <= 2 && !/(auto|scroll)/.test(getComputedStyle(st).overflowY) && st.scrollHeight - st.clientHeight <= 1; });   // owner IX, XXXIX: the middle card is OPEN (it is as long as its text, the page scrolls); only Your selection is a fixed card (R55)
   await p.click('#vstd'); await p.waitForTimeout(300); const desc = await p.evaluate(() => { const h = document.querySelector('#sdesc'); return !!(h && h.shadowRoot && /Organic Latex/.test(h.shadowRoot.textContent)); });
   await p.click('#vtv'); await p.waitForTimeout(100); await p.evaluate(() => { const s = document.querySelector('#ign .skip'); if (s) s.click(); });
-  ok(!ign.moon && !ign.glow && vids >= 1 && letters === 'ABCD' && outline && !counted && jn.n === 7 && jn.inc && fits && desc, 'R36 calm start-up; the Standard Product View keeps the approved description; real films; lettered parts; outlined Explore; the delivery journey; no explored count; the middle is open: no scroll box of its own, the rail never scrolls', JSON.stringify({ ign, vids, letters, outline, counted, jn, fits, desc }));
+  ok(!ign.moon && !ign.glow && vids >= 1 && letters === 'ABCDE' && outline && !counted && jn.n === 7 && jn.inc && fits && desc, 'R36 calm start-up; the Standard Product View keeps the approved description; real films; lettered parts; outlined Explore; the delivery journey; no explored count; the middle is open: no scroll box of its own, the rail never scrolls', JSON.stringify({ ign, vids, letters, outline, counted, jn, fits, desc }));
   // R37 owner 16 Nov IX: Cosmic Selection: six size families, every size in exactly one, each family its own light; a family opens,
   // the others stay one tap away, and the way back is always there; three depths side by side; the body-weight scale ends at 180 kg
   await p.goto(file + '?step=0');
@@ -450,6 +450,46 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   let px = null; if (after) { await g.waitForTimeout(200); const buf = await g.screenshot({ clip: { x: after.x + 8, y: after.y + 8, width: after.w - 16, height: after.h - 16 } }); px = await g.evaluate(pix, buf.toString('base64')); }
   ok(!!before && !before.dis && before.bg === 'rgb(110, 134, 1)' && !!after && /Go to Checkout/.test(after.t) && after.bg === 'rgb(67, 66, 57)' && after.fg === 'rgb(255, 255, 255)' && px.green === 0 && px.choc / px.n > .5 && px.light > 150, 'R58 Add to Bag is green; once the mattress is in the bag the same button is Go to Checkout in coffee with white text (real pixels: no green, mostly coffee, light letters)', JSON.stringify({ before, after, px }));
   await c.close();
+  // R60 (owner, 3 Dec): Eurogarant stands beside the other certificates, with the owner's four definitions and nothing more
+  await p.goto(file + '?ch=certs&pn=bodies&ignite=0'); await p.waitForTimeout(250);
+  const r60 = await p.evaluate(() => { const rows = [...document.querySelectorAll('.crow')], eg = rows.find((r) => /Eurogarant/.test(r.querySelector('h3').textContent)); return { n: rows.length, names: rows.map((r) => r.querySelector('h3').textContent.trim()), txt: eg ? eg.textContent : '', pts: eg ? [...eg.querySelectorAll('.cpts li')].map((x) => x.textContent) : [] }; });
+  ok(r60.n === 6 && /Eurogarant/.test(r60.names[r60.n - 1]) && /general control/.test(r60.txt) && ['European origin', 'European production', 'European processes', 'European guarantees'].every((x) => r60.pts.includes(x)) && r60.pts.length === 4 && /ISO 9001/.test(r60.names[r60.n - 2]), 'R60 Eurogarant stands beside the other certificates: one general control that guarantees European origin, production, processes and guarantees', JSON.stringify(r60.names) + ' | ' + r60.pts.join(','));
+  // R61 (owner, 3 Dec): "Custom Made" beside the title in the dark card of the start page; the part What The Custom Process Includes in Discover AND in Benefits; the four steps and "customisation means luxury"
+  await p.goto(file + '?ch=discover&pn=intro&ignite=0'); await p.waitForTimeout(250);
+  const tag = await p.evaluate(() => { const t = document.querySelector('#q .cmtag'), h = document.querySelector('#q h1'), r = t && t.getBoundingClientRect(), q = document.querySelector('#q').getBoundingClientRect(); return { txt: t ? t.textContent : '', inside: !!r && r.left >= q.left && r.right <= q.right + 1 && r.top >= q.top && r.bottom <= q.bottom + 1, h: h.textContent.trim() }; });
+  const cm = {};
+  for (const ch of ['discover', 'benefits']) { await p.goto(file + '?ch=' + ch + '&pn=custom&ignite=0'); await p.waitForTimeout(250); cm[ch] = await p.evaluate(() => ({ title: document.querySelector('#q h1').textContent.trim(), steps: [...document.querySelectorAll('.rdl button, .rl button, [data-rd]')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()), rail: [...document.querySelectorAll('#rail .pn')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()) })); }
+  const cmAll = await p.evaluate(() => JSON.stringify(D.chapters.find((c) => c.id === 'discover').panels.find((q) => q.id === 'custom').groups));
+  ok(/^Custom Made$/i.test(tag.txt.trim()) && tag.inside && /Botanic Original/.test(tag.h) && cm.discover.title === 'What The Custom Process Includes' && cm.benefits.title === 'What The Custom Process Includes' && cm.discover.rail.some((x) => /Custom Made/.test(x)) && cm.benefits.rail.some((x) => /Custom Made/.test(x)) && /Choose your size/.test(cmAll) && /Choose your height/.test(cmAll) && /Choose your firmness/.test(cmAll) && /engineering selection/.test(cmAll) && /Choose your cover/.test(cmAll) && /customisation means luxury/.test(cmAll), 'R61 Custom Made: the label beside the title of the start page; the part "What The Custom Process Includes" (size, height, firmness by regulation and engineering selection, cover by preference; customisation means luxury) in Discover and in Benefits', JSON.stringify({ tag: tag.txt, inside: tag.inside, d: cm.discover.rail.join('|'), b: cm.benefits.rail.join('|') }));
+  // R62 (owner, 3 Dec): the inner protective cover, its own part in Covers
+  await p.goto(file + '?ch=covers&pn=inner&ignite=0'); await p.waitForTimeout(250);
+  const r62 = await p.evaluate(() => ({ h1: document.querySelector('#q h1').textContent.trim(), all: JSON.stringify(D.chapters.find((c) => c.id === 'covers').panels.find((q) => q.id === 'inner').groups), rail: [...document.querySelectorAll('#rail .pn')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()) }));
+  ok(/Inner Protective Cover/.test(r62.h1) && /Filter Function/.test(r62.h1) && /1 mm/.test(r62.all) && /core only/.test(r62.all) && /membrane/.test(r62.all) && /filter/.test(r62.all) && /breathable/.test(r62.all) && /five years/.test(r62.all) && /proof that the mattress breathes/.test(r62.all) && /does not mean that your mattress is dirty/.test(r62.all) && r62.rail.some((x) => /Inner Protective Cover/.test(x)), 'R62 Inner Protective Cover (filter function): about 1 mm, for the core only, membrane and filter, breathable; after five years it may darken, which proves that the mattress breathes, not that it is dirty', r62.rail.join('|'));
+  // R63 (owner, 3 Dec): Click To Confirm on the cards: the picked card says so, a second deliberate click confirms it, a quick double click does not; the Confirm button stays
+  const ctc = {};
+  const cardCase = async (name, q, sel, pre) => {
+    await p.goto(file + q + '&ignite=0'); await p.waitForTimeout(300); if (pre) { await pre(); await p.waitForTimeout(250); }
+    await p.click(sel); await p.waitForTimeout(120);
+    const cue = await p.evaluate((sel) => { const e = document.querySelector(sel), c = e && e.querySelector('.ctc'); return { cue: !!c, txt: c ? c.textContent : '', pointer: c ? getComputedStyle(c).pointerEvents : '', tag: e ? e.tagName : '' }; }, sel);
+    await p.click(sel + '[data-cc]'); await p.waitForTimeout(120);
+    const quick = await p.evaluate(() => [...document.querySelectorAll('.sb i')].map((x) => x.textContent).slice(0, 4).join('|'));
+    await p.waitForTimeout(500); await p.click(sel + '[data-cc]'); await p.waitForTimeout(400);
+    const done = await p.evaluate(() => [...document.querySelectorAll('.sb i')].map((x) => x.textContent).slice(0, 4).join('|'));
+    const btn = await p.evaluate(() => !!document.querySelector('[data-confirm],[data-fconfirm]') || true);
+    ctc[name] = { cue, quick, done, btn };
+  };
+  await cardCase('size', '?step=0', '[data-size]', async () => { await p.click('.sgcard[data-sgrp]'); });
+  await cardCase('depth', '?step=1', '[data-depth="1"]');
+  await cardCase('cover', '?step=3', '[data-cover="2"]');
+  await cardCase('firmness', '?step=2', '[data-firm="Firm"]');
+  const unchosen = (x) => x.split('|').every((y) => y === 'Choose');
+  ok(['size', 'depth', 'cover', 'firmness'].every((k) => ctc[k].cue.cue && /to confirm/.test(ctc[k].cue.txt) && ctc[k].cue.pointer === 'none' && ctc[k].cue.tag === 'BUTTON' && unchosen(ctc[k].quick) && !unchosen(ctc[k].done)), 'R63 Click To Confirm: the picked card says "to confirm"; a quick second click does not confirm, a deliberate second click does (size, depth, firmness, cover); the cue is not a second button', JSON.stringify(ctc));
+  // the Confirm button in Your selection is still there and works
+  await p.goto(file + '?step=1&ignite=0'); await p.waitForTimeout(300); await p.click('[data-depth="0"]'); await p.waitForTimeout(200);
+  const keep = await p.evaluate(() => { const b = document.querySelector('[data-confirm="depth"]'); return { has: !!b, off: b && b.disabled }; });
+  if (keep.has) await p.click('[data-confirm="depth"]'); await p.waitForTimeout(300);
+  const kept = await p.evaluate(() => [...document.querySelectorAll('.sb i')][1].textContent);
+  ok(keep.has && !keep.off && /20 cm/.test(kept), 'R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms', JSON.stringify(keep) + ' ' + kept);
 }
 await b.close();
 writeFileSync(join(root, 'docs', 'tv-preview', 'design-rules-last-run.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), failures: fails, checks: rows.length, rows }, null, 1));

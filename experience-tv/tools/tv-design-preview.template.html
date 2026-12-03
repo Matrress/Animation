@@ -458,6 +458,20 @@ a { color: inherit; }
 .ivory .dlv .cst h2 { font-weight: 300; } .ivory .dlv .cst h2 i { font-weight: 600; }
 .ivory .crow .mk { display: flex; align-items: center; } .ivory .crow .mk { gap: 8px; } .ivory .crow .mk img { display: block; max-width: 150px; max-height: 66px; width: auto; height: auto; opacity: .92; }
 .ivory .crow p b { color: var(--teal); }
+.mic[data-mgz] { cursor: zoom-in; } .mic[data-mgz]:focus-visible { outline: 2px solid #6E8601; outline-offset: 3px; border-radius: 12px; }
+/* owner, 3 Dec: the cue on the picked card */
+.card.cz, .dcard.cz, .fcard, .tile { position: relative; }
+.ctc { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 3; pointer-events: none; white-space: nowrap; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; line-height: 1; color: #3F5000; background: #F6F8EA; border: 1.5px solid #6E8601; border-radius: 999px; padding: 4px 11px 4px; box-shadow: 0 2px 6px rgba(30,36,34,.28); }   /* dark green on cream: 8:1; the green edge is our green */
+.ctc .b { display: none; } @media (hover: none) { .ctc .a { display: none; } .ctc .b { display: inline; } }
+.tile .ctc { bottom: auto; top: 10px; }
+.card.cz .ctc, .dcard.cz .ctc { bottom: -11px; }   /* on the lower edge of the card: it covers none of the card's text */
+.fcard .ctc { bottom: 8px; }
+/* owner, 3 Dec: the four definitions of Eurogarant, as four small marks under its text */
+.crow .cpts { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.crow .cpts li { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: #384442; background: #F0EEDE; border: 1.5px solid #6E8601; border-radius: 999px; padding: 3px 11px; }
+/* owner, 3 Dec: "Custom Made" beside the title in the dark card of the start page, under the logo mark */
+.q .cmtag { position: absolute; right: 22px; bottom: 18px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FBFBED; border: 1.5px solid #6E8601; background: rgba(110,134,1,.22); border-radius: 999px; padding: 6px 14px 5px; white-space: nowrap; }
+@media (max-width: 700px) { .q .cmtag { position: static; display: inline-block; margin-top: 10px; } }
 .ivory .zp { border-left-color: var(--tone); }
 .ivory .close { color: var(--band-top); }
 .ivory .zsk .zn { fill: #ADA894; } .ivory .zsk text { fill: #384442; } .ivory .zsk path[stroke="#FEFEF6"] { stroke: #FEFEF6; }
@@ -1826,9 +1840,9 @@ var D = /*__DATA__*/;
       '<g transform="matrix(' + M.join(',') + ')"><path d="' + dStr(G.out) + '" fill="none" stroke="' + (IV ? '#9C9783' : '#9D9884') + '" stroke-width="2" stroke-dasharray="7 6" ' + st + '/>' +
       '<path d="' + d + '" fill="url(#fg' + i + ')"/><path d="' + d + '" fill="url(#tg' + i + ')" clip-path="url(#cp' + i + ')"/><path d="' + d + '" fill="none" stroke="#384442" stroke-width="2.4" ' + st + '/><path d="' + dStr(G.inn) + '" fill="none" stroke="#384442" stroke-width="2.4" ' + st + '/></g></svg>';
   }
-  function mattressCard() {   // ROUND XXXV (owner, 23 Nov): the photograph of the mattress, always in view while choosing; Ready when all four are made
+  function mattressCard(open) {   // ROUND XXXV (owner, 23 Nov): the photograph of the mattress, always in view while choosing; Ready when all four are made
     var ok = complete();
-    return '<div class="mic' + (ok ? ' ok' : '') + '"><img src="' + D.photo + '" alt="The Botanic mattress: the quilted cover and the Organic Latex core" width="' + (D.photoW || 900) + '" height="' + (D.photoH || 460) + '" decoding="async">' + (ok ? '<span class="rdy">' + CHECK.replace('width="18" height="18"', 'width="14" height="14"') + 'Ready</span>' : '') + '</div>';
+    return '<div class="mic' + (ok ? ' ok' : '') + '"' + (open ? ' data-mgz="0" role="button" tabindex="0" aria-label="Enlarge the pictures: your mattress"' : '') + '><img src="' + D.photo + '" alt="The Botanic mattress: the quilted cover and the Organic Latex core" width="' + (D.photoW || 900) + '" height="' + (D.photoH || 460) + '" decoding="async">' + (ok ? '<span class="rdy">' + CHECK.replace('width="18" height="18"', 'width="14" height="14"') + 'Ready</span>' : '') + '</div>';
   }
   /* ===== ROUND L (owner, 26-27 Nov): Your selection holds a MINI-GALLERY. Slide 0 is the photograph of the mattress with its Ready mark; then the owner's pictures. A picture is
      either a CUT-OUT (no background: it floats on the card with a soft shadow) or a designed picture shown whole; there is never a field behind a picture. They swipe with a finger or
@@ -1886,6 +1900,7 @@ var D = /*__DATA__*/;
       if (v.__moved) { v.__moved = false; e.preventDefault(); return; }
       if (t.hasAttribute('data-mgz')) mgZoom(+t.getAttribute('data-mgz')); else mgGo(+t.getAttribute('data-mgi'), true);
     });
+    mi.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mic[data-mgz]')) { e.preventDefault(); mgZoom(0); } });
     var z = $('#mgz'); if (z && !z.__w) {
       z.__w = 1; var sx = null;
       z.addEventListener('click', function (e) { var t = e.target.closest ? e.target.closest('[data-mgzc],[data-mgzi],[data-mgzn]') : null; if (t) { if (t.hasAttribute('data-mgzc')) mgClose(); else if (t.hasAttribute('data-mgzn')) mgZoom(S.mgz + (+t.getAttribute('data-mgzn'))); else mgZoom(+t.getAttribute('data-mgzi')); return; } if (e.target === z) mgClose(); });
@@ -1902,7 +1917,7 @@ var D = /*__DATA__*/;
     var mi = $('#mi'); if (!mi) return; var ok = complete();
     if (!MG.length) { mi.innerHTML = mattressCard(); mi.classList.toggle('ok', ok); return; }   // a model without pictures keeps the single photograph
     if (!mi.querySelector('.mg')) { mi.innerHTML = mgHtml(); mgWire(mi); }
-    var s0 = mi.querySelector('.mg-s0'); if (s0 && s0.__ok !== ok) { s0.__ok = ok; s0.innerHTML = mattressCard(); }
+    var s0 = mi.querySelector('.mg-s0'); if (s0 && s0.__ok !== ok) { s0.__ok = ok; s0.innerHTML = mattressCard(true); }   // owner, 3 Dec: the first picture opens the gallery like every other one
     mi.classList.toggle('ok', ok);
     var sig = S.ch + '/' + S.pn;
     if (mgLast === null) { mgLast = sig; mgDots(0); }
@@ -2037,6 +2052,9 @@ var D = /*__DATA__*/;
     var W = (w / 200) * max, L = (l / 220) * max * 1.1;
     return '<svg class="fp" viewBox="0 0 ' + (max + 4) + ' ' + (max * 1.1 + 4) + '" aria-hidden="true"><rect x="' + ((max - W) / 2 + 2).toFixed(1) + '" y="' + ((max * 1.1 - L) + 2).toFixed(1) + '" width="' + W.toFixed(1) + '" height="' + L.toFixed(1) + '" rx="3" fill="' + c + '" fill-opacity=".14" stroke="' + c + '" stroke-width="1.6"/></svg>';
   }
+  /* owner, 3 Dec: CLICK TO CONFIRM. The card that is picked says so, and a second click or tap on that same card confirms it (after a short pause, so a quick double tap does not confirm by accident).
+     The Confirm button in Your selection stays, for whoever prefers it. A touch screen reads "Tap", a mouse "Click". */
+  var CTC = '<span class="ctc"><span class="a">Click</span><span class="b">Tap</span> to confirm</span>';
   function sizeView() {
     if (S.size && !S.edit.size) { var z = S.size, zg = sgOf(z);
       return cosmosWrap('Size confirmed', doneCard('size', z.name, z.dims[0] + ' × ' + z.dims[1] + ' cm · ' + inch(z.dims[0]) + ' × ' + inch(z.dims[1]) + ' in', esc(zg.name.replace(/^All | Sizes$/g, '')) + ' family. You can change it at any time.', '<span class="bigsz" style="--g:' + zg.c + '"><b>' + z.dims[0] + ' × ' + z.dims[1] + '<i>cm</i></b><span>' + inch(z.dims[0]) + ' × ' + inch(z.dims[1]) + '<i>in</i></span><em class="glow"></em></span>', 'size', 'Change size')); }
@@ -2050,7 +2068,7 @@ var D = /*__DATA__*/;
       h += '<span class="cz-t">' + esc(g.name) + '</span></div><div class="snav"><button class="cz-back" data-sgrp="">' + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All size families</button><span class="cz-chips" role="tablist" aria-label="Size families">' +
         SGRP.map(function (x) { return '<button class="cz-chip" role="tab" data-sgrp="' + x.id + '" style="--g:' + x.c + '" aria-pressed="' + (x === g) + '" aria-selected="' + (x === g) + '"><span class="ct">' + esc(x.name.replace(/^All | Sizes$/g, '')) + '</span><span class="cn">' + sgSizes(x).length + ' sizes</span><span class="glow"></span></button>'; }).join('') + '</span></div>' +
         '<div class="scards" style="--g:' + g.c + '">' + sgSizes(g).map(function (s, si) { var on = pk && pk.label === s.label, sp = ({ 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [2, 2, 2, 3, 3], 6: [2, 2, 2, 2, 2, 2] }[sgSizes(g).length] || [2])[si];
-          return '<button class="card cz" style="grid-column: span ' + sp + '" data-size="' + D.sizes.indexOf(s) + '" aria-pressed="' + on + '">' + (on ? '<em class="cz-ok">' + CHECK + '</em>' : '') + '<span class="nm">' + esc(s.name) + '</span><span class="dm">' + s.dims[0] + ' × ' + s.dims[1] + '<i>cm</i></span><span class="in">' + inch(s.dims[0]) + ' × ' + inch(s.dims[1]) + '<i>in</i></span><span class="glow"></span></button>'; }).join('') + '</div>';
+          return '<button class="card cz" style="grid-column: span ' + sp + '" data-size="' + D.sizes.indexOf(s) + '" aria-pressed="' + on + '"' + (on ? ' data-cc="1"' : '') + '>' + (on ? '<em class="cz-ok">' + CHECK + '</em>' + CTC : '') + '<span class="nm">' + esc(s.name) + '</span><span class="dm">' + s.dims[0] + ' × ' + s.dims[1] + '<i>cm</i></span><span class="in">' + inch(s.dims[0]) + ' × ' + inch(s.dims[1]) + '<i>in</i></span><span class="glow"></span></button>'; }).join('') + '</div>';
     }
     h += '</div>';
     h += '<div class="more"><span>Need another size?</span><button class="btn s" data-more="1">Tell us what you need</button></div>' +
@@ -2097,7 +2115,7 @@ var D = /*__DATA__*/;
     var pick = S.firmPick || (rec && fk(rec.display) !== 'Extra Firm' ? fk(rec.display) : null);
     cards.forEach(function (c) { var isRec = rec && fk(rec.display) === c[0], on = pick === c[0], tick = on ? '<span class="tick">' + CHECK.replace('width="18" height="18"', 'width="14" height="14"') + '</span>' : '';
       if (c[2] === 'xfirm') h += '<a class="fcard' + (isRec ? ' rec' : '') + '" href="' + esc(D.specialist.url) + '" target="_blank" rel="noopener" aria-label="Extra Firm, specialist model Orthopaedic Coconut Core, opens its product page">' + tick + '<span class="nm">' + c[0] + '</span><span class="rg">' + c[1] + '</span><span class="rg2">' + c[3] + '</span><span class="sp">Specialist Model: Orthopaedic Coconut Core ↗</span></a>';
-      else h += '<button class="fcard' + (isRec ? ' rec' : '') + '" data-firm="' + c[0] + '" aria-pressed="' + on + '">' + tick + '<span class="nm">' + c[0] + '</span><span class="rg">' + c[1] + '</span><span class="rg2">' + c[3] + '</span></button>'; });
+      else h += '<button class="fcard' + (isRec ? ' rec' : '') + '" data-firm="' + c[0] + '" aria-pressed="' + on + '"' + (on ? ' data-cc="1"' : '') + '>' + tick + (on ? CTC : '') + '<span class="nm">' + c[0] + '</span><span class="rg">' + c[1] + '</span><span class="rg2">' + c[3] + '</span></button>'; });
     h += '</div><p class="fnote" id="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3F4945" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.5" stroke-linecap="round"/></svg><span>' + (rec ? 'Guidance for your body: <b>' + fk(rec.display) + '</b>.' + (rec.second ? ' ' + esc(D.firmness.decision2) : ' Body proportions refine the result near a boundary.') : 'Set your weight and height for guidance, or choose directly. Body proportions refine the result near a boundary.') + '</span></p>';
     if (chosenC) { var dd = D.firmness.cards.filter(function (x) { return x.key === chosenC[2]; })[0]; h += '<p class="fdesc"><b>' + chosenC[0] + '.</b> ' + esc(dd.desc) + '</p>'; }
     var e = engPaths(), FC = CUR('firmness/choose');
@@ -2146,7 +2164,7 @@ var D = /*__DATA__*/;
     if (S.depth && !S.edit.depth) { var d = S.depth;
       return cosmosWrap('Depth confirmed', doneCard('depth', d.cm + ' cm', d.inch.replace(/^cm · /, '') + ' · ' + d.name, esc(d.desc), depthSvg(+d.cm, d.i), 'depth', 'Change depth')); }
     var pk = S.pick.depth;
-    return cosmosWrap('Three depths, drawn in true proportion', '<div class="dc cz3">' + D.depths.map(function (d, i) { var on = pk && pk.i === i; return '<button class="dcard cz" style="--g:' + DGLOW[i] + '" data-depth="' + i + '" aria-pressed="' + on + '">' + depthSvg(+d.cm, i) + (on ? '<span class="chosen">' + CHECK + 'Selected</span>' : '') + '<span class="cm">' + esc(d.cm) + '<i>' + esc(d.inch) + '</i></span><span class="nm">' + esc(d.name) + '</span><span class="ds">' + esc(d.desc) + '</span><span class="glow"></span></button>'; }).join('') + '</div>');
+    return cosmosWrap('Three depths, drawn in true proportion', '<div class="dc cz3">' + D.depths.map(function (d, i) { var on = pk && pk.i === i; return '<button class="dcard cz" style="--g:' + DGLOW[i] + '" data-depth="' + i + '" aria-pressed="' + on + '"' + (on ? ' data-cc="1"' : '') + '>' + depthSvg(+d.cm, i) + (on ? '<span class="chosen">' + CHECK + 'Selected</span>' + CTC : '') + '<span class="cm">' + esc(d.cm) + '<i>' + esc(d.inch) + '</i></span><span class="nm">' + esc(d.name) + '</span><span class="ds">' + esc(d.desc) + '</span><span class="glow"></span></button>'; }).join('') + '</div>');
   }
   function coverBullets(c) { return c.body.split(/(?<=\.)\s+/).filter(Boolean).slice(0, 4).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join(''); }
   function coverView() {
@@ -2156,7 +2174,7 @@ var D = /*__DATA__*/;
     if (c) info = '<div class="info" aria-live="polite"><span class="k">Your cover</span><h2>' + esc(c.name) + '</h2><span class="tg">' + esc(c.tag) + '</span><ul>' + coverBullets(c) + '</ul><span class="fact">' + esc(D.coverFacts.height) + (c.mod ? ' · +£' + c.mod + ' in the shop' : '') + '</span></div>';
     else info = '<div class="info"><span class="k">Cover</span><h2>Four fabrics, one choice</h2><p>' + esc(D.coverSub) + '</p><p>Tap a photograph to see what that cover gives you.</p></div>';
     return cosmosWrap('Four fabrics, one choice', '<div class="cv"><div class="tiles">' + D.covers.map(function (x, i) { var on = c && c.i === i;
-      return '<button class="tile" data-cover="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(x.name) + '"><span class="pic" style="background-image:url(' + esc(x.img) + ')"><span class="cap">' + esc(SHORT[i]) + '</span></span></button>'; }).join('') + '</div>' + info + '</div>');
+      return '<button class="tile" data-cover="' + i + '" aria-pressed="' + on + '"' + (on ? ' data-cc="1"' : '') + ' aria-label="' + esc(x.name) + '"><span class="pic" style="background-image:url(' + esc(x.img) + ')"><span class="cap">' + esc(SHORT[i]) + '</span></span>' + (on ? CTC : '') + '</button>'; }).join('') + '</div>' + info + '</div>');
   }
   function reviewView() {
     var rows = [['Size', S.size ? S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm' : null, S.size ? inch(S.size.dims[0]) + ' × ' + inch(S.size.dims[1]) + ' in · ' + S.size.name : '', 0], ['Firmness', S.firmness, '', 1], ['Depth', S.depth ? S.depth.cm + ' cm' : null, S.depth ? S.depth.inch.replace(/^cm · /, '') + ' · ' + S.depth.name : '', 2], ['Cover', S.cover ? S.cover.name : null, S.cover ? S.cover.tag : '', 3]];
@@ -2223,7 +2241,7 @@ var D = /*__DATA__*/;
   function certsView(p, c) {
     var L = D.logos || {}, img = function (src, alt) { return '<img src="' + src + '" alt="' + alt + '">'; };
     var mk = function (m) { var x = m.replace(/®/g, ''); if (document.documentElement.classList.contains('ivory')) { if (/^OEKO/.test(x)) return img(L.oeko, 'OEKO-TEX Standard 100'); if (/^Hohenstein/.test(x)) return img(L.hohenstein, 'Hohenstein'); if (/^Siemens/.test(x)) return img(L.siemens, 'Siemens Monitoring'); if (/^ISO/.test(x)) return img(L.iso9001, 'ISO 9001') + img(L.iso14001, 'ISO 14001'); } if (/^OEKO/.test(x)) return 'OEKO-TEX®<small>STANDARD 100</small>'; if (/^Siemens/.test(x)) return 'SIEMENS<small>MONITORING</small>'; if (/^ISO/.test(x)) return 'ISO<small>9001 · 14001 · OHSAS</small>'; return esc(x); };
-    return '<div class="crows">' + p.items.map(function (x, i) { return '<div class="crow' + (i === 0 && c.media ? ' top' : '') + '"><div class="mk">' + mk(x.m) + '</div><div class="tx"><h3>' + LEAFS + esc(x.m) + '</h3><p><b>' + esc(x.s) + '.</b> ' + esc(x.d) + '</p></div>' + (i === 0 ? miniCard(c) : '') + '</div>'; }).join('') + '</div>';
+    return '<div class="crows">' + p.items.map(function (x, i) { return '<div class="crow' + (i === 0 && c.media ? ' top' : '') + '"><div class="mk">' + mk(x.m) + '</div><div class="tx"><h3>' + LEAFS + esc(x.m) + '</h3><p><b>' + esc(x.s) + '.</b> ' + esc(x.d) + '</p>' + (x.pts ? '<ul class="cpts">' + x.pts.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') + '</div>' + (i === 0 ? miniCard(c) : '') + '</div>'; }).join('') + '</div>';
   }
   function ZTONE() { return document.documentElement.classList.contains('ivory') ? { s: '#E9E3D3', c: '#BDB59C', r: '#646155' } : { s: '#E9E3D3', c: '#BDB59C', r: '#646155' }; }
   function zoneWrap(t, w, fs) { var per = Math.max(3, Math.floor(w * .84 / (fs * .6))), out = [], line = ''; String(t).split(/\s+/).forEach(function (wd) { if (line && (line + ' ' + wd).length > per) { out.push(line); line = wd; } else line = line ? line + ' ' + wd : wd; }); if (line) out.push(line); return out; }
@@ -2392,7 +2410,7 @@ var D = /*__DATA__*/;
     if (C.title && p.kind !== 'hero') title = C.title; if (C.sub) sub = C.sub; if (/\/who$/.test(key)) sub = null;
     if (p.kind === 'density') { title = D.curated.density.title; sub = D.curated.density.sub; }
     var q = $('#q'); q.className = 'q' + (key === 'delivery/made' ? ' ph' : '') + (p.kind === 'hero' ? ' nomoon' : '');
-    q.innerHTML = (key === 'delivery/made' ? '<span class="pic" style="background-image:url(' + D.core + ')" role="img" aria-label="The perforated Botanic latex core"></span><h1><span>' + esc(title) + '</span></h1><span class="rule"></span>' : '<h1>' + (/\/who$/.test(key) ? '' : LEAF) + '<span>' + titleFx(key, fmt(title)) + '</span></h1>') + (sub ? '<p>' + esc(sub) + '</p>' : '') + (p.kind === 'hero' ? wordSvg(D.bioMark, 'qmark') : '');
+    q.innerHTML = (key === 'delivery/made' ? '<span class="pic" style="background-image:url(' + D.core + ')" role="img" aria-label="The perforated Botanic latex core"></span><h1><span>' + esc(title) + '</span></h1><span class="rule"></span>' : '<h1>' + (/\/who$/.test(key) ? '' : LEAF) + '<span>' + titleFx(key, fmt(title)) + '</span></h1>') + (sub ? '<p>' + esc(sub) + '</p>' : '') + (p.kind === 'hero' ? wordSvg(D.bioMark, 'qmark') + '<span class="cmtag">Custom Made</span>' : '');
     if (key === 'warranty/conditions') { $('#answer').innerHTML = condView(p); } else if (key === 'delivery/made') { $('#answer').innerHTML = madeView(); } else {
     var v = { coverfit: coverFitView, covercare: coverCareView, coverwarranty: coverWarrantyView, prep: prepView, journey: journeyView, density: densityView, adjust: adjustView, hero: heroView, facts: factsView, read: function () { return readerView(p); }, article: function () { return readerView(p); }, points: function () { return pointsView(p, c); }, certs: function () { return certsView(p, c); }, zones: function () { return zonesView(p, c); }, numerals: function () { return numeralsView(p); } }[p.kind];
     $('#answer').innerHTML = v(); }
@@ -2496,7 +2514,10 @@ var D = /*__DATA__*/;
     if (e.target.closest('[data-ch]') && !e.target.closest('[data-goto]')) { S.all = false; }
     NAVD = true;
     var t = e.target.closest('[data-confirm],[data-change],[data-sgrp],[data-goto],[data-fconfirm],[data-fchange],[data-go],[data-size],[data-firm],[data-depth],[data-cover],[data-next],[data-back],[data-more],[data-send],[data-bag],[data-checkout],[data-ch],[data-pn],[data-rd],[data-flat],[data-sb],[data-gimg],[data-view]'); if (!t) return;
-    var d = t.dataset, cg = S.coach; S.coach = null; clearTimeout(COACHT);
+    var d = Object.assign({}, t.dataset), cg = S.coach; S.coach = null; clearTimeout(COACHT);
+    /* owner, 3 Dec: Click To Confirm. A card that shows the cue (data-cc) confirms when it is clicked or tapped again, after a pause of 0.45 s; the first click on any card only picks it. */
+    if (t.hasAttribute('data-cc') && Date.now() - (S.pickT || 0) > 450) { if (d.firm != null) d = { fconfirm: d.firm }; else if (d.size != null) d = { confirm: 'size' }; else if (d.depth != null) d = { confirm: 'depth' }; else if (d.cover != null) d = { confirm: 'cover' }; }
+    else if (d.size != null || d.firm != null || d.depth != null || d.cover != null) S.pickT = Date.now();
     if (d.sb != null) { S.all = false; d = { go: String(firstOpenStep()) }; }   // owner, 27 Nov: Select & Buy starts the choosing
     if (d.coachgo != null) { goStep(cg ? cg.to : S.step); draw(); toStage(); return; }
     if (d.coachstay != null) { draw(); return; }
