@@ -450,6 +450,10 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   let px = null; if (after) { await g.waitForTimeout(200); const buf = await g.screenshot({ clip: { x: after.x + 8, y: after.y + 8, width: after.w - 16, height: after.h - 16 } }); px = await g.evaluate(pix, buf.toString('base64')); }
   ok(!!before && !before.dis && before.bg === 'rgb(110, 134, 1)' && !!after && /Go to Checkout/.test(after.t) && after.bg === 'rgb(67, 66, 57)' && after.fg === 'rgb(255, 255, 255)' && px.green === 0 && px.choc / px.n > .5 && px.light > 150, 'R58 Add to Bag is green; once the mattress is in the bag the same button is Go to Checkout in coffee with white text (real pixels: no green, mostly coffee, light letters)', JSON.stringify({ before, after, px }));
   await c.close();
+}
+// R60-R63b (owner, 3 Dec): Round LIV, in a context of its own
+{
+  const cx = await b.newContext({ viewport: { width: 1366, height: 1300 } }); await cx.route(/^https?:/, (r) => r.abort()); const p = await cx.newPage();
   // R60 (owner, 3 Dec): Eurogarant stands beside the other certificates, with the owner's four definitions and nothing more
   await p.goto(file + '?ch=certs&pn=bodies&ignite=0'); await p.waitForTimeout(250);
   const r60 = await p.evaluate(() => { const rows = [...document.querySelectorAll('.crow')], eg = rows.find((r) => /Eurogarant/.test(r.querySelector('h3').textContent)); return { n: rows.length, names: rows.map((r) => r.querySelector('h3').textContent.trim()), txt: eg ? eg.textContent : '', pts: eg ? [...eg.querySelectorAll('.cpts li')].map((x) => x.textContent) : [] }; });
@@ -490,6 +494,7 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   if (keep.has) await p.click('[data-confirm="depth"]'); await p.waitForTimeout(300);
   const kept = await p.evaluate(() => [...document.querySelectorAll('.sb i')][1].textContent);
   ok(keep.has && !keep.off && /20 cm/.test(kept), 'R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms', JSON.stringify(keep) + ' ' + kept);
+  await cx.close();
 }
 await b.close();
 writeFileSync(join(root, 'docs', 'tv-preview', 'design-rules-last-run.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), failures: fails, checks: rows.length, rows }, null, 1));

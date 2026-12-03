@@ -1,7 +1,7 @@
 {
  "date": "2026-12-03",
- "failures": 6,
- "checks": 200,
+ "failures": 0,
+ "checks": 205,
  "rows": [
   {
    "pass": true,
@@ -209,7 +209,7 @@
    "detail": "rgb(67, 66, 57)|none  //  rgb(221, 214, 196)|none  //  rgb(100, 97, 85)|none"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R36 calm start-up; the Standard Product View keeps the approved description; real films; lettered parts; outlined Explore; the delivery journey; no explored count; the middle is open: no scroll box of its own, the rail never scrolls",
    "detail": "{\"ign\":{\"moon\":false,\"glow\":false},\"vids\":1,\"letters\":\"ABCDE\",\"outline\":true,\"counted\":false,\"jn\":{\"n\":7,\"inc\":true},\"fits\":true,\"desc\":true}"
   },
@@ -229,9 +229,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":174,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "picked 4.14/4.5 Click | picked 4.14/4.5 to confirm"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -346,7 +346,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -504,7 +504,7 @@
    "detail": "rgb(67, 66, 57)|none  //  rgb(221, 214, 196)|none  //  rgb(100, 97, 85)|none"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R36 calm start-up; the Standard Product View keeps the approved description; real films; lettered parts; outlined Explore; the delivery journey; no explored count; the middle is open: no scroll box of its own, the rail never scrolls",
    "detail": "{\"ign\":{\"moon\":false,\"glow\":false},\"vids\":1,\"letters\":\"ABCDE\",\"outline\":true,\"counted\":false,\"jn\":{\"n\":7,\"inc\":true},\"fits\":true,\"desc\":true}"
   },
@@ -524,9 +524,9 @@
    "detail": "{\"y0\":305,\"yFam\":195,\"yPick\":195,\"yNav\":195,\"stageTop\":512,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "picked 4.14/4.5 Click | picked 4.14/4.5 to confirm"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -839,7 +839,7 @@
    "detail": "rgb(67, 66, 57)|none  //  rgb(221, 214, 196)|none  //  rgb(100, 97, 85)|none"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R36 calm start-up; the Standard Product View keeps the approved description; real films; lettered parts; outlined Explore; the delivery journey; no explored count; the middle is open: no scroll box of its own, the rail never scrolls",
    "detail": "{\"ign\":{\"moon\":false,\"glow\":false},\"vids\":1,\"letters\":\"ABCDE\",\"outline\":true,\"counted\":false,\"jn\":{\"n\":7,\"inc\":true},\"fits\":true,\"desc\":true}"
   },
@@ -859,9 +859,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":174,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "picked 4.14/4.5 Click | picked 4.14/4.5 to confirm"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -1002,6 +1002,31 @@
    "pass": true,
    "rule": "R58 Add to Bag is green; once the mattress is in the bag the same button is Go to Checkout in coffee with white text (real pixels: no green, mostly coffee, light letters)",
    "detail": "{\"before\":{\"bg\":\"rgb(110, 134, 1)\",\"dis\":false},\"after\":{\"bg\":\"rgb(67, 66, 57)\",\"fg\":\"rgb(255, 255, 255)\",\"x\":1064,\"y\":600,\"w\":246,\"h\":64,\"t\":\"Go to Checkout\"},\"px\":{\"light\":905,\"green\":0,\"choc\":9657,\"n\":11040}}"
+  },
+  {
+   "pass": true,
+   "rule": "R60 Eurogarant stands beside the other certificates: one general control that guarantees European origin, production, processes and guarantees",
+   "detail": "[\"OEKO-TEX® Standard 100\",\"ECO-Institut\",\"Hohenstein\",\"Siemens Monitoring\",\"ISO 9001 · 14001 · OHSAS\",\"Eurogarant\"] | European origin,European production,European processes,European guarantees"
+  },
+  {
+   "pass": true,
+   "rule": "R61 Custom Made: the label beside the title of the start page; the part \"What The Custom Process Includes\" (size, height, firmness by regulation and engineering selection, cover by preference; customisation means luxury) in Discover and in Benefits",
+   "detail": "{\"tag\":\"Custom Made\",\"inside\":true,\"d\":\"AIntroduction|BCustom Made|CAt A Glance|DWho It Is For|EHonest Promise\",\"b\":\"AOrigin|BWhy Latex|CCustom Made\"}"
+  },
+  {
+   "pass": true,
+   "rule": "R62 Inner Protective Cover (filter function): about 1 mm, for the core only, membrane and filter, breathable; after five years it may darken, which proves that the mattress breathes, not that it is dirty",
+   "detail": "AHow The Cover Fits|BInner Protective Cover|CZip And Washing|DCovers And Warranty|ECover System"
+  },
+  {
+   "pass": true,
+   "rule": "R63 Click To Confirm: the picked card says \"to confirm\"; a quick second click does not confirm, a deliberate second click does (size, depth, firmness, cover); the cue is not a second button",
+   "detail": "{\"size\":{\"cue\":{\"cue\":true,\"txt\":\"ClickTap to confirm\",\"pointer\":\"none\",\"tag\":\"BUTTON\"},\"quick\":\"Choose|Choose|Choose|Choose\",\"done\":\"75 × 190 cm|Choose|Choose|Choose\",\"btn\":true},\"depth\":{\"cue\":{\"cue\":true,\"txt\":\"ClickTap to confirm\",\"pointer\":\"none\",\"tag\":\"BUTTON\"},\"quick\":\"Choose|Choose|Choose|Choose\",\"done\":\"Choose|24 cm|Choose|Choose\",\"btn\":true},\"cover\":{\"cue\":{\"cue\":true,\"txt\":\"ClickTap to confirm\",\"pointer\":\"none\",\"tag\":\"BUTTON\"},\"quick\":\"Choose|Choose|Choose|Choose\",\"done\":\"Choose|Choose|Choose|Aloe Vera Blend\",\"btn\":true},\"firmness\":{\"cue\":{\"cue\":true,\"txt\":\"ClickTap to confirm\",\"pointer\":\"none\",\"tag\":\"BUTTON\"},\"quick\":\"Choose|Choose|Choose|Choose\",\"done\":\"Choose|Choose|Firm|Choose\",\"btn\":true}}"
+  },
+  {
+   "pass": true,
+   "rule": "R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms",
+   "detail": "{\"has\":true,\"off\":false} 20 cm"
   }
  ]
 }
