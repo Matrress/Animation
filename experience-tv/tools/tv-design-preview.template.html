@@ -312,6 +312,10 @@ a { color: inherit; }
 .pt, .ri2, .card, .tile, .dcard, .fcard, .zp, .row4, .crow, .wrow { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
 .pt:hover, .row4:hover, .crow:hover, .wrow:hover { transform: translateY(-2px); box-shadow: 0 10px 18px -16px rgba(49,58,55,.6); }
 /* reader: a line that belongs to the card, a quote panel, a card that is not a button */
+.rc .cstart { margin-top: 18px; }
+.btn.cgo { background: #566901; color: #FEFEF6; border: 1.5px solid #6E8601; height: 52px; padding: 0 24px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 1px 2px rgba(49,58,55,.3); }
+.btn.cgo i { font-style: normal; font-size: 20px; line-height: 1; }
+.btn.cgo:hover { box-shadow: 0 0 0 3px rgba(110,134,1,.35); }
 .rc .foot { margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.55; color: var(--ink); }
 .rc p b, .rc .foot b { color: var(--ink); font-weight: 700; }
 .rq { margin-top: 14px; background: #FAF9EB; border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px 20px; font-size: 17px; line-height: 1.5; font-weight: 600; color: var(--ink); }
@@ -1781,7 +1785,7 @@ var D = /*__DATA__*/;
   }
   function itemsOf0(p) {
     var g = p.groups || [];
-    if (g.length >= 2) return g.map(function (x, i) { return { label: x.h || (i === 0 ? 'Overview' : snippet(x.blocks[0].t || '')), blocks: x.blocks, h: x.h }; });
+    if (g.length >= 2) return g.map(function (x, i) { return { label: x.h || (i === 0 ? 'Overview' : snippet(x.blocks[0].t || '')), blocks: x.blocks, h: x.h, go: x.go, goLabel: x.goLabel }; });
     var b = g[0] ? g[0].blocks : [];
     if (b.length >= 2) return b.map(function (x) { return { label: snippet(x.t || x.a || ''), blocks: [x], h: null }; });
     return [{ label: p.title, blocks: b, h: g[0] ? g[0].h : null }];
@@ -2192,6 +2196,8 @@ var D = /*__DATA__*/;
   function readerView(p) {
     var k = S.ch + '/' + S.pn, C = CUR(), it = itemsOf(p, k), i = Math.min(S.rd[k] || 0, it.length - 1), cur = it[i]; seen(k + '/' + i);
     var body = cur.html ? cur.html.map(function (t) { return '<p>' + t + '</p>'; }).join('') : blocksHtml(cur.blocks), foot = cur.foot || C.foot;
+    /* owner, 3 Dec: under each custom method a button that starts the choosing at that very step (the same path as Select & Buy: the rail, the top button and Your selection follow) */
+    if (cur.go != null) body += '<div class="cstart"><button class="btn cgo" data-go="' + cur.go + '">' + esc(cur.goLabel || 'Start choosing') + ' <i aria-hidden="true">&rarr;</i></button></div>';
     var card = '<div class="rc" aria-live="polite">' + ((cur.h || (it.length > 1 && cur.label)) ? '<h2>' + esc(cur.h || cur.label) + '</h2>' : '') + body + (foot ? '<p class="foot">' + (cur.foot ? foot : esc(foot)) + '</p>' : '') + '</div>' + (C.quote ? '<div class="rq">' + esc(C.quote) + '</div>' : '');
     if (it.length < 2) return card;
     var note = C.note ? '<div class="nclk" role="note"><small>' + esc(C.note.k) + '</small><p>' + esc(C.note.t) + '</p></div>' : '';

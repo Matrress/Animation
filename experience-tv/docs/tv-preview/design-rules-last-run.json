@@ -1,7 +1,7 @@
 {
  "date": "2026-12-03",
  "failures": 0,
- "checks": 205,
+ "checks": 206,
  "rows": [
   {
    "pass": true,
@@ -346,7 +346,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -1027,6 +1027,11 @@
    "pass": true,
    "rule": "R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms",
    "detail": "{\"has\":true,\"off\":false} 20 cm"
+  },
+  {
+   "pass": true,
+   "rule": "R64 under each custom method (size, height, firmness, cover) a button starts the choosing at that very step, in Explore and in Benefits; Select & Buy and Your selection follow; the luxury line has none",
+   "detail": "true,true,true,true,true,true,true,true noBtn=true"
   }
  ]
 }

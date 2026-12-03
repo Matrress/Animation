@@ -494,6 +494,18 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   if (keep.has) await p.click('[data-confirm="depth"]'); await p.waitForTimeout(300);
   const kept = await p.evaluate(() => [...document.querySelectorAll('.sb i')][1].textContent);
   ok(keep.has && !keep.off && /20 cm/.test(kept), 'R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms', JSON.stringify(keep) + ' ' + kept);
+  // R64 (owner, 3 Dec): under each custom method a button that starts the choosing at that step (Explore and Benefits); the top Select & Buy button and the step button in Your selection follow
+  const r64 = [];
+  for (const ch of ['discover', 'benefits']) for (let g = 0; g < 4; g++) {
+    await p.goto(file + '?ch=' + ch + '&pn=custom&ignite=0'); await p.waitForTimeout(300);
+    await p.click('.ri2[data-rd="' + g + '"]'); await p.waitForTimeout(150);
+    const n = await p.$$eval('.cgo', (x) => x.length); await p.click('.cgo'); await p.waitForTimeout(350);
+    const st = await p.evaluate(() => ({ top: document.getElementById('galbtn').getAttribute('aria-pressed'), chip: [...document.querySelectorAll('.sb')].findIndex((x) => x.getAttribute('aria-current') === 'true'), ex: document.querySelector('.exg [aria-current=true]') ? 1 : 0 }));
+    r64.push(n === 1 && st.top === 'true' && st.chip === g);
+  }
+  await p.goto(file + '?ch=discover&pn=custom&ignite=0'); await p.waitForTimeout(300); await p.click('.ri2[data-rd="4"]');
+  const noBtn = await p.$$eval('.cgo', (x) => x.length) === 0;
+  ok(r64.length === 8 && r64.every(Boolean) && noBtn, 'R64 under each custom method (size, height, firmness, cover) a button starts the choosing at that very step, in Explore and in Benefits; Select & Buy and Your selection follow; the luxury line has none', r64.join(',') + ' noBtn=' + noBtn);
   await cx.close();
 }
 await b.close();

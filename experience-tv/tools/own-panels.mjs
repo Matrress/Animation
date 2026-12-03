@@ -66,10 +66,10 @@ export const OWN = {
     { h: 'Support without heaviness', blocks: [{ k: 'p', t: 'There is no heaviness and no pressure building up underneath you, and no tension pushing back. The support is adaptive and balanced, and it keeps you on top of the mattress all night.' }] },
     { h: 'Free to move', blocks: [{ k: 'p', t: 'Because you lie on the mattress and not in it, turning over takes little effort, and you are never working your way out of a dip.' }] }] },
   custommade: { title: 'What The Custom Process Includes', groups: [
-    { h: 'Choose your size', blocks: [{ k: 'p', t: 'Choose the size of your bed. Every size is shown in centimetres and in inches.' }] },
-    { h: 'Choose your height', blocks: [{ k: 'p', t: 'Choose how deep your mattress is: 20, 24 or 26 cm.' }] },
-    { h: 'Choose your firmness', blocks: [{ k: 'p', t: 'Your firmness follows our firmness regulation and an engineering selection, by your own body weight.' }] },
-    { h: 'Choose your cover', blocks: [{ k: 'p', t: 'Choose the cover that suits your preferences: Cotton, Cotton & Wool, Aloe Vera or Cashmere.' }] },
+    { h: 'Choose your size', go: 0, goLabel: 'Start with your size', blocks: [{ k: 'p', t: 'Choose the size of your bed. Every size is shown in centimetres and in inches.' }] },
+    { h: 'Choose your height', go: 1, goLabel: 'Start with your height', blocks: [{ k: 'p', t: 'Choose how deep your mattress is: 20, 24 or 26 cm.' }] },
+    { h: 'Choose your firmness', go: 2, goLabel: 'Start with your firmness', blocks: [{ k: 'p', t: 'Your firmness follows our firmness regulation and an engineering selection, by your own body weight.' }] },
+    { h: 'Choose your cover', go: 3, goLabel: 'Start with your cover', blocks: [{ k: 'p', t: 'Choose the cover that suits your preferences: Cotton, Cotton & Wool, Aloe Vera or Cashmere.' }] },
     { h: 'For us, customisation means luxury', blocks: [{ k: 'p', t: 'A Botanic mattress is not taken from a shelf. It is made to order, to the choices you confirm. For us, customisation means luxury.' }] }] },
   innercover: { title: 'Inner Protective Cover: Filter Function', groups: [
     { h: 'What it is', blocks: [{ k: 'p', t: 'Inside the outer cover, the latex core has its own inner cover. It is about 1 mm thin, and it is made for the core only.' }] },

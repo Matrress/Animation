@@ -576,3 +576,7 @@ The owner's wireframe (IMG_6184) defines the colours; they were sampled exactly 
 - **Every picture is an entrance to the gallery**, the first one too: the mattress picture on slide 0 opens the large view at its own place (mouse, touch, Enter or Space). Tests G4c (television, all slides, real clicks) and G5g (module, all slides).
 - **Not changed**: the old (standard) module takes none of these additions; they are television-only, like the earlier television-only parts. Offered to the owner. Chromium only was tested here; sound, iPad and WebKit are checked on the owner's devices.
 - File published as the media job `ddtv-botanic-tv-round55-20261203` (bridge PR #100): `botanic-tv-7bc93cbdc9bc2322a592.js`; description v23 carries that pointer. 205 design rules, 13 offline suites and 7 live suites pass.
+
+### Round LIV, addendum (owner, 3 Dec): "a button under each custom method that starts the choosing from there"
+- In **What The Custom Process Includes** (Explore and Benefits) each of the four methods (size, height, firmness, cover) has a green button under its text: **Start with your size / height / firmness / cover**. It is the same path as Select & Buy (`data-go`): it opens that very step, the top **Select & Buy** button lights, and the matching step button in the Select & Buy group and in **Your selection** is current. The fifth line ("customisation means luxury") has no button. Rule R64 (206 design rules). Television only.
+- File: media job `ddtv-botanic-tv-round56-20261203` (bridge PR #101), `botanic-tv-33fc7fc3283156a7fb6a.js`; description v24.
