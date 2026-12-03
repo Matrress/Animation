@@ -6,6 +6,7 @@
  *   G3  swiping moves the dots; the dots work; there are NO arrows in the card; opening a topic brings its picture, and a part of a topic its own (Adaptation -> Adjustable beds)
  *   G4  a tap enlarges the picture, inside the screen's own frame and at most 70 % of it, no field behind it, a close X, TWO NAVIGATION ARROWS (previous / next, round-robin); the dots, Esc and a tap outside work
  *   G5  STANDARD MODULE: the header's photo slot is a gallery (slider, round dots, no arrows in the slot, no field; the first picture is the large COVER of the header, the others fitted whole); the dots work; a tap opens the picture at most 70 % of the screen; the X and Esc close it
+ *   G4c / G5g  (3 Dec) EVERY picture, the first one too, is an entrance to the gallery with a real click, in the television and in the module
  *   G6  all the pictures load from the real media host (no mock)
  *   Run after `node tools/build-standard-module.mjs` and `node tools/build-experience.mjs`.
  */
@@ -65,6 +66,15 @@ let fails = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   await p.evaluate(() => { const z = document.getElementById('ddtv-experience').shadowRoot.querySelector('#mgz'); z.dispatchEvent(new MouseEvent('click', { bubbles: true })); }); await p.waitForTimeout(300);
   const closedTap = await p.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#mgz').hidden);
   ok(zl.length > 2 && closedEsc && closedX && closedTap, 'G4b in the enlarged view the dots move to another picture (its name is under it); Esc, the X and a tap outside close it', 'label ' + zl + ' | esc ' + closedEsc + ' x ' + closedX + ' tap ' + closedTap);
+  // G4c (owner, 3 Dec): EVERY picture is an entrance to the gallery, the first one (the mattress) too, with a real click; it opens at its own place
+  const nTV = await p.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('#mi .mg-s').length), ent = [];
+  for (let i = 0; i < nTV; i++) {
+    await p.evaluate((i) => { const v = document.getElementById('ddtv-experience').shadowRoot.querySelector('#mi .mg-v'); v.scrollTo({ left: i * v.clientWidth, behavior: 'auto' }); }, i); await p.waitForTimeout(260);
+    await p.locator(i === 0 ? '#mi .mg-s[data-i="0"] .mic' : '#mi .mg-s[data-i="' + i + '"] .mg-p').click(); await p.waitForTimeout(250);
+    const r = await p.evaluate(() => { const z = document.getElementById('ddtv-experience').shadowRoot.querySelector('#mgz'); return { open: !z.hidden, on: [...z.querySelectorAll('.mg-dot')].findIndex((d) => d.getAttribute('aria-current') === 'true') }; });
+    ent.push(r.open && r.on === i); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+  }
+  ok(nTV === NG + 1 && ent.every(Boolean), 'G4c every picture of the mini-gallery is an entrance to the gallery with a real click, the first one (the mattress) too: it opens at its own place', ent.map((x, i) => i + ':' + (x ? 'ok' : 'NO')).join(' '));
   // G5: the standard view
   await p.evaluate(() => { const b = document.getElementById('ddtv-to-standard'); b && b.click(); }); await p.waitForTimeout(1800);
   const g5 = await p.evaluate(() => { const g = document.querySelector('.dd-gal'); if (!g) return { found: false }; const sl = [...g.querySelectorAll('.dd-gal__s')], imgs = [...g.querySelectorAll('.dd-gal__s img')]; const gr = g.getBoundingClientRect(); const clear = (e) => getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)';
@@ -93,6 +103,15 @@ let fails = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m
   // G5f: the first picture is the large cover of the header: it fills the whole slot (as tall as the text panel)
   const cov = await p.evaluate(() => { const v = document.querySelector('.dd-gal__v'), im = document.querySelector('.dd-gal__s.dd-cover img'), t = document.querySelector('.dd-hd__t'), vr = v.getBoundingClientRect(), ir = im.getBoundingClientRect(), tr = t.getBoundingClientRect(); return { fill: Math.abs(ir.height - vr.height) < 2 && Math.abs(ir.width - vr.width) < 2, tall: vr.height >= tr.height - 40, h: Math.round(vr.height), th: Math.round(tr.height), w: Math.round(vr.width), fit: getComputedStyle(im).objectFit }; });
   ok(cov.fill && cov.tall && cov.fit === 'cover', 'G5f the header\'s first picture is the large cover: it fills the slot beside the text (as tall as the text panel)', JSON.stringify(cov));
+  // G5g (owner, 3 Dec): in the module too every picture is an entrance, whichever stands first; a real click opens the large view at its own place
+  const nM = await p.evaluate(() => document.querySelectorAll('.dd-gal__s').length), ents = [];
+  for (let i = 0; i < nM; i++) {
+    await p.evaluate((i) => { const v = document.querySelector('.dd-gal__v'); v.scrollTo({ left: i * v.clientWidth, behavior: 'auto' }); }, i); await p.waitForTimeout(350);
+    await p.locator('.dd-gal__s').nth(i).locator('img').click(); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => { const l = document.getElementById('ddtv-lb'); return { open: !!l, on: l ? [...l.querySelectorAll('.ddtv-lb__d i')].findIndex((d) => d.className === 'on') : -1 }; });
+    ents.push(r.open && r.on === i); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  }
+  ok(nM === NG + 2 && ents.every(Boolean), 'G5g every picture of the module\'s gallery is an entrance, the first (the cover) too: a real click opens the large view at its own place', ents.map((x, i) => i + ':' + (x ? 'ok' : 'NO')).join(' '));
   // G6
   const pics = await p.evaluate(() => [...document.querySelectorAll('.dd-gal__s img')].map((i) => i.src));
   const codes = []; for (const u of pics) codes.push(+require('child_process').execFileSync('curl', ['-s', '-o', '/dev/null', '-w', '%{http_code}', u]).toString());
