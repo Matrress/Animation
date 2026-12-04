@@ -41,7 +41,7 @@ const SPEC = [
   ['adaptation', 'Adaptation', [['elasticity', 'Elasticity', 'points'], ['why', 'Why It Matters', 'own:adaptwhy'], ['together', 'Support + Adaptation', 'copy:support/together'], ['feel', 'How It Feels', 'read:0'], ['adjustable', 'Adjustable Beds', 'adjust']]],
   ['zones', '7-Zone', [['map', 'Zone Map', 'zones'], ['how', 'How 7 Zones Work', 'own:zoneswork'], ['detail', 'Zone By Zone', 'read:0']]],
   ['ventilation', 'Ventilation', [['airflow', 'Airflow', 'points'], ['sleep', 'Why It Matters', 'read:0']]],
-  ['hygiene', 'Hypoallergenic', [['what', 'What We Claim', 'own:hypowhat'], ['why', 'Why It Works', 'own:hypowhy'], ['env', 'Hygiene', 'own:hygienenat'], ['mites', 'Dust Mites', 'own:hypomites'], ['allergy', 'Allergies And Asthma', 'own:hypoallergy'], ['clean', 'Cleaner Sleep', 'points'], ['wash', 'Zip And Washing', 'copy:covers/care'], ['picture', 'Realistic Picture', 'read:0']]],
+  ['hygiene', 'Hypoallergenic', [['what', 'What We Claim', 'own:hypowhat'], ['why', 'Why It Works', 'own:hypowhyall'], ['env', 'Hygiene And Allergies', 'own:hygieneall'], ['clean', 'Cleaner Sleep', 'points'], ['wash', 'Zip And Washing', 'copy:covers/care'], ['picture', 'Realistic Picture', 'read:0']]],
   ['certs', 'Certifications', [['bodies', 'Certifications', 'certs'], ['plants', 'Three Plants In Europe', 'own:plants'], ['made', 'Where It Is Made', 'read:0']]],
   ['warranty', 'Warranty', [['cover', 'Warranty + Gift', 'numerals'], ['covers', 'Covers And Warranty', 'copy:covers/warranty'], ['conditions', 'Conditions', 'read:0']]],
   ['delivery', 'Delivery', [['prep', 'What To Expect', 'prep'], ['install', 'Installation', 'own:install'], ['made', 'Made To Order', 'read:0'], ['journey', 'Delivery Journey', 'journey'], ['yours', 'Your Botanic', 'step:review']]]
@@ -233,6 +233,12 @@ D.curated = {
   // 35 7EDDE74B
   'delivery/yours': { flow: ['Add to your bag', 'Go to Checkout', 'Place your Order'] }
 };
+// owner, 4 Dec (LVI): the pages of a part whose text is really long. [name, number of sections]; every other part is one screen.
+Object.assign(D.curated['comfort/behaviour'], { pages: [['Support comes first', 3], ['Elasticity and instant adaptation', 3]] });
+D.curated['benefits/why'] = { pages: [['What it is made from', 2], ['What it does, and what it costs', 2]] };
+D.curated['certs/made'] = { pages: [['Standards and oversight', 2], ['Origin and production', 2]] };
+D.curated['delivery/install'] = { pages: [['Before and during delivery', 3], ['In the room, and over time', 3]] };
+D.curated['hygiene/env'] = { pages: [['Hygiene', 4], ['Allergies And Asthma', 5]] };
 D.curated['discover/who'] = D.curated['firmness/who'];   // the same panel, in Discover as well as in Firmness
 /* IGNITION: the start-up of the television, shown each time it is switched on (page start and every press of Optimised
    Preview). Minimal, like a car's instrument panel waking up. The two facts are mandatory and are the description's own

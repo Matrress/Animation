@@ -109,3 +109,6 @@ export const OWN = {
     { h: 'Making foam is not fitting covers', blocks: [{ k: 'p', t: 'There is a big difference between making latex foam and buying ready-made foam or cores, fitting covers in the UK and calling that manufacturing. They are two different things. When you read about local latex manufacturing, ask where the foam itself is made.' }] },
     { h: 'UK depot, German factory', blocks: [{ k: 'p', t: 'We have our own logistics depot and administration in the UK. Production takes place in Germany, with inspections, certification and quality tests, using production systems that include Siemens technology.' }] }] }
 };
+// owner, 4 Dec (LVI): a part is one screen to read. Parts whose text was a few sentences are joined, so that nothing stands alone with one sentence.
+OWN.hypowhyall = { title: OWN.hypowhy.title, groups: OWN.hypowhy.groups.concat(OWN.hypomites.groups) };
+OWN.hygieneall = { title: 'Hygiene, Allergies And Asthma', groups: OWN.hygienenat.groups.concat(OWN.hypoallergy.groups) };

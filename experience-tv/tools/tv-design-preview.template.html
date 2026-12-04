@@ -385,7 +385,7 @@ a { color: inherit; }
 .wrow p { margin: 0; padding-left: 18px; border-left: 1px solid var(--line2); font-size: 15px; line-height: 1.5; color: var(--ink2); }
 @media (max-width: 760px) { .wrow { grid-template-columns: 44px 1fr; } .wrow p { grid-column: 1 / -1; border: 0; padding: 8px 0 0; } }
 /* Warranty · Conditions (33) */
-.cond { display: grid; gap: 14px; grid-template-columns: minmax(190px, .7fr) minmax(0, 1.8fr); align-items: start; }
+.cond { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .cond .big { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: center; }
 .cond .big svg { width: 110px; height: auto; color: #384442; padding-right: 18px; border-right: 1px solid var(--line2); }
 .cond .big h2 { font-size: 26px; line-height: 1.22; margin: 0 0 10px; } .cond .big h2 mark { background: #384442; color: #FEFEF6; border-radius: 8px; padding: 0 10px; } .cond .big h2 span { color: var(--ink3); }
@@ -1716,6 +1716,19 @@ strong.olx { font-weight: 800; }
 .tp .tdot, .ivory .tp .tdot, .ivory .screen[data-layer=explore] .tree .tp .tdot { position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; box-shadow: none; }
 /* a card that is only information does not lift under the pointer: lifting is how a button answers */
 .pt:hover, .row4:hover, .crow:hover, .wrow:hover { transform: none; box-shadow: none; }
+/* ===== owner, 4 Dec (LVI): the BALANCE of a reading screen. One part = one screen: its sections stand together on one card, each a heading with a green underline and its text.
+   Two columns when there is room (a long section spans both); a part is divided into pages only when its text is really long. ===== */
+.rc.art { padding: 24px 30px 26px; }
+.secs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px; align-items: start; }
+.sec { min-width: 0; }
+.sec.wide, .sec.lead { grid-column: 1 / -1; }
+.sec h3, .ivory .sec h3 { display: inline-block; margin: 0 0 10px; padding: 0 0 4px; border-bottom: 2px solid #6E8601; font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -.005em; color: var(--ink); }
+.sec p, .ivory .sec p { margin: 0 0 10px; font-size: 16px; line-height: 1.6; color: var(--ink2); } .sec p:last-child { margin-bottom: 0; }
+.sec.lead p { font-size: 17.5px; line-height: 1.62; color: var(--ink); }
+.sec ul { margin: 0 0 10px; }
+.sec .cstart { margin-top: 12px; }
+.sec .foot { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 16px; }
+.rc.art > .foot { margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.55; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -1799,16 +1812,49 @@ var D = /*__DATA__*/;
   function wordSvg(o, cls) { return '<svg class="' + cls + '" viewBox="' + o.vb + '" aria-hidden="true">' + o.d.map(function (d, i) { return '<path fill-rule="evenodd"' + (o.f && o.f[i] ? ' fill="' + o.f[i] + '"' : '') + ' d="' + d + '"/>'; }).join('') + '</svg>'; }
   function itemsOf(p, key) {
     var it = itemsOf0(p), C = CUR(key);
-    if (C.labels && C.labels.length === it.length) it.forEach(function (x, i) { x.label = C.labels[i]; });
-    if (C.first) { it[0].h = C.first.h; it[0].html = C.first.html; it[0].foot = C.first.foot; }
+    if (C.labels && C.labels.length === it.length) it.forEach(function (x, i) { x.label = C.labels[i]; if (!x.hd) x.hd = C.labels[i]; });
+    if (C.first) { it[0].h = C.first.h; it[0].hd = C.first.h; it[0].html = C.first.html; it[0].foot = C.first.foot; }
     return it;
   }
   function itemsOf0(p) {
     var g = p.groups || [];
-    if (g.length >= 2) return g.map(function (x, i) { return { label: x.h || (i === 0 ? 'Overview' : snippet(x.blocks[0].t || '')), blocks: x.blocks, h: x.h, go: x.go, goLabel: x.goLabel }; });
+    if (g.length >= 2) return g.map(function (x, i) { return { label: x.h || (i === 0 ? 'Overview' : snippet(x.blocks[0].t || '')), hd: x.h || null, blocks: x.blocks, h: x.h, go: x.go, goLabel: x.goLabel }; });
     var b = g[0] ? g[0].blocks : [];
-    if (b.length >= 2) return b.map(function (x) { return { label: snippet(x.t || x.a || ''), blocks: [x], h: null }; });
-    return [{ label: p.title, blocks: b, h: g[0] ? g[0].h : null }];
+    if (b.length >= 2) return b.map(function (x) { return { label: snippet(x.t || x.a || ''), hd: null, blocks: [x], h: null }; });
+    return [{ label: p.title, hd: g[0] ? g[0].h : null, blocks: b, h: g[0] ? g[0].h : null }];
+  }
+  /* ===== ROUND LVI (owner, 4 Dec): BALANCE OF A READING SCREEN. A part is one screen to read, not a list of buttons with one sentence behind each.
+     All the sections of a part stand together on one card (a short heading with its green underline, then its text). Only a text that is really long
+     (over 250 words, or too many sections) is divided, and then into 2 or 3 PAGES that each hold 2 to 4 sections and about 100 to 190 words; a page has a
+     meaningful name (D.curated[key].pages = [[name, number of sections], ...]) or the name of its first section. The list of pages appears only then. ===== */
+  function wordsOf(t) { return (t || '').split(/\s+/).filter(Boolean).length; }
+  function secWords(x) { var n = x.html ? wordsOf(x.html.join(' ')) : (x.blocks || []).reduce(function (a, b) { return a + wordsOf(b.t || ((b.a || '') + ' ' + (b.b || ''))); }, 0); return n + wordsOf(x.foot) + wordsOf(x.h || x.hd); }
+  function splitEven(wd, k) {   // k contiguous pages whose largest page is the smallest possible
+    var n = wd.length, pre = [0], memo = {}; wd.forEach(function (w) { pre.push(pre[pre.length - 1] + w); });
+    function f(i, kk) { if (kk === 1) return { m: pre[n] - pre[i], c: [] }; var key = i + ',' + kk; if (memo[key]) return memo[key]; var best = { m: 1e9, c: [] };
+      for (var j = i + 1; j <= n - kk + 1; j++) { var r = f(j, kk - 1), m = Math.max(pre[j] - pre[i], r.m); if (m < best.m) best = { m: m, c: [j].concat(r.c) }; } return (memo[key] = best); }
+    return f(0, k).c;
+  }
+  function pagesOf(p, key) {
+    var it = itemsOf(p, key), C = CUR(key), wd = it.map(secWords), N = wd.reduce(function (a, b) { return a + b; }, 0), S = it.length, hint = C.pages;
+    function nameOf(x) { var h = x.h || x.hd; return h && !/^overview$/i.test(h) ? h : p.title; }
+    if (hint && hint.reduce(function (a, h) { return a + h[1]; }, 0) === S) { var a0 = 0; return hint.map(function (h) { var s = it.slice(a0, a0 + h[1]); a0 += h[1]; return { label: h[0], secs: s }; }); }
+    if (S < 2 || (N <= 250 && (S <= 5 || N <= 200))) return [{ label: p.title, secs: it }];
+    var cuts = splitEven(wd, Math.min(S, Math.max(2, Math.ceil(N / 180)))), out = [], from = 0;
+    cuts.concat([S]).forEach(function (c) { var s = it.slice(from, c); out.push({ label: nameOf(s[0]), secs: s }); from = c; });
+    return out;
+  }
+  function secLayout(secs) {   // two short sections stand side by side; a long section, or one left without a partner, takes the whole width (the order of reading is never changed)
+    var c = [], i = 0, n = secs.length, wide = function (x) { return !(x.h || x.hd) || /^overview$/i.test(x.h || x.hd) || secWords(x) > 62; };
+    while (i < n) { if (wide(secs[i]) || i + 1 >= n || wide(secs[i + 1])) { c.push('wide'); i++; } else { c.push(''); c.push(''); i += 2; } }
+    return c;
+  }
+  function secHtml(x, cls) {
+    var hd = x.h || x.hd; if (hd && /^overview$/i.test(hd)) hd = null;
+    var body = x.html ? x.html.map(function (t) { return '<p>' + t + '</p>'; }).join('') : blocksHtml(x.blocks);
+    /* owner, 3 Dec: under each custom method a button that starts the choosing at that very step (the same path as Select & Buy: the rail, the top button and Your selection follow) */
+    if (x.go != null) body += '<div class="cstart"><button class="btn cgo" data-go="' + x.go + '">' + esc(x.goLabel || 'Start choosing') + ' <i aria-hidden="true">&rarr;</i></button></div>';
+    return '<section class="sec' + (!hd ? ' lead' : '') + (cls ? ' ' + cls : '') + '">' + (hd ? '<h3>' + esc(hd) + '</h3>' : '') + body + (x.foot ? '<p class="foot">' + x.foot + '</p>' : '') + '</section>';
   }
   function blocksHtml(bl) {
     var out = '', ul = '';
@@ -2214,14 +2260,16 @@ var D = /*__DATA__*/;
   function filmPanel(cap, sub, vid, extra, lab) { return '<aside class="mini fpan" aria-label="' + lab + '"><div class="fcd"><div class="vid">' + vid + '</div><span class="cap">' + esc(cap) + '</span></div><span class="fbt">' + esc(sub) + '</span>' + (extra || '') + '</aside>'; }
   function miniCard(c) { if (!c.media) return ''; var t = FT[c.id] || [c.media, '']; return filmPanel(t[0], t[1], film(D.videos && D.videos[c.id]), '', 'Short loop'); }
   function readerView(p) {
-    var k = S.ch + '/' + S.pn, C = CUR(), it = itemsOf(p, k), i = Math.min(S.rd[k] || 0, it.length - 1), cur = it[i]; seen(k + '/' + i);
-    var body = cur.html ? cur.html.map(function (t) { return '<p>' + t + '</p>'; }).join('') : blocksHtml(cur.blocks), foot = cur.foot || C.foot;
-    /* owner, 3 Dec: under each custom method a button that starts the choosing at that very step (the same path as Select & Buy: the rail, the top button and Your selection follow) */
-    if (cur.go != null) body += '<div class="cstart"><button class="btn cgo" data-go="' + cur.go + '">' + esc(cur.goLabel || 'Start choosing') + ' <i aria-hidden="true">&rarr;</i></button></div>';
-    var card = '<div class="rc" aria-live="polite">' + ((cur.h || (it.length > 1 && cur.label)) ? '<h2>' + esc(cur.h || cur.label) + '</h2>' : '') + body + (foot ? '<p class="foot">' + (cur.foot ? foot : esc(foot)) + '</p>' : '') + '</div>' + (C.quote ? '<div class="rq">' + esc(C.quote) + '</div>' : '');
-    if (it.length < 2) return card;
-    var note = C.note ? '<div class="nclk" role="note"><small>' + esc(C.note.k) + '</small><p>' + esc(C.note.t) + '</p></div>' : '';
-    return '<div class="rd"><div class="rl">' + it.map(function (x, j) { return '<button class="ri2' + (SEEN[k + '/' + j] ? ' seen' : '') + '" data-rd="' + j + '" aria-pressed="' + (j === i) + '"><i>' + (j + 1) + '</i><span>' + esc(x.label) + '</span></button>'; }).join('') + note + '</div><div>' + card + '</div></div>';
+    var k = S.ch + '/' + S.pn, C = CUR(), pgs = pagesOf(p, k), i = Math.min(S.rd[k] || 0, pgs.length - 1), pg = pgs[i], secs = pg.secs; seen(k + '/' + i);
+    var note = C.note ? '<div class="nclk" role="note"><small>' + esc(C.note.k) + '</small><p>' + esc(C.note.t) + '</p></div>' : '', card;
+    if (secs.length === 1) {   // one section: its heading and its text, as before
+      var cur = secs[0], body = cur.html ? cur.html.map(function (t) { return '<p>' + t + '</p>'; }).join('') : blocksHtml(cur.blocks), foot = cur.foot || C.foot;
+      if (cur.go != null) body += '<div class="cstart"><button class="btn cgo" data-go="' + cur.go + '">' + esc(cur.goLabel || 'Start choosing') + ' <i aria-hidden="true">&rarr;</i></button></div>';
+      card = '<div class="rc" aria-live="polite">' + ((cur.h || cur.hd) && !/^overview$/i.test(cur.h || cur.hd) ? '<h2>' + esc(cur.h || cur.hd) + '</h2>' : '') + body + (foot ? '<p class="foot">' + (cur.foot ? foot : esc(foot)) + '</p>' : '') + '</div>';
+    } else card = '<div class="rc art" aria-live="polite"><div class="secs">' + (function (lay) { return secs.map(function (x, j) { return secHtml(x, lay[j]); }).join(''); })(secLayout(secs)) + '</div>' + (C.foot ? '<p class="foot">' + esc(C.foot) + '</p>' : '') + '</div>';
+    card += (C.quote ? '<div class="rq">' + esc(C.quote) + '</div>' : '');
+    if (pgs.length < 2) return card + note;   // the whole part is one screen: no list of buttons at all
+    return '<div class="rd"><div class="rl">' + pgs.map(function (x, j) { return '<button class="ri2' + (SEEN[k + '/' + j] ? ' seen' : '') + '" data-rd="' + j + '" aria-pressed="' + (j === i) + '"><i>' + (j + 1) + '</i><span>' + esc(x.label) + '</span></button>'; }).join('') + note + '</div><div>' + card + '</div></div>';
   }
   function ptCard(x) { return '<div class="pt">' + LEAFS + '<h3>' + esc(x.t) + '</h3><p>' + esc(x.d) + '</p></div>'; }
   var TITLE_CASE = function (t) { return t.replace(/(^|[\s-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\b(The|Of|And|A|An)\b(?!$)/g, function (w, x, o) { return o ? w.toLowerCase() : w; }); };
@@ -2301,12 +2349,13 @@ var D = /*__DATA__*/;
     return '<div class="wrows">' + rows.map(function (x, i) { return '<div class="wrow">' + WICO[i] + '<div><span class="k">' + esc(x.k) + '</span><span class="v' + (x.t ? ' t' : '') + '"><b>' + esc(x.v) + '</b>' + (x.u ? '<em>' + esc(x.u) + '</em>' : '') + '</span></div><p>' + esc(x.b) + '</p></div>'; }).join('') + '</div>';
   }
   function condView(p) {   // 33: 12% of the height the customer chose (Botanic heights only), and the rotation schedule
-    var it = itemsOf(p, 'warranty/conditions'), k = 'warranty/conditions', i = Math.min(S.rd[k] || 0, it.length - 1); seen(k + '/' + i);
+    var it = itemsOf(p, 'warranty/conditions'), k = 'warranty/conditions'; seen(k + '/0'); seen(k + '/1');
     var hs = D.depths.map(function (d) { return +d.cm; }), sel = S.depth ? +S.depth.cm : null;
     var ICON = '<svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40h20c6 0 8 10 27 10s21-10 27-10h20v30H8z"/><path d="M35 6v22M28 21l7 7 7-7M55 6v26M48 25l7 7 7-7M75 6v22M68 21l7 7 7-7"/></svg>';
-    var right = i === 0 ? '<div class="rc big">' + ICON + '<div><h2>The warranty covers structural indentations of <mark>12% or more</mark> <span>of the total mattress height.</span></h2><p>' + esc((it[0].blocks[0] || {}).t || '').replace(/^.*?\.\s*/, '') + '</p></div></div>' : '<div class="rc"><h2>' + esc(it[i].label) + '</h2>' + blocksHtml(it[i].blocks) + '</div>';
+    var big = '<div class="rc big">' + ICON + '<div><h2>The warranty covers structural indentations of <mark>12% or more</mark> <span>of the total mattress height.</span></h2><p>' + esc((it[0].blocks[0] || {}).t || '').replace(/^.*?\.\s*/, '') + '</p></div></div>';
     var ex = '<div class="exs" aria-label="Examples of the 12% threshold"><div>Examples<br>(12% threshold)</div>' + hs.map(function (h) { return '<div class="' + (sel === h ? 'on' : '') + '"><b>' + h + ' cm</b><span>→ ' + (h * 0.12).toFixed(2) + ' cm</span></div>'; }).join('') + '</div>';
-    return '<div class="cond"><div class="rl">' + it.map(function (x, j) { return '<button class="ri2' + (SEEN[k + '/' + j] ? ' seen' : '') + '" data-rd="' + j + '" aria-pressed="' + (j === i) + '"><i>' + (j + 1) + '</i><span>' + esc(x.label) + '</span></button>'; }).join('') + '</div>' + right + ex + '</div>';
+    var rot = '<div class="rc"><h2>' + esc(it[1].label) + '</h2>' + blocksHtml(it[1].blocks) + '</div>';   // LVI: both parts stand on the screen together, no list of two buttons
+    return '<div class="cond">' + big + ex + rot + '</div>';
   }
   function madeView() {   // 34: individually made, 20 days, C U S T O M Made to Order
     var C = CUR();

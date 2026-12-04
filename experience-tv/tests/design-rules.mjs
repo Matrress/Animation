@@ -495,16 +495,14 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   const kept = await p.evaluate(() => [...document.querySelectorAll('.sb i')][1].textContent);
   ok(keep.has && !keep.off && /20 cm/.test(kept), 'R63b the Confirm button in Your selection stays beside Click To Confirm and still confirms', JSON.stringify(keep) + ' ' + kept);
   // R64 (owner, 3 Dec): under each custom method a button that starts the choosing at that step (Explore and Benefits); the top Select & Buy button and the step button in Your selection follow
-  const r64 = [];
+  const r64 = []; let noBtn = true;
   for (const ch of ['discover', 'benefits']) for (let g = 0; g < 4; g++) {
     await p.goto(file + '?ch=' + ch + '&pn=custom&ignite=0'); await p.waitForTimeout(300);
-    await p.click('.ri2[data-rd="' + g + '"]'); await p.waitForTimeout(150);
-    const n = await p.$$eval('.cgo', (x) => x.length); await p.click('.cgo'); await p.waitForTimeout(350);
+    const n = await p.$$eval('.cgo', (x) => x.length); if (n !== 4) noBtn = false;   // LVI: the four methods stand together on one screen, each with its own button; the luxury line has none
+    await p.click('.cgo[data-go="' + g + '"]'); await p.waitForTimeout(350);
     const st = await p.evaluate(() => ({ top: document.getElementById('galbtn').getAttribute('aria-pressed'), chip: [...document.querySelectorAll('.sb')].findIndex((x) => x.getAttribute('aria-current') === 'true'), ex: document.querySelector('.exg [aria-current=true]') ? 1 : 0 }));
-    r64.push(n === 1 && st.top === 'true' && st.chip === g);
+    r64.push(st.top === 'true' && st.chip === g);
   }
-  await p.goto(file + '?ch=discover&pn=custom&ignite=0'); await p.waitForTimeout(300); await p.click('.ri2[data-rd="4"]');
-  const noBtn = await p.$$eval('.cgo', (x) => x.length) === 0;
   ok(r64.length === 8 && r64.every(Boolean) && noBtn, 'R64 under each custom method (size, height, firmness, cover) a button starts the choosing at that very step, in Explore and in Benefits; Select & Buy and Your selection follow; the luxury line has none', r64.join(',') + ' noBtn=' + noBtn);
   // R65 (owner, 4 Dec): the Eurogarant logo stands in its certificate row; information that is not a button is never a pill, a chip or a rounded box (it is text with a green underline)
   await p.goto(file + '?ch=certs&pn=bodies&ignite=0'); await p.waitForTimeout(500);
@@ -514,8 +512,23 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   const tagged = await (async () => { await p.goto(file + '?ch=discover&pn=intro&ignite=0'); await p.waitForTimeout(250); return p.evaluate(() => { const c = getComputedStyle(document.querySelector('.q .cmtag')), f = getComputedStyle(document.querySelector('.fts span')); return { rad: c.borderTopLeftRadius, frad: f.borderTopLeftRadius, fb: f.borderTopWidth, fbg: f.backgroundColor }; }); })();
   ok(eg.alt === 'Eurogarant' && eg.w > 500 && eg.shown >= 120 && pills.length === 0 && tagged.rad === '0px' && tagged.frad === '0px' && tagged.fb === '0px', 'R65 the Eurogarant logo stands in its row (' + eg.shown + ' px shown); information that is not a button is never a pill, chip or rounded box', JSON.stringify(eg) + ' pills=' + pills.join(' | '));
   // R66 (owner, 4 Dec): Hygiene becomes Hypoallergenic: the topic has the claim and its limit first, the reasons, Hygiene as a part, dust mites, allergies and asthma; its picture is in the gallery
-  const hy = await p.evaluate(() => { const c = D.chapters.find((x) => x.id === 'hygiene'); const all = (id) => { const q = c.panels.find((x) => x.id === id); return q ? JSON.stringify(q.groups || q.items || '') : ''; }; return { label: c.label, ids: c.panels.map((x) => x.id).join(','), what: all('what'), why: all('why'), env: all('env'), mites: all('mites'), allergy: all('allergy'), gal: D.gallery.filter((g) => g.key === 'hygiene/what' || (g.also || []).includes('hygiene/mites')).length }; });
-  ok(hy.label === 'Hypoallergenic' && /^what,why,env,mites,allergy,clean,wash,picture$/.test(hy.ids) && /not a medical device/.test(hy.what) && /highest level of ventilation/.test(hy.what) && /Natural protection against mites and mould/.test(hy.why) && /Excellent ventilation/.test(hy.why) && /respiratory allergies or sensitive skin/.test(hy.why) && /one natural product/.test(hy.env) && /highest level of ventilation/.test(hy.env) && /closed, warm and damp/.test(hy.mites) && /Breathing channels/.test(hy.mites) && /allergies and asthma/.test(hy.allergy) && /not a treatment/.test(hy.allergy) && hy.gal >= 1, 'R66 Hygiene is now Hypoallergenic: the claim and its limit (not a medical device), the three reasons, Hygiene as a part, dust mites like closed spaces, allergies and asthma; the cross-section picture is in the gallery', hy.ids);
+  const hy = await p.evaluate(() => { const c = D.chapters.find((x) => x.id === 'hygiene'); const all = (id) => { const q = c.panels.find((x) => x.id === id); return q ? JSON.stringify(q.groups || q.items || '') : ''; }; return { label: c.label, ids: c.panels.map((x) => x.id).join(','), what: all('what'), why: all('why'), env: all('env'), mites: all('mites'), allergy: all('allergy'), gal: D.gallery.filter((g) => g.key === 'hygiene/what' || (g.also || []).includes('hygiene/why')).length }; });
+  ok(hy.label === 'Hypoallergenic' && /^what,why,env,clean,wash,picture$/.test(hy.ids) && /not a medical device/.test(hy.what) && /highest level of ventilation/.test(hy.what) && /Natural protection against mites and mould/.test(hy.why) && /Excellent ventilation/.test(hy.why) && /respiratory allergies or sensitive skin/.test(hy.why) && /one natural product/.test(hy.env) && /highest level of ventilation/.test(hy.env) && /closed, warm and damp/.test(hy.why) && /Breathing channels/.test(hy.why) && /allergies and asthma/.test(hy.env) && /not a treatment/.test(hy.env) && hy.gal >= 1, 'R66 Hygiene is now Hypoallergenic: the claim and its limit (not a medical device), the three reasons, Hygiene as a part, dust mites like closed spaces, allergies and asthma; the cross-section picture is in the gallery', hy.ids);
+  // R67 (owner, 4 Dec): THE BALANCE OF A READING SCREEN. A part is one screen to read: its sections stand together, never one sentence behind one button. Only a really long text is divided, into 2 or 3 pages of 100 to 260 words.
+  await p.goto(file + '?ignite=0'); await p.waitForTimeout(300);
+  const readers = await p.evaluate(() => D.chapters.flatMap((c) => c.panels.filter((q) => q.kind === 'read').map((q) => [c.id, q.id])));
+  const W = (t) => (t || '').split(/\s+/).filter(Boolean).length, bal = { bad: [], many: [], rows: [] };
+  for (const [c, q] of readers) {
+    await p.goto(file + '?ch=' + c + '&pn=' + q + '&ignite=0'); await p.waitForTimeout(120);
+    const n = await p.$$eval('.ri2', (x) => x.length), pg = [];
+    for (let i = 0; i < Math.max(1, n); i++) { if (n) { await p.click('.ri2[data-rd="' + i + '"]'); await p.waitForTimeout(60); } pg.push(await p.evaluate(() => { const e = document.querySelector('.cond') || document.querySelector('.rc'); return e ? e.textContent.split(/\s+/).filter(Boolean).length : -1; })); }
+    if (pg[0] < 0) continue;   // a designed screen of its own (Made To Order), not a reading card
+    bal.rows.push(c + '/' + q + ':' + n + 'p/' + pg.join('+'));
+    if (n > 3) bal.many.push(c + '/' + q + '=' + n);
+    if (n >= 2) pg.forEach((w, i) => { if (w < 90 || w > 270) bal.bad.push(c + '/' + q + '#' + (i + 1) + '=' + w); });
+    else if (pg[0] > 300 || pg[0] < 60) bal.bad.push(c + '/' + q + '=' + pg[0]);
+  }
+  ok(bal.many.length === 0 && bal.bad.length === 0, 'R67 balance of a reading screen: no part has a list of more than 3 pages, a divided part has pages of 90 to 270 words, a part that is one screen has 60 to 300 words', JSON.stringify({ many: bal.many, bad: bal.bad }));
   await cx.close();
 }
 await b.close();
