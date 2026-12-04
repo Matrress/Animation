@@ -255,8 +255,8 @@
   },
   {
    "pass": true,
-   "rule": "R44 Delivery opens with What To Expect Before Your Mattress Arrives, with one sentence on buying directly from the manufacturer; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"first\":\"AWhat To Expect\",\"h1\":\"What To Expect Before Your Mattress Arrives\",\"q\":\"What To Expect Before Your Mattress ArrivesYou buy directly from the manufacturer. This is what to expect before your mattress arrives.\",\"direct\":1,\"panels\":\"prep,install,made,journey,yours\"}"
+   "rule": "R44 Delivery opens with Made To Order and its 20 days band; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"Production and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"2020 DAYSDELIVERYfrom your confirmed order\",\"first\":\"band\"}}"
   },
   {
    "pass": true,
@@ -276,12 +276,12 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryDInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
-   "rule": "R49 Delivery has an Installation part after What To Expect: prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
-   "detail": "\"prep,install,made,journey,yours\""
+   "rule": "R49 Delivery has an Installation part after Delivery Journey (owner, 4 Dec: Made To Order, What To Expect, Delivery Journey, Installation): prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
+   "detail": "\"made,prep,journey,install,yours\""
   },
   {
    "pass": true,
@@ -550,8 +550,8 @@
   },
   {
    "pass": true,
-   "rule": "R44 Delivery opens with What To Expect Before Your Mattress Arrives, with one sentence on buying directly from the manufacturer; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"first\":\"AWhat To Expect\",\"h1\":\"What To Expect Before Your Mattress Arrives\",\"q\":\"What To Expect Before Your Mattress ArrivesYou buy directly from the manufacturer. This is what to expect before your mattress arrives.\",\"direct\":1,\"panels\":\"prep,install,made,journey,yours\"}"
+   "rule": "R44 Delivery opens with Made To Order and its 20 days band; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"Production and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"2020 DAYSDELIVERYfrom your confirmed order\",\"first\":\"band\"}}"
   },
   {
    "pass": true,
@@ -571,12 +571,12 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryDInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
-   "rule": "R49 Delivery has an Installation part after What To Expect: prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
-   "detail": "\"prep,install,made,journey,yours\""
+   "rule": "R49 Delivery has an Installation part after Delivery Journey (owner, 4 Dec: Made To Order, What To Expect, Delivery Journey, Installation): prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
+   "detail": "\"made,prep,journey,install,yours\""
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -885,8 +885,8 @@
   },
   {
    "pass": true,
-   "rule": "R44 Delivery opens with What To Expect Before Your Mattress Arrives, with one sentence on buying directly from the manufacturer; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"first\":\"AWhat To Expect\",\"h1\":\"What To Expect Before Your Mattress Arrives\",\"q\":\"What To Expect Before Your Mattress ArrivesYou buy directly from the manufacturer. This is what to expect before your mattress arrives.\",\"direct\":1,\"panels\":\"prep,install,made,journey,yours\"}"
+   "rule": "R44 Delivery opens with Made To Order and its 20 days band; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"Production and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"2020 DAYSDELIVERYfrom your confirmed order\",\"first\":\"band\"}}"
   },
   {
    "pass": true,
@@ -906,12 +906,12 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":46,\"strip\":0},\"xb\":{\"where\":\"DeliveryDInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
-   "rule": "R49 Delivery has an Installation part after What To Expect: prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
-   "detail": "\"prep,install,made,journey,yours\""
+   "rule": "R49 Delivery has an Installation part after Delivery Journey (owner, 4 Dec: Made To Order, What To Expect, Delivery Journey, Installation): prepare the bed, carry it in its bag, lay it down, unpack it there, read the label on the lower short edge for the feet, two people for the large ones",
+   "detail": "\"made,prep,journey,install,yours\""
   },
   {
    "pass": true,

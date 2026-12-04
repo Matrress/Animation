@@ -44,7 +44,7 @@ const SPEC = [
   ['hygiene', 'Hypoallergenic', [['what', 'What We Claim', 'own:hypowhat'], ['why', 'Why It Works', 'own:hypowhyall'], ['env', 'Hygiene And Allergies', 'own:hygieneall'], ['clean', 'Cleaner Sleep', 'points'], ['wash', 'Zip And Washing', 'copy:covers/care'], ['picture', 'Realistic Picture', 'read:0']]],
   ['certs', 'Certifications', [['bodies', 'Certifications', 'certs'], ['plants', 'Three Plants In Europe', 'own:plants'], ['made', 'Where It Is Made', 'read:0']]],
   ['warranty', 'Warranty', [['cover', 'Warranty + Gift', 'numerals'], ['covers', 'Covers And Warranty', 'copy:covers/warranty'], ['conditions', 'Conditions', 'read:0']]],
-  ['delivery', 'Delivery', [['prep', 'What To Expect', 'prep'], ['install', 'Installation', 'own:install'], ['made', 'Made To Order', 'read:0'], ['journey', 'Delivery Journey', 'journey'], ['yours', 'Your Botanic', 'step:review']]]
+  ['delivery', 'Delivery', [['made', 'Made To Order', 'read:0'], ['prep', 'What To Expect', 'prep'], ['journey', 'Delivery Journey', 'journey'], ['install', 'Installation', 'own:install'], ['yours', 'Your Botanic', 'step:review']]]
 ];
 // owner, 3 Dec: Eurogarant stands beside the other certificates. It is not in the approved description, so it is added here, with the owner's own definition and nothing else:
 // a general control that guarantees European origin, production, processes and guarantees. No logo has been supplied: it is shown by its name, as ECO-Institut is.
