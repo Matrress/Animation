@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "failures": 1,
+ "failures": 0,
  "checks": 209,
  "rows": [
   {
@@ -1044,9 +1044,9 @@
    "detail": "what,why,env,clean,wash,picture"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R67 balance of a reading screen: no part has a list of more than 3 pages, a divided part has pages of 90 to 270 words, a part that is one screen has 60 to 300 words",
-   "detail": "{\"many\":[],\"bad\":[\"warranty/conditions=32\"]}"
+   "detail": "{\"many\":[],\"bad\":[]}"
   }
  ]
 }
