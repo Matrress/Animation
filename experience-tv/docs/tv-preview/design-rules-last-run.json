@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "failures": 3,
+ "failures": 0,
  "checks": 210,
  "rows": [
   {
@@ -11,7 +11,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -89,7 +89,7 @@
    "detail": ""
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },
@@ -384,7 +384,7 @@
    "detail": ""
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -719,7 +719,7 @@
    "detail": ""
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },
