@@ -657,10 +657,11 @@ From the owner's iPad (1194 px) and the instruction "use the good thoughts as a 
 - **Changing the standard** needs the owner's approval, a written reason here, a failing-then-passing test, and a rerun of the reference checks on Botanic first.
 - **Owner's device report (4 December, recorded as reported, not verified here):** the television works on iPad and on iPhone, and on iPad it loads faster than the previous version. Not yet established: which published version was tested (the iPad font fix in the phone layer is built but not published; see the open decision above).
 
-## 4 December 2026: Delivery order and the 20-days band (owner's instruction)
+## 4 December 2026: Delivery order and the large 20 (owner's instruction)
 
-- **Delivery opens with Made To Order**, the first card of the topic. Its first element is a full-width band "20 DAYS DELIVERY, from your confirmed order". Then, in order: **What To Expect** (its "Before Your Mattress Arrives" card, with the sentence about buying directly from the manufacturer), **Delivery Journey**, **Installation**, **Your Botanic**.
-- Rules updated for the new order: **R44** (opens with Made To Order; the manufacturer sentence stays in What To Expect) and **R49** (Installation is fourth, after Delivery Journey). Both were stated for the earlier order on 20 November; the owner changed the order on 4 December.
-- **Fit:** on the short glass (1080 by 690 and 1194 by 700) the band and the card are compacted; rule R68 passes at all three glass sizes.
-- **Open, for the owner:** (1) the card's title is "Production and delivery note" in the file; the owner wrote "Product and Delivery Notes" in the request: which title is wanted? (2) the top-of-topic tile "Delivery" in the Explore row does not yet show "20 days"; the band is on the card itself. Say if the tile must carry it too.
+- **Delivery opens with Made To Order**, the first card of the topic, with its title "Production and delivery note" unchanged. In the empty space at the right of the title band there is a large **20** with **DAYS** beneath it (it replaces the latex-core photograph that stood there). The small "20 DAYS DELIVERY" card in the left column of the card is unchanged from before.
+- **Order of the topic:** Made To Order, What To Expect, Delivery Journey, Installation, Your Botanic.
+- Rules updated for the new order: **R44** (opens with Made To Order and its large 20; the manufacturer sentence stays in What To Expect) and **R49** (Installation is fourth, after Delivery Journey).
+- **Fit:** R68 passes at 1366 by 845, 1194 by 700 and 1080 by 690.
+- **Open, for the owner:** the Explore tile "Delivery" does not show "20 days"; say if it must. Whether the small "20 DAYS DELIVERY" card in the left column should go, since the large 20 now says it.
 - **Not published.** This is the preview only. Publishing the television file to the store or the media host needs the owner's approval for that change.
