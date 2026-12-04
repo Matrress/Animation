@@ -26,13 +26,13 @@ D.sizes = rows.map((r) => ({
   name: r.label.replace(/\s*[–-]?\s*\d+\s*[x×]\s*\d+.*$/, '').replace(/\s*\.$/, '').trim()
 }));
 D.depths = D.depths.map((d, i) => Object.assign(d, { mod: [0, 156, 190][i] }));
-D.covers = D.covers.map((c, i) => Object.assign(c, { mod: [0, 0, 0, 77][i] }));
+D.covers = D.covers.map((c, i) => Object.assign(c, { mod: [0, 0, 0, 77][i], full: ['100% Organic Cotton', 'Cotton & Wool', 'Aloe Vera + Cotton', 'Cashmere + Silver Ions'][i], line: ['Best natural ventilation.', 'Double-sided cover \u00b7 Best insulation.', 'More elasticity.', 'Elasticity + softness.'][i] }));   // the short lines of the description under each cover
 
 
 // ---- the information chapters: the approved description, broken into buttons (read from the source, never retyped) ----
 const SPEC = [
   ['discover', 'Discover', [['intro', 'Introduction', 'hero'], ['custom', 'Custom Made', 'own:custommade'], ['glance', 'At a Glance', 'facts'], ['who', 'Who It Is For', 'copy:firmness/who'], ['promise', 'Honest Promise', 'own:promise']]],
-  ['firmness', 'Firmness', [['choose', 'Select Your Firmness', 'step:firmness'], ['principle', 'Correct vs Softer', 'read:0'], ['regulation', 'How It Works', 'read:1'], ['who', 'Who It Is For', 'read:2'], ['lying', 'Lying, Not Sitting', 'own:lying'], ['balance', 'Firmer Is Not Always Better', 'own:balance']]],
+  ['firmness', 'Firmness', [['choose', 'Select Your Firmness', 'step:firmness'], ['weight', 'By Body Weight', 'own:firmweight'], ['principle', 'Correct vs Softer', 'read:0'], ['regulation', 'How It Works', 'read:1'], ['who', 'Who It Is For', 'read:2'], ['lying', 'Lying, Not Sitting', 'own:lying'], ['balance', 'Firmer Is Not Always Better', 'own:balance']]],
   ['comfort', 'Comfort', [['expect', 'What To Expect', 'article'], ['who', 'Who It Is For', 'own:whocomfort'], ['first', 'Your First Ten Days', 'own:first'], ['surface', 'Keeps You On The Surface', 'own:surface'], ['behaviour', 'Latex Behaviour', 'read:0'], ['density', 'How Density Works', 'density']]],
   ['height', 'Height', [['sizes', 'Select Your Size', 'step:size'], ['heights', 'Select Your Depth', 'step:depth'], ['why', 'Why Height Matters', 'read:0'], ['cover', 'Core And Cover', 'copy:covers/fit']]],
   ['covers', 'Covers', [['choose', 'Select Your Cover', 'step:cover'], ['fit', 'How The Cover Fits', 'coverfit'], ['inner', 'Inner Protective Cover', 'own:innercover'], ['care', 'Zip And Washing', 'covercare'], ['warranty', 'Covers And Warranty', 'coverwarranty'], ['system', 'Cover System', 'read:4']]],
@@ -115,6 +115,24 @@ const MEDIA_CAP = { benefits: 'Milk to foam: where latex begins', adaptation: 'E
       })
     };
   });
+  // owner, 4 Dec (LVIII): THE DESCRIPTION IS WHOLE IN THE TELEVISION. Where an approved short copy replaced a passage of the description, the passage stands beside it, word for word, as a section of its part
+  // (never a replacement, never a cut). [chapter/part, position in the part (null = at the end), group]
+  const P1 = (t) => ({ k: 'p', t });
+  const EXTRA = [
+    ['firmness/regulation', 1, { h: 'How firmness regulation works \u2014 and why it removes the guesswork', blocks: [P1('Firmness in a natural latex mattress is not a personal preference. It is a regulation. The Dunlop process allows us to produce latex foam at precisely calibrated density levels. The correct density for your body is determined by your body weight.'), P1('When you follow the weight guideline, you are not guessing. You are applying an engineering regulation that produces the correct balance between anatomical adaptation and orthopaedic support for your specific body load.')] }],
+    ['firmness/who', null, { h: 'I know my weight and want one clear firmness', blocks: [P1('Botanic is the correct choice. Select your firmness above.')] }],
+    ['firmness/who', null, { h: 'I am unsure between two firmness levels', blocks: [P1('Consider Botanic Dual Plush \u2014 designed for this situation.')] }],
+    ['height/why', 1, { h: 'How much latex material is present', blocks: [P1('Height directly affects how much latex material is present. The more material there is, the more the foam can express its adaptive and structural capacity. A deeper mattress has more volume to distribute body load, more material to respond to body contours, and a more substantial presence.')] }],
+    ['covers/system', null, { h: 'The four covers', blocks: [{ k: 'row', a: '100% Organic Cotton', b: 'Best natural ventilation.' }, { k: 'row', a: 'Cotton & Wool', b: 'Double-sided cover \u00b7 Best insulation.' }, { k: 'row', a: 'Aloe Vera + Cotton', b: 'More elasticity.' }, { k: 'row', a: 'Cashmere + Silver Ions', b: 'Elasticity + softness.' }] }],
+    ['delivery/made', null, { h: 'Prepared to your specification', blocks: [P1('Every Botanic mattress is prepared to order on the basis of your confirmed configuration. Size, height, firmness and cover selection are confirmed before production begins. This is not generic warehouse stock.')] }],
+    ['delivery/made', null, { h: 'Engineered for deep, natural sleep', blocks: [P1('A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort.')] }]
+  ];
+  EXTRA.forEach(([key, at, grp]) => { const [cid, pid] = key.split('/'); const pn = D.chapters.find((c) => c.id === cid).panels.find((q) => q.id === pid); pn.groups = pn.groups || []; if (at == null) pn.groups.push(grp); else pn.groups.splice(at, 0, grp); });
+  // Round LVIII: the six cards of "Why Organic Latex Is Different" are organised in two parts, none shortened: Origin (the comparisons, with the film) and Proven Benefits (health, bio-based, durability)
+  { const bn = D.chapters.find((c) => c.id === 'benefits'), og = bn.panels.find((q) => q.id === 'origin'), all = og.items.slice(); const byT = (t) => all.find((x) => x.t === t);
+    og.items = ['Different From Memory Foam', 'Different From Springs', 'Instant Adaptation'].map(byT);
+    bn.panels.splice(bn.panels.indexOf(og) + 1, 0, { id: 'proof', label: 'Proven Benefits', kind: 'points', items: ['Certified Health Assurance', 'Bio-Based Natural Material', 'Long-Term Durability'].map(byT) }); }
+  { const cm = D.chapters.find((c) => c.id === 'comfort').panels.find((q) => q.id === 'expect'); cm.groups[0].blocks.splice(1, 0, P1('It is important to know this: this mattress and the latex foam will always keep you on the surface of the mattress. No matter which firmness you use, the overall behaviour of latex foam is focused on one thing \u2014 providing the exact balance between support and adaptation.')); }
   // a panel shown in two places is one panel: Who It Is For (Discover + Firmness), Core And Cover (Depth + Cover), Zip And Washing (Hygiene + Cover), Covers And Warranty (Warranty + Cover)
   D.chapters.forEach((c) => c.panels.forEach((p) => { if (p.kind === 'copy') { const [sc, sp] = p.from.split('/'); const src = D.chapters.find((k) => k.id === sc).panels.find((k) => k.id === sp); const { id, label } = p; Object.keys(p).forEach((k) => delete p[k]); Object.assign(p, JSON.parse(JSON.stringify(src)), { id, label }); } }));
   // every text of the description that a panel shows is read from the source above; report what was taken
@@ -229,7 +247,7 @@ D.curated = {
     positions: ['Flat', 'Reading', 'Relax', 'Legs Up', 'Zero Gravity'],
     points: [['Suitable for adjustable beds', 'Botanic can also be used on adjustable bed bases. It is not made only for them.'], ['Follows the base', 'The single latex core bends with the head and leg sections, without folds or gaps.'], ['The zones stay with you', 'The seven zones keep their place under the body as the base moves.'], ['Back to shape', 'When the base is flat again, the latex returns to its full shape.']] },
   // 34 3D3269B4
-  'delivery/made': { title: 'Production and delivery note', sub: 'Every Botanic mattress is prepared to order on the basis of your confirmed configuration.', made: 'Individually made to your specification', custom: 'Your Botanic mattress is custom made to your confirmed configuration, including size, height, firmness level and cover material.' },
+  'delivery/made': { title: 'Production and delivery note', sub: 'Every Botanic mattress is prepared to order on the basis of your confirmed configuration.', prepared: ['Prepared to your specification', 'Every Botanic mattress is prepared to order on the basis of your confirmed configuration. Size, height, firmness and cover selection are confirmed before production begins. This is not generic warehouse stock.'], engineered: ['Engineered for deep, natural sleep', 'A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort.'], made: 'Individually made to your specification', custom: 'Your Botanic mattress is custom made to your confirmed configuration, including size, height, firmness level and cover material.' },
   // 35 7EDDE74B
   'delivery/yours': { flow: ['Add to your bag', 'Go to Checkout', 'Place your Order'] }
 };
@@ -239,6 +257,7 @@ D.curated['benefits/why'] = { pages: [['What it is made from', 2], ['What it doe
 D.curated['certs/made'] = { pages: [['Standards and oversight', 2], ['Origin and production', 2]] };
 D.curated['delivery/install'] = { pages: [['Before and during delivery', 3], ['In the room, and over time', 3]] };
 D.curated['hygiene/env'] = { pages: [['Hygiene', 4], ['Allergies And Asthma', 5]] };
+D.curated['firmness/weight'] = { pages: [['By body weight', 3], ['The four levels', 5]] };
 D.curated['discover/who'] = D.curated['firmness/who'];   // the same panel, in Discover as well as in Firmness
 /* IGNITION: the start-up of the television, shown each time it is switched on (page start and every press of Optimised
    Preview). Minimal, like a car's instrument panel waking up. The two facts are mandatory and are the description's own

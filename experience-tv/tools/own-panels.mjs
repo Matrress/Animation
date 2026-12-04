@@ -1,5 +1,15 @@
 // OWN panels: written from the owner's letter to a customer (19 Nov XVIII). The essence, in our own words, direct and human; not the approved description.
 export const OWN = {
+  // Round LVIII (owner, 4 Dec): the description's own words for firmness by body weight, kept whole and organised in two pages
+  firmweight: { title: 'Choose Your Latex Mattress Firmness By Body Weight', groups: [
+    { h: 'Firmness by body weight', blocks: [{ k: 'p', t: 'Firmness is regulated by your individual body weight \u2014 not by guesswork or personal preference. This creates the correct balance between anatomical adaptation and orthopaedic support for your specific body.' }] },
+    { h: 'Firmness is not a preference label', blocks: [{ k: 'p', t: 'Firmness is not a preference label. It is a body regulation system. The correct firmness for your body protects support, adaptation and long-term comfort. Choosing softer than your body requires is usually the bigger mistake \u2014 not the safer one.' }] },
+    { h: 'Why correct firmness feels better than \u201csofter\u201d', blocks: [{ k: 'p', t: 'Firmness in a natural Dunlop latex mattress is a regulation system based on your individual body weight and body proportions. When the correct density is matched to your weight, the mattress provides the precise balance between anatomical adaptation and orthopaedic support. This is engineering, not opinion.' }] },
+    { h: 'Soft \u00b7 0 \u2013 48 kg \u00b7 up to 7.5 st', blocks: [{ k: 'p', t: 'Maximum adaptation for lighter bodies. The foam responds with greater surface contouring to distribute a lighter load correctly.' }] },
+    { h: 'Medium \u00b7 49 \u2013 87 kg \u00b7 7.7 \u2013 13.7 st', blocks: [{ k: 'p', t: 'Balanced support and adaptation for the widest range of body types and sleep positions.' }] },
+    { h: 'Firm \u00b7 88 \u2013 114 kg \u00b7 13.9 \u2013 18 st', blocks: [{ k: 'p', t: 'Stable support for higher body weight. Higher density keeps the body above the surface and the spine correctly aligned.' }] },
+    { h: 'Extra Firm \u00b7 115+ kg \u00b7 18+ st', blocks: [{ k: 'p', t: 'Reinforced support for heavier body weight. Structural integrity maintained to preserve anatomical balance at higher load.' }] },
+    { h: 'Find your body weight', blocks: [{ k: 'p', t: 'Use the firmness cards below. Find your body weight. That is your correct firmness.' }] }] },
   whocomfort: { title: 'Who Is This Mattress For?', groups: [
     { h: 'The solid, classic choice', blocks: [{ k: 'p', t: 'Botanic Original is the solid, classic latex mattress. It is for people who want one clear firmness and stable support, and who do not want to mix two comfort levels.' }] },
     { h: 'Stable support for your weight', blocks: [{ k: 'p', t: 'What matters is your body weight. You choose the firmness that matches your weight, and Botanic holds you steadily on it, night after night.' }] },
