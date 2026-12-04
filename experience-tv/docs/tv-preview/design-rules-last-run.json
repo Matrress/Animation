@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
- "failures": 0,
- "checks": 210,
+ "failures": 3,
+ "checks": 214,
  "rows": [
   {
    "pass": true,
@@ -11,7 +11,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -229,9 +229,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":174,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "26 screens"
+   "detail": "discover 4.14/4.5 Watch the"
   },
   {
    "pass": true,
@@ -346,7 +346,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -524,9 +524,9 @@
    "detail": "{\"y0\":305,\"yFam\":195,\"yPick\":195,\"yNav\":195,\"stageTop\":0,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "26 screens"
+   "detail": "discover 4.14/4.5 Watch the"
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -859,9 +859,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":175,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "26 screens"
+   "detail": "discover 4.14/4.5 Watch the"
   },
   {
    "pass": true,
@@ -995,8 +995,8 @@
   },
   {
    "pass": true,
-   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.50 %)",
-   "detail": "2.50 %"
+   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.59 %)",
+   "detail": "2.59 %"
   },
   {
    "pass": true,
@@ -1051,6 +1051,26 @@
   {
    "pass": true,
    "rule": "R68 the screen rule: every part of every topic and the four choosing steps stands in the glass at 1366x845, 1194x700 and 1080x690 (screen = glass, no inner overflow, stabiliser never released)",
+   "detail": ""
+  },
+  {
+   "pass": true,
+   "rule": "R69 the accent word of a title carries the colour and no line under it: green for Botanic and 7-Zone, sky aqua for Breathable and Comfort, 4.5:1 on the band",
+   "detail": "discover&pn=intro [{\"t\":\"Botanic\",\"sky\":false,\"col\":\"178,204,46\",\"line\":\"none\",\"ratio\":5.57}] ## ventilation&pn=airflow [{\"t\":\"Breathable\",\"sky\":true,\"col\":\"134,214,230\",\"line\":\"none\",\"ratio\":6.15},{\"t\":\"Comfort\",\"sky\":true,\"col\":\"134,214,230\",\"line\":\"none\",\"ratio\":6.15}] ## zones&pn=map [{\"t\":\"7-Zone\",\"sky\":false,\"col\":\"178,204,46\",\"line\":\"none\",\"ratio\":5.57}] ## benefits&pn=why []"
+  },
+  {
+   "pass": true,
+   "rule": "R70 the Discover hero: Custom Made left of the logo, the logo on the right, both centred on the card, the title and the sentence never run under them (1194x834, 1366x845, 1080x690, 1024x720, 1440x900)",
+   "detail": ""
+  },
+  {
+   "pass": true,
+   "rule": "R71 the key words of the model (products/botanic.terms.json) are bold wherever they are written, once per block, and the Next: buttons bold their destination (58 key words bold on 8 parts)",
+   "detail": ""
+  },
+  {
+   "pass": true,
+   "rule": "R72 Select & Buy: no label runs into its number badge or out of its tile at 1194, 1133, 1100, 1080, 1024, 1366 and 1440 wide",
    "detail": ""
   }
  ]
