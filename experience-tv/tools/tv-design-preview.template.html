@@ -1710,7 +1710,10 @@ strong.olx { font-weight: 800; }
 .exs .on span, .ivory .exs .on span { background: none; border: 0; border-bottom: 3px solid #6E8601; color: var(--ink); font-weight: 700; }
 .rc mark, .ivory .rc mark, mark, .cond .big h2 mark, .ivory .cond .big h2 mark { background: none; color: inherit; border-radius: 0; padding: 0 0 1px; border-bottom: 3px solid #6E8601; font-weight: 700; }
 /* the longest topic name (Hypoallergenic) keeps clear of the dot of its button */
-.exg .ch, .ivory .exg .ch { padding: 0 4px 0 20px; font-size: 13.8px; }
+/* owner, 4 Dec: the green dot that stood BEFORE the word sits in the top left corner of its button and leaves the whole width to the word (the same for the topic card) */
+.exg .ch, .ivory .exg .ch { padding: 0 6px; font-size: 14.8px; }
+.exg .ch .td, .ivory .exg .ch .td { left: 7px; top: 7px; margin-top: 0; width: 7px; height: 7px; }
+.tp .tdot, .ivory .tp .tdot, .ivory .screen[data-layer=explore] .tree .tp .tdot { position: absolute; left: 7px; top: 7px; width: 8px; height: 8px; box-shadow: none; }
 /* a card that is only information does not lift under the pointer: lifting is how a button answers */
 .pt:hover, .row4:hover, .crow:hover, .wrow:hover { transform: none; box-shadow: none; }
 </style>
