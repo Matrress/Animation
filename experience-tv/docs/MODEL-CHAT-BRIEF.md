@@ -27,7 +27,7 @@ Use this file when a new chat starts work on one product model (for example Bota
 
 ## Blockers for Botanic Dual Plush (check these first)
 
-1. **The live listing is not a test target.** Product `775209252` ("BOTANIC DUAL PLUSH …") is enabled and was last updated on 27 November 2026 by someone other than this work. Find out who changed it before anything else. Never use it for tests.
+1. **URGENT: the live listing is enabled with price 0.** Product `775209252` ("BOTANIC DUAL PLUSH …") is enabled, in stock, with **price 0**, and was last updated on 27 November 2026 22:36 UTC by someone other than this work (read-only check, 4 December 2026). The owner must decide at once whether to disable it or set its price, and check whether any orders were placed at price 0 since 27 November. Nothing in this repository changed it. Never use it for tests.
 2. **A disabled test copy is needed.** The owner must name a disabled test product for Dual Plush.
 3. **Dual firmness is a pair** (mattress plus topper). The firmness step needs its own design for dual models before the model is added (`docs/ARCHITECTURE-MULTI-MODEL.md`, section on dual models).
 4. **The Botanic description links to Dual Plush in three places** (`source/botanic-original-description.html`, around lines 2254, 2569 and 2668). Those links must keep working after any change.
