@@ -665,3 +665,19 @@ From the owner's iPad (1194 px) and the instruction "use the good thoughts as a 
 - **Fit:** R68 passes at 1366 by 845, 1194 by 700 and 1080 by 690.
 - **Open, for the owner:** the Explore tile "Delivery" does not show "20 days"; say if it must. Whether the small "20 DAYS DELIVERY" card in the left column should go, since the large 20 now says it.
 - **Not published.** This is the preview only. Publishing the television file to the store or the media host needs the owner's approval for that change.
+
+## Round LX (owner, 4 December 2026): publication of the Delivery header, the Explore "20 days", Chillax and the install code
+
+The owner's answers, in order: (1) the Delivery card's title is **"Botanic - Production & Delivery - 20 days"**; (2) the Explore button **Delivery shows 20 days** and stays; (3) the small left card "20 DAYS DELIVERY" stays; (4) **publish**; (5) publish the phone layer with the iPad font fix, and **Chillax for all text**; (6) **the code for the installation**.
+
+- **Built:** the title in `tools/build-tv-design-preview.mjs`; the Explore button for Delivery shows a small "20 days" (`.ch20`, in `drawBar`, template). R44 checks the new title; R5 and R51 compare the topic name without the "20 days" suffix (the test is not weakened: the topic name is still checked).
+- **Chillax:** checked, not changed. Both layers use `--f: 'Chillax', 'Helvetica Neue', Arial, sans-serif` (the television and the phone layer), and the standard module declares Chillax on its own elements. The iPad font fix (Chillax loaded as a print-media link, so it never holds back the page) is in the phone build.
+- **Published (media host, content-named, immutable):**
+  - `botanic-tv-2b5c47ed4c007268dca3.js` (543776 bytes; bridge PR #112, job `ddtv-botanic-tv-round66-20261204`).
+  - `botanic-phone-891b7570ade806417962.js` (79658 bytes; job `ddtv-botanic-phone-round66-20261204`).
+  - Both checked after the publish run (run 47385212047, success): HTTP 200, `application/javascript`, SHA-256 equal to the job. The logos file and the two pictures already on the host returned 200.
+- **Description v33** (test product 876405767 only): the standard module of v32 with the pointer changed to the two new files; all 27 picture addresses return 200. **The owner pastes it** (procedure step 8). Nothing was written to the store by this work; the live product 831592302 is not touched.
+- **Install code:** the central loader v1.5 (`loader/ddtv-central-loader.html`, 3962 of 4000 characters) is unchanged; it loads only exact content-named files and reads the description's hidden `#ddtv-pointer`. The pointer in v33 is `<div id="ddtv-pointer" hidden data-ddtv-v="1" data-ddtv-model="botanic" data-ddtv-channel="test" data-ddtv-product="876405767" data-ddtv-tv="botanic-tv-2b5c47ed4c007268dca3.js" data-ddtv-phone="botanic-phone-891b7570ade806417962.js"></div>`.
+- **Not to be used:** `dist/experience/loader.html` (the older one-line loader from `build-experience.mjs`) names `botanic-tv.js?v=…` and `botanic-phone.js?v=…`. Those names do not exist on the media host (404). It is kept only for the legacy test `loader-e2`; the install is the central loader.
+- **Tests:** offline suites smoke, embed, gallery, central-loader, experience-loader, experience-package, experience-promo, loader-gate, model-reuse, price-promo-contract, selection-rules, sync-contract: all EXIT 0. Design rules: 214 pass, 0 fail. Live (local browser, public page, nothing saved): layout-e2, gallery-mini-e2, standard-module-e2: all pass (real Ecwid page, this browser only, nothing saved).
+- **Open:** (a) the owner pastes v33 into the test product and runs E3 (`docs/DEPLOYMENT.md`, step 7); (b) iPad Safari and iPhone checks (E4); (c) the description's own heading still reads "Production and delivery note" (the standard module is unchanged; the owner can ask for the same title there); (d) any live step (product 831592302) needs its own written approval.

@@ -74,7 +74,7 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   }
   // R5 the eleven Explore topics (owner 16 Nov IV: Firmness, Height and Covers live only in Select & Buy, never twice)
   await p.goto(file);
-  const chs = await p.$$eval('#chbar .ch', (x) => x.map((e) => e.textContent.trim()));
+  const chs = await p.$$eval('#chbar .ch', (x) => x.map((e) => e.textContent.replace(/\s*20 days$/, '').trim()));
   const sbl = await p.$$eval('#chbar .slg .sb b', (x) => x.map((e) => e.textContent.trim()));
   ok(chs.join('|') === 'Discover|Comfort|Benefits|Support|Adaptation|7-Zone|Ventilation|Hypoallergenic|Certifications|Warranty|Delivery' && !chs.some((t) => sbl.includes(t) || /^(Covers|Height|Firmness)$/.test(t)), 'R5 the eleven Explore topics are on top, none repeats a Select & Buy button', chs.length + ' buttons; select ' + sbl.join(','));
   // R6 the invitation
@@ -263,7 +263,7 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   await p.goto(file + '?ch=delivery&ignite=0'); await p.waitForTimeout(150);
   await p.goto(file + '?ch=delivery&pn=made&ignite=0'); await p.waitForTimeout(150);
   const dlm = await p.evaluate(() => ({ band: (document.querySelector('#q .big20') || {}).textContent || '', h1: (document.querySelector('#q h1') || {}).textContent || '' }));
-  ok(/Made To Order/.test(dl.first) && /Production and delivery note/.test(dl.h1) && /^20DAYS$/.test(dlm.band) && /Production and delivery note/.test(dlm.h1) && dl.panels.split(',').slice(0, 4).join(',') === 'made,prep,journey,install' && dlp.direct === 1 && /What To Expect Before Your Mattress Arrives/.test(dlp.h1) && /same firmness/.test(zw) && /perforation/.test(zw) && /not different firmnesses/.test(zw) && /lightness/.test(zw), 'R44 Delivery opens with Made To Order, its title band shows a large 20 with DAYS beneath; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support', JSON.stringify({ dl, dlp, dlm }));
+  ok(/Made To Order/.test(dl.first) && /Botanic - Production & Delivery - 20 days/.test(dl.h1) && /^20DAYS$/.test(dlm.band) && /Botanic - Production & Delivery - 20 days/.test(dlm.h1) && dl.panels.split(',').slice(0, 4).join(',') === 'made,prep,journey,install' && dlp.direct === 1 && /What To Expect Before Your Mattress Arrives/.test(dlp.h1) && /same firmness/.test(zw) && /perforation/.test(zw) && /not different firmnesses/.test(zw) && /lightness/.test(zw), 'R44 Delivery opens with Made To Order, its title band shows a large 20 with DAYS beneath; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support', JSON.stringify({ dl, dlp, dlm }));
   // R45 owner 20 Nov XXIII: weight in kg and stones, height in cm and inches, typed or slid, converted both ways
   await p.goto(file + '?step=2&ignite=0'); await p.waitForTimeout(150);
   const rd = async () => p.evaluate(() => ({ kg: document.querySelector('#wkg').value, st: document.querySelector('#wst').value, lb: document.querySelector('#wlb').value, cm: document.querySelector('#hcm').value, inch: document.querySelector('#hin').value, gw: document.querySelector('#gw').value, gh: document.querySelector('#gh').value, wv: document.querySelector('#gwv').textContent, wi: document.querySelector('#gwi').textContent, hv: document.querySelector('#ghv').textContent, hi: document.querySelector('#ghi').textContent, rec: document.querySelectorAll('.fcard.rec').length }));
@@ -324,7 +324,7 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
       return { top: cs(document.querySelector('.exg .ch[aria-current=true]')), root: cs(document.querySelector('.tree .tp')), rootB: (document.querySelector('.tree .tp b') || {}).textContent, cur: cs(document.querySelector('.tbr .pn[aria-current=true]')) }; });
     const V = 'rgb(251, 251, 237)', notch = (e) => e && e.bg === V && /rgb\(86, 105, 1\)/.test(e.sh);
     const lab = (s) => (s || '').replace(/^[A-G]\s*/, '').replace(/Helps you choose$/, '').trim();
-    const good = tw.top && tw.root && tw.cur && notch(tw.top) && notch(tw.root) && notch(tw.cur) && tw.rootB === tw.top.tx && true;
+    const good = tw.top && tw.root && tw.cur && notch(tw.top) && notch(tw.root) && notch(tw.cur) && tw.rootB === tw.top.tx.replace(/\s*20 days$/, '') && true;
     if (!good) { r51ok = false; r51bad.push(ch + '/' + pn + ' ' + JSON.stringify(tw)); }
   }
   ok(r51ok, 'R51 the open topic and part are the same vanilla item with the same green notch in the top row and the tree, with the same words', r51bad.join(' || '));

@@ -11,7 +11,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -256,7 +256,7 @@
   {
    "pass": true,
    "rule": "R44 Delivery opens with Made To Order, its title band shows a large 20 with DAYS beneath; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"20DAYSProduction and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Production and delivery note\"}}"
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Botanic - Production & Delivery - 20 days\",\"q\":\"20DAYSBotanic - Production & Delivery - 20 daysEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Botanic - Production & Delivery - 20 days\"}}"
   },
   {
    "pass": true,
@@ -551,7 +551,7 @@
   {
    "pass": true,
    "rule": "R44 Delivery opens with Made To Order, its title band shows a large 20 with DAYS beneath; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"20DAYSProduction and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Production and delivery note\"}}"
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Botanic - Production & Delivery - 20 days\",\"q\":\"20DAYSBotanic - Production & Delivery - 20 daysEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Botanic - Production & Delivery - 20 days\"}}"
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -886,7 +886,7 @@
   {
    "pass": true,
    "rule": "R44 Delivery opens with Made To Order, its title band shows a large 20 with DAYS beneath; then What To Expect, Delivery Journey, Installation; the manufacturer sentence is said once, in What To Expect; 7-Zone explains that the perforation, not a different firmness, sets the support",
-   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Production and delivery note\",\"q\":\"20DAYSProduction and delivery noteEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Production and delivery note\"}}"
+   "detail": "{\"dl\":{\"first\":\"AMade To Order\",\"h1\":\"Botanic - Production & Delivery - 20 days\",\"q\":\"20DAYSBotanic - Production & Delivery - 20 daysEvery Botanic mattress is prepared to order on the basis of your confirmed configuration.\",\"direct\":0,\"panels\":\"made,prep,journey,install,yours\"},\"dlp\":{\"h1\":\"What To Expect Before Your Mattress Arrives\",\"direct\":1,\"big\":\"\"},\"dlm\":{\"band\":\"20DAYS\",\"h1\":\"Botanic - Production & Delivery - 20 days\"}}"
   },
   {
    "pass": true,
