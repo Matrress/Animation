@@ -271,6 +271,7 @@ const PROFILES = [
   ['ipad-pro-portrait', { width: 1024, height: 1366 }, true],
   ['desktop', { width: 1440, height: 900 }, false]
 ];
+if (process.env.DD_FAST) { console.log('DD_FAST: pictures skipped'); process.exit(0); }   // quick rebuilds while designing
 const browser = await chromium.launch();
 const errs = [];
 for (const [id, vp, touch] of PROFILES) {

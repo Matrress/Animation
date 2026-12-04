@@ -1,7 +1,7 @@
 {
  "date": "2026-12-04",
  "failures": 0,
- "checks": 209,
+ "checks": 210,
  "rows": [
   {
    "pass": true,
@@ -11,7 +11,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -521,7 +521,7 @@
   {
    "pass": true,
    "rule": "R39 the screen stays at the information block when anything is pressed; opening a family or picking a size never moves the page; the size families are centred small spaced capitals over large figures, rectangular, not pills",
-   "detail": "{\"y0\":305,\"yFam\":195,\"yPick\":195,\"yNav\":195,\"stageTop\":512,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
+   "detail": "{\"y0\":305,\"yFam\":195,\"yPick\":195,\"yNav\":195,\"stageTop\":0,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -856,7 +856,7 @@
   {
    "pass": true,
    "rule": "R39 the screen stays at the information block when anything is pressed; opening a family or picking a size never moves the page; the size families are centred small spaced capitals over large figures, rectangular, not pills",
-   "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":174,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
+   "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":175,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
    "pass": true,
@@ -985,18 +985,18 @@
   },
   {
    "pass": true,
-   "rule": "R55 the middle is open (no scroll box, as long as its text); Your selection is one fixed card of one height in all eleven topics and stays in view; the tree of the topic stays in view",
-   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"open\":true,\"longOnes\":true,\"held\":true,\"er\":0,\"mineH\":\"572,572,572,572,572,572,572,572,572,572,572\",\"tall\":\"1046,1004,1224,1224,1058,1176,1168,1043,1419,786,947\"}"
+   "rule": "R55 one screen of the height of the glass in all eleven topics: the middle clips nothing, Your selection is one fixed card of one height, the menus are the same, the tree of the topic stands inside the screen",
+   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"exact\":true,\"treeIn\":true,\"er\":0,\"mineH\":\"588,588,588,588,588,588,588,588,588,588,588\",\"over\":\"0,0,0,0,0,0,0,0,0,0,0\",\"clip\":\"1,0,0,0,0,0,0,0,1,0,0\"}"
   },
   {
    "pass": true,
-   "rule": "R56 text and icons on every green surface are light (real pixels, 8 surfaces measured): never black, never brown",
+   "rule": "R56 text and icons on every green surface are light (real pixels, 10 surfaces measured): never black, never brown",
    "detail": ""
   },
   {
    "pass": true,
-   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.18 %)",
-   "detail": "2.18 %"
+   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.50 %)",
+   "detail": "2.50 %"
   },
   {
    "pass": true,
@@ -1035,8 +1035,8 @@
   },
   {
    "pass": true,
-   "rule": "R65 the Eurogarant logo stands in its row (172 px shown); information that is not a button is never a pill, chip or rounded box",
-   "detail": "{\"alt\":\"Eurogarant\",\"w\":1136,\"shown\":172} pills="
+   "rule": "R65 the Eurogarant logo stands in its row (124 px shown); information that is not a button is never a pill, chip or rounded box",
+   "detail": "{\"alt\":\"Eurogarant\",\"w\":1136,\"shown\":124} pills="
   },
   {
    "pass": true,
@@ -1047,6 +1047,11 @@
    "pass": true,
    "rule": "R67 balance of a reading screen: no part has a list of more than 3 pages, a divided part has pages of 90 to 270 words, a part that is one screen has 60 to 300 words",
    "detail": "{\"many\":[],\"bad\":[]}"
+  },
+  {
+   "pass": true,
+   "rule": "R68 the screen rule: every part of every topic and the four choosing steps stands in the glass at 1366x845, 1194x700 and 1080x690 (screen = glass, no inner overflow, stabiliser never released)",
+   "detail": ""
   }
  ]
 }

@@ -405,22 +405,17 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
   const bad = out.filter((m) => m.steps.length || !m.sq || !m.longConfirm || m.err);
   ok(!bad.length, 'R54 the cover cards are square; the Confirm words fit the button; on 1366x790 (the iPad in the viewer), 1440x900, 1366x1024 and 1024x1366 every step, confirmed or not, and the review stand whole without scrolling, Add to Bag in view', JSON.stringify(bad));
 }
-// R55 owner 23 Nov XXXIX: the middle card is OPEN: no scroll box, no floor that holds the text back; only Your selection is a fixed card, the same
-// in every topic, held in view while the page scrolls; the topic's tree is held in view too and Back / Next stays at the foot of the window.
+// R55 (owner 23 Nov XXXIX, replaced by the screen rule of 4 Dec, Round LVII): the middle no longer grows with its text; every topic is ONE SCREEN of the height of the glass. What stays from XXXIX: Your selection is one fixed card of one height in all eleven topics, the chrome (menus) is the same, the tree of the topic stands in view. What is new: the screen is exactly the glass, and the middle clips nothing (everything that is in it is visible).
 {
   const c = await b.newContext({ viewport: { width: 1366, height: 790 }, screen: { width: 1366, height: 790 } }); await c.route(/^https?:/, (r) => r.abort()); const q = await c.newPage(); const er = []; q.on('pageerror', (e) => er.push(e.message));
   await q.goto(file + '?ignite=0'); await q.waitForTimeout(300);
   const rows = [];
   for (const ch of ['discover', 'comfort', 'benefits', 'support', 'adaptation', 'zones', 'ventilation', 'hygiene', 'certs', 'warranty', 'delivery']) {
     await q.click('.exg [data-ch="' + ch + '"]'); await q.waitForTimeout(250); await q.evaluate(() => scrollTo(0, 0)); await q.waitForTimeout(80);
-    const a = await q.evaluate(() => { const st = document.querySelector('.stage'), m = document.querySelector('.mine'), sc = document.querySelector('.screen'); return { ov: getComputedStyle(st).overflowY, box: st.scrollHeight - st.clientHeight, mineH: Math.round(m.getBoundingClientRect().height), chrome: Math.round(document.querySelector('.rail').getBoundingClientRect().top - sc.getBoundingClientRect().top), tall: Math.round(sc.getBoundingClientRect().height) }; });
-    await q.evaluate(() => scrollTo(0, 480)); await q.waitForTimeout(150);
-    const d = await q.evaluate(() => { const m = document.querySelector('.mine').getBoundingClientRect(), t = document.querySelector('.rail > .tree').getBoundingClientRect(); return { mineTop: Math.round(m.top), mineBottom: Math.round(m.bottom), treeTop: Math.round(t.top) }; });
-    rows.push({ ch, ...a, ...d });
+    rows.push({ ch, ...(await q.evaluate(() => { const st = document.querySelector('.stage'), m = document.querySelector('.mine'), sc = document.querySelector('.screen'), rl = document.querySelector('.rail'); return { clip: st.scrollHeight - st.clientHeight, mineH: Math.round(m.getBoundingClientRect().height), chrome: Math.round(rl.getBoundingClientRect().top - sc.getBoundingClientRect().top), over: Math.round(sc.getBoundingClientRect().height - (innerHeight - 4)), treeIn: Math.round(rl.getBoundingClientRect().bottom - sc.getBoundingClientRect().bottom), fit: sc.getAttribute('data-fit') }; })) });
   }
-  const sameMine = rows.every((r) => Math.abs(r.mineH - rows[0].mineH) <= 1), sameChrome = rows.every((r) => Math.abs(r.chrome - rows[0].chrome) <= 1), open = rows.every((r) => r.ov === 'visible' && r.box <= 1), longOnes = rows.filter((r) => r.tall > 790).length >= 5;
-  const held = rows.filter((r) => r.tall > 1000).every((r) => Math.abs(r.mineTop - 8) <= 3 && r.mineBottom <= 790 && r.treeTop <= 60 && r.treeTop >= 0);
-  ok(sameMine && sameChrome && open && longOnes && held && !er.length, 'R55 the middle is open (no scroll box, as long as its text); Your selection is one fixed card of one height in all eleven topics and stays in view; the tree of the topic stays in view', JSON.stringify({ sameMine, sameChrome, open, longOnes, held, er: er.length, mineH: rows.map((r) => r.mineH).join(','), tall: rows.map((r) => r.tall).join(',') }));
+  const sameMine = rows.every((r) => Math.abs(r.mineH - rows[0].mineH) <= 1), sameChrome = rows.every((r) => Math.abs(r.chrome - rows[0].chrome) <= 1), exact = rows.every((r) => Math.abs(r.over) <= 1 && r.clip <= 1 && r.fit === 'ok'), treeIn = rows.every((r) => r.treeIn <= 1);
+  ok(sameMine && sameChrome && exact && treeIn && !er.length, 'R55 one screen of the height of the glass in all eleven topics: the middle clips nothing, Your selection is one fixed card of one height, the menus are the same, the tree of the topic stands inside the screen', JSON.stringify({ sameMine, sameChrome, exact, treeIn, er: er.length, mineH: rows.map((r) => r.mineH).join(','), over: rows.map((r) => r.over).join(','), clip: rows.map((r) => r.clip).join(',') }));
   await c.close();
 }
 // R56 / R57 owner 26 Nov: THE GREEN. Whatever stands on a green surface is light (white or vanilla), never black and never brown, measured on the real pixels
@@ -529,6 +524,21 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
     else if (pg[0] > 300 || pg[0] < 60) bal.bad.push(c + '/' + q + '=' + pg[0]);
   }
   ok(bal.many.length === 0 && bal.bad.length === 0, 'R67 balance of a reading screen: no part has a list of more than 3 pages, a divided part has pages of 90 to 270 words, a part that is one screen has 60 to 300 words', JSON.stringify({ many: bal.many, bad: bal.bad }));
+  // R68 (owner, 4 Dec, Round LVII): THE SCREEN RULE. On a glass of 800 x 600 or more, every part of every topic (and the four choosing steps) stands in the glass: the screen is not higher than the window, nothing in the middle, the topic tree or Your selection is longer than its box, nothing is pushed sideways, and the stabiliser never had to let go (data-fit is ok). Proven at three glass sizes, the smallest an iPad in landscape with its toolbar.
+  const fitBad = [];
+  for (const [w, h] of [[1366, 845], [1194, 700], [1080, 690]]) {
+    const cf = await b.newContext({ viewport: { width: w, height: h }, screen: { width: w, height: h } }); await cf.route(/^https?:/, (r) => r.abort()); const q = await cf.newPage(); const er = []; q.on('pageerror', (e) => er.push(e.message));
+    await q.goto(file + '?ignite=0'); await q.waitForTimeout(400);
+    const parts = await q.evaluate(() => D.chapters.flatMap((c) => c.panels.map((x) => '&ch=' + c.id + '&pn=' + x.id)).concat([0, 1, 2, 3, 4].map((i) => '&step=' + i)));
+    for (const u of parts) {
+      await q.goto(file + '?ignite=0' + u); await q.waitForTimeout(260);
+      const m = await q.evaluate(() => { const sc = document.querySelector('.screen'), st = sc.querySelector('.stage'), rl = sc.querySelector('.rail'), mn = sc.querySelector('.mine'); return { over: Math.round(sc.getBoundingClientRect().height - (innerHeight - 4)), st: st.scrollHeight - st.clientHeight, rl: rl.scrollHeight - rl.clientHeight, mn: mn.scrollHeight - mn.clientHeight, side: document.documentElement.scrollWidth - innerWidth, df: sc.getAttribute('data-fit') }; });
+      if (m.over > 1 || m.st > 1 || m.rl > 1 || m.mn > 1 || m.side > 0 || m.df === 'over' || m.df === 'free') fitBad.push(w + 'x' + h + ' ' + u.replace(/&(ch|pn|step)=/g, ' ').trim() + ' ' + JSON.stringify(m));
+    }
+    if (er.length) fitBad.push(w + 'x' + h + ' page errors ' + er.join('|'));
+    await cf.close();
+  }
+  ok(fitBad.length === 0, 'R68 the screen rule: every part of every topic and the four choosing steps stands in the glass at 1366x845, 1194x700 and 1080x690 (screen = glass, no inner overflow, stabiliser never released)', fitBad.slice(0, 6).join(' || '));
   await cx.close();
 }
 await b.close();

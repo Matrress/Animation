@@ -6,6 +6,8 @@ Nothing in this procedure deploys anything. Production deployment needs the owne
 
 Background: `docs/ARCHITECTURE-MULTI-MODEL.md` (the design) and `docs/SCHEMA-REFERENCE.md` (every key a config may contain).
 
+**The screen rule (Round LVII) applies to every model:** each topic is one screen of exactly the glass height on an iPad-sized screen and up, nothing scrolls inside it. Put the content in the existing structures and run test R68 (three glass sizes); `docs/SCREEN-FIT-RULE.md` says what a new drawn view must do.
+
 ## Who does what
 
 | Marker | Meaning |

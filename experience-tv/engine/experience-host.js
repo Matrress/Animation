@@ -167,7 +167,8 @@
     /* owner, 26 Nov: the shop's own product title (a draft name on the test product) is not shown above the television; it stays in the page */
     'html.ddtv-on .product-details__product-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;border:0!important;padding:0!important;margin:0!important}' +
     'html.ddtv-on .product-details__top{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;border:0!important;padding:0!important;margin:0!important}' +
-    'html.ddtv-on #tile-product-details .ins-tile__wrap{margin-top:14px!important}' +
+    /* owner, 4 Dec (Round LVII): the television stands directly under the site menu, no white strip between them */
+    'html.ddtv-on #tile-product-details .ins-tile__wrap{margin-top:0!important}' +
     /* owner, 26 Nov: no peek and no fade ("snow"): folded, the text is simply not shown (it stays in the page); one centred button opens it */
     'html.ddtv-on:not(.ddtv-desc-open) .product-details__description{max-height:0;overflow:hidden;padding:0!important;margin:0!important}' +
     /* owner, 26 Nov: where the two views meet, a short information block says what each is for (so nobody does the choosing twice);
@@ -373,7 +374,7 @@
   function inlineApply(on) {
     var each = function (sel, props, set) { var n = doc.querySelectorAll(sel); for (var i = 0; i < n.length; i++) for (var k in props) { if (set) n[i].style.setProperty(k, props[k], 'important'); else n[i].style.removeProperty(k); } };
     each('.product-details__top,.product-details__product-title,.product-details__sidebar,.details-product-share', HIDE, on);
-    each('#tile-product-details .ins-tile__wrap', { 'margin-top': '14px' }, on);
+    each('#tile-product-details .ins-tile__wrap', { 'margin-top': '0' }, on);
     each('.product-details__description', { 'max-height': '0', overflow: 'hidden', padding: '0', margin: '0' }, on && !doc.documentElement.classList.contains('ddtv-desc-open'));
   }
 

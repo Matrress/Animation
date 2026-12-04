@@ -120,7 +120,7 @@ body = replaceExact(body, "'Stand-in here. In the shop, the prices and the disco
 // the custom-size request: the store's contact page (there is no form backend in the shop)
 body = body.replace(/toast\('Preview only: nothing was sent\.[^']*'\)/, "window.open('https://divinedunlop.com/contact-us', '_blank')");
 // after every drawing, the shop's dropdowns follow the screen
-body = replaceExact(body, 'function draw() { draw0(); boldTerms(); compactStage(); }', 'function draw() { draw0(); boldTerms(); compactStage(); if (H.after) H.after(); }');
+body = replaceExact(body, 'function draw() { draw0(); boldTerms(); refit(); }', 'function draw() { draw0(); boldTerms(); refit(); if (H.after) H.after(); }');
 // the layout code must see the television's own markup: it lives in a Shadow DOM, the page cannot find it
 body = body.split('document.querySelectorAll(').join('W.querySelectorAll(').split('document.querySelector(').join('W.querySelector(');
 // Standard Product View: the television steps aside and the shop's own page is shown (not a stand-in)
