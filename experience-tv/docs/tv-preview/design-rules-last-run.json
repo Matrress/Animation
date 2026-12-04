@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "failures": 3,
+ "failures": 0,
  "checks": 214,
  "rows": [
   {
@@ -11,7 +11,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -229,9 +229,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":174,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "discover 4.14/4.5 Watch the"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -524,9 +524,9 @@
    "detail": "{\"y0\":305,\"yFam\":195,\"yPick\":195,\"yNav\":195,\"stageTop\":0,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "discover 4.14/4.5 Watch the"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -859,9 +859,9 @@
    "detail": "{\"y0\":260,\"yFam\":150,\"yPick\":150,\"yNav\":150,\"stageTop\":175,\"scrTop\":2,\"isFit\":true,\"famQ\":{\"r\":10,\"up\":\"uppercase\",\"sp\":1.08},\"fam2\":{\"up\":\"uppercase\",\"sp\":3.92,\"fs\":14,\"al\":\"center\",\"noFig\":true,\"r\":16}}"
   },
   {
-   "pass": false,
+   "pass": true,
    "rule": "R40 every text has strong contrast on its colour (4.5:1, large text 3:1) on all main screens",
-   "detail": "discover 4.14/4.5 Watch the"
+   "detail": "26 screens"
   },
   {
    "pass": true,
@@ -995,8 +995,8 @@
   },
   {
    "pass": true,
-   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.59 %)",
-   "detail": "2.59 %"
+   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.58 %)",
+   "detail": "2.58 %"
   },
   {
    "pass": true,
