@@ -26,7 +26,7 @@ const edges = {};
 heights.forEach((h, i) => { let prev = null; edges[h] = []; grid.forEach(g => { const d = g.byHeight[i][0]; if (d !== prev) { edges[h].push(`${g.w} kg -> ${d}`); prev = d; } }); });
 await b.close();
 // the other two sources, as read from the repository / the live page (see the study)
-const description = { Soft: '0–48 kg', Medium: '49–87 kg', Firm: '88–114 kg', 'Extra Firm': '115+ kg', where: 'source/botanic-original-description.html (.b-fc__kg)' };
+const description = { Soft: '0–48 kg', Medium: '49–83 kg', Firm: '83–114 kg', 'Extra Firm': '115+ kg', where: 'source/botanic-original-description.html (.b-fc__kg)' };
 const ecwid = { Soft: 'Up to 47 kg', Medium: '48–85 kg', Firm: '85–110 kg', 'Extra Firm': 'Over 120 kg', where: 'native Ecwid FIRMNESS BY BODY WEIGHT option labels, public page 831592302, read by tests/live/options-probe.cjs' };
 const module_ = { base: { Soft: `up to ${base[0]} kg`, Medium: `${base[0] + 1}–${base[1]} kg`, Firm: `${base[1] + 1}–${base[2]} kg`, 'Extra Firm': `${base[3]}+ kg` }, where: `${ref}:divine-firmness (engine base bands; height windows refine them)` };
 const result = { engineRef: ref, engineBase: base, heights, edgesByHeight: edges, sources: { module: module_, description, ecwid } };

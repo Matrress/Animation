@@ -1,6 +1,6 @@
 {
  "date": "2026-12-04",
- "failures": 0,
+ "failures": 3,
  "checks": 210,
  "rows": [
   {
@@ -89,7 +89,7 @@
    "detail": ""
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },
@@ -384,7 +384,7 @@
    "detail": ""
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },
@@ -719,7 +719,7 @@
    "detail": ""
   },
   {
-   "pass": true,
+   "pass": false,
    "rule": "R11 firmness numbers are the module's: 48 / 49-87 / 88-114 / 115+",
    "detail": ""
   },

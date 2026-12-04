@@ -6,8 +6,8 @@ export const OWN = {
     { h: 'Firmness is not a preference label', blocks: [{ k: 'p', t: 'Firmness is not a preference label. It is a body regulation system. The correct firmness for your body protects support, adaptation and long-term comfort. Choosing softer than your body requires is usually the bigger mistake \u2014 not the safer one.' }] },
     { h: 'Why correct firmness feels better than \u201csofter\u201d', blocks: [{ k: 'p', t: 'Firmness in a natural Dunlop latex mattress is a regulation system based on your individual body weight and body proportions. When the correct density is matched to your weight, the mattress provides the precise balance between anatomical adaptation and orthopaedic support. This is engineering, not opinion.' }] },
     { h: 'Soft \u00b7 0 \u2013 48 kg \u00b7 up to 7.5 st', blocks: [{ k: 'p', t: 'Maximum adaptation for lighter bodies. The foam responds with greater surface contouring to distribute a lighter load correctly.' }] },
-    { h: 'Medium \u00b7 49 \u2013 87 kg \u00b7 7.7 \u2013 13.7 st', blocks: [{ k: 'p', t: 'Balanced support and adaptation for the widest range of body types and sleep positions.' }] },
-    { h: 'Firm \u00b7 88 \u2013 114 kg \u00b7 13.9 \u2013 18 st', blocks: [{ k: 'p', t: 'Stable support for higher body weight. Higher density keeps the body above the surface and the spine correctly aligned.' }] },
+    { h: 'Medium \u00b7 49 \u2013 83 kg', blocks: [{ k: 'p', t: 'Balanced support and adaptation for the widest range of body types and sleep positions.' }] },
+    { h: 'Firm \u00b7 83 \u2013 114 kg', blocks: [{ k: 'p', t: 'Stable support for higher body weight. Higher density keeps the body above the surface and the spine correctly aligned.' }] },
     { h: 'Extra Firm \u00b7 115+ kg \u00b7 18+ st', blocks: [{ k: 'p', t: 'Reinforced support for heavier body weight. Structural integrity maintained to preserve anatomical balance at higher load.' }] },
     { h: 'Find your body weight', blocks: [{ k: 'p', t: 'Use the firmness cards below. Find your body weight. That is your correct firmness.' }] }] },
   whocomfort: { title: 'Who Is This Mattress For?', groups: [
