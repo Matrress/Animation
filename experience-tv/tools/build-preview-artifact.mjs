@@ -17,6 +17,7 @@ let html = readFileSync(join(root, 'docs', 'tv-preview', 'large-screen-design.ht
 const SOURCES = [
   { base: 'https://media.divinedunlop.com/videos/', dir: 'videos/', ext: 'mp4' },
   { base: 'https://media.divinedunlop.com/covers/', dir: 'covers/', ext: 'webp' },
+  { base: 'https://media.divinedunlop.com/ddtv/', dir: 'ddtv/', ext: 'webp' },   // the pictures of the mini-gallery (they were missing from the preview: the viewer shows only its own files)
   { base: 'https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/831592302/', dir: 'gallery/', ext: 'webp' }];
 const made = [];
 for (const S of SOURCES) {

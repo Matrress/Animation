@@ -90,10 +90,25 @@
    "key": "hygiene",
    "name": "botanic-g3-hygiene-fb84b27fb8cdf06f72eb.webp",
    "alt": "A Botanic mattress in its clean, washable cover",
-   "label": "Hygiene",
+   "label": "Hypoallergenic",
    "cut": true,
    "w": 1138,
    "h": 597
+  },
+  {
+   "key": "hygiene/what",
+   "also": [
+    "hygiene/why",
+    "hygiene/env",
+    "hygiene/mites",
+    "hygiene/allergy"
+   ],
+   "name": "botanic-g6-hypoallergenic-bb82fb75e19ab3ecb2e7.webp",
+   "alt": "A Botanic mattress cut open: the quilted cover, the soft layer and the natural latex core with its open cells and its vertical breathing channels",
+   "label": "Inside the core",
+   "cut": false,
+   "w": 1000,
+   "h": 939
   }
  ]
 }

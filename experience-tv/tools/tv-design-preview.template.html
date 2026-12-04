@@ -1696,6 +1696,23 @@ strong.olx { font-weight: 800; }
   .ivory .screen.fit .mine .mi { flex: 1 1 0; min-height: 120px; max-height: 300px; }
   .ivory .screen.fit.fit-s .mine .mi { min-height: 96px; }
 }
+/* ===== owner, 4 Dec: INFORMATION IS NOT A BUTTON. Where there is no real button and no function, the text is not a pill, a chip or a box with a rounded edge: it is text with a green underline. ===== */
+.ivory .crow .mk img.egl { max-width: 172px; max-height: 40px; opacity: 1; }
+.fts span, .ivory .fts span { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 6px 0 8px; position: static; display: block; font-size: 15.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #6E8601; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.fts span::before, .fts span::after { content: none; }
+.fts { gap: 10px 26px; }
+.fx div, .ivory .fx div { background: none; border: 0; border-bottom: 2px solid #6E8601; border-radius: 0; box-shadow: none; padding: 8px 2px 10px; }
+.crow .cpts, .ivory .crow .cpts { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 10px; }
+.crow .cpts li, .ivory .crow .cpts li { background: none; border: 0; border-radius: 0; padding: 0; font-size: 14px; font-weight: 600; color: #384442; letter-spacing: .01em; text-decoration: underline; text-decoration-color: #6E8601; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.q .cmtag { background: none; border: 0; border-radius: 0; padding: 0 0 4px; border-bottom: 2px solid #6E8601; color: #FBFBED; }
+.abtag, .ivory .abtag { background: none; border: 0; border-radius: 0; height: auto; padding: 0 0 3px; border-bottom: 2px solid #6E8601; }
+.exs span, .ivory .exs span { background: none; border: 0; border-radius: 0; padding: 0 0 2px; border-bottom: 2px solid #6E8601; color: var(--ink); }
+.exs .on span, .ivory .exs .on span { background: none; border: 0; border-bottom: 3px solid #6E8601; color: var(--ink); font-weight: 700; }
+.rc mark, .ivory .rc mark, mark, .cond .big h2 mark, .ivory .cond .big h2 mark { background: none; color: inherit; border-radius: 0; padding: 0 0 1px; border-bottom: 3px solid #6E8601; font-weight: 700; }
+/* the longest topic name (Hypoallergenic) keeps clear of the dot of its button */
+.exg .ch, .ivory .exg .ch { padding: 0 4px 0 20px; font-size: 13.8px; }
+/* a card that is only information does not lift under the pointer: lifting is how a button answers */
+.pt:hover, .row4:hover, .crow:hover, .wrow:hover { transform: none; box-shadow: none; }
 </style>
 </head>
 <body>
@@ -2246,7 +2263,7 @@ var D = /*__DATA__*/;
   }
   function certsView(p, c) {
     var L = D.logos || {}, img = function (src, alt) { return '<img src="' + src + '" alt="' + alt + '">'; };
-    var mk = function (m) { var x = m.replace(/®/g, ''); if (document.documentElement.classList.contains('ivory')) { if (/^OEKO/.test(x)) return img(L.oeko, 'OEKO-TEX Standard 100'); if (/^Hohenstein/.test(x)) return img(L.hohenstein, 'Hohenstein'); if (/^Siemens/.test(x)) return img(L.siemens, 'Siemens Monitoring'); if (/^ISO/.test(x)) return img(L.iso9001, 'ISO 9001') + img(L.iso14001, 'ISO 14001'); } if (/^OEKO/.test(x)) return 'OEKO-TEX®<small>STANDARD 100</small>'; if (/^Siemens/.test(x)) return 'SIEMENS<small>MONITORING</small>'; if (/^ISO/.test(x)) return 'ISO<small>9001 · 14001 · OHSAS</small>'; return esc(x); };
+    var mk = function (m) { var x = m.replace(/®/g, ''); if (document.documentElement.classList.contains('ivory')) { if (/^OEKO/.test(x)) return img(L.oeko, 'OEKO-TEX Standard 100'); if (/^Hohenstein/.test(x)) return img(L.hohenstein, 'Hohenstein'); if (/^Siemens/.test(x)) return img(L.siemens, 'Siemens Monitoring'); if (/^ISO/.test(x)) return img(L.iso9001, 'ISO 9001') + img(L.iso14001, 'ISO 14001'); if (/^Eurogarant/.test(x) && L.eurogarant) return '<img class="egl" src="' + L.eurogarant + '" alt="Eurogarant">'; } if (/^OEKO/.test(x)) return 'OEKO-TEX®<small>STANDARD 100</small>'; if (/^Siemens/.test(x)) return 'SIEMENS<small>MONITORING</small>'; if (/^ISO/.test(x)) return 'ISO<small>9001 · 14001 · OHSAS</small>'; return esc(x); };
     return '<div class="crows">' + p.items.map(function (x, i) { return '<div class="crow' + (i === 0 && c.media ? ' top' : '') + '"><div class="mk">' + mk(x.m) + '</div><div class="tx"><h3>' + LEAFS + esc(x.m) + '</h3><p><b>' + esc(x.s) + '.</b> ' + esc(x.d) + '</p>' + (x.pts ? '<ul class="cpts">' + x.pts.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') + '</div>' + (i === 0 ? miniCard(c) : '') + '</div>'; }).join('') + '</div>';
   }
   function ZTONE() { return document.documentElement.classList.contains('ivory') ? { s: '#E9E3D3', c: '#BDB59C', r: '#646155' } : { s: '#E9E3D3', c: '#BDB59C', r: '#646155' }; }

@@ -1,12 +1,12 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "failures": 0,
- "checks": 206,
+ "checks": 208,
  "rows": [
   {
    "pass": true,
    "rule": "R1 rounded corners only: no pill or round button",
-   "detail": "largest radius 16px over 44 buttons"
+   "detail": "largest radius 16px over 45 buttons"
   },
   {
    "pass": true,
@@ -166,7 +166,7 @@
   {
    "pass": true,
    "rule": "R26 every panel of every topic, and every piece of more information under a choice, shows its content",
-   "detail": "51 panels"
+   "detail": "56 panels"
   },
   {
    "pass": true,
@@ -276,7 +276,7 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":42,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":47,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
@@ -300,7 +300,7 @@
   },
   {
    "pass": true,
-   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (66 pages checked)",
+   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (71 pages checked)",
    "detail": ""
   },
   {
@@ -341,12 +341,12 @@
   {
    "pass": true,
    "rule": "R1 rounded corners only: no pill or round button",
-   "detail": "largest radius 16px over 44 buttons"
+   "detail": "largest radius 16px over 45 buttons"
   },
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(253, 253, 244)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -461,7 +461,7 @@
   {
    "pass": true,
    "rule": "R26 every panel of every topic, and every piece of more information under a choice, shows its content",
-   "detail": "51 panels"
+   "detail": "56 panels"
   },
   {
    "pass": true,
@@ -571,7 +571,7 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":42,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":47,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
@@ -595,7 +595,7 @@
   },
   {
    "pass": true,
-   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (66 pages checked)",
+   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (71 pages checked)",
    "detail": ""
   },
   {
@@ -636,7 +636,7 @@
   {
    "pass": true,
    "rule": "R1 rounded corners only: no pill or round button",
-   "detail": "largest radius 16px over 44 buttons"
+   "detail": "largest radius 16px over 45 buttons"
   },
   {
    "pass": true,
@@ -796,7 +796,7 @@
   {
    "pass": true,
    "rule": "R26 every panel of every topic, and every piece of more information under a choice, shows its content",
-   "detail": "51 panels"
+   "detail": "56 panels"
   },
   {
    "pass": true,
@@ -906,7 +906,7 @@
   {
    "pass": true,
    "rule": "R48 no parts strip under the Explore row: the parts are in the tree on the left with a hint line; a part goes to its page; All topics opens the whole nomenclature and a choice from it opens that part",
-   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":42,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
+   "detail": "{\"xk\":{\"allt\":true,\"hoverWraps\":0,\"strip0\":0,\"tree0\":5,\"head0\":\"Discover\",\"hint0\":\"Tap a part to move between them, forward or back.\"},\"xc\":{\"strip\":0,\"head\":\"Comfort\",\"n\":6,\"want\":6,\"cur\":\"AWhat To Expect\"},\"xg\":{\"where\":\"ComfortCYour First Ten Days\",\"strip\":0,\"n\":6,\"cur\":\"CYour First Ten Days\"},\"xa\":{\"title\":\"All topics\",\"cards\":11,\"items\":47,\"strip\":0},\"xb\":{\"where\":\"DeliveryBInstallation\",\"contents\":false}}"
   },
   {
    "pass": true,
@@ -930,7 +930,7 @@
   },
   {
    "pass": true,
-   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (66 pages checked)",
+   "rule": "R51 \"Organic Natural\" and \"Natural Organic\" appear nowhere on any page of the screen (71 pages checked)",
    "detail": ""
   },
   {
@@ -986,7 +986,7 @@
   {
    "pass": true,
    "rule": "R55 the middle is open (no scroll box, as long as its text); Your selection is one fixed card of one height in all eleven topics and stays in view; the tree of the topic stays in view",
-   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"open\":true,\"longOnes\":true,\"held\":true,\"er\":0,\"mineH\":\"572,572,572,572,572,572,572,572,572,572,572\",\"tall\":\"1078,862,1224,1224,1058,1176,1168,929,1429,786,947\"}"
+   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"open\":true,\"longOnes\":true,\"held\":true,\"er\":0,\"mineH\":\"572,572,572,572,572,572,572,572,572,572,572\",\"tall\":\"1046,862,1224,1224,1058,1176,1168,831,1419,786,947\"}"
   },
   {
    "pass": true,
@@ -1032,6 +1032,16 @@
    "pass": true,
    "rule": "R64 under each custom method (size, height, firmness, cover) a button starts the choosing at that very step, in Explore and in Benefits; Select & Buy and Your selection follow; the luxury line has none",
    "detail": "true,true,true,true,true,true,true,true noBtn=true"
+  },
+  {
+   "pass": true,
+   "rule": "R65 the Eurogarant logo stands in its row (172 px shown); information that is not a button is never a pill, chip or rounded box",
+   "detail": "{\"alt\":\"Eurogarant\",\"w\":1136,\"shown\":172} pills="
+  },
+  {
+   "pass": true,
+   "rule": "R66 Hygiene is now Hypoallergenic: the claim and its limit (not a medical device), the three reasons, Hygiene as a part, dust mites like closed spaces, allergies and asthma; the cross-section picture is in the gallery",
+   "detail": "what,why,env,mites,allergy,clean,wash,picture"
   }
  ]
 }

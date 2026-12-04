@@ -41,7 +41,7 @@ const SPEC = [
   ['adaptation', 'Adaptation', [['elasticity', 'Elasticity', 'points'], ['why', 'Why It Matters', 'own:adaptwhy'], ['together', 'Support + Adaptation', 'copy:support/together'], ['feel', 'How It Feels', 'read:0'], ['adjustable', 'Adjustable Beds', 'adjust']]],
   ['zones', '7-Zone', [['map', 'Zone Map', 'zones'], ['how', 'How 7 Zones Work', 'own:zoneswork'], ['detail', 'Zone By Zone', 'read:0']]],
   ['ventilation', 'Ventilation', [['airflow', 'Airflow', 'points'], ['sleep', 'Why It Matters', 'read:0']]],
-  ['hygiene', 'Hygiene', [['clean', 'Cleaner Sleep', 'points'], ['wash', 'Zip And Washing', 'copy:covers/care'], ['picture', 'Realistic Picture', 'read:0']]],
+  ['hygiene', 'Hypoallergenic', [['what', 'What We Claim', 'own:hypowhat'], ['why', 'Why It Works', 'own:hypowhy'], ['env', 'Hygiene', 'own:hygienenat'], ['mites', 'Dust Mites', 'own:hypomites'], ['allergy', 'Allergies And Asthma', 'own:hypoallergy'], ['clean', 'Cleaner Sleep', 'points'], ['wash', 'Zip And Washing', 'copy:covers/care'], ['picture', 'Realistic Picture', 'read:0']]],
   ['certs', 'Certifications', [['bodies', 'Certifications', 'certs'], ['plants', 'Three Plants In Europe', 'own:plants'], ['made', 'Where It Is Made', 'read:0']]],
   ['warranty', 'Warranty', [['cover', 'Warranty + Gift', 'numerals'], ['covers', 'Covers And Warranty', 'copy:covers/warranty'], ['conditions', 'Conditions', 'read:0']]],
   ['delivery', 'Delivery', [['prep', 'What To Expect', 'prep'], ['install', 'Installation', 'own:install'], ['made', 'Made To Order', 'read:0'], ['journey', 'Delivery Journey', 'journey'], ['yours', 'Your Botanic', 'step:review']]]
@@ -165,7 +165,7 @@ const rules = readFileSync(join(root, 'engine', 'selection-rules.js'), 'utf8');
   D.moon = b64('q-dd-moon-88.webp'); D.core = b64('q-latex-closeup.webp'); D.bowl = b64('q-latex-milk-bowl-cut-700.webp');
   D.photo = b64('q-botanic-cutaway.webp'); Object.assign(D, { photoW: JSON.parse(readFileSync(join(A, 'q-botanic-cutaway.json'), 'utf8')).w, photoH: JSON.parse(readFileSync(join(A, 'q-botanic-cutaway.json'), 'utf8')).h });   // XXXV (owner, 23 Nov): the owner's photograph of the mattress, trimmed to its contour, not altered
   D.abSketch = JSON.parse(readFileSync(join(A, 'adjustable-sketch.json'), 'utf8')); D.pins = b64('q-latex-pins.webp');
-  D.logos = { oeko: b64('q-logo-oekotex-mono.webp'), hohenstein: b64('q-logo-hohenstein-mono.webp'), iso9001: b64('q-logo-iso9001-mono.webp'), iso14001: b64('q-logo-iso14001-mono.webp'), siemens: b64('q-logo-siemens-monitoring-mono.webp') };
+  D.logos = { oeko: b64('q-logo-oekotex-mono.webp'), hohenstein: b64('q-logo-hohenstein-mono.webp'), iso9001: b64('q-logo-iso9001-mono.webp'), iso14001: b64('q-logo-iso14001-mono.webp'), siemens: b64('q-logo-siemens-monitoring-mono.webp'), eurogarant: b64('q-logo-eurogarant.webp') };
 }
 /* OWNER 16 Nov (VIII): the real films and photographs of the description, so the preview shows them (in the shop they come
    from the same addresses). The Standard Product View keeps the whole approved description, as the shop page does. */

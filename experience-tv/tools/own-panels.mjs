@@ -76,6 +76,30 @@ export const OWN = {
     { h: 'Membrane and filter', blocks: [{ k: 'p', t: 'The inner cover works as a membrane and as a filter, and it has a protective function. It absorbs and protects the core fully, and it is breathable.' }] },
     { h: 'It may darken', blocks: [{ k: 'p', t: 'After five years it may darken. That is the proof that the mattress breathes.' }] },
     { h: 'Darker does not mean dirty', blocks: [{ k: 'p', t: 'Over the years the inner cover darkens. That does not mean that your mattress is dirty. It means that this filter is working.' }] }] },
+  hypowhat: { title: 'A Hypoallergenic Sleeping Environment', groups: [
+    { h: 'What this means', blocks: [{ k: 'p', t: 'A Botanic mattress is built to be as hypoallergenic as a mattress can be: natural latex, an open and breathable structure, and a cover that you can wash.' }] },
+    { h: 'What it is not', blocks: [{ k: 'p', t: 'Botanic is not a medical device. We do not diagnose, treat or prevent any condition, and a mattress does not replace medical advice. If you live with an allergy or with asthma, your doctor decides what is right for you.' }] },
+    { h: 'What it is', blocks: [{ k: 'p', t: 'It is an environment. Natural latex, the highest level of ventilation and a washable cover leave very little room for dust, damp and dust mites. That makes it the most durable model of a hypoallergenic bed that we can build.' }] },
+    { h: 'What you get from it', blocks: [{ k: 'li', t: 'A hypoallergenic sleeping environment' }, { k: 'li', t: 'Ventilation that keeps the air moving' }, { k: 'li', t: 'An environment where dust mites find little to live in' }, { k: 'li', t: 'Temperature comfort through the night' }, { k: 'li', t: 'A low-dust bed that is easier on people with allergies and asthma' }] }] },
+  hypowhy: { title: 'Why Are Our Products Hypoallergenic?', groups: [
+    { h: 'Natural protection against mites and mould', blocks: [{ k: 'p', t: 'Natural latex foam has natural antibacterial properties. It does not hold on to moisture or dust, and it does not give microorganisms, bacteria and mould a place to grow.' }] },
+    { h: 'Excellent ventilation', blocks: [{ k: 'p', t: 'The open cellular structure of the material keeps the air moving all the time. That stops heat and damp from building up under you.' }] },
+    { h: 'A good choice with allergies and asthma', blocks: [{ k: 'p', t: 'There is no place for house dust mites to settle, so a natural latex mattress is a sensible choice for people with respiratory allergies or sensitive skin.' }] }] },
+  hygienenat: { title: 'Hygiene: The Cleanest Place To Sleep', groups: [
+    { h: 'Clean by nature', blocks: [{ k: 'p', t: 'A sleeping environment made of natural latex is, in itself, the cleanest environment for sleep that you can have. It starts with a simple fact: it is one natural product.' }] },
+    { h: 'The highest ventilation', blocks: [{ k: 'p', t: 'Botanic has the highest level of ventilation, and that is strategic. It gives you temperature comfort, and it also means that the mattress itself breathes and airs out.' }] },
+    { h: 'A mattress that breathes', blocks: [{ k: 'p', t: 'A mattress that breathes and airs out gives a strong resistance to dust mites, and it helps to keep them and bacteria down.' }] },
+    { h: 'A cover that washes', blocks: [{ k: 'p', t: 'The cover comes off with its zip and washes at 40 °C, so the part you touch every night can be made fresh again.' }] }] },
+  hypomites: { title: 'Dust Mites Like Closed Spaces', groups: [
+    { h: 'What mites look for', blocks: [{ k: 'p', t: 'Dust mites like closed, warm and damp places where the air hardly moves. A mattress that traps heat and moisture is exactly that.' }] },
+    { h: 'What they find in Botanic', blocks: [{ k: 'p', t: 'A Botanic mattress is open. Breathing channels run through the latex core and the air keeps moving, so the closed, damp corners that mites like are not there.' }] },
+    { h: 'Their favourite place is gone', blocks: [{ k: 'p', t: 'We take away the environment they like best, and so we isolate them from it in the most constant way: every night, with nothing for you to do.' }] }] },
+  hypoallergy: { title: 'Allergies, Asthma And Your Bed', groups: [
+    { h: 'Dust', blocks: [{ k: 'p', t: 'Natural latex does not hold on to dust the way fibres and loose fillings can, so there is less in your bed to disturb at night.' }] },
+    { h: 'Dust mites', blocks: [{ k: 'p', t: 'Mites need a closed, warm and damp place. An open, ventilated structure gives them little to settle in.' }] },
+    { h: 'Damp and mould', blocks: [{ k: 'p', t: 'Moisture that cannot build up cannot feed mould. The ventilation channels carry damp away.' }] },
+    { h: 'Temperature', blocks: [{ k: 'p', t: 'A bed that airs out stays cooler and drier, and a drier, cooler bed is a more comfortable place to sleep.' }] },
+    { h: 'People with allergies and asthma', blocks: [{ k: 'p', t: 'Botanic gives you a sleeping environment that is easier on people with allergies and asthma. It is an environment, not a treatment, and it does not replace the advice of your doctor.' }] }] },
   adaptwhy: { title: 'Why Adaptation Matters', groups: [
     { h: 'More than support', blocks: [{ k: 'p', t: 'Good sleep needs muscles that can relax, less strain on the nervous system and good blood circulation.' }] },
     { h: 'Pressure gets in the way', blocks: [{ k: 'p', t: 'When one body area takes too much pressure, it interferes with the body’s natural comfort and relaxation.' }] },
