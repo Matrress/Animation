@@ -91,6 +91,16 @@ Then load the model on a stand-in store page of its own (the option blocks of it
 
 Look at it on desktop and iPad, portrait and landscape, with options chosen, in both views, and with the gallery open. Check that nothing of another model appears, that every unsupported feature is absent (not empty), and that a phone shows the original Ecwid page. Real Safari on a real iPad and iPhone, and the real test product, are separate gates (E3, E4) that no tool here replaces.
 
+### 9a. Key words, accents and polish rules  [Anyone, with the owner's wording]
+
+Copy `products/botanic.terms.json` to `products/<model>.terms.json` and change three things; the television does the rest (Round LIX):
+
+1. **`bold`**: the words of this model that are always bold wherever they are written (the owner's list: the qualities the product stands for). Each word is bold once per paragraph, card, heading or button. Never list navigation words that are also topic names unless they should be bold in running text.
+2. **`titleAccents`**: for each topic prefix (`ventilation/`, `zones/` ...) the words of the title that carry a colour, and the tone: `green` (the button's green, lightened) or `sky` (air, temperature, water). A coloured word never has a line under it.
+3. **`skip` / `buttons`**: leave as they are unless the layout of the model differs; `boldAfter` makes the destination of "Next:" bold.
+
+Then run `tests/design-rules.mjs` (R69 accents, R70 hero card, R71 key words, R72 menu labels): they measure that a coloured word has no line and 4.5:1 contrast, that no tag or badge touches the text next to it at the target tablet's glass sizes (1194 px first), and that every listed word on the screen is bold. The polish rules that apply to every model: an ornament never touches text; a pale picture is neutralised, not saturated; bold only marks a word the reader should keep.
+
 ### 10. Obtain approval before deployment  [Owner]
 
 Move the model up the ladder in `products/models.json` as it is approved: `development` → `test` → `approved`. Only after the owner approves a deployment is the live product id added, `deployment` set to `authorised` and `production` set to `true`. Until then: **do not deploy.** The validator will fail any model that lists a live id without that.

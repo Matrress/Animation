@@ -1385,6 +1385,10 @@ body { background: #F5F4E5; }
 .ivory #galbtn[aria-pressed=true] { background: #6E8601 !important; }   /* while choosing: the same green, only the white line underneath says 'you are here' */
 /* the green in text on dark: the word is vanilla with the green underneath it (green text on coffee would be 2.5:1) */
 .ivory .q h1 .acc, .ivory .screen[data-layer=explore] .q h1 .acc { color: #FBFBED !important; text-decoration: underline; text-decoration-color: #6E8601; text-decoration-thickness: 4px; text-underline-offset: 7px; }
+/* ROUND LIX (owner, 4 Dec): the accent word in a title has NO underline (the line pressed the line below it). The word itself carries the colour: the button's green, lightened until it is 5:1 on coffee; the sky variant is for air and temperature */
+:root { --acc-green: #B2CC2E; --acc-sky: #86D6E6; }
+.ivory .q h1 .acc, .ivory .screen[data-layer=explore] .q h1 .acc { color: var(--acc-green) !important; text-decoration: none !important; font-weight: 700; }
+.ivory .q h1 .acc.sky, .ivory .screen[data-layer=explore] .q h1 .acc.sky { color: var(--acc-sky) !important; }
 /* the lettered badges: always strong (coffee disc, vanilla letter, the topic colour as the ring) */
 .colh .lt2 { background: #434239 !important; color: #FBFBED !important; box-shadow: 0 0 0 2px var(--tc); }
 .ivory .tbr .pn[aria-current=true] .lt { background: #FBFBED !important; color: #2E3633 !important; border: 2px solid var(--tc) !important; }
@@ -1478,7 +1482,7 @@ body.vopen { overflow: hidden; }
 .ivory .slg .sb[aria-current=true] { box-shadow: inset 0 -4px 0 #6E8601 !important; }
 .ivory .tp.sel { box-shadow: inset 0 -4px 0 #6E8601 !important; }
 /* the two terms, always bold */
-strong.olx { font-weight: 800; }
+strong.olx { font-weight: 800; } strong.kt { font-weight: 700; }
 .brand b.ol { font-size: 19px; font-weight: 800; color: #566901; letter-spacing: .01em; }
 /* ===== ROUND XXXV (owner, 23 Nov): choosing happens on one screen. Confirm sits in Your selection directly above Add to Bag and
    leaves once all four choices are confirmed; the photograph of the mattress is always in view; the Bio Dunlop logo leaves the
@@ -1868,6 +1872,25 @@ strong.olx { font-weight: 800; }
   .ivory .screen.fit > .chbar .slg .sb svg:not(.okm svg) { display: none; } .ivory .screen.fit > .chbar .slg .sb { padding: 3px 18px 5px 9px; gap: 0; } .ivory .screen.fit > .chbar .slg .sb b { font-size: 13px; } .ivory .screen.fit > .chbar .slg .sb i { font-size: 11px; } .ivory .screen.fit > .chbar .slg .sb .okm { right: 4px; top: 4px; width: 14px; height: 14px; }
   .ivory .screen.fit > .chbar .slg .sb.rv { padding: 3px 6px; }
 }
+
+/* ===== ROUND LIX (owner, 4 Dec): the hero card. "Custom Made" stands to the LEFT of the logo, the logo stays on the right and both are centred on the card's height; the title never runs under them ===== */
+@media (min-width: 701px) {
+  .ivory .q.nomoon .qmark { right: 24px; top: 50%; bottom: auto; transform: translateY(-50%); width: 40px; height: 42px; }
+  .ivory .q.nomoon .cmtag { right: 78px; top: 50%; bottom: auto; transform: translateY(-50%); width: min-content; white-space: normal; text-align: right; line-height: 1.3; font-size: 11.5px; letter-spacing: .2em; color: var(--acc-green) !important; background: none !important; border: 0 !important; border-right: 2px solid var(--acc-green) !important; border-radius: 0 !important; padding: 2px 13px 1px 0 !important; }
+  .ivory .q.nomoon h1, .ivory .q.nomoon p { padding-right: 190px !important; }
+}
+
+/* ROUND LIX: in a button only the key word is bold (the rest of the label is medium), so that the bold really marks the word */
+.ivory .btn:not(.s):not(.fullbtn):not(.bagbtn) { font-weight: 500; } .ivory .btn b, .ivory .btn strong.kt { font-weight: 800; } .ivory .btn.s { font-weight: 600; }
+
+/* ROUND LIX (owner's iPad, 1194 px): "Firmness" ran into its number badge. The three columns of Select & Buy give the Review tile less and the four choices more, and the badge is smaller */
+@media (min-width: 1100px) and (max-width: 1250px) {
+  .ivory .screen.fit > .chbar .slg { grid-template-columns: repeat(2, minmax(0, 1.16fr)) minmax(0, .62fr) !important; }
+  .ivory .screen.fit > .chbar .slg .sb:not(.rv) { padding: 3px 20px 5px 8px; gap: 6px; } .ivory .screen.fit > .chbar .slg .sb:not(.rv) svg { width: 17px; height: 17px; }
+  .ivory .screen.fit > .chbar .slg .sb .nbm, .ivory .screen.fit > .chbar .slg .sb .okm { transform: scale(.86); transform-origin: right center; right: 6px; }
+  .ivory .screen.fit > .chbar .slg .sb.rv { padding: 8px 4px; } .ivory .screen.fit > .chbar .slg .sb.rv i { font-size: 11.5px; }
+}
+@media (min-width: 960px) and (max-width: 1099px) { .ivory .screen.fit > .chbar .slg .sb:not(.rv) { padding-right: 21px !important; } .ivory .screen.fit > .chbar .slg .sb .nbm, .ivory .screen.fit > .chbar .slg .sb .okm { transform: scale(.86); transform-origin: right center; right: 5px; } }
 </style>
 </head>
 <body>
@@ -2647,8 +2670,10 @@ var D = /*__DATA__*/;
     var host = $('#sdesc'); if (host && D.descHtml) { var sr = host.shadowRoot || host.attachShadow({ mode: 'open' }); sr.innerHTML = '<div id="productDescription" class="product-details__product-description">' + D.descHtml + '</div>'; }
   }
   function titleFx(key, h) {
-    if (key.indexOf('ventilation/') === 0) h = h.replace(/(Breathable)/, '<span class="acc">$1</span>').replace(/(Comfort)(?![^<]*<\/b>)/, '<span class="acc">$1</span>');
-    if (key.indexOf('zones/') === 0) h = h.replace(/(7-Zone)/, '<span class="acc">$1</span>');
+    /* the accent words of a title come from the model's key-word scheme (D.terms.titleAccents: topic prefix -> words and tone); the word carries the colour, never a line under it */
+    var TA = (D.terms && D.terms.titleAccents) || {};
+    Object.keys(TA).forEach(function (pre) { if (key.indexOf(pre) !== 0) return; var a = TA[pre], cls = 'acc' + (a.tone && a.tone !== 'green' ? ' ' + a.tone : '');
+      (a.words || []).forEach(function (w) { h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*<\\/b>)(?![^<]*<\\/span>)'), '<span class="' + cls + '">$1</span>'); }); });
     if (key === 'warranty/cover') h = h.replace(/Durability/, '<span class="dword" aria-label="Durability">' + wordSvg(D.bioMark, 'dmk') + '<span aria-hidden="true">urability</span></span>');
     return h;
   }
@@ -2729,20 +2754,43 @@ var D = /*__DATA__*/;
     $('#stageh').className = 'colh' + (st.id === 'firmness' ? ' kk' : ''); $('#stageh').innerHTML = st.id === 'firmness' ? esc(FC.kicker) + '<span class="k2">' + esc(FC.kicker2) + '</span>' : esc('Select here  ·  Step ' + (S.step + 1) + ' of ' + STEPS.length + '  ·  ' + st.label);
     drawRail(); drawMine();
   }
-  /* "Organic Latex" and "Natural Latex" are always bold, wherever they are written (owner, 21 Nov). The words stay as they are; they are only wrapped. */
+  /* THE KEY WORDS (owner, 21 Nov; generalised in Round LIX, 4 Dec): the words of the model's key-word scheme (D.terms.bold, products/<model>.terms.json) are set in bold wherever they are written,
+     once per paragraph, card, heading or button, so that bold stays a signal and never a texture. The words stay as they are; they are only wrapped. Areas listed in D.terms.skip are navigation and are not touched;
+     in buttons the destination after "Next:" and the listed phrases are bold too. A model without a terms file gets the old rule (Organic Latex / Natural Latex only). */
+  var TERM_RE = null;
+  function termRe() {
+    if (TERM_RE) return TERM_RE;
+    var L = ((D.terms && D.terms.bold) || ['Organic Latex', 'Natural Latex']).slice().sort(function (a, b) { return b.length - a.length; });
+    TERM_RE = new RegExp('(^|[^A-Za-z0-9_-])(' + L.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'); }).join('|') + ')(?![A-Za-z0-9_-])', 'gi');
+    return TERM_RE;
+  }
   function boldTerms(root) {
     root = root || document.querySelector('.monitor'); if (!root || !document.createTreeWalker) return;
-    var re = /\b((?:Organic|Natural)\s+Latex)\b/gi, SVGNS = 'http://www.w3.org/2000/svg', list = [], n;
+    var re = termRe(), SVGNS = 'http://www.w3.org/2000/svg', list = [], n, skip = ((D.terms && D.terms.skip) || ['#std', '#vmodal']).join(','), used = [], blocks = [];
+    var BTN = (D.terms && D.terms.buttons) || {};
+    var blockOf = function (t) { for (var q = t.parentNode; q && q !== root; q = q.parentNode) { var nm = (q.nodeName || '').toUpperCase(); if (nm === 'P' || nm === 'LI' || nm === 'H1' || nm === 'H2' || nm === 'H3' || nm === 'H4' || nm === 'BUTTON' || nm === 'FIGCAPTION' || nm === 'DIV' || (q.classList && q.classList.contains('btn'))) return q; } return root; };
+    var seen = function (blk) { var k = blocks.indexOf(blk); if (k < 0) { blocks.push(blk); used.push({}); k = blocks.length - 1; var ex = blk.querySelectorAll ? blk.querySelectorAll('strong.kt, strong.olx, b.kw') : []; for (var i = 0; i < ex.length; i++) used[k][(ex[i].textContent || '').toLowerCase().replace(/\s+/g, ' ')] = 1; } return used[k]; };
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (t) {
-      if (!t.nodeValue || !/(organic|natural)\s+latex/i.test(t.nodeValue)) return NodeFilter.FILTER_REJECT;
-      for (var q = t.parentNode; q && q !== root; q = q.parentNode) { var nm = (q.nodeName || '').toUpperCase(); if (nm === 'B' || nm === 'STRONG' || nm === 'SCRIPT' || nm === 'STYLE' || nm === 'TEXTAREA' || q.namespaceURI === SVGNS || q.id === 'std' || q.id === 'vmodal') return NodeFilter.FILTER_REJECT; }
+      if (!t.nodeValue || t.nodeValue.length < 4) return NodeFilter.FILTER_REJECT;
+      for (var q = t.parentNode; q && q !== root; q = q.parentNode) { var nm = (q.nodeName || '').toUpperCase(); if (nm === 'B' || nm === 'STRONG' || nm === 'SCRIPT' || nm === 'STYLE' || nm === 'TEXTAREA' || nm === 'OPTION' || q.namespaceURI === SVGNS) return NodeFilter.FILTER_REJECT; if (skip && q.matches && q.matches(skip)) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_ACCEPT; } });
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (t) {
-      var f = document.createDocumentFragment(), v = t.nodeValue, last = 0, m; re.lastIndex = 0;
-      while ((m = re.exec(v))) { if (m.index > last) f.appendChild(document.createTextNode(v.slice(last, m.index))); var b = document.createElement('strong'); b.className = 'olx'; b.textContent = m[1]; f.appendChild(b); last = m.index + m[0].length; }
-      if (last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
-      t.parentNode.replaceChild(f, t);
+      var v = t.nodeValue, last = 0, m, f = null, blk = blockOf(t), u = seen(blk), inBtn = !!(t.parentNode.closest && t.parentNode.closest('.btn,button'));
+      var add = function (a, b, cls) { if (!f) f = document.createDocumentFragment(); if (a > last) f.appendChild(document.createTextNode(v.slice(last, a))); var e = document.createElement('strong'); e.className = cls; e.textContent = v.slice(a, b); f.appendChild(e); last = b; };
+      re.lastIndex = 0;
+      while ((m = re.exec(v))) { var key = m[2].toLowerCase().replace(/\s+/g, ' '); if (u[key]) continue; u[key] = 1; var st = m.index + m[1].length; add(st, st + m[2].length, /latex/i.test(m[2]) ? 'olx' : 'kt'); }
+      if (inBtn && !f) {   // a button: the destination after "Next:" and the listed phrases
+        var bm = null; (BTN.boldAfter || []).forEach(function (a) { var k = v.indexOf(a); if (k === 0 && v.length > a.length + 1) bm = a.length; });
+        if (bm !== null) { var s0 = bm; while (v.charAt(s0) === ' ') s0++; add(s0, v.length, 'kt'); }
+        else (BTN.phrases || []).forEach(function (ph) { var k = v.toLowerCase().indexOf(ph.toLowerCase()); if (k >= 0 && !f) add(k, k + ph.length, 'kt'); });
+      }
+      if (f) {
+        if (last < v.length) f.appendChild(document.createTextNode(v.slice(last)));
+        var pd = t.parentNode, dsp = pd.nodeType === 1 && window.getComputedStyle ? window.getComputedStyle(pd).display : '';
+        if (/flex|grid/.test(dsp) && pd.childNodes.length > 1) { var wrap = document.createElement('span'); wrap.appendChild(f); pd.replaceChild(wrap, t); }   // a flex or grid parent keeps ONE item for this text
+        else pd.replaceChild(f, t);
+      }
     });
   }
   function refit() {   // measured again after the first draw, after the pictures and the fonts have come, and when the window changes

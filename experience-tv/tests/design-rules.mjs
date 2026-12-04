@@ -539,6 +539,63 @@ for (const [label, vp] of [['iPad Pro landscape 1366x1024', { width: 1366, heigh
     await cf.close();
   }
   ok(fitBad.length === 0, 'R68 the screen rule: every part of every topic and the four choosing steps stands in the glass at 1366x845, 1194x700 and 1080x690 (screen = glass, no inner overflow, stabiliser never released)', fitBad.slice(0, 6).join(' || '));
+  // R69 (owner, 4 Dec, Round LIX): THE ACCENT WORD OF A TITLE HAS NO LINE UNDER IT (the line pressed the line below); the word itself is coloured: the button's green, or the sky aqua for air and temperature (5:1 on the title band)
+  {
+    const cl = await b.newContext({ viewport: { width: 1194, height: 834 } }); await cl.route(/^https?:/, (r) => r.abort()); const q = await cl.newPage(); const acc = [];
+    for (const u of ['discover&pn=intro', 'ventilation&pn=airflow', 'zones&pn=map', 'benefits&pn=why']) {
+      await q.goto(file + '?ignite=0&ch=' + u); await q.waitForTimeout(300);
+      const r = await q.evaluate(() => { const lum = (c) => { const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }; const P = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number); const h = document.querySelector('#q h1'), bg = P(getComputedStyle(document.querySelector('#q')).backgroundColor);
+        return [...h.querySelectorAll('.acc')].map((a) => { const cs = getComputedStyle(a), c = P(cs.color), x = lum(c), y = lum(bg); return { t: a.textContent, sky: a.classList.contains('sky'), col: c.join(','), line: cs.textDecorationLine, ratio: +((Math.max(x, y) + .05) / (Math.min(x, y) + .05)).toFixed(2) }; }); });
+      acc.push(u + ' ' + JSON.stringify(r));
+      if (/ventilation/.test(u) ? !(r.length >= 2 && r.every((a) => a.sky && a.col === '134,214,230')) : !r.every((a) => !a.sky && a.col === '178,204,46')) acc.push('BAD tone ' + u);
+      if (r.some((a) => a.line !== 'none' || a.ratio < 4.5)) acc.push('BAD line or contrast ' + u);
+    }
+    ok(!acc.some((x) => /^BAD/.test(x)) && acc.some((x) => /ventilation/.test(x) && /Breathable/.test(x)), 'R69 the accent word of a title carries the colour and no line under it: green for Botanic and 7-Zone, sky aqua for Breathable and Comfort, 4.5:1 on the band', acc.join(' ## ').slice(0, 700));
+    await cl.close();
+  }
+  // R70 (owner, 4 Dec, Round LIX): the hero card of Discover: "Custom Made" stands LEFT of the logo, the logo on the right, both centred on the card's height, and the title never runs under them
+  {
+    const bad = [];
+    for (const [w, h] of [[1194, 834], [1366, 845], [1080, 690], [1024, 720], [1440, 900]]) {
+      const cl = await b.newContext({ viewport: { width: w, height: h } }); await cl.route(/^https?:/, (r) => r.abort()); const q = await cl.newPage();
+      await q.goto(file + '?ignite=0&ch=discover&pn=intro'); await q.waitForTimeout(300);
+      const m = await q.evaluate(() => { const c = document.querySelector('#q'), r = c.getBoundingClientRect(), t = c.querySelector('.cmtag').getBoundingClientRect(), l = c.querySelector('.qmark').getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(c.querySelector('h1 > span')); const hh = rg.getBoundingClientRect(); const rp = document.createRange(); rp.selectNodeContents(c.querySelector('p')); const pp = rp.getBoundingClientRect();
+        return { gap: Math.round(l.left - t.right), tagc: Math.round(t.top + t.height / 2 - (r.top + r.height / 2)), logoc: Math.round(l.top + l.height / 2 - (r.top + r.height / 2)), tr: Math.round(t.left - hh.right), pr: Math.round(t.left - pp.right), ls: Math.round(r.right - l.right), und: getComputedStyle(c.querySelector('.cmtag')).textDecorationLine }; });
+      if (!(m.gap >= 6 && m.gap <= 40 && Math.abs(m.tagc) <= 3 && Math.abs(m.logoc) <= 3 && m.tr >= 8 && m.pr >= 8 && m.ls >= 12)) bad.push(w + 'x' + h + ' ' + JSON.stringify(m));
+      await cl.close();
+    }
+    ok(bad.length === 0, 'R70 the Discover hero: Custom Made left of the logo, the logo on the right, both centred on the card, the title and the sentence never run under them (1194x834, 1366x845, 1080x690, 1024x720, 1440x900)', bad.join(' ## '));
+  }
+  // R71 (owner, 4 Dec, Round LIX): THE KEY WORDS OF THE MODEL ARE BOLD. products/<model>.terms.json lists them; every one that is written in a text, a card, a heading or a button of the screen is bold the first time it stands in its block (never twice in a block); "Next:" buttons bold their destination; the navigation is left alone
+  {
+    const cl = await b.newContext({ viewport: { width: 1194, height: 834 } }); await cl.route(/^https?:/, (r) => r.abort()); const q = await cl.newPage(); const miss = []; let seenBold = 0;
+    await q.goto(file + '?ignite=0'); await q.waitForTimeout(300);
+    const has = await q.evaluate(() => !!(D.terms && D.terms.bold && D.terms.bold.length > 8 && D.terms.skip && D.terms.titleAccents)); if (!has) miss.push('D.terms is missing');
+    for (const u of ['discover&pn=intro', 'support&pn=bearing', 'ventilation&pn=airflow', 'firmness&pn=regulation', 'hygiene&pn=what', 'benefits&pn=proof', 'adaptation&pn=why', 'comfort&pn=who']) {
+      await q.goto(file + '?ignite=0&ch=' + u); await q.waitForTimeout(300);
+      const r = await q.evaluate(() => { const L = D.terms.bold.slice().sort((a, b) => b.length - a.length), re = new RegExp('(^|[^A-Za-z0-9_-])(' + L.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')(?![A-Za-z0-9_-])', 'i'), skip = D.terms.skip.join(','), root = document.querySelector('.monitor'), out = [];
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+        while ((n = w.nextNode())) { if (!n.nodeValue || n.nodeValue.length < 4) continue; let bad = false, blk = null; for (let e = n.parentNode; e && e !== root; e = e.parentNode) { const nm = (e.nodeName || '').toUpperCase(); if (nm === 'B' || nm === 'STRONG' || nm === 'SCRIPT' || nm === 'STYLE' || nm === 'OPTION' || e.namespaceURI === 'http://www.w3.org/2000/svg' || (e.matches && e.matches(skip))) { bad = true; break; } if (!blk && (nm === 'P' || nm === 'LI' || nm === 'H1' || nm === 'H2' || nm === 'H3' || nm === 'H4' || nm === 'BUTTON' || nm === 'FIGCAPTION' || nm === 'DIV')) blk = e; }
+          if (bad) continue; const m = re.exec(n.nodeValue); if (!m) continue; const k = m[2].toLowerCase().replace(/\s+/g, ' ');
+          const had = [...(blk || root).querySelectorAll('strong,b')].some((s) => s.textContent.toLowerCase().replace(/\s+/g, ' ') === k); if (!had) out.push(m[2] + ' in "' + n.nodeValue.trim().slice(0, 40) + '"'); }
+        const nb = [...document.querySelectorAll('#act .btn')].filter((x) => /^Next:/.test(x.textContent)).map((x) => !!x.querySelector('b,strong'));
+        return { miss: out, nextBold: nb.every(Boolean), bold: document.querySelectorAll('.monitor strong.kt, .monitor strong.olx').length }; });
+      seenBold += r.bold; if (r.miss.length || !r.nextBold) miss.push(u + ' ' + JSON.stringify(r.miss.slice(0, 4)) + (r.nextBold ? '' : ' NEXT not bold'));
+    }
+    ok(miss.length === 0 && seenBold > 20, 'R71 the key words of the model (products/botanic.terms.json) are bold wherever they are written, once per block, and the Next: buttons bold their destination (' + seenBold + ' key words bold on 8 parts)', miss.join(' ## ').slice(0, 600));
+    await cl.close();
+  }
+  // R72 (owner's iPad, 4 Dec, Round LIX): in the Select & Buy menu no label runs into its number badge or out of its tile (Firmness was the one)
+  {
+    const bad = [];
+    for (const [w, h] of [[1194, 834], [1133, 744], [1100, 700], [1024, 720], [1080, 690], [1366, 845], [1440, 900]]) {
+      const cl = await b.newContext({ viewport: { width: w, height: h } }); await cl.route(/^https?:/, (r) => r.abort()); const q = await cl.newPage();
+      await q.goto(file + '?ignite=0&ch=discover&pn=intro'); await q.waitForTimeout(300);
+      const r = await q.evaluate(() => [...document.querySelectorAll('.slg .sb:not(.rv)')].map((s) => { const bb = s.querySelector('span > b'), n = s.querySelector('.nbm,.okm'), g = document.createRange(); g.selectNodeContents(bb); const t = g.getBoundingClientRect(), sb = s.getBoundingClientRect(), nr = n ? n.getBoundingClientRect() : null; return { l: bb.textContent, hit: nr ? Math.round(t.right - nr.left) : -9, clip: Math.round(t.right - sb.right) }; }).filter((x) => x.hit > -1 || x.clip > -2));
+      if (r.length) bad.push(w + 'x' + h + ' ' + JSON.stringify(r)); await cl.close();
+    }
+    ok(bad.length === 0, 'R72 Select & Buy: no label runs into its number badge or out of its tile at 1194, 1133, 1100, 1080, 1024, 1366 and 1440 wide', bad.join(' ## '));
+  }
   await cx.close();
 }
 await b.close();

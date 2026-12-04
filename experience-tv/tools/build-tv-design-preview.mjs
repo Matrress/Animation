@@ -280,6 +280,8 @@ D.ignition = { name: 'BOTANIC', facts: [['Material', '100% Natural Latex'], ['Pr
   const walk = (o) => { for (const k of Object.keys(o)) { if (SKIP.has(k)) continue; const v = o[k]; if (typeof v === 'string') o[k] = fix(v); else if (v && typeof v === 'object') walk(v); } };
   walk(D);
 }
+/* THE KEY-WORD SCHEME of the model (Round LIX): bold words, skipped areas, title accents. Loaded AFTER the house-style pass above so that it is never rewritten. */
+D.terms = JSON.parse(readFileSync(join(root, 'products', 'botanic.terms.json'), 'utf8'));
 const html = tpl.replace('/*__CORE__*/', () => core).replace('/*__RULES__*/', () => rules).replace('/*__DATA__*/', () => JSON.stringify(D).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\u0021--'));
 const file = join(out, 'large-screen-design.html');
 writeFileSync(file, html);
