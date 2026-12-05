@@ -20,7 +20,7 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 | WHY / Botanic or Dual Plush? | A032 | Botanic or Dual Plush? |
 | Comfort | A014 | Surface comfort |
 | Benefits | A031 | Natural latex |
-| Support | A024 | Pressure distribution |
+| Support | A015 | Support and comfort (Revision 02: A024, the blue 7-zone picture, is no longer shown; it stays in the library) |
 | 7-Zone | A028 | 7 zones |
 | Adaptation | A022 | Adaptation |
 | Adaptation / adjustable beds | A029 | Adjustable beds |
@@ -38,7 +38,7 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 
 | Where | Film |
 |---|---|
-| Discover, plus "Watch full screen" | A001 `botanic-dual-plush-main-loop.mp4` (Dual Plush) |
+| Discover, plus "Watch full screen" | A001, served as `ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4`: the same film with its index first (Revision 02, task 05). The original `videos/botanic-dual-plush-main-loop.mp4` is unchanged |
 | Benefits | A007 `natural-latex-milk-to-foam-origin.mp4` (shared latex) |
 | Adaptation | A004 `natural-latex-elasticity-adjustable-bed.mp4` (shared) |
 | 7-Zone | A005 `natural-latex-7-zone-spinal-alignment.mp4` (shared) |
@@ -52,3 +52,11 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 - **A025, A026, A030, A036–A039:** each file is over 1 MB. Smaller exports would make them usable.
 - **A002:** YouTube only, so it is not embedded (CONFLICTS O3).
 - **Owner gallery files** (Concept, the capsule picture, the 7-zone variant, the detail shots): not hosted yet. Optional upload; once hosted, add a `g(...)` line in `src/content.mjs`.
+
+## Revision 02
+
+- **A001 starts late.** The original file stores its index (moov) after the picture data, so a browser must load all 2.4 MB before the first frame. Measured on the test page: still `readyState 0` after 6 s. The faststart copy (`ffmpeg -c copy -movflags +faststart`, no re-encoding) is ready at the first check (7 s, `readyState 4`). It goes through the DDTV publisher under a new name (bridge PR #113); nothing is overwritten.
+- **The five shared films** already have their index first and were not changed.
+- **Live Preview:** the films are now copied into the artifact (the artifact may only play its own files). Every frame sheet was reviewed before publishing.
+- **A002** stays YouTube only: an external player cannot run inside the artifact or the shop's TV, so "Watch full screen" plays A001.
+- **A024** (the blue 7-zone pressure picture) is no longer in any gallery. Its content (seven zones, concentrated and distributed load) is drawn by the engineering visual in Support and 7-Zone.

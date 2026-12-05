@@ -99,8 +99,8 @@ export const TV_PATCHES = ({ topics }) => [
   ['mine topic', "else if (sig !== mgLast) { mgLast = sig; var ix = mgFor(); if (ix >= 0) mgGo(ix, true); }", "else if (sig !== mgLast) { mgLast = sig; var ix = inSelect() ? 0 : mgFor(); mgGo(ix >= 0 ? ix : 0, true); }"],
   /* the Custom Made, pillars, WHY, QUALITY and zone views; the Dual Plush hero */
   ['step count', "Step ' + (S.step + 1) + ' of ' + STEPS.length + '  ·  ' + st.label", "' + (S.step < STEPS.length - 1 ? 'Step ' + (S.step + 1) + ' of ' + (STEPS.length - 1) + '  ·  ' : '') + st.label"],   // four steps and the review: 'Step 4 of 4', then 'Review'
-  ['view map', 'hero: heroView, facts: factsView,', 'hero: heroView, custom: customView, pillars: pillarsView, quality: qualityView, why: function () { return whyView(p); }, zonesdp: function () { return zonesDpView(p); }, facts: factsView,'],
-  ['why sub', "if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'", "if (p.kind === 'why' || p.kind === 'quality') sub = p.sub || (c.head && c.head.sub);\n    if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'"],
+  ['view map', 'hero: heroView, facts: factsView,', 'hero: heroView, custom: customView, pillars: pillarsView, quality: qualityView, why: function () { return whyView(p); }, zonesdp: function () { return zonesDpView(p); }, dpf: function () { return dpfView(p); }, facts: factsView,'],
+  ['why sub', "if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'", "if (p.kind === 'why' || p.kind === 'quality') sub = p.sub || (c.head && c.head.sub);\n    if (p.kind === 'dpf') sub = p.slogan;\n    if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'"],
   /* QUALITY: Warranty, Certifications and Origin, one topic */
   ['quality conditions', "'warranty/conditions'", "'quality/conditions'", 3],
   ['quality durability', "if (key === 'warranty/cover')", "if (key === 'quality/warranty')"],

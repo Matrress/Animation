@@ -38,8 +38,11 @@ export const MEDIA = {
   A044: { url: EC + '5646247471.webp', w: 2732, h: 2048 }
 };
 export const VIDEOS = {
-  discover: MD + 'videos/botanic-dual-plush-main-loop.mp4',                 // A001, Dual Plush
-  discoverFull: MD + 'videos/botanic-dual-plush-main-loop.mp4',            // A001: the hosted Dual Plush film (A002 exists only as a YouTube video; not embedded, no third-party player)
+  /* Revision 02, task 05: A001 has its index (moov) after the picture data, so it cannot start before the whole file has loaded
+     (measured on the test page: still not playing after 6 s). The same film, remuxed with the index first (no re-encoding), is published
+     under a new name through the DDTV publisher; the original under /videos/ is not changed. */
+  discover: MD + 'ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4',     // A001 faststart, Dual Plush
+  discoverFull: MD + 'ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4',            // A001: the hosted Dual Plush film (A002 exists only as a YouTube video; not embedded, no third-party player)
   benefits: MD + 'videos/natural-latex-milk-to-foam-origin.mp4',            // A007 shared
   adaptation: MD + 'videos/natural-latex-elasticity-adjustable-bed.mp4',    // A004 shared
   zones: MD + 'videos/natural-latex-7-zone-spinal-alignment.mp4',           // A005 shared
@@ -61,7 +64,9 @@ export const GALLERY = [
   g('why/compare', 'A032', 'Botanic or Dual Plush?', 'Botanic Dual Plush mattress with topper'),
   g('comfort', 'A014', 'Surface comfort', 'A hand pressing the quilted cover of the Dual Plush topper'),
   g('benefits', 'A031', 'Natural latex', 'Natural latex foam with ventilation channels and its advantages'),
-  g('support', 'A024', 'Pressure distribution', 'Seven body zones and pressure distribution on natural latex'),
+  /* Revision 02, task 09: A024 (the blue 7-zone pressure picture) is no longer shown; it stays in MEDIA and in the shared library.
+     Its information (seven zones, concentrated and distributed load) is drawn by the engineering visual in Support and 7-Zone. */
+  g('support', 'A015', 'Support and comfort', 'Exploded view: natural latex topper as the comfort layer, natural latex mattress as the support layer'),
   g('zones', 'A028', '7 zones', 'Spinal alignment across seven zones on natural latex'),
   g('adaptation', 'A022', 'Adaptation', 'Natural latex topper layer, perforated for airflow'),
   g('adaptation/adjustable', 'A029', 'Adjustable beds', 'Natural latex flexing for adjustable beds'),
@@ -148,18 +153,18 @@ export const WHY = {
 /* ---------- Discover: the two pillars carry equal weight ---------- */
 export const PILLARS = [
   { k: 'Natural Product', t: '100% natural Dunlop latex', d: 'Both components, the support mattress and the comfort topper, are made from certified natural Dunlop latex, produced in Europe under independent control. Natural elasticity, open-cell ventilation, a clean sleep climate.', go: 'quality/origin', gl: 'Origin & manufacturing' },
-  { k: 'Custom Made', t: '1,056 possibilities, made to order', d: 'Size, depth, firmness mix, cover fabric and cover finish are confirmed by you before production begins. Personal preferences and individual demands, transformed into custom-made engineering regulations.', go: 'discover/custommade', gl: 'Custom Made' }
+  { k: 'Custom Made', t: 'Made to order, to your confirmed choices', d: 'Size, depth, firmness mix, cover fabric and cover finish are confirmed by you before production begins. Personal preferences and individual demands, transformed into custom-made engineering regulations.', go: 'discover/custommade', gl: 'Custom Made' }
 ];
 export const DISCOVER_PANELS = [
   { id: 'intro', kind: 'hero', label: 'Botanic Dual Plush', groups: [] },
   { id: 'pillars', kind: 'pillars', label: 'Two Pillars', title: 'Natural Product. Custom Made.', groups: [] },
-  { id: 'custommade', kind: 'custom', label: 'Custom Made', title: 'Custom Made', groups: [] },
   { id: 'glance', kind: 'facts', label: 'At a glance', groups: [] },
   { id: 'promise', kind: 'read', label: 'Our promise', title: 'What We Promise, And What We Do Not', groups: [
     { h: 'What we promise', blocks: [P('A natural Dunlop latex mattress and topper, made to order to your confirmed size, depth, firmness mix and covers.'), P('Clear guidance: your body sets the regulation, your preference refines the comfort.')] },
     { h: 'What we do not promise', blocks: [P('We do not promise universal comfort or a medical outcome. "Safe Mix" is the name of a combination, not a medical guarantee.')] },
     { h: 'If you are unsure', blocks: [P('Ask us before you order. We would rather help you choose correctly than sell you a guess.')] }
-  ] }
+  ] },
+  { id: 'custommade', kind: 'custom', label: 'Custom Made: 1,056', title: 'Custom Made', groups: [] }
 ];
 export const HERO = {
   eyebrow: '100% Natural Dunlop Latex · Mattress + Topper · 20 Days Delivery',
@@ -181,7 +186,7 @@ export const FEATURES = ['100% Natural Dunlop Latex', 'Mattress + Topper System'
 export const CUSTOM = {
   tag1: '1,056 possibilities. Precision made simple.',
   tag2: 'For us, customisation is the definition of luxury.',
-  lead: 'Every Botanic Dual Plush is made to order from your confirmed choices: four steps, five specifications. The number is not complexity; it is precision you control.',
+  lead: 'Four steps, five specifications, each confirmed by you before production. The number is not complexity; it is precision you control.',
   tag3: 'Personal preferences and individual demands, transformed into custom-made engineering regulations.',
   factors: [['Sizes', 'size'], ['Depths', 'depth'], ['Firmness mixes', 'firmness'], ['Cover fabrics', 'cover'], ['Cover finishes', 'finish']],
   note: 'Counted from the shop\'s own purchasable options. Sizes outside the list are made on request: contact us.'
@@ -243,17 +248,17 @@ export const QUALITY = {
 };
 /* ---------- 7 zones (C7): the Botanic ideology, without kg calibration ---------- */
 export const ZONES_DP = {
-  id: 'dual', kind: 'zonesdp', label: 'Zones in Dual Plush', title: 'Seven Zones, Working Together',
+  id: 'dual', kind: 'zonesdp', label: 'Zone By Zone', title: 'Seven Zones, Working Together',
   zones: [['Head & Neck', 'Neutral'], ['Shoulders', 'More adaptive'], ['Lumbar', 'Reinforced'], ['Pelvis', 'Firmer'], ['Thighs & seat', 'Reinforced'], ['Calves', 'Softer'], ['Feet & Ankles', 'Neutral']],
   lines: ['More adaptive at the shoulders, so they can sink in on your side.', 'Firmer at the pelvis, the heaviest part of the body.', 'Reinforced at the lower back and the seat, to hold the spine in line.', 'Softer at the calves, for relaxed legs and circulation.'],
-  topper: 'The zones sit in the support mattress. The comfort topper spreads the contact evenly above them, so the zoning works together as one Stretching Effect: the spine is gently lengthened, not bent.'
+  topper: 'Both cores carry the seven zones. The softer zones of the comfort topper work above the firmer zones of the support mattress as one coordinated system, the Stretching Effect: the spine is gently lengthened, not bent.'
 };
 
 export const TERMS_BOLD = ['Dual Plush', 'Natural Latex', 'natural latex', 'Support', 'Adaptation', 'support mattress', 'comfort topper', 'Separate Covers', 'regulation', 'pressure relief', 'ventilation', 'airflow', 'Custom Made'];
 export const IGNITION = {
   name: 'DUAL PLUSH',
   facts: [['Material', '100% Natural Latex'], ['System', 'Mattress + Topper']],
-  pillars: [['Explore', 'Why Dual Plush, topic by topic'], ['Select & Buy', 'Four steps, then one button'], ['Custom', '1,056 possibilities, made to order']],
+  pillars: [['Explore', 'Why Dual Plush, topic by topic'], ['Select & Buy', 'Four steps, then one button'], ['Custom', 'Made to order, to your choices']],
   tagline: 'Regulated Support. Personal Comfort. Freedom of Choice.',
   sub: 'One custom presentation module: it explores, it selects and it customises.'
 };
@@ -263,3 +268,103 @@ export const PRODUCT = { name: 'Botanic Dual Plush – Organic Latex Mattress + 
 export const COVER_SUB = 'Two steps: first the fabric, then the Cover Finish. Every cover is zip-off and washable at 40°C.';
 export const DEPTH_SUB = 'Two depths of the same regulated system: 18 + 5 cm, or 20 + 8 cm for a deeper comfort profile.';
 export const FIRM_SUB = 'Three approved mixes, each a support mattress with a comfort topper. Your body sets the starting point; your preference refines it.';
+
+/* ---------- Revision 02, task 15: DUAL PLUSH FIRST. GENERAL TECHNOLOGY SECOND. ----------
+   Every Explore topic opens with what is specific to Dual Plush (feature → why it matters → how it works → what it means),
+   then the inherited Botanic latex principles follow unchanged. Nothing here adds a medical claim, a number or a new engineering value. */
+const F = (id, label, title, slogan, art, chain, more) => ({ id, kind: 'dpf', label, title, slogan, art, chain, more: more || null, groups: [] });
+export const SLOGAN_SA = 'The lower layer supports. The upper layer adapts.';
+export const DP_FIRST = {
+  comfort: {
+    head: { title: 'Dual Plush Comfort: What To Expect', sub: 'Lighter comfort. Greater adaptation. Preserved support.' },
+    general: { from: 'expect', id: 'latex', label: 'Latex Comfort In General' },
+    panels: [F('expect', 'What To Expect', 'Lighter Comfort. Greater Adaptation. Preserved Support.', SLOGAN_SA, 'sys-top', [
+      ['What will I feel?', 'A lighter, more cushioned first contact than a single regulated latex mattress. The comfort topper meets you first and follows your shape; the firmer mattress beneath keeps you level.'],
+      ['What is different?', 'Two firmnesses instead of one. The mattress is always the firmer component; the topper above it is the approved neighbouring level, one step softer.'],
+      ['Why is the surface more adaptive?', 'The topper is a separate layer of elastic natural latex, softer than the mattress. It gives way locally at the shoulders and hips and spreads the contact over a larger area.'],
+      ['How is the support preserved?', 'The support mattress carries the body and holds the spine in line. The topper refines the surface; it never replaces the support.']
+    ], ['The latex principles behind it', 'comfort/latex'])]
+  },
+  benefits: {
+    head: { title: 'Dual Plush Benefits', sub: 'Two engineered firmnesses. Less uncertainty. More room to adapt.' },
+    panels: [
+      F('dual', 'Two Close Firmnesses', 'Two Close Firmnesses, Engineered Together', 'Less uncertainty. More flexibility.', 'mixes', [
+        ['The feature', 'Two related firmnesses in one regulated system: a support mattress and a comfort topper one level softer.'],
+        ['Why it matters', 'Choosing one firmness online is hard, above all when your body sits near the boundary between two levels.'],
+        ['How it works', 'Only three approved pairs are offered, each made of neighbouring levels. Your body sets the starting point; your preference chooses within the pair.'],
+        ['What it means for you', 'Less uncertainty on the first night, and more flexibility over the years: with Separate Covers, the two components stay separate in use and care.']
+      ], ['Choose your firmness mix', 'go:2']),
+      F('twothree', 'Why Two, Not Three?', 'Why Two Firmnesses, Not Three?', 'Precision before layer count. Complementary firmness, not unnecessary complexity.', 'twothree', [
+        ['An example', 'Your regulation sits close to Firm, and you prefer a slightly softer feel. A Firm support mattress under a Medium comfort topper answers both: the support stays regulated, the surface becomes softer.'],
+        ['Why not add a third?', 'A Soft layer on top would not improve that answer. It would move the surface further from your regulation and add a component without a function.'],
+        ['The principle', 'Every layer must have a function. Two complementary firmnesses bridge the gap between two levels; a third is only justified when it does a job the other two cannot.'],
+        ['In fairness', 'This is our engineering choice for Dual Plush, not a rule for every mattress. Other constructions can be right for other goals.']
+      ])
+    ]
+  },
+  support: {
+    head: { title: 'Dual Plush Support', sub: 'Lighter feel does not mean less support.' },
+    panels: [
+      F('dual', 'Dual Plush Support', 'Lighter Feel Does Not Mean Less Support', SLOGAN_SA, 'sys-mat', [
+        ['The feature', 'The lower component, the support mattress, does the structural work: it carries the body weight and keeps the spine in its natural line.'],
+        ['Why it matters', 'A softer surface is easily read as weaker support. In Dual Plush the two are separated: the softness is in the topper, the support stays in the mattress.'],
+        ['How it works', 'The upper component, the comfort topper, gives the lighter adaptive feel. The mattress is always the firmer of the two, so the support follows your regulation, not the surface.'],
+        ['What it means for you', 'You can choose a softer surface without giving up the regulated support underneath.']
+      ]),
+      F('load', 'Sitting And Lying', 'Sitting And Lying: Two Different Loads', 'Judge the support lying down, not sitting on the edge.', 'load', [
+        ['Sitting', 'When you sit, your weight rests on a small area. The topper gives way locally and the firmer mattress beneath takes the concentrated load.'],
+        ['Lying', 'When you lie down, the same weight spreads along the whole body. The topper follows the shoulders and hips; the mattress keeps the line.'],
+        ['Why it matters', 'Dual Plush is made for sleeping. Sitting on it tells you about the surface; lying on it tells you about the support.']
+      ]),
+      F('dunlop', 'Dunlop Latex', 'Why Natural Dunlop Latex Carries The Support', 'One material, two firmnesses, the same elastic response.', 'sys', [
+        ['Both components', 'The support mattress and the comfort topper are both natural Dunlop latex, so they respond in the same elastic way at two different firmnesses.'],
+        ['The support', 'The firmness of the support mattress follows your regulation: your body weight and your proportions.'],
+        ['Our limit', 'This is guidance for choosing, not a medical promise. If you are unsure, ask us before you order.']
+      ], ['The latex principles behind it', 'support/bearing'])
+    ]
+  },
+  adaptation: {
+    head: { title: 'Dual Plush Adaptation', sub: SLOGAN_SA },
+    panels: [F('dual', 'Dual Plush Adaptation', 'Cloud Comfort, Regulated From Below', 'Cloud Comfort is a character of the feel, not a medical claim.', 'sys-top', [
+      ['The feature', 'The comfort topper is the adaptive layer: softer than the mattress, it follows the shape of the shoulders, hips and waist.'],
+      ['Why it matters', 'Adaptation is what you feel first. A surface that follows you relieves the contact points; one that is too soft lets you sink.'],
+      ['How it works', 'The mattress is always firmer than its topper. The topper adapts within the limits the support mattress sets, so the surface can be soft without the body sinking out of line.'],
+      ['What it means for you', 'Cloud Comfort: a light, enveloping first contact on a regulated base, in the mix you choose.']
+    ], ['The latex principles behind it', 'adaptation/elasticity'])]
+  },
+  zones: {
+    head: { title: 'Dual Plush 7-Zone Concept', sub: 'Two cores. One coordinated 7-zone system.' },
+    panels: [F('concept', 'Dual Plush 7-Zone Concept', 'Two Cores. One Coordinated 7-Zone System.', 'Seven zones, two firmnesses, one system.', 'zones', [
+      ['The feature', 'Both components are 7-zone cores: the support mattress and the comfort topper, each at its own firmness.'],
+      ['Why it matters', 'The body is not uniform. The shoulders need room to sink in; the pelvis needs to be held.'],
+      ['How it works', 'The two cores work as one coordinated system: the firmer mattress sets the support of each zone, the softer topper refines the contact above it.'],
+      ['What it means for you', 'The Stretching Effect: the spine gently lengthened, not bent, with the zoning felt through a softer surface.']
+    ])]
+  },
+  ventilation: {
+    head: { title: 'Dual Plush Ventilation', sub: 'Two breathable components, each in its own cover.' },
+    panels: [F('dual', 'Dual Plush Airflow', 'Two Breathable Components', 'Open-cell latex above and below.', 'sys-sep', [
+      ['The feature', 'Both the support mattress and the comfort topper are made of open-cell natural latex, the breathable structure described below.'],
+      ['Why it matters', 'A dry, comfortable sleep climate depends on air moving through the latex, not being trapped in it.'],
+      ['How it works', 'With Separate Covers, each component has its own breathable cover, and the topper lifts off for airing.'],
+      ['What it means for you', 'Two breathable layers that are easy to air. With One Shared Cover the latex is the same; airing then means the whole piece.']
+    ])]
+  },
+  hygiene: {
+    head: { title: 'Dual Plush Hygiene', sub: 'Two components you can air, cover and care for separately.' },
+    panels: [F('dual', 'Dual Plush Care', 'The Layer You Touch, Cared For On Its Own', 'A cleaner sleep environment, not a medical treatment.', 'sys-sep', [
+      ['The feature', 'Natural latex in both components, with zip-off covers washable at 40°C.'],
+      ['Why it matters', 'A dry, ventilated sleep surface is the basis of a cleaner sleep environment.'],
+      ['How it works', 'With Separate Covers, the topper and the mattress each have their own cover, so the layer nearest to you can be aired, and its cover washed, on its own.'],
+      ['What it means for you', 'Simpler care for the layer you touch every night.']
+    ])]
+  },
+  quality: {
+    panels: [F('dual', 'Dual Plush Quality', 'Two Components, One Standard', 'The same latex, certificates and warranty in both components.', 'sys', [
+      ['The feature', 'The support mattress and the comfort topper are made to the same standard: natural Dunlop latex, the same certificates, the same European production.'],
+      ['Why it matters', 'A sleep system is only as good as its weakest component.'],
+      ['How it works', 'Both components are made to order from your confirmed choices, under the same independent control.'],
+      ['What it means for you', 'The 15-year warranty and the 50-day trial cover your Dual Plush system; the expected lifespan of 20–25 years is described separately from the warranty.']
+    ], ['Warranty & Durability', 'quality/warranty'])]
+  }
+};

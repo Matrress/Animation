@@ -87,6 +87,10 @@ const quality = { id: 'quality', label: 'Quality', head: C.QUALITY.head, media: 
   { id: 'origin', kind: 'points', label: 'Origin & Manufacturing', title: 'Natural Latex, Made In Europe', items: C.QUALITY.origin },
   Object.assign({}, warr.panels.find((p) => p.id === 'covers'), { label: 'Covers and warranty' })
 ] };
+/* Revision 02, task 15: each topic opens with Dual Plush; the inherited general panels follow (one renamed where the new lead takes its place) */
+const dpFirst = (c) => { const X = C.DP_FIRST[c.id]; if (!X) return c; if (X.head) c.head = Object.assign({}, c.head, X.head);
+  if (X.general) { const g = c.panels.find((p) => p.id === X.general.from); if (!g) fail('general panel ' + X.general.from + ' missing in ' + c.id); g.id = X.general.id; g.label = X.general.label; }
+  c.panels.unshift(...X.panels); return c; };
 const chapters = [
   Object.assign({ media: null }, C.WHY),
   { id: 'discover', label: 'Discover', head: { title: C.PRODUCT.name, sub: null }, media: null, panels: C.DISCOVER_PANELS },
@@ -94,7 +98,7 @@ const chapters = [
   keep('benefits', (c) => drop(c, 'custom')),
   keep('support'),
   keep('adaptation'),
-  keep('zones', (c) => { drop(c, 'detail'); c.panels.forEach((p) => (p.items || []).forEach((it) => { if (it.note && KG.test(it.note)) delete it.note; })); c.panels.splice(1, 0, C.ZONES_DP); }),
+  keep('zones', (c) => { drop(c, 'detail'); c.panels.forEach((p) => (p.items || []).forEach((it) => { if (it.note && KG.test(it.note)) delete it.note; })); c.panels.unshift(C.ZONES_DP); }),
   keep('ventilation'),
   keep('hygiene'),
   quality,
@@ -104,10 +108,12 @@ const chapters = [
   keep('covers', (c) => { drop(c, 'fit', 'inner'); c.head.sub = C.COVER_SUB; c.panels.forEach((p) => (p.groups || []).forEach((g) => { g.blocks = g.blocks.filter((b) => !/height added/i.test(b.a || '') && !/2 cm/.test(b.t || '') && !/2 cm/.test(b.b || '')); }));
     c.panels.push(...C.COVERS_EXTRA); })
 ];
+chapters.forEach(dpFirst);
 /* the covers' care panel says "zip-off, washable"; nothing about the 2 cm of the Original's cover is kept */
 
 const curated = {};
 Object.entries(D.curated).forEach(([k, v]) => { if (!/^(discover|firmness|height|benefits\/custom|comfort\/who|covers\/fit|covers\/inner|warranty|certs|zones\/detail)\b/.test(k)) curated[k] = deep(v, rename); });
+Object.entries(C.DP_FIRST).forEach(([cid, X]) => { if (X.general && curated[cid + '/' + X.general.from]) { curated[cid + '/' + X.general.id] = curated[cid + '/' + X.general.from]; delete curated[cid + '/' + X.general.from]; } X.panels.forEach((p) => { delete curated[cid + '/' + p.id]; }); });
 curated['quality/conditions'] = JSON.parse(JSON.stringify(D.curated['warranty/conditions']).split('Structural indentations (12%)').join('Structural indentations (2 cm)'));   // C8a
 curated['quality/warranty'] = { title: 'Warranty and Durability', third: C.QUALITY.lifespan };
 Object.assign(curated, {

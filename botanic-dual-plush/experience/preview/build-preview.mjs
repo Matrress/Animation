@@ -19,15 +19,18 @@ fs.mkdirSync(path.join(OUT, 'a'), { recursive: true });
 let tv = fs.readFileSync(path.join(ROOT, 'dist', man.tv), 'utf8'), ph = fs.readFileSync(path.join(ROOT, 'dist', man.phone), 'utf8');
 const RE = /https:\/\/(?:d2j6dbq0eux0bg\.cloudfront\.net|media\.divinedunlop\.com)\/[A-Za-z0-9._\/%-]+?\.(?:webp\.WEBP|webp|png|jpe?g|svg|mp4|gif)(?![A-Za-z0-9])/g;
 const urls = [...new Set(((tv + ph + DESC).match(RE) || []).concat(MEDIA.main.url))];
-const FILM = /\.mp4$/;   // films are not copied into the preview (they play on the test page)
+const FILM = /^$/;   // Revision 02, task 05: the films are copied too (the artifact may only play its own files); they were reviewed frame by frame first
 const local = (u) => 'a/' + u.replace(/^https:\/\/[^/]+\//, '').replace(/[^A-Za-z0-9.-]+/g, '_').replace(/\.webp\.WEBP$/, '.webp');
 let missing = [];
 for (const u of urls) {
   if (FILM.test(u)) continue;
   const f = path.join(OUT, local(u)); if (fs.existsSync(f) && fs.statSync(f).size) continue;
-  const own = /\/ddtv\/(dual-plush-[a-z0-9-]+)-[0-9a-f]{20}\.webp$/.exec(u);   // adapted resources not yet on the media host: the preview uses the built file
-  if (own && fs.existsSync(path.join(ROOT, 'assets', own[1] + '.webp'))) { fs.copyFileSync(path.join(ROOT, 'assets', own[1] + '.webp'), f); continue; }
-  try { execFileSync('curl', ['-sS', '-L', '--fail', '-o', f, u]); } catch (e) { missing.push(u); }
+  const own = /\/ddtv\/(dual-plush-[a-z0-9-]+)-[0-9a-f]{20}\.(webp|mp4)$/.exec(u);   // adapted resources not yet on the media host: the preview uses the built file
+  if (own && fs.existsSync(path.join(ROOT, 'assets', own[1] + '.' + own[2]))) { fs.copyFileSync(path.join(ROOT, 'assets', own[1] + '.' + own[2]), f); continue; }
+  try { execFileSync('curl', ['-sS', '-L', '--fail', '-o', f, u]); } catch (e) { missing.push(u); continue; }
+  /* task 05: a film whose index (moov) sits after the picture data cannot start before it is fully loaded; the preview copy is
+     remuxed with the index first (no re-encoding: the frames are byte-identical). The hosted file is not changed. */
+  if (/\.mp4$/.test(u)) { const b = fs.readFileSync(f); if (b.indexOf('moov') > b.indexOf('mdat')) { execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', f, '-c', 'copy', '-movflags', '+faststart', f + '.fs.mp4']); fs.renameSync(f + '.fs.mp4', f); console.log('faststart: ' + path.basename(f)); } }
 }
 const swap = (s) => { urls.forEach((u) => { s = s.split(u).join(local(u)); }); return s.replace(/fontCss: "https:\/\/api\.fontshare\.com[^"]*"/, 'fontCss: ""'); };
 tv = swap(tv); ph = swap(ph);

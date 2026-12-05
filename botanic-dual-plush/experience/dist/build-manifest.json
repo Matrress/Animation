@@ -1,9 +1,9 @@
 {
   "model": "botanic-dual-plush",
-  "version": "1907efbc19",
-  "tv": "botanic-dual-plush-tv-6e40f284cf97d988c3e8.js",
-  "bytes": 576906,
-  "sha256": "6e40f284cf97d988c3e8125a73e85e39a7630b67df0d19451df4821a519ed0e7",
+  "version": "28860744f6",
+  "tv": "botanic-dual-plush-tv-77740b5f322835ea11d0.js",
+  "bytes": 605136,
+  "sha256": "77740b5f322835ea11d0a58ff425aaf3cc31b03a990f0981f86347f8fcdd3816",
   "source": {
     "file": "botanic-tv-2b5c47ed4c007268dca3.js",
     "sha256": "2b5c47ed4c007268dca33bef3e1abc7e872970d549a5a3b46eb48422464c2be0"
@@ -80,8 +80,8 @@
     },
     {
       "key": "support",
-      "asset": "A024",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/4989829654.webp"
+      "asset": "A015",
+      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5235748424.webp"
     },
     {
       "key": "zones",
@@ -120,8 +120,8 @@
     }
   ],
   "videos": {
-    "discover": "https://media.divinedunlop.com/videos/botanic-dual-plush-main-loop.mp4",
-    "discoverFull": "https://media.divinedunlop.com/videos/botanic-dual-plush-main-loop.mp4",
+    "discover": "https://media.divinedunlop.com/ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4",
+    "discoverFull": "https://media.divinedunlop.com/ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4",
     "benefits": "https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4",
     "adaptation": "https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4",
     "zones": "https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4",

@@ -1,12 +1,12 @@
 /* ===== BOTANIC DUAL PLUSH (Revision 01): the mockup colour hierarchy and the model's own parts.
    Appended after the inherited Botanic CSS, inside the Shadow DOM only: no global CSS. Geometry is inherited; colours follow the mockup. ===== */
-:host{--ground:#D7D5C4;--stage-a:#D7D5C4;--stage-b:#D2D0BE;--sky:#A7A93B;--bright:#4B4732;--teal:#4B4732;--sel:#4B4732;--sel-deep:#4B4732;--nav:#666145;--accent:#A7A93B;--media:#8E8364;--header:#383626;--panel:#908C62;--btn:#646245;--lime:#CACA4A;--card:#FCFAF8;--mpanel:#C3BFAA;--navy:#383626;--white:#FCFAF8;}
+:host{--ground:#D7D5C4;--stage-a:#D7D5C4;--stage-b:#D2D0BE;--sky:#A7A93B;--bright:#4B4732;--teal:#4B4732;--sel:#4B4732;--sel-deep:#4B4732;--nav:#B8B499;--rail:#666145;--accent:#A7A93B;--media:#8E8364;--header:#383626;--panel:#BDBFAA;--btn:#646245;--lime:#CACA4A;--card:#FCFAF8;--mpanel:#C3BFAA;--navy:#383626;--white:#FCFAF8;}
 .ddx,.ddx.ivory{background:var(--ground)!important;}
 .ddx.ivory .chbar{background:var(--ground)!important;}
 .ddx.ivory .stage,.ddx.ivory .screen[data-layer] .stage{background:var(--ground)!important;}
 /* EXPLORE: the olive panel, dark-olive buttons with white text, the lime bar under the open topic (mockup) */
 .ddx.ivory .exg{position:relative;background:var(--panel)!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;}
-.ddx.ivory .exg .glab{color:#FBFAF2!important;}
+.ddx.ivory .exg .glab{color:#2F2D21!important;}
 .ddx.ivory .exg .ch{background:var(--btn)!important;color:#FFFFFF!important;font-weight:600!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:none!important;transition:background .18s ease,transform .18s ease;}
 .ddx.ivory .exg .ch:hover{background:#585639!important;transform:translateY(-1px);}
 .ddx.ivory .exg .ch[aria-current=true]{background:#57553A!important;color:#FFFFFF!important;box-shadow:inset 0 -5px 0 -1px var(--lime)!important;}
@@ -22,16 +22,16 @@
 .ddx .exg .ch.sig .td{display:none;}
 @media (prefers-reduced-motion:reduce){.ddx.ivory .exg .ch.sig::before{animation:none;display:none}}
 /* Delivery: a small permanent chip in the label row of Explore, outside the two button rows */
-.ddx .exg .dchip{position:absolute;top:7px;right:14px;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#FBFAF2;font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;}
+.ddx .exg .dchip{position:absolute;top:7px;right:14px;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:7px;background:#646245;border:1px solid #646245;color:#FBFAF2;font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;}
 .ddx .exg .dchip b{color:var(--lime);font-weight:700;}
-.ddx .exg .dchip:hover{background:rgba(255,255,255,.2);}
+.ddx .exg .dchip:hover{background:#585639;}
 .ddx .exg .dchip[aria-current=true]{background:#EFF0E7;color:#2C2A1E;border-color:#EFF0E7;}
 .ddx .exg .dchip[aria-current=true] b{color:#4B4732;}
 .ddx .exg .dchip:focus-visible,.ddx .exg .ch:focus-visible{outline:3px solid var(--lime);outline-offset:2px;}
 @media (max-width:759px){.ddx.ivory .exg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 /* SELECT & BUY: the dark panel, letter-spaced labels, four steps and the review (the compact Botanic architecture) */
 .ddx.ivory .slg{background:var(--nav)!important;}
-.ddx.ivory .slg .glab{color:#F3F1E4!important;}
+.ddx.ivory .slg .glab{color:#2F2D21!important;}
 .ddx.ivory .slg .sb{background:var(--sel)!important;color:#F6F5EC!important;border:1px solid #5C5943!important;}
 .ddx.ivory .slg .sb b{letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:#F6F5EC!important;}
 .ddx.ivory .slg .sb i{color:rgba(246,245,236,.74)!important;}
@@ -43,7 +43,7 @@
 /* the header band of the stage and the rail (mockup: the current item light, the others olive) */
 .ddx.ivory .q{background:var(--header)!important;}
 .ddx.ivory .q::before{background:radial-gradient(50% 140% at 96% -10%,rgba(167,169,59,.30),transparent 62%)!important;}
-.ddx.ivory .tbr .pn{background:var(--nav)!important;color:#F6F5EC!important;border-color:transparent!important;}
+.ddx.ivory .tbr .pn{background:var(--rail)!important;color:#F6F5EC!important;border-color:transparent!important;}
 .ddx.ivory .tbr .pn small,.ddx.ivory .tbr .pn span{color:inherit!important;}
 .ddx.ivory .tbr .pn small{opacity:.78;}
 .ddx.ivory .tbr .pn .lt{background:#EFF0E7!important;color:#4B4732!important;}
@@ -64,8 +64,8 @@
 .ddx.ivory .mine .gauge i.on{background:var(--lime)!important;}
 .ddx .mic.sysm{display:grid;place-items:center;padding:6px 4px 0;}
 .ddx .mic.sysm svg.sys{width:100%;max-width:300px;height:auto;max-height:150px;}
-.ddx .mic.sysm svg.sys text{fill:#F3F1E0!important;}
-.ddx .mic.sysm svg.sys text + text{fill:rgba(243,241,224,.75)!important;}
+.ddx .mic.sysm svg.sys:not(.iso) text{fill:#F3F1E0!important;}
+.ddx .mic.sysm svg.sys:not(.iso) text + text{fill:rgba(243,241,224,.75)!important;}
 .ddx .mic.sysm .rdy{position:absolute;top:6px;right:8px;}
 /* REVIEW: the configuration, the price and the bag lead; the moon is a small mark, not a centrepiece */
 .ddx .q.mn .moon{width:30px!important;height:30px!important;margin-top:-15px!important;right:22px!important;opacity:.85;}
@@ -96,7 +96,7 @@ svg.sys{display:block;overflow:visible;}
 .mixcard .ds{font-size:13.5px;line-height:1.42;font-weight:400;color:#45432F;}
 .mixcard .md{font-size:12.5px;font-weight:700;color:var(--sel);}
 .mixcard .tick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--sel);display:grid;place-items:center;}
-.mixcard .ctc{position:absolute;top:14px;right:44px;}
+.mixcard .ctc{position:absolute;top:-12px;right:14px;bottom:auto!important;left:auto!important;transform:none!important;height:auto!important;}
 .mixv{display:block;width:100%;}
 .mixv svg{width:100%;height:auto;max-height:84px;}
 .mixv.big svg{max-height:200px;}
@@ -118,7 +118,7 @@ svg.sys{display:block;overflow:visible;}
 .fincard .ds{font-size:13.5px;line-height:1.42;color:#45432F;}
 .fincard[aria-pressed=true]{border-color:var(--sel);box-shadow:0 0 0 3px rgba(167,169,59,.55);}
 .fincard .chosen{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;background:var(--sel);color:#F3F1E0;border-radius:8px;padding:4px 10px;font-weight:600;font-size:13px;}
-.fincard .ctc{position:absolute;top:12px;right:12px;background:rgba(251,250,242,.94);border-radius:8px;padding:3px 8px;}
+.fincard .ctc{position:absolute;top:12px;right:12px;bottom:auto!important;left:auto!important;transform:none!important;height:auto!important;background:rgba(251,250,242,.94);border-radius:8px;padding:3px 8px;}
 .fnote.fin{margin-top:10px;}
 .ddx .fnote.fin{color:rgba(243,241,224,.9)!important;}
 .fdb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
@@ -237,3 +237,54 @@ svg.sys{display:block;overflow:visible;}
 .wart{grid-template-columns:minmax(0,1fr);}
 .wart > svg{width:100%;max-height:240px;}
 .zdl li .zb{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:7px;}
+
+/* Revision 02, task 02: the same slow light as WHY DUAL PLUSH? passes over the ACTIVE navigation and selection button
+   (state-based, never on hover; one gradient layer over the button's own colour; off with reduced motion) */
+.ddx.ivory .exg .ch[aria-current=true]:not(.sig),.ddx.ivory .slg .sb[aria-current=true],.ddx.ivory .tbr .pn[aria-current=true]{
+  background-image:linear-gradient(100deg,transparent 42%,rgba(255,255,240,.20) 50%,transparent 58%)!important;background-size:260% 100%!important;background-repeat:no-repeat!important;
+  animation:dpSheenBg 7s ease-in-out .8s infinite;}
+.ddx.ivory .tbr .pn[aria-current=true]{background-image:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%)!important;}
+@keyframes dpSheenBg{0%,70%{background-position:120% 0}100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.ddx.ivory .exg .ch[aria-current=true],.ddx.ivory .slg .sb[aria-current=true],.ddx.ivory .tbr .pn[aria-current=true]{animation:none!important;background-image:none!important}}
+
+/* Revision 02, task 07: Size families, sizes and depths move to the dark chocolate range with light text
+   (background olive panel · button chocolate · title ivory · secondary label ivory 74 % · active lime ring · confirmed deepest + lime) */
+.ddx .cosmos .sgcard,.ddx .cosmos .scards .card.cz,.ddx .cosmos .dc .dcard.cz{background:linear-gradient(165deg,#4B4732,#3E3B29)!important;border:1px solid #5C5943!important;color:#FFFEF7!important;box-shadow:0 12px 22px -18px rgba(20,19,12,.8)!important;}
+.ddx .cosmos .sgcard:hover,.ddx .cosmos .scards .card.cz:hover,.ddx .cosmos .dc .dcard.cz:hover{background:linear-gradient(165deg,#57523A,#47432F)!important;border-color:#8E8A66!important;}
+.ddx .cosmos .sgcard b,.ddx .cosmos .scards .card.cz .nm,.ddx .cosmos .scards .card.cz .dm,.ddx .cosmos .dc .dcard.cz b,.ddx .cosmos .dc .dcard.cz .nm,.ddx .cosmos .dc .dcard.cz strong{color:#FFFEF7!important;}
+.ddx .cosmos .sgcard .cnt,.ddx .cosmos .scards .card.cz .in,.ddx .cosmos .dc .dcard.cz > span:not(.dsv):not(.glow):not(.ctc):not(.chosen),.ddx .cosmos .dc .dcard.cz small{color:rgba(246,245,236,.78)!important;}
+.ddx .cosmos .scards .card.cz .dm i,.ddx .cosmos .scards .card.cz .in i{color:var(--lime)!important;}
+.ddx .cosmos .dc .dcard.cz svg.sys:not(.iso) text{fill:#F3F1E0!important;}
+.ddx .cosmos .dc .dcard.cz svg.sys:not(.iso) text + text{fill:rgba(243,241,224,.72)!important;}
+.ddx .cosmos .sgcard[aria-pressed=true],.ddx .cosmos .scards .card.cz[aria-pressed=true],.ddx .cosmos .dc .dcard.cz[aria-pressed=true]{background:#383626!important;border:1.5px solid var(--lime)!important;box-shadow:0 0 0 3px rgba(202,202,74,.55),0 14px 26px -18px rgba(20,19,12,.9)!important;}
+.ddx .cosmos.cz-conf .sgcard[aria-pressed=true],.ddx .cosmos .card.cz.done,.ddx .cosmos .dcard.cz.done{background:#2C2A1E!important;}
+.ddx .cosmos .snav .cz-chip,.ddx .cosmos .snav .cz-back{background:#4B4732!important;border:1px solid #5C5943!important;color:#FFFEF7!important;}
+.ddx .cosmos .snav .cz-chip .ct,.ddx .cosmos .snav .cz-back{color:#FFFEF7!important;}
+.ddx .cosmos .snav .cz-chip .cn{color:rgba(246,245,236,.74)!important;}
+.ddx .cosmos .snav .cz-chip:hover,.ddx .cosmos .snav .cz-back:hover{background:#57523A!important;}
+.ddx .cosmos .snav .cz-chip[aria-selected=true]{background:#383626!important;border-color:var(--lime)!important;box-shadow:inset 0 -4px 0 -1px var(--lime)!important;}
+.ddx .cosmos .ctc{color:#2C2A1E!important;}
+/* Revision 02, task 04: the engineering visual in every place that shows the system */
+svg.sys.iso{display:block;width:100%;height:auto;overflow:visible;}
+.ddx .dsv svg.iso{max-height:190px;}
+.mixv svg.iso{max-height:70px;}
+.mixv.big svg.iso{max-height:230px;}
+.fincard .fsv svg.iso{max-width:100%;max-height:120px;}
+.ddx .rvsys svg.iso{max-height:150px;}
+.ddx .mic.sysm svg.iso{max-height:96px;}
+.ddx .cosmos .dc .dcard.cz svg.iso .ik,.ddx .mic.sysm svg.iso .ik{fill:#F3F1E0;}
+.ddx .cosmos .dc .dcard.cz svg.iso .mt,.ddx .mic.sysm svg.iso .mt{fill:rgba(243,241,224,.74);}
+/* Revision 02, task 15: the Dual Plush lead panels */
+.dpf .wart.a-dp{background:linear-gradient(180deg,#EEEDE0,#E2DFCB);}
+.w23{display:grid;grid-template-columns:1fr;gap:10px;width:100%;}
+.w23 > div{display:flex;flex-direction:column;gap:2px;background:rgba(252,250,248,.7);border-radius:12px;padding:8px 10px;}
+.w23k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#4B4732;}
+.w23x .w23k{color:#8A6A2E;}
+.wp svg.iso{max-height:56px;}
+.dpgen{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:12px;background:#4B4732;color:#F3F1E0;}
+.dpgen span{font-size:14.5px;line-height:1.35;font-weight:600;}
+.dpgen small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime);}
+.dpgen .btn.s{margin-left:auto;white-space:nowrap;}
+.pla.sysp{padding:10px 14px;background:linear-gradient(160deg,#EEEDE0,#DCD8C2);}
+.pla.sysp svg{max-height:92px;}
+@media (max-width:1000px){.why.dpf{grid-template-columns:1fr}}

@@ -13,10 +13,10 @@ async function open(opts = {}) {
   });
   /* new adapted resources not yet published on the media host are served from assets/ (same names the publisher will give them) */
   const ASSETS = path.join(__dirname, '..', 'assets');
-  await ctx.route(/media\.divinedunlop\.com\/ddtv\/dual-plush-[a-z0-9-]+-[0-9a-f]{20}\.webp/, r => {
-    const f = r.request().url().split('/').pop().split('?')[0].replace(/-[0-9a-f]{20}\.webp$/, '.webp');
+  await ctx.route(/media\.divinedunlop\.com\/ddtv\/dual-plush-[a-z0-9-]+-[0-9a-f]{20}\.(webp|mp4)/, r => {
+    const f = r.request().url().split('/').pop().split('?')[0].replace(/-[0-9a-f]{20}\.(webp|mp4)$/, '.$1');
     const fp = path.join(ASSETS, f); if (!fs.existsSync(fp)) return r.continue();
-    r.fulfill({ status: 200, contentType: 'image/webp', body: fs.readFileSync(fp) });
+    r.fulfill({ status: 200, contentType: /mp4$/.test(f) ? 'video/mp4' : 'image/webp', body: fs.readFileSync(fp) });
   });
   if (!opts.livePointer) await ctx.addInitScript(({ tv, ph }) => {
     const add = () => { const n = document.querySelector('.ecwid-productBrowser-ProductPage-881185369 .product-details__description, .ecwid-productBrowser-ProductPage-881185369 .product-details-module__content');

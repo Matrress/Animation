@@ -1,4 +1,45 @@
-# Botanic Dual Plush Experience TV: отчет за Development Revision 01
+# Botanic Dual Plush Experience TV: отчет
+
+## Revision 02 – Final Design Polish & Product Intelligence (5 декември 2026 г.)
+
+**Builds:**
+
+- TV: `dist/botanic-dual-plush-tv-77740b5f322835ea11d0.js` (591 KB).
+- Phone: непроменен, `botanic-dual-plush-phone-ab802c51a38cbcbe9843.js`.
+- Описание: `ecwid/description.html` (17 422 знака; сочи новия TV файл).
+
+**Пълният регистър по задачи:** `docs/REGISTER-REV02.md`.
+
+**Накратко:**
+
+- Двата горни панела са по-светли. Активният бутон има отблясък. Елипсата е махната. Изборите на Size и Depth са в шоколадовия диапазон.
+- Нова инженерна визуализация по оригиналния SVG: дълбочини, твърдости, калъфи, товари, двете 7-зонови ядра. Тя следва избора на клиента.
+- Всяка тема започва с Dual Plush ("Dual Plush first. General technology second."). Нови са панелите What To Expect, Why Two Not Three, Sitting And Lying, Cloud Comfort и Two Cores.
+- Custom Made е последна подкатегория. 1 056 е проверено срещу нативните опции.
+- Синята 7-зонова снимка (A024) не се показва; ресурсът е запазен.
+- Филмите:
+  - Вече вървят в Live Preview.
+  - A001 стартираше късно заради индекса в края на файла. Faststart копие под ново име е в bridge PR #113.
+
+**Функционални проверки (E2, живата тестова страница):**
+
+- 5 опции в двете посоки; цена £1 753.
+- Phone: £877, Review, без overflow.
+- 10 бутона в 2 реда.
+- Съгласието работи както преди.
+
+**Стъпки на собственика:**
+
+1. Merge на bridge PR #113 (TV Rev02, phone, изрязаната снимка, faststart филмът).
+2. Ново одобрение за запис в Ecwid за описанието на тестовия продукт.
+3. Решения по O1, O2, O3, O5 (`CONFLICTS.md`).
+4. Проверка на реални устройства (E4).
+
+Търговска миграция не е правена. Merge по PR #113 или PR #10 не е правен.
+
+---
+
+# Development Revision 01 (предишен отчет)
 
 **Продукти:**
 
@@ -69,7 +110,7 @@ Ecwid остава единственият търговски източник 
 | CTA | #A7A93B |
 | Шрифт | Само Chillax, премерен bold |
 
-Скрийншоти в `docs/screenshots/rev01-*`: desktop, tablet portrait и phone.
+Скрийншотите на Revision 01 са заменени с `docs/screenshots/rev02-*`.
 
 ## 4. Анализ
 
