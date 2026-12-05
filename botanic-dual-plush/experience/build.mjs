@@ -47,7 +47,11 @@ const depths = oDepth.choices.map((c) => {
   const name = (c.text.match(/(Balanced Plush Depth|Deep Plush Comfort)/i) || [])[1] || (cm + ' cm');
   const inch = (cm / 2.54).toFixed(1);
   const desc = (/balanced/i.test(name) ? 'The balanced profile of the regulated mattress-and-topper system.' : 'A deeper system with more natural latex, for a deeper comfort profile.') + ' As listed in the shop: ' + comp + '.';
-  return { cm, inch: 'cm · ' + inch + ' in', name, desc, mod: c.priceModifier, native: c.text };
+  const dp = C.DEPTHS.find((x) => x.cm === +cm); if (!dp) fail('depth ' + cm + ' cm is not an approved Dual Plush depth');
+  const mm = c.text.match(/(\d{2})\s*cm\.?\s*latex\s*mattress\s*\+\s*(\d{1,2})\s*cm\.?\s*latex\s*topper/i);   // C3: the shop's text must say the same composition
+  if (!mm || +mm[1] !== dp.mat || +mm[2] !== dp.top) fail('the shop\'s depth ' + cm + ' cm does not state ' + dp.mat + ' + ' + dp.top + ' cm: ' + c.text);
+  const desc2 = dp.mat + ' cm support mattress + ' + dp.top + ' cm comfort topper. ' + (/balanced/i.test(name) ? 'A balanced profile with a clear sense of support.' : 'More natural latex above and below, for a deeper comfort.');
+  return { cm, inch: 'cm · ' + inch + ' in', name, desc: desc2, mat: dp.mat, top: dp.top, mod: c.priceModifier, native: c.text };
 });
 if (oFirm.choices.length !== C.MIXES.length) fail('the shop has ' + oFirm.choices.length + ' firmness options, the television knows ' + C.MIXES.length);
 const tests = [/medium\W+soft/i, /^\W*2\W*firm\W+medium/i, /extra\s*firm\W+firm/i];
@@ -64,25 +68,37 @@ if (total !== 1056) fail('configuration count is ' + total + ', the approved cop
 
 /* ---------- 3. DATA: the Dual Plush content over the shared engineering chapters ---------- */
 const deep = (o, fn) => typeof o === 'string' ? fn(o) : Array.isArray(o) ? o.map((x) => deep(x, fn)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v, fn)])) : o;
-const rename = (s) => s.replace(/Botanic Original/g, 'Botanic Dual Plush').replace(/\bBotanic\b(?! Dual)/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush Dual Plush/g, 'Botanic Dual Plush');
+const rename = (s) => s.replace(/including size, height, firmness level and cover material/g, 'including size, depth, firmness mix and covers').replace(/Botanic Original/g, 'Botanic Dual Plush').replace(/\bBotanic\b(?! Dual)/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush Dual Plush/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush mattress\b/g, 'Botanic Dual Plush').replace(/Size, height, firmness and cover selection are/g, 'Size, depth, firmness mix and covers are');
 const chap = (id) => D.chapters.find((c) => c.id === id);
 const keep = (id, fn) => { const c = deep(chap(id), rename); if (fn) fn(c); return c; };
 const drop = (c, ...ids) => { c.panels = c.panels.filter((p) => !ids.includes(p.id)); };
 const KG = /\b\d+\s*(–|-|to)?\s*\d*\s*kg\b/i;
 
+const certs = keep('certs'), warr = keep('warranty');
+const quality = { id: 'quality', label: 'Quality', head: C.QUALITY.head, media: 'Durability under pressure', panels: [
+  { id: 'overview', kind: 'quality', label: 'Overview', title: C.QUALITY.head.title, sub: C.QUALITY.head.sub, groups: [] },
+  { id: 'warranty', kind: 'numerals', label: 'Warranty & Durability', items: C.QUALITY.warranty },
+  (() => {   // Revision 01, C8: Botanic's conditions, but its '2 cm = more than 12 % of the height' is the Original's arithmetic (2 cm is 8.7 % of 23 cm, 7.1 % of 28 cm): the 2 cm threshold stays, the percentage is held back for the owner (CONFLICTS C8a)
+    const c = JSON.parse(JSON.stringify(warr.panels.find((p) => p.id === 'conditions')));
+    const t = c.groups[0].blocks[0], before = t.t; t.t = t.t.replace(' – equivalent to more than 12% of the total mattress height', '');
+    if (t.t === before) { console.error('BUILD STOPPED: the warranty conditions text changed; review C8a'); process.exit(1); }
+    return Object.assign(c, { label: 'Warranty conditions' }); })(),
+  Object.assign({}, certs.panels.find((p) => p.id === 'bodies'), { label: 'Certificates & Standards' }),
+  { id: 'origin', kind: 'points', label: 'Origin & Manufacturing', title: 'Natural Latex, Made In Europe', items: C.QUALITY.origin },
+  Object.assign({}, warr.panels.find((p) => p.id === 'covers'), { label: 'Covers and warranty' })
+] };
 const chapters = [
-  { id: 'discover', label: 'Discover', head: { title: C.PRODUCT.name, sub: null }, media: null, panels: C.DISCOVER_PANELS },
   Object.assign({ media: null }, C.WHY),
+  { id: 'discover', label: 'Discover', head: { title: C.PRODUCT.name, sub: null }, media: null, panels: C.DISCOVER_PANELS },
   keep('comfort', (c) => { drop(c, 'who'); c.panels.forEach((p) => { if (p.groups) p.groups = p.groups.filter((g) => !g.blocks.some((b) => KG.test(b.t || ''))); }); }),
   keep('benefits', (c) => drop(c, 'custom')),
   keep('support'),
   keep('adaptation'),
-  keep('zones', (c) => { drop(c, 'detail'); c.panels.forEach((p) => (p.items || []).forEach((it) => { if (it.note && KG.test(it.note)) delete it.note; })); }),
+  keep('zones', (c) => { drop(c, 'detail'); c.panels.forEach((p) => (p.items || []).forEach((it) => { if (it.note && KG.test(it.note)) delete it.note; })); c.panels.splice(1, 0, C.ZONES_DP); }),
   keep('ventilation'),
   keep('hygiene'),
-  keep('certs'),
-  keep('warranty', (c) => { drop(c, 'conditions'); c.panels.forEach((p) => (p.items || []).forEach((it) => { if (it.b) it.b = it.b.replace(/\s*\(60×40×14 cm\)/, '').replace('Every Botanic Dual Plush mattress comes with', 'Every Botanic Dual Plush comes with'); })); }),
-  keep('delivery', (c) => { const s = (o) => deep(o, (t) => t.replace(/size, height, firmness level and cover material/g, 'size, depth, firmness mix, cover and cover finish').replace(/firmness level/g, 'firmness mix')); c.panels = s(c.panels); c.head = s(c.head); }),
+  quality,
+  keep('delivery', (c) => { const s = (o) => deep(o, (t) => t.replace(/size, height, firmness level and cover material/g, 'size, depth, firmness mix, cover and cover finish').replace(/Size, height, firmness and cover selection/g, 'Size, depth, firmness mix and covers').replace(/firmness level/g, 'firmness mix')); c.panels = s(c.panels); c.head = s(c.head); }),
   { id: 'firmness', label: 'Firmness', head: { title: 'Choose Your Dual Plush Firmness Mix', sub: C.FIRM_SUB }, media: null, panels: C.FIRMNESS_PANELS },
   { id: 'height', label: 'Depth', head: { title: 'Choose Your Dual Plush Depth', sub: C.DEPTH_SUB }, media: null, panels: C.HEIGHT_PANELS },
   keep('covers', (c) => { drop(c, 'fit', 'inner'); c.head.sub = C.COVER_SUB; c.panels.forEach((p) => (p.groups || []).forEach((g) => { g.blocks = g.blocks.filter((b) => !/height added/i.test(b.a || '') && !/2 cm/.test(b.t || '') && !/2 cm/.test(b.b || '')); }));
@@ -91,22 +107,23 @@ const chapters = [
 /* the covers' care panel says "zip-off, washable"; nothing about the 2 cm of the Original's cover is kept */
 
 const curated = {};
-Object.entries(D.curated).forEach(([k, v]) => { if (!/^(discover|firmness|height|benefits\/custom|comfort\/who|covers\/fit|covers\/inner|warranty\/conditions|zones\/detail)\b/.test(k)) curated[k] = deep(v, rename); });
+Object.entries(D.curated).forEach(([k, v]) => { if (!/^(discover|firmness|height|benefits\/custom|comfort\/who|covers\/fit|covers\/inner|warranty|certs|zones\/detail)\b/.test(k)) curated[k] = deep(v, rename); });
+curated['quality/conditions'] = JSON.parse(JSON.stringify(D.curated['warranty/conditions']).split('Structural indentations (12%)').join('Structural indentations (2 cm)'));   // C8a
+curated['quality/warranty'] = { title: 'Warranty and Durability', third: C.QUALITY.lifespan };
 Object.assign(curated, {
   'discover/intro': { title: '{Botanic} Dual Plush – Organic Latex Mattress + Latex Topper', bold: C.HERO_BOLD },
   'discover/custommade': { title: '{1,056} Possibilities. Precision Made Simple.', sub: 'For us, customisation is the definition of luxury.' },
   'firmness/choose': { kicker: 'Firmness Regulated by Proportions of the Body', kicker2: 'Three approved mixes', title: 'Which [firmness mix] suits your body?', sub: C.FIRM_SUB },
   'delivery/yours': D.curated['delivery/yours']
 });
-C.WHY.panels.forEach((p) => { curated['why/' + p.id] = { sub: { between: 'Why choose between two when you can combine both?', combined: 'Two firmnesses. Two functions. One sleep system.', confidence: 'Approved combinations give you more room to adapt.', freedom: 'Personal preference refines the regulation; it does not replace it.', precision: 'Quality or quantity? For body regulation, precision matters more.', adapt: 'A separate construction, subject to verified permitted use.', compare: 'Two concepts. No ranking.' }[p.id] }; });
-['warranty/cover'].forEach((k) => { if (curated[k]) curated[k] = deep(curated[k], (t) => t.replace(/a Botanic Dual Plush topper/g, 'a natural latex topper')); });
+
 
 const NEW = Object.assign({}, D, {
   product: { name: C.PRODUCT.name, intro: C.PRODUCT.intro },
-  images: [C.MEDIA.main.url, C.MEDIA.A013.url, C.MEDIA.A015.url, C.MEDIA.A021.url, C.MEDIA.A035.url, C.MEDIA.A034.url],
+  images: [C.MEDIA.main.url, C.MEDIA.A013.url, C.MEDIA.A015.url, C.MEDIA.A021.url, C.MEDIA.A019.url],   // A034/A035 carry the legacy 'two mattresses' wording (C5): not shown
   keyFeatures: C.FEATURES, features: C.FEATURES, reviewFacts: C.REVIEW_FACTS,
-  firmness: { notice: D.firmness.notice, sub: C.FIRM_SUB, decision2: '', cards: [], guide: 'Your body weight and proportions set the regulation: at least one of the two firmnesses must follow it. Not sure? Read How the mix works, or contact us before you order.' },
-  mixes: C.MIXES.map((m, i) => Object.assign({}, m, { shopNote: /over\s+120\s*kg/i.test(oFirm.choices[i].text) ? 'As stated in the shop: recommended for persons over 120 kg (18.9 st).' : '' })),
+  firmness: { notice: D.firmness.notice, sub: C.FIRM_SUB, decision2: '', cards: [], guide: C.RANGE_NOTE },
+  mixes: C.MIXES, rangeNote: C.RANGE_NOTE, dpDepths: C.DEPTHS, pillars: C.PILLARS, quality: C.QUALITY, zonesDp: C.ZONES_DP, whyPhoto: C.MEDIA.A019.url,
   finishes: C.FINISHES, finishNote: C.FINISH_NOTE,
   depths, covers, sizes,
   coverFacts: { height: 'Zip-off · washable at 40°C' },
@@ -114,7 +131,7 @@ const NEW = Object.assign({}, D, {
   why: { size: 'Every system is made to your confirmed specification – not supplied from stock.', firmness: C.FIRM_SUB, depth: C.DEPTH_SUB, cover: C.COVER_SUB, finish: C.FINISH_NOTE },
   hero: C.HERO, facts: C.FACTS, factsTitle: 'Your Configuration at a Glance', factsNote: 'Mattress and topper are selected together as one system.',
   chapters, curated,
-  photo: C.MEDIA.main.url, photoW: C.MEDIA.main.w, photoH: C.MEDIA.main.h,
+  photo: C.MEDIA.CUT.url, photoW: C.MEDIA.CUT.w, photoH: C.MEDIA.CUT.h,
   videos: C.VIDEOS, gallery: C.GALLERY.map(({ src: _s, ...g }) => g),
   ignition: Object.assign({}, D.ignition, C.IGNITION),
   terms: Object.assign({}, D.terms, { model: MODEL, bold: C.TERMS_BOLD, tones: { green: '#C8CA62', sky: '#D9D3A6' } }),
@@ -123,9 +140,9 @@ const NEW = Object.assign({}, D, {
 });
 
 /* the leftovers check: Original-only facts must not survive in the Dual Plush content */
-const LEFT = [/\b(20|24|26)\s?cm\b/, /20 \/ 24/, /three heights/i, /Botanic Original/, /one correct level/i, /four choices/i];
+const LEFT = [/\b(24|26)\s?cm\b/, /\b16\s*\+\s*7\b/, /\b7 cm topper/i, /20 \/ 24/, /three heights/i, /Botanic Original/, /one correct level/i, /two mattresses/i];
 const leftovers = [];
-(function scan(o, p) { if (typeof o === 'string') { LEFT.forEach((re) => { if (re.test(o) && !/^chapters\.1\./.test(p) && p !== 'hero.note') leftovers.push(p + ': ' + o.slice(0, 90)); }); }
+(function scan(o, p) { if (typeof o === 'string') { LEFT.forEach((re) => { if (re.test(o) && !/^chapters\.0\.panels\.6\./.test(p) && p !== 'hero.note') leftovers.push(p + ': ' + o.slice(0, 90)); }); }
   else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => scan(v, p ? p + '.' + k : k)); })({ chapters: NEW.chapters, curated: NEW.curated, hero: NEW.hero, facts: NEW.facts, why: NEW.why }, '');
 if (leftovers.length) { console.error(leftovers.join('\n')); fail(leftovers.length + ' Original-only facts left in the content'); }
 
@@ -161,14 +178,15 @@ if (!/\}\)\(window, document\);\s*$/.test(js)) fail('bundle end not found: the a
 js = js.replace(/\s*$/, '\n') + ANALYTICS;
 if (!js.includes('w.__ddtvA = 1')) fail('analytics layer missing from the bundle');
 /* the whole bundle, code included: no Original option text and no body-weight figure other than the one the shop's own Firmness option states */
-const kg = (js.match(/\b\d{2,3}(?:[–-]\d{2,3})? ?kg\b/g) || []).filter((k) => k !== '120 kg');
+const KG_OK = ['60 kg', '95 kg', '60–95 kg'];   // C1: the three recommended ranges are the only body-weight figures the bundle may hold
+const kg = (js.match(/\b\d{2,3}(?:[–-]\d{2,3})? ?kg\b/g) || []).filter((k) => !KG_OK.includes(k));
 const orig = ['Up to 47 kg', 'Balanced Comfort\'', 'Premium Deep Comfort', 'Deep Comfort (+£156)'].filter((t) => js.includes(t));
 if (kg.length || orig.length) fail('Original specifications left in the bundle: ' + kg.concat(orig).join(', '));
 
 /* ---------- 6. name, version, write ---------- */
 const hash = crypto.createHash('sha256').update(js).digest('hex');
 const ver = hash.slice(0, 10);
-js = js.split('__DPVER__').join(ver);
+js = js.split('__DPVER__').join(ver).split('__DPPRODUCTS__').join(String(NATIVE.product_id));   // the product comes from the model config (src/native-options.json), never hard-coded
 const fhash = crypto.createHash('sha256').update(js).digest('hex').slice(0, 20);
 const out = path.join(ROOT, 'dist', MODEL + '-tv-' + fhash + '.js');
 fs.mkdirSync(path.dirname(out), { recursive: true });

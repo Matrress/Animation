@@ -1,9 +1,9 @@
 {
   "model": "botanic-dual-plush",
-  "version": "2559c99332",
-  "tv": "botanic-dual-plush-tv-c1c780365f7fec4adbc5.js",
-  "bytes": 546905,
-  "sha256": "c1c780365f7fec4adbc5fc36f591c21b4234286194cf08ce05a91a0a0de8d757",
+  "version": "1907efbc19",
+  "tv": "botanic-dual-plush-tv-6e40f284cf97d988c3e8.js",
+  "bytes": 576906,
+  "sha256": "6e40f284cf97d988c3e8125a73e85e39a7630b67df0d19451df4821a519ed0e7",
   "source": {
     "file": "botanic-tv-2b5c47ed4c007268dca3.js",
     "sha256": "2b5c47ed4c007268dca33bef3e1abc7e872970d549a5a3b46eb48422464c2be0"
@@ -109,7 +109,7 @@
       "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5509700186.webp"
     },
     {
-      "key": "certs",
+      "key": "quality",
       "asset": "A033",
       "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/4915853603.webp"
     },
@@ -117,31 +117,6 @@
       "key": "delivery",
       "asset": "A003",
       "url": "https://media.divinedunlop.com/latex-mattresses/botanic-dual-plush/botanic-dual-plush-main-horizontal-side-view.webp.WEBP"
-    },
-    {
-      "key": "firmness",
-      "asset": "A020",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5235729158.webp"
-    },
-    {
-      "key": "height",
-      "asset": "A044",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5646247471.webp"
-    },
-    {
-      "key": "height/sizes",
-      "asset": "A032",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5493924408.webp"
-    },
-    {
-      "key": "covers/finish",
-      "asset": "A035",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5704921970.webp"
-    },
-    {
-      "key": "covers",
-      "asset": "A015",
-      "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5235748424.webp"
     }
   ],
   "videos": {
@@ -151,6 +126,13 @@
     "adaptation": "https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4",
     "zones": "https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4",
     "ventilation": "https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4",
-    "certs": "https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4"
+    "quality": "https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4"
+  },
+  "phone": "botanic-dual-plush-phone-ab802c51a38cbcbe9843.js",
+  "phoneBytes": 81540,
+  "phoneSha256": "ab802c51a38cbcbe9843d5d168168105b3b04cb9212087d48c245dd372ca233b",
+  "phoneSource": {
+    "file": "botanic-phone-891b7570ade806417962.js",
+    "sha256": "891b7570ade806417962ba0ca8f334a13ee443e241671cf74c8ad4a1297b9a1c"
   }
 }

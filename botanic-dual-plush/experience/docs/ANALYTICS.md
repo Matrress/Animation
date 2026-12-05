@@ -14,7 +14,7 @@ Otherwise each event is kept in memory only (`window.__ddtvEvents`, the last 200
 ## What is never sent
 
 - Body measurements, health information, names, e-mail addresses or free text. No Dual Plush view asks for a measurement.
-- **The value of a choice.** `ddtv_selection_change` carries the option group (size, depth, firmness, cover, finish) and the action (pick or confirm), not the size, mix or fabric chosen. This follows the package's analytics direction (08 §03).
+- **The value of a choice.** `ddtv_selection_change` carries the option group (size, depth, firmness, cover, finish: Covers has two stages, fabric and Cover Finish) and the action (pick or confirm), not the size, mix or fabric chosen. This follows the package's analytics direction (08 §03).
 - Bag, checkout or purchase events. Ecwid's own `add_to_cart`, `begin_checkout` and `purchase` stay the only conversion events, so nothing is counted twice.
 
 Every event carries `ddtv_model` (`botanic-dual-plush`) and `ddtv_version` (the build version). Values are cut to 80 characters, and one tap makes one event (repeats within 800 ms are dropped). The listener is wrapped, so an analytics fault never blocks browsing or buying.
@@ -31,10 +31,14 @@ Every event carries `ddtv_model` (`botanic-dual-plush`) and `ddtv_version` (the 
 | `ddtv_selection_change` | A choice picked or confirmed | `ddtv_option_group`, `ddtv_action` | analytics |
 | `ddtv_configuration_complete` | All five options chosen; once for each distinct configuration | `ddtv_status` = `complete` | analytics |
 | `ddtv_path_switch` | TV ↔ traditional view | `ddtv_path` | analytics |
+| `ddtv_review_view` | The Review opened (Revision 01) | `ddtv_surface` | analytics |
+| `ddtv_purchase_handoff` | Add to Bag or Go to Checkout tapped on the TV or the phone (Revision 01). A hand-off to Ecwid's own button, **not** a conversion: Ecwid's `add_to_cart` stays the only bag event | `ddtv_action` (`bag_tap`, `checkout_tap`), `ddtv_surface` | analytics |
+
+**Phone layer (Revision 01).** The phone sends the same names with `ddtv_surface` = `phone`: `ddtv_open`, `ddtv_selection_change`, `ddtv_topic_view` (step), `ddtv_path_switch`, `ddtv_purchase_handoff`. It has the same switch and consent gate, and no body data: the phone asks for no weight or height.
 
 Mapping to existing tracking: none of these names exists in the site's current `dataLayer`. The commerce funnel continues on Ecwid's own events, unchanged.
 
-## Test report (live test page, 5 December 2026)
+## Test report (live test page, 5 December 2026; re-run for Revision 01)
 
 | Case | Result |
 |---|---|

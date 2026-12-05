@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulated shop page</title>
+<style>
+/* A plain stand-in for the Ecwid product page. Only the class names the television reads are Ecwid's; the look is simplified. */
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#2b2a22;background:#fff}
+.sim-bar{background:#383626;color:#EFEDE2;font-size:12.5px;padding:6px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.sim-bar b{color:#CACA4A}
+.site{display:flex;align-items:center;justify-content:space-between;padding:14px max(4vw,14px);border-bottom:1px solid #e6e3d6}
+.logo{font-weight:700;letter-spacing:.04em}.bagbtn{font:inherit;border:1px solid #c9c5b0;background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.crumbs{padding:12px max(4vw,14px);font-size:13px;color:#6b6852}
+.ecwid{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+.product-details{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
+.product-details__gallery img{width:100%;height:auto;border-radius:10px;display:block;background:#f3f1e6}
+.product-details__description{grid-column:1/-1}
+h1.product-details__product-title{font-size:26px;line-height:1.2;margin:0 0 10px}
+.details-product-price__value{font-size:24px;font-weight:700}
+.product-details-module{margin:0 0 14px}.details-product-option__title{font-size:12px;font-weight:700;letter-spacing:.06em;margin:0 0 6px}
+.form-control__text{display:none}.form-control__select{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #c9c5b0;border-radius:8px;background:#fff;min-height:44px}
+.form-control__button{width:100%;font:inherit;font-weight:700;font-size:16px;padding:14px;border:0;border-radius:10px;background:#2b2a22;color:#fff;cursor:pointer;min-height:48px}
+.sim-note{font-size:12px;color:#6b6852;margin:6px 0 0}
+#sim-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#2b2a22;color:#fff;padding:12px 16px;border-radius:10px;z-index:2147483000;max-width:92vw;font-size:14px}
+#sim-cart{position:fixed;inset:0;background:rgba(20,19,12,.55);z-index:2147483001;display:flex;justify-content:flex-end}
+#sim-cart[hidden],#sim-toast[hidden]{display:none}
+.sim-panel{background:#fff;width:min(440px,100%);height:100%;overflow:auto;padding:20px}
+.sim-panel h2{margin:0 0 4px;font-size:20px}.sim-panel ul{list-style:none;padding:0;margin:14px 0}
+.sim-panel li{border-top:1px solid #e6e3d6;padding:12px 0;display:grid;gap:4px}.sim-panel li span{font-size:13px;color:#5e5a44}.sim-panel li em{font-style:normal;font-weight:700}
+.sim-panel li button,.sim-panel .row button{font:inherit;border:1px solid #c9c5b0;background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;justify-self:start}
+.sim-panel .row{display:flex;gap:8px;flex-wrap:wrap}.sim-panel #sim-checkout{background:#A7A93B;border-color:#A7A93B;font-weight:700}
+@media(max-width:760px){.product-details{grid-template-columns:minmax(0,1fr)}}
+</style></head>
+<body>
+<div class="sim-bar" role="note"><span><b>Live preview</b> · simulated Ecwid page · real television and phone builds</span><span>No real bag, checkout or order</span></div>
+<header class="site"><span class="logo">Divine DunlopDreams</span><button class="bagbtn" id="sim-open-bag" type="button">Bag (<span id="sim-count">0</span>)</button></header>
+<div class="crumbs">Home / Store / Botanic Dual Plush (test product)</div>
+<main class="ecwid"><div class="ecwid-productBrowser ecwid-productBrowser-ProductPage-881185369">
+<div class="product-details">
+  <div class="product-details__gallery details-gallery"><img src="{{MAIN}}" alt="Botanic Dual Plush" width="2732" height="2048"></div>
+  <div class="product-details__sidebar">
+    <div class="product-details__top"><h1 class="product-details__product-title">Botanic Dual Plush – Organic Latex Mattress + Latex Topper (test)</h1></div>
+    <div class="product-details-module product-details__product-price-row"><div class="product-details-module__content"><div class="product-details__product-price ec-price-item"><span class="details-product-price__value ec-price-item notranslate">£0</span></div></div></div>
+    {{OPTIONS}}
+    <div class="product-details-module details-product-purchase"><button class="form-control__button sim-bag" type="button"><span class="form-control__button-text"> Add to Bag</span></button><p class="sim-note">Simulated Add to Bag: it fills the preview's own bag only.</p></div>
+  </div>
+  <div class="product-details__description">{{DESC}}</div>
+</div></div></main>
+<div id="sim-toast" role="status" hidden></div>
+<div id="sim-cart" hidden><div class="sim-panel" role="dialog" aria-label="Simulated bag"><h2>Your bag (simulated)</h2><p class="sim-note">This stands in for Ecwid's cart page. Nothing here reaches the shop.</p><ul id="sim-lines"></ul><div class="row"><button id="sim-checkout" type="button">Go to Checkout</button><button id="sim-close" type="button">Close</button></div></div></div>
+<script>window.__SIM = {{SIM}};</script>
+<script src="sim.js"></script>
+</body></html>

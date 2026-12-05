@@ -1,6 +1,6 @@
 # Media and gallery
 
-All media is already hosted, so nothing new was uploaded. Images come from the Ecwid catalogue (`d2j6dbq0eux0bg.cloudfront.net`) and films from `media.divinedunlop.com/videos/`. The exact URLs are in `src/content.mjs` and `dist/build-manifest.json`.
+Revision 01 adds one adapted resource, `dual-plush-front-cutout-<sha20>.webp`. It is a cut-out of the owner's gallery picture IMG_6544; the original is unchanged. It is published by bridge PR #113 under a new name, so no Botanic Original file is replaced. Everything else was already hosted. Images come from the Ecwid catalogue (`d2j6dbq0eux0bg.cloudfront.net`) and films from `media.divinedunlop.com/videos/`. The exact URLs are in `src/content.mjs` and `dist/build-manifest.json`.
 
 ## Mini-gallery by topic
 
@@ -32,7 +32,7 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 | Depth | A044 | Depth 23 cm |
 | Size | A032 | Your size |
 | Covers | A015 | Covers |
-| Cover Finish | A035 (A034 on the One Shared Cover card) | Cover Finish |
+| Cover Finish | drawn scheme (A034/A035 not shown, C5) | Cover Finish |
 
 ## Films
 
@@ -47,7 +47,8 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 
 ## Not used, and why
 
-- **A016, A040–A042:** weight ranges are printed in the picture (CONFLICTS C1/C4).
+- **A016, A040–A042:** they carry printed weight figures. Their information is redrawn in the mix cards with the Revision 01 ranges (C4).
+- **A034, A035:** their side panels say "two mattresses" (C5). They are not shown anywhere, including the TV's standard-page gallery.
 - **A025, A026, A030, A036–A039:** each file is over 1 MB. Smaller exports would make them usable.
-- **A002:** YouTube only, so it is not embedded (C10).
+- **A002:** YouTube only, so it is not embedded (CONFLICTS O3).
 - **Owner gallery files** (Concept, the capsule picture, the 7-zone variant, the detail shots): not hosted yet. Optional upload; once hosted, add a `g(...)` line in `src/content.mjs`.

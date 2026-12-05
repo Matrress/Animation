@@ -1,111 +1,118 @@
-# Botanic Dual Plush Experience TV: delivery report
+# Botanic Dual Plush Experience TV: отчет за Development Revision 01
 
-**Test product:** 881185369 · **Reference:** Botanic Experience TV 876405767 (unchanged) · **Commercial:** 775209252 (unchanged, no migration)
-**Build:** `dist/botanic-dual-plush-tv-c1c780365f7fec4adbc5.js` (534 KB, sha256 `c1c78036…de8d757`) · **Validated:** 5 December 2026 on the live test page
+**Продукти:**
 
-## 1. Implemented functionality
+- Тестов: 881185369.
+- Референтен: Botanic Original 876405767, непроменен.
+- Търговски: 775209252, непроменен, без миграция.
 
-- A working Dual Plush TV, derived by `build.mjs` from the hash-checked Botanic TV. The Original is never edited; every change is an asserted patch, and the build stops if an anchor moves.
-- Five choices instead of four: **Size → Depth → Firmness mix → Covers → Cover Finish → Review**. The progress gauge, rail, coach, review rows and start-up pictogram all count 5.
-- New views:
-  - **Firmness mix**: three approved pairs (Light / Safe / Power Mix) drawn as topper over mattress.
-  - **Cover Finish**: Separate Covers, marked *Recommended construction*, or One Shared Cover, marked *Alternative preference*.
-  - **Custom Made**.
-  - **Two-depth** view (23 / 28 cm).
-- Dual Plush palette throughout: background #D7D5C4, header #383626, navigation #666145, selection #4B4732, accent #A7A93B, media #8E8364. Chillax only, selective bold, British English.
-- **Traditional web view** (`ecwid/description.html`, 15,823 characters), generated from the same content as the TV, so the two cannot disagree. It covers the intro, WHY DUAL PLUSH? (all 7 parts), Custom Made 1,056, the firmness-mix table, depth, covers, Cover Finish, natural latex and delivery. Its CSS is scoped to `#bdp-top`, and it ends with the test pointer.
+**Builds:**
 
-## 2. Documentation coverage (package 00–09 + Custom Made v4)
+- `dist/botanic-dual-plush-tv-6e40f284cf97d988c3e8.js` (563 KB).
+- `dist/botanic-dual-plush-phone-ab802c51a38cbcbe9843.js` (80 KB).
+- `ecwid/description.html` (17 429 знака, sha256 `e18b0f31…cdcc245`).
 
-| Document | Covered by |
+**Проверено:** 5 декември 2026 г. на живата тестова страница. Bundles се подават от теста (E2/E3); в описанието на магазина не е записвано нищо.
+
+## 1. Какво е направено
+
+- **Наследяване първо.** TV и phone се извличат от хеш-проверените bundles на Botanic с asserted patches. Build-ът спира, ако котва се премести или се появи текст от Original: 16 + 7, 24/26 cm, "two mattresses", kg извън 60/95.
+- **Окончателните решения C1–C10** са приложени. Подробности в REGISTER.md и CONFLICTS.md.
+- **Phone TV (нов, задължителен).** Size → Depth → Firmness Mix → Covers (материя, после Cover Finish) → Review.
+  - Без поле за тегло или ръст.
+  - Трите микса показват състав, препоръчителен диапазон и как работи комбинацията.
+  - Тук се избира, тук се добавя в количката. Традиционните менюта са на един бутон разстояние.
+- **TV:**
+  - 4 стъпки и Review: "Step 4 of 4 · Covers", после "Review".
+  - Covers е на два етапа, с done card ("Change fabric" / "Change Cover Finish").
+  - Нито един избор не се сменя автоматично.
+  - Луната в Review е 30 px. Водят конфигурацията, визуализацията на системата и цената.
+- **Навигация:**
+  - 2 реда, 10 бутона.
+  - Един бутон QUALITY: Overview, Warranty & Durability, условията, Certificates & Standards, Origin & Manufacturing.
+  - Delivery 20 days е малък чип.
+  - WHY DUAL PLUSH? има sheen микроанимация, която спира при reduced motion.
+- **Съдържание:**
+  - Двата стълба: Natural Product и Custom Made.
+  - 7 части WHY по веригата need → principle → solution → benefit → selection.
+  - Custom Made 1 056 с трите слогана.
+  - 7 зони без kg, ролята на топера и Stretching Effect.
+- **Традиционна страница:** описанието е обновено. Съдържа диапазони в kg и st, 18 + 5 / 20 + 8, Quality (15 г., 50 дни, 20–25 г. отделно), 7-те зони и pointer към двата нови файла.
+
+## 2. Синхронизация и цена
+
+Ecwid остава единственият търговски източник на истина. TV-то и телефонът задават собствените селекти на Ecwid и четат обратно цената на Ecwid.
+
+| Проверка | Резултат |
 |---|---|
-| 00 Core Product Strategy | WHY chapter, hero, Our promise |
-| 01 Legacy Content Reference | Used only where it agrees with the native options; disagreements are in CONFLICTS.md (C1, C3, C5) |
-| 02 Visual Communication / 05 Visual Identity | Palette, Chillax, selective bold, signature button |
-| 03 Media Resource Catalogue | MEDIA.md: gallery by topic, films, what was not used and why |
-| 04 Cover Finish & Design Resources | Cover Finish step, recommended/alternative tags, A035/A034 |
-| 06 Dynamic Product Experience | Five-step flow, pick → confirm, native sync, persistence |
-| 07 Technical Quality & Acceptance | Shadow DOM only; no global CSS/JS; loader fallback; tests in `test/` |
-| 08 Experience Analytics | ANALYTICS.md, event names from the package's map, consent-gated, off by default |
-| 09 Master Implementation Direction | Architecture protection, test-only channel, no migration |
-| Explore Custom Made v4 | Custom Made: 22 × 2 × 3 × 4 × 2 = **1,056**, "1,056 possibilities. Precision made simple." and "For us, customisation is the definition of luxury." |
+| TV → 5 нативни опции (1440×900) | ✔ всяка вярна; цена £1 753 и на двете места |
+| Shop → TV (Cover Finish сменен в Ecwid) | ✔ TV-то следва |
+| Phone → 5 нативни опции (390×844) | ✔ всяка вярна; цена £877 и на двете места; Review с 4 реда; без overflow |
+| £0 като цена | ✔ никъде; преди размер стои "—" |
+| Live Preview (симулирано): Add to Bag през TV-то | ✔ симулираната количка; лицето "Go to Checkout"; не се създава поръчка |
 
-## 3. WHY DUAL PLUSH? signature button
+## 3. Цветове (мокъпа)
 
-- In the Explore navigation's own geometry, two cells wide, in the accent #A7A93B. Its current state is dark with an accent ring.
-- Seven parts, A–G: **Between Firmnesses · Combined Comfort · Confidence in Your Choice · Regulated Personal Freedom · Precision Before Layer Count · Adapt Your Comfort · Botanic or Dual Plush?**
-- Each part reads **Your need → The engineering principle → Our solution → What you gain → Your selection**. The last section has a button straight to the relevant step: size, depth, firmness, covers or finish.
-- Screenshots: `screenshots/desktop-why.png`, `screenshots/desktop-why-combined.png`.
-
-## 4. Resources and gallery
-
-- The mini-gallery follows the topic and the part: 24 entries over 20 Dual Plush and shared images.
-- Films:
-  - Discover: the Dual Plush film A001.
-  - Benefits, Adaptation, 7-Zone, Ventilation and Certifications: the shared natural-latex films.
-  - "Watch full screen" plays the hosted A001. The YouTube-only A002 is not embedded, so there is no third-party player.
-- Not used: images with kg figures printed in them (A016, A040–A042), files over 1 MB, and owner files that are not hosted. Details in MEDIA.md.
-
-## 5. Option and pricing synchronisation
-
-Ecwid stays the only source of commercial truth. The TV sets Ecwid's own selects and reads back Ecwid's own price; it holds no price table.
-
-| Test (desktop 1440×900; tablet 1180×820 and 820×1180) | Result |
+| Елемент | Цвят |
 |---|---|
-| TV choice → native select, each of the 5 options | ✔ correct choice set every time |
-| Price after each step (Ecwid ↔ TV) | £1,388 → £1,588 → £1,676 → £1,753 → £1,753, identical on both sides |
-| Shop → TV (native Cover Finish changed) | ✔ the TV follows |
-| Selection kept across Explore navigation | ✔ |
-| Add to Bag through the TV (Ecwid's own button) | ✔ 1 item, product 881185369, all 5 options, £1,388; the cart was emptied after the test and no order was placed |
-| Separate Covers recommended; One Shared Cover available | ✔ both map to the native COVER FINISH choices |
+| Фон | #D7D5C4 |
+| Explore панел | #908C62 |
+| Explore бутони | #646245, бял текст |
+| Активна линия | #CACA4A |
+| Select & Buy панел | #666145 |
+| Select & Buy бутони | #4B4732 (рамка #5C5943) |
+| Header | #383626 |
+| Rail | #EFF0E7 / #666145 |
+| Текстова карта | #FCFAF8 |
+| Медия | #C3BFAA / видео #8E8364 |
+| Your Selection | #4B4732, бели карти |
+| CTA | #A7A93B |
+| Шрифт | Само Chillax, премерен bold |
 
-## 6. Technical validation
+Скрийншоти в `docs/screenshots/rev01-*`: desktop, tablet portrait и phone.
 
-- **Desktop and tablet:** the full flow passes; screenshots are in `screenshots/`.
-- **Phone:** the TV stands down by design (empty phone pointer). The traditional page stays fully usable: 5 native options and Add to Bag. The description renders at 390 px without horizontal overflow.
-- **Build guards:**
-  - Exact patch counts.
-  - 1,056 combinations, and zero Ecwid combinations.
-  - No Original-only facts in the content.
-  - No Original option text and no body-weight figure in the bundle, apart from the shop's own "over 120 kg".
-- **Analytics:**
-  - Off by default.
-  - Consent tested as declined, accepted and changed back.
-  - No bag, checkout or purchase events of its own.
-  - No body data, and no choice values.
-- **Console:** the only page error, `Uncaught (in promise)`, comes from the site's Packlink script. It also appears with `?ddtv=off`.
-- Fixed during validation:
-  - A CSS class collision that made the mix topper bar unreadable.
-  - The Cover Finish note's contrast.
-  - The 4-segment gauge and start-up pictogram.
-  - An analytics layer that the first build had silently left out (the append is now asserted).
+## 4. Анализ
 
-## 7. Outstanding issues
+- Изключен по подразбиране. Праща само при `window.__ddtvAnalytics === true` и съгласие в банера на Ecwid.
+- Нови събития:
+  - `ddtv_review_view`.
+  - `ddtv_purchase_handoff`: hand-off към бутона на Ecwid, не conversion.
+  - Cover Finish като група в `ddtv_selection_change`.
+  - Phone layer-ът със `ddtv_surface = phone`.
+- Тест на съгласието:
+  - 0 изпратени без съгласие.
+  - 1 със съгласие.
+  - Нито едно ново след отказ.
+- Никакви телесни данни, никакви стойности на избора, никакви собствени bag, checkout или purchase събития.
 
-**Owner release steps (blockers for the live test page):**
+## 5. Ресурси и инфраструктура
 
-1. Upload `dist/botanic-dual-plush-tv-c1c780365f7fec4adbc5.js` to `https://media.divinedunlop.com/ddtv/`. The loader only loads from there; this session has no authorised way to publish to it.
-2. Re-issue the bridge's server write approval for 881185369. Its approval is bound to an older product fingerprint ("Product changed since approval"). Then stage and apply `ecwid/description.html` (sha256 `649e3597…5248d0`). An earlier staged upload (`d7cd583d…`) points at an older bundle name and must not be applied.
+- **Bridge PR #113** (`Matrress/divine-siteground-bridge`): три нови имена – TV, phone и изрязаната снимка. Нищо на Botanic не се презаписва. След merge публикацията тръгва през workflow-а на DDTV.
+- **Описанието** е в private staging на bridge-а (upload `59d7e0b7fd4c2866d971f566f386e6ec`, sha `e18b0f31…`).
+  - Preview-то отказва с "Product changed since approval". Изтеклото одобрение не е използвано.
+  - **Не прилагайте** по-старите staged uploads `d7cd583d…` и `9e61dea4…`: сочат към bundles, които няма да бъдат публикувани.
+- **Live Preview:** artifact "Dual Plush Live Preview".
+  - Реалните TV и phone builds върху симулирана Ecwid страница.
+  - Режими: TV, Phone и Standard page.
+  - Количката е безопасна и всичко симулирано е отбелязано.
+  - Без филми и без Chillax, понеже хостовете им са недостъпни от preview-то.
 
-**Engineering conflicts awaiting decisions:** CONFLICTS.md C1–C10. The main ones:
+## 6. Самопроверка (WP11): намерено и поправено
 
-- C1: the weight ranges for the three mixes conflict across sources. None is published.
-- C2: a phone TV depends on C1.
-- C5: legacy "two mattresses" wording in the Cover Finish images.
-- C6: certification and lifespan claims inherited from the Original.
+- В Phone build-а беше останал текст на Original ("Three heights"): заменен с данните на Dual Plush.
+- Phone-ът не броеше Cover Finish за избран: правилото selNow вече брои 5 опции.
+- `keyFeatures` липсваше: грешката "filter of undefined" е оправена.
+- Текстът за комбинирания комфорт се скриваше: оправен.
+- Броячът на стъпките в TV ("Step X of 5"): вече "Step 4 of 4", после "Review".
+- Етикетите в мини-визуализацията на Your Selection се режеха: махнати.
+- Галерията на standard view показваше A034/A035 с "two mattresses": махнати.
+- Гаранционните условия носеха "2 cm = над 12 %" от Original: процентът е задържан (O2).
+- Описанието вече не показва снимка A035; Quality е отделна секция.
 
-**Store observations:**
+## 7. Отворени точки и стъпки на собственика
 
-- The test product's base price is £0 until a size is chosen.
-- After Add to Bag, Ecwid opens its cart page itself, so the TV's checkout face is not reached.
-
-## 8. Migration readiness
-
-Ready, not performed. The steps, stop conditions and rollback are in MIGRATION.md:
-
-- Change the product ID in two places.
-- Compare the commercial options choice by choice and stop on any difference.
-- Test on channel `test` first.
-- Rollback: remove the pointer, or restore the backed-up description.
-
-Adding the commercial product to the loader's live list is a shared-infrastructure change that needs its own approval.
+1. **Merge на bridge PR #113.** Публикува трите файла.
+2. **Ново одобрение за запис в Ecwid** за тестовия продукт 881185369, за конкретната версия `e18b0f31…`. След това се прилага staged upload `59d7e0b7…`. Pointer-ът е на канал `test`, така че TV-то виждат само посетители с `?ddtv=test`.
+3. **Решения:** O1 (бележката "over 120 kg" в Ecwid), O2 (2 cm / процент), O3 (A002 като mp4). Вижте CONFLICTS.md.
+4. **E4:** проверка на реални iPhone и iPad след публикуването.
+5. **Търговската миграция** не е извършена. Пакетът е в MIGRATION.md и иска отделно одобрение.

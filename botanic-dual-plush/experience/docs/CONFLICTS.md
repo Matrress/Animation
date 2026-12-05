@@ -1,22 +1,33 @@
-# Unresolved engineering conflicts
+# Инженерни противоречия: състояние след Revision 01
 
-The brief says: *do not invent engineering values or silently resolve conflicting specifications.* Each item below was found during implementation. In every case the TV publishes **only** the one source that is not in dispute: the native Ecwid option text of product 881185369. Where nothing is undisputed, the TV publishes nothing. Each item needs an owner decision before the value can appear.
+Правилото от пакета: *не измисляй инженерни стойности и не разрешавай мълчаливо противоречащи спецификации.* Revision 01 реши C1–C10. Отворени остават само точките O1–O4, всяка с това, което прави TV-то сега.
 
-| # | Topic | What conflicts | What the TV does now | Decision needed |
+## Решени от Revision 01
+
+| # | Тема | Решение | Къде |
+|---|---|---|---|
+| C1 | Диапазони по тегло | Light (Medium + Soft) под 60 kg · Safe (Firm + Medium) 60–95 kg · Power (Extra Firm + Firm) 95 kg и нагоре. Това са препоръки, не граници | `MIXES` |
+| C2 | Phone TV | Задължителен, без поле за тегло или ръст | `build-phone.mjs` |
+| C3 | Състав на дълбочините | 23 = 18 + 5; 28 = 20 + 8. 16 + 7 отпада. Build-ът го проверява срещу нативния текст | `DEPTHS`, `build.mjs` |
+| C4 | A016, A040–A042 | Информацията е изобразена наново с верните диапазони. Картинките със старите цифри не се показват | `FIRM_VIEWS` |
+| C5 | "Two mattresses" | Една система: матрак (анатомична опора) + топер (адаптивен комфорт). A034/A035 не се показват никъде | `FINISHES`, `views.dp.js` |
+| C6 | Наследени твърдения | Важат тези на Botanic; нови няма. Срокът на живот е отделен от гаранцията | глава Quality |
+| C7 | 7 зони | Логиката без kg: раменете по-адаптивни, тазът по-твърд, лумбалната зона и седалището подсилени, прасците по-меки. Топерът и Stretching Effect | `ZONES_DP` |
+| C8 | Гаранция | 15 години, 50-дневен пробен период, 20–25 години живот, всичко в Quality | `QUALITY` |
+| C9 | Калъф | Логиката на Botanic, без нови параметри и без промяна на общите височини | `coverFacts` |
+| C10 | Видео | Системата на Botanic; A001 хостнат | `VIDEOS` |
+
+## Отворени (решение на собственика преди търговската миграция)
+
+| # | Тема | Противоречие | Какво прави TV-то сега | Нужно решение |
 |---|---|---|---|---|
-| C1 | **Body-weight ranges for the three mixes** | Product page: < 60 / 60–95 / 95+ kg. General information: < 70 / 70–95 / > 95 kg. Native Firmness option: Power Mix "recommended for persons over 120 kg (18.9 st)". | No weight ranges anywhere. Power Mix quotes the native note, marked "As stated in the shop". Every mix screen says "Not sure? Contact us before you order". | One approved table of weight ranges per mix, if any. |
-| C2 | **Phone TV** | The Original phone bundle chooses firmness from body weight and height (`DDFirmnessCore` kg bands). Moving it to Dual Plush needs C1. It would also collect body measurements, which the brief keeps out of analytics. | Phones (short side < 600 px) get the traditional web view: the full description and the five native options. The pointer's `data-ddtv-phone` is empty. | Resolve C1, then decide whether the phone may ask for weight at all. |
-| C3 | **23 cm depth composition** | Legacy material: 16 cm mattress + 7 cm topper. Native Depth option: 18 cm + 5 cm. | Native text only (18 + 5, 20 + 8). | Confirm the native compositions are current. |
-| C4 | **Gallery images with weight ranges in them** | A016, A040, A041 and A042 carry kg ranges in the picture (see C1). | Not used. | Re-export without figures, or confirm the ranges. |
-| C5 | **Wording in the Cover Finish images A034/A035** | The side panels say "two mattresses inside one shared cover" and "individually regulated mattresses / shared topper". That is legacy wording, not one mattress plus one topper. | Used, because they are the only Cover Finish visuals; all TV text uses the native wording. | Re-export the two panels with "mattress and topper". |
-| C6 | **Claims inherited from Botanic Original** | Certifications, Siemens testing, 20–25-year lifespan, hygiene claims. They were verified for the Original's latex, not confirmed for Dual Plush. | Kept in the inherited chapters (Certifications, Hypoallergenic, Benefits) as Original wording. | Confirm they apply to Dual Plush, or name what to remove. |
-| C7 | **7-zone calibration by kg** | The Original's zone notes give kg calibration. | Removed; zones are described without figures. | Supply Dual Plush calibration if it differs. |
-| C8 | **Warranty conditions** | The Original's conditions (2 cm compression / 12 % of height) are tied to the Original's heights. | Removed; "15-Year Warranty" stays. | Approved Dual Plush warranty conditions. |
-| C9 | **Cover thickness** | The Original's "the cover adds 2 cm to the height" is not confirmed for two covers or one shared cover. | Removed. | Confirm per Cover Finish. |
-| C10 | **Full film A002** | The full Dual Plush film exists only as a YouTube video. | "Watch full screen" plays the hosted A001 film, so no third-party player is embedded. | Host A002 as mp4 under `/videos/` to replace it. |
+| O1 | Нативната бележка за Power Mix | Опцията FIRMNESS на тестовия продукт казва "Recommended for persons over 120 kg. 18.9 st" (при търговския да се провери на стъпка 1 от миграцията). Revision 01 казва 95 kg и нагоре | TV, phone и описанието показват 95 kg и нагоре. Нативният текст остава в падащото меню на Ecwid, а търговският продукт не е пипан | Да се изравни текстът на опцията в Ecwid преди миграцията. Това е промяна в търговския каталог и иска отделно одобрение |
+| O2 | Гаранционните условия: 2 cm = "над 12 % от височината" | Еквивалентът 12 % е изчислен за височините на Original. За Dual Plush 2 cm са 8,7 % (23 cm) и 7,1 % (28 cm) | Показва се прагът от 2 cm, без процента. Етикетът е "Structural indentations (2 cm)" | Дали прагът за Dual Plush е 2 cm, процент, или се мери отделно за матрака и топера |
+| O3 | A002 | Пълният филм е само в YouTube | "Watch full screen" пуска хостнатия A001; не се вгражда външен плейър | Хостване на A002 като mp4 под `media.divinedunlop.com/videos/`. После е промяна на един ред |
+| O4 | Chillax в Live Preview | Хостът на шрифта е недостъпен от тази среда и от artifact-а | В preview-то стои системен шрифт. Магазинът си зарежда Chillax | Няма; само ограничение на preview-то |
 
-## Other observations (no decision needed for the test)
+## Други наблюдения (не изискват решение за теста)
 
-- The test product's base price is £0. Prices come only from the option modifiers (size £800–£1,939, +£200 depth, +£88 Power Mix, +£77 Cashmere), so "£0" shows until a size is chosen. The commercial product may differ.
-- The site's Packlink script throws `Uncaught (in promise)` on every product page, including with `?ddtv=off`. It is not caused by the TV.
-- After Add to Bag, Ecwid opens the cart page itself (a store setting), so the TV's own checkout face is not reached on this store.
+- Базовата цена на тестовия продукт е £0. TV-то никога не показва £0 като цена: стои "—" до избора на размер.
+- Скриптът на Packlink хвърля `Uncaught (in promise)` на всяка продуктова страница, включително с `?ddtv=off`. Извън обхвата, по указание.
+- След Add to Bag Ecwid сам отваря количката (настройка на магазина), затова лицето "Go to Checkout" на TV-то не се вижда в магазина. В Live Preview се вижда.

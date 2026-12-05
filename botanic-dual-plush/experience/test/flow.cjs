@@ -19,9 +19,9 @@ const native = (page) => page.evaluate(() => {
   await pickConfirm('[data-size]'); await step('size'); await page.screenshot({ path: tag + '-s1.png' });
   await c('#chbar [data-go="1"]'); await pickConfirm('[data-depth="1"]'); await step('depth'); await page.screenshot({ path: tag + '-s2.png' });
   await c('#chbar [data-go="2"]'); await page.screenshot({ path: tag + '-s3a.png' }); await pickConfirm('[data-firm="Extra Firm + Firm"]'); await step('firmness'); await page.screenshot({ path: tag + '-s3.png' });
-  await c('#chbar [data-go="3"]'); await pickConfirm('[data-cover="3"]'); await step('cover');
-  await c('#chbar [data-go="4"]'); await page.screenshot({ path: tag + '-s5a.png' }); await pickConfirm('[data-finish="1"]'); await step('finish'); await page.screenshot({ path: tag + '-s5.png' });
-  await c('#chbar [data-go="5"]', 1800); await page.screenshot({ path: tag + '-s6.png' });
+  await c('#chbar [data-go="3"]'); await page.screenshot({ path: tag + '-s4a.png' }); await pickConfirm('[data-cover="3"]'); await step('cover (fabric)');
+  await page.screenshot({ path: tag + '-s5a.png' }); await pickConfirm('[data-finish="1"]'); await step('cover (finish)'); await page.screenshot({ path: tag + '-s5.png' });
+  await c('#chbar [data-go="4"]', 1800); await page.screenshot({ path: tag + '-s6.png' });
   report.push(['tvPrice', await page.locator('#price').first().innerText().catch(() => null)]);
   await c('#chbar [data-ch="why"]'); await c('#rail [data-pn="adapt"]'); report.push(['after explore', await tvState()]);
   await page.evaluate(() => { const r = [...document.querySelectorAll('.product-details')].find(e => e.offsetParent); const b = [...r.querySelectorAll('.details-product-option')].find(x => /cover finish/i.test(x.textContent)); const s = b.querySelector('select'); s.selectedIndex = [...s.options].findIndex(o => /separate/i.test(o.text)); s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); });

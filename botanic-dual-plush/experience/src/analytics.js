@@ -22,7 +22,7 @@
     if (w.__ddtvAnalytics === true && consent()) { (w.dataLayer = w.dataLayer || []).push(o); }
   }
   w.__ddtvTrack = send;
-  var STEP = ['size', 'depth', 'firmness', 'cover', 'finish', 'review'];
+  var STEP = ['size', 'depth', 'firmness', 'cover', 'review'];   // Revision 01: four steps (Covers holds fabric + Cover Finish) and the review
   var done = '';
   function choice(group, action) {   // the option group and the action only: never the value chosen
     send('ddtv_selection_change', { ddtv_option_group: group, ddtv_action: action });
@@ -40,7 +40,7 @@
   d.addEventListener('click', function (e) { try { track(e); } catch (x) { /* analytics never breaks the page */ } }, true);
   function track(e) {
     var path = e.composedPath ? e.composedPath() : [], host = null, el = null, i;
-    for (i = 0; i < path.length; i++) { var n = path[i]; if (!el && n.getAttribute && n.closest) { el = n.closest('[data-ch],[data-pn],[data-goto],[data-go],[data-firm],[data-fconfirm],[data-confirm],[data-size],[data-depth],[data-cover],[data-finish],[data-view],[data-mgz],[data-playfull]'); }
+    for (i = 0; i < path.length; i++) { var n = path[i]; if (!el && n.getAttribute && n.closest) { el = n.closest('[data-ch],[data-pn],[data-goto],[data-go],[data-firm],[data-fconfirm],[data-confirm],[data-size],[data-depth],[data-cover],[data-finish],[data-view],[data-mgz],[data-playfull],[data-bag],[data-checkout]'); }
       if (n.id === 'ddtv-experience' || (n.host && n.host.id === 'ddtv-experience')) { host = n; break; } }
     if (!host) { for (i = 0; i < path.length; i++) if (path[i].nodeType === 11 && path[i].host && /ddtv/i.test(path[i].host.id || '')) host = path[i]; }
     if (!host || !el) return;
@@ -50,7 +50,8 @@
     if (ds.ch != null) send('ddtv_topic_view', { ddtv_topic: ds.ch });
     else if (ds.goto != null) send('ddtv_topic_view', { ddtv_topic: ds.goto.split('/')[0], ddtv_subtopic: ds.goto });
     else if (ds.pn != null) { if (S.ch) send('ddtv_topic_view', { ddtv_topic: S.ch, ddtv_subtopic: S.ch + '/' + ds.pn }); else send('ddtv_guidance_use', { ddtv_guidance: ds.pn }); }
-    else if (ds.go != null) { if (!inNav && S.ch) send('ddtv_context_link', { ddtv_topic: S.ch, ddtv_option_group: STEP[+ds.go] || ds.go }); else send('ddtv_topic_view', { ddtv_topic: 'step', ddtv_subtopic: STEP[+ds.go] || ds.go }); }
+    else if (ds.bag != null || ds.checkout != null) send('ddtv_purchase_handoff', { ddtv_action: ds.checkout != null ? 'checkout_tap' : 'bag_tap' });   // a hand-off to Ecwid's own button, not a conversion
+    else if (ds.go != null) { if (STEP[+ds.go] === 'review') send('ddtv_review_view', { ddtv_surface: 'tv' }); if (!inNav && S.ch) send('ddtv_context_link', { ddtv_topic: S.ch, ddtv_option_group: STEP[+ds.go] || ds.go }); else send('ddtv_topic_view', { ddtv_topic: 'step', ddtv_subtopic: STEP[+ds.go] || ds.go }); }
     else if (ds.fconfirm != null || ds.confirm != null) choice(ds.confirm || 'firmness', 'confirm');
     else if (ds.firm != null) choice('firmness', cc ? 'confirm' : 'pick');
     else if (ds.finish != null) choice('finish', cc ? 'confirm' : 'pick');
