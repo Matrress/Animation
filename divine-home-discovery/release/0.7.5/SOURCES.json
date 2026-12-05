@@ -1,0 +1,16 @@
+{
+  "tool": "0.7.5",
+  "collection": "3.14.0",
+  "sourceCommit": "4047c5b1932faefd475410c82aa16d73e5077754",
+  "heroCommit": "199c8f8daa17c32bfc928dc6ba229332be5fe6ee",
+  "sha256": {
+    "data.mjs": "9843e022dcec51873a5692de57ff61df637e0f8e46d8027be71092af65ac72a0",
+    "nav.mjs": "671fb820cc73dc04067db57adce79eeb2abbee48fce971dc191b9efe1057a2f6",
+    "hero-sheets.html": "e0b10941183b8571e5d5ff090b3d8cedad2710e1557fbd215d6f72d5ee44892e"
+  },
+  "fonts": "https://cdn.jsdelivr.net/gh/Matrress/Animation@f727e88417fd562938847735378af9a167e96034/divine-hero/release/1.20.2/assets/",
+  "images": [
+    "https://cdn.jsdelivr.net/gh/Matrress/Animation@57479ca18f8e6bab02e2a4aa0ec4f0cf82578fad/divine-hero/release/1.17.1/assets/",
+    "https://cdn.jsdelivr.net/gh/Matrress/Animation@4047c5b1932faefd475410c82aa16d73e5077754/divine-collection/release/3.14.0/assets/"
+  ]
+}
