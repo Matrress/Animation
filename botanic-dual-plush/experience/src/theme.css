@@ -288,3 +288,95 @@ svg.sys.iso{display:block;width:100%;height:auto;overflow:visible;}
 .pla.sysp{padding:10px 14px;background:linear-gradient(160deg,#EEEDE0,#DCD8C2);}
 .pla.sysp svg{max-height:92px;}
 @media (max-width:1000px){.why.dpf{grid-template-columns:1fr}}
+/* ===== Revision 03: the owner's law. Text on the left; the film first, then the pencil drawing and the photograph on the right.
+   Light parchment sheets, dark ink, thin lines; nothing shaded. ===== */
+.ddx .dsheet{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:12px 14px;border-radius:12px;background:#FBF8EC;border:1px solid #D9D2B4;box-shadow:inset 0 0 0 4px #FBF8EC,inset 0 0 0 5px rgba(59,55,39,.16);}
+.ddx .dsheet svg{width:100%;height:auto;max-height:100%;}
+.ddx .dsheet .dcap,.ddx .dcap{margin:0;font-size:12.5px;line-height:1.35;color:#3B3727;text-align:center;}
+.ddx .dsheet .dcap b{font-weight:700;color:#2C2A1E;}
+.ddx svg.pen text{paint-order:normal;}
+.ddx .dpic{position:relative;margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;overflow:hidden;}
+.ddx .dpic img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:12px;}
+.ddx .dpic.cut{background:#F3F0E2;padding:8px;}
+.ddx .dpic.cut img{object-fit:contain;filter:drop-shadow(0 8px 10px rgba(46,42,30,.22));border-radius:0;}
+.ddx .dpic figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:7px;background:rgba(251,248,236,.92);color:#2C2A1E;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;}
+.ddx .dpfilm{position:relative;margin:0;border-radius:12px;overflow:hidden;background:#23210F;aspect-ratio:16/9;min-height:0;}
+.ddx .dpfilm video{display:block;width:100%;height:100%;object-fit:cover;}
+.ddx .dpfilm figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(transparent,rgba(24,22,12,.78));color:#FBF8EC;font-size:12.5px;font-weight:700;letter-spacing:.06em;}
+.ddx .dpfilm figcaption .btn.s{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:12.5px;min-height:0;}
+/* the composition of a part */
+.ddx .dpx{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:14px;align-items:stretch;}
+.ddx .dpt{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.ddx .dch{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;}
+.ddx .dch li{display:flex;gap:10px;align-items:flex-start;padding:7px 4px 8px;border-bottom:1px solid #DDD6BA;}
+.ddx .dch li:last-child{border-bottom:0;}
+.ddx .dch .wi{flex:none;width:21px;height:21px;margin-top:1px;border-radius:50%;display:grid;place-items:center;border:1.3px solid #3B3727;color:#2C2A1E;font-size:11.5px;font-weight:700;background:#FBF8EC;}
+.ddx .dch small{display:block;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#6A6530;}
+.ddx .dch p{margin:1px 0 0;font-size:14.5px;line-height:1.45;color:#2C2A1E;}
+.ddx .dch.two{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;}
+.ddx .dch.two li:nth-last-child(2){border-bottom:0;}
+.ddx .dch.two p{font-size:13.5px;line-height:1.4;}
+.ddx .dmore{margin-top:auto;}
+.ddx .dps{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.ddx .drow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;flex:1 1 auto;min-height:0;}
+.ddx .drow.solo{grid-template-columns:1fr;}
+.ddx .drow.stack{grid-template-columns:1fr;grid-template-rows:auto minmax(110px,1fr);}
+.ddx .dpx.hasfilm .drow{max-height:210px;}
+.ddx .dpx.hasfilm .drow .dsheet svg{max-height:150px;}
+.ddx .drow .dsheet svg{max-height:250px;}
+.ddx .dcert{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;}
+.ddx .dcert span{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;}
+.ddx .dcert img{display:block;height:38px;width:auto;max-width:84px;object-fit:contain;}
+.ddx .dcert small{font-size:10.5px;line-height:1.2;text-align:center;color:#3B3727;font-weight:600;}
+.ddx .dzmap{width:100%;}
+.ddx .dzmap svg{width:100%;height:auto;}
+.ddx .wpairs .wp{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.ddx .wpairs .wp em,.ddx .wpairs .wp small{font-style:normal;font-size:11.5px;color:#5E5A44;text-align:center;}
+.ddx .wcmp svg{width:100%;height:auto;max-height:120px;}
+/* WHY: the landing */
+.ddx .wland{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:stretch;}
+.ddx .wlt{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.ddx .wrs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
+.ddx .wrs li{display:flex;gap:10px;align-items:flex-start;padding:5px 2px;border-bottom:1px solid #DDD6BA;}
+.ddx .wrs li:last-child{border-bottom:0;}
+.ddx .wri{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#FBF8EC;border:1px solid #D9D2B4;color:#3B3727;}
+.ddx .wri svg{width:24px;height:24px;}
+.ddx .wrs .wrt{display:block;font-size:14.5px;line-height:1.25;font-weight:700;color:#2C2A1E;}
+.ddx .wrs p{margin:1px 0 0;font-size:13px;line-height:1.38;color:#3B3727;}
+.ddx .wgo{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;}
+.ddx .wlv{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.ddx .wlv .dpfilm{flex:none;}
+.ddx .wlv .dpic{flex:1 1 auto;min-height:90px;max-height:170px;}
+/* WHY › Between Firmnesses: the concept drawing and its photograph, then the explanation beside the firmness scale */
+.ddx .wcon{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;}
+.ddx .wcon .wdraw svg{max-height:240px;}
+.ddx .wcon{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;}
+.ddx .wcon .dpic{min-height:0;}
+.ddx .wcs{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;margin-top:10px;align-items:stretch;}
+.ddx .wcs .dsheet svg{max-height:175px;}
+.ddx .qwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start;}
+.ddx .qwrap .qov{grid-template-columns:1fr;}
+@media (max-width:1000px){.ddx .dpx,.ddx .wland,.ddx .wcon,.ddx .wcs,.ddx .qwrap{grid-template-columns:1fr}.ddx .dch.two{grid-template-columns:1fr}}
+.ddx .wgo{flex-wrap:nowrap;}
+.ddx .wgo .btn,.ddx .dmore .btn{padding:9px 16px;font-size:14.5px;min-height:0;line-height:1.2;}
+.ddx .dpfilm figcaption .btn.s{border-radius:9px;}
+/* Revision 03, correction: the drawing over the photograph (each at full width); side by side only under a film */
+.ddx .drow{display:flex;flex-direction:column;gap:10px;}
+.ddx .drow > .dsheet{flex:none;}
+.ddx .drow > .dpic{flex:1 1 auto;min-height:120px;max-height:220px;background:#F3F0E2;}
+.ddx .dpic img{object-fit:contain;}
+.ddx .dpx.hasfilm .drow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);max-height:190px;}
+.ddx .dpx.hasfilm .drow > .dpic{max-height:190px;min-height:0;}
+.ddx .drow .dsheet svg{max-height:210px;}
+.ddx .dcs{padding:8px;}
+.ddx .dcs .dcert{gap:6px 8px;}
+.ddx .dcs .dcert span{width:62px;gap:2px;}
+.ddx .dcs .dcert img{height:26px;max-width:62px;}
+.ddx .dcs .dcert small{font-size:9.5px;}
+.ddx .dcs .dcap{font-size:11.5px;}
+.ddx .dpx.hasfilm .drow .wpairs{gap:4px;}
+.ddx .mixcard .mixv{display:block;width:100%;}
+.ddx .mixcard .mixv svg.flat{width:100%;max-width:none;height:auto;max-height:none;}
+.ddx .fdr .mixv.big svg.flat{width:100%;max-width:340px;height:auto;max-height:none;}
+.ddx .drow .w23{grid-template-columns:1fr 1fr;}
+.ddx .dpx.hasfilm .drow{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);}

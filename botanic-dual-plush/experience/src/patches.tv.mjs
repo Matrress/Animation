@@ -19,8 +19,8 @@ const NEW_STEPS = `  var STEPS = [
   ];`;
 
 const FIRM_VIEWS = `  function mixOf(k) { return D.mixes.filter(function (m) { return m.key === k; })[0] || null; }
-  function mixVisual(m, cls) {   // the mix drawn as the real system: topper over mattress, in the depth chosen (23 cm if none yet)
-    return '<span class="mixv' + (cls ? ' ' + cls : '') + '">' + sysSvg({ depth: S.depth || { cm: 23 }, mix: m, w: cls ? 210 : 150, k: cls ? 4.4 : 3.3, lab: !!cls, id: 'mx' + m.i + (cls ? 'b' : '') }) + '</span>';
+  function mixVisual(m, cls) {   // the mix as a cross-section: topper over mattress, in the depth chosen (proportions of 28 cm if none yet, no number shown)
+    return '<span class="mixv' + (cls ? ' ' + cls : '') + '">' + sysSvg({ flat: true, depth: S.depth, mix: m, ffs: cls ? 15 : 17, id: 'mx' + m.i + (cls ? 'b' : '') }) + '</span>';   // Revision 03: the cross-section, each layer filled and named
   }
   function firmnessView() {   // Dual Plush: the three approved mixes of the shop's FIRMNESS option, composition first, then the recommended range (C1)
     if (S.firmness && !S.firmEdit) return firmConfirmed(S.firmness);
@@ -99,11 +99,14 @@ export const TV_PATCHES = ({ topics }) => [
   ['mine topic', "else if (sig !== mgLast) { mgLast = sig; var ix = mgFor(); if (ix >= 0) mgGo(ix, true); }", "else if (sig !== mgLast) { mgLast = sig; var ix = inSelect() ? 0 : mgFor(); mgGo(ix >= 0 ? ix : 0, true); }"],
   /* the Custom Made, pillars, WHY, QUALITY and zone views; the Dual Plush hero */
   ['step count', "Step ' + (S.step + 1) + ' of ' + STEPS.length + '  ·  ' + st.label", "' + (S.step < STEPS.length - 1 ? 'Step ' + (S.step + 1) + ' of ' + (STEPS.length - 1) + '  ·  ' : '') + st.label"],   // four steps and the review: 'Step 4 of 4', then 'Review'
-  ['view map', 'hero: heroView, facts: factsView,', 'hero: heroView, custom: customView, pillars: pillarsView, quality: qualityView, why: function () { return whyView(p); }, zonesdp: function () { return zonesDpView(p); }, dpf: function () { return dpfView(p); }, facts: factsView,'],
-  ['why sub', "if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'", "if (p.kind === 'why' || p.kind === 'quality') sub = p.sub || (c.head && c.head.sub);\n    if (p.kind === 'dpf') sub = p.slogan;\n    if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'"],
+  ['view map', 'hero: heroView, facts: factsView,', 'hero: heroView, custom: customView, pillars: pillarsView, quality: qualityView, why: function () { return whyView(p); }, zonesdp: function () { return zonesDpView(p); }, dpf: function () { return dpfView(p); }, whyland: function () { return whylandView(p); }, facts: factsView,'],
+  ['why sub', "if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'", "if (p.kind === 'why' || p.kind === 'quality' || p.kind === 'whyland') sub = p.sub || (c.head && c.head.sub);\n    if (p.kind === 'dpf') sub = p.slogan;\n    if (p.kind === 'points' || p.kind === 'zones' || p.kind === 'certs'"],
   /* QUALITY: Warranty, Certifications and Origin, one topic */
   ['quality conditions', "'warranty/conditions'", "'quality/conditions'", 3],
   ['quality durability', "if (key === 'warranty/cover')", "if (key === 'quality/warranty')"],
+  /* Revision 03: the page opens on WHY DUAL PLUSH? (the film and the logic of the model); a part can carry its own film (Origin: latex milk to foam) */
+  ['landing', "ch: 'discover', pn: 'intro'", "ch: 'why', pn: 'concept'"],
+  ['part film', "var t = FT[c.id] || [c.media, '']; return filmPanel(t[0], t[1], film(D.videos && D.videos[c.id]), '', 'Short loop'); }", "var vk = (panel() && panel().video) || c.id, t = FT[vk] || [c.media, '']; return filmPanel(t[0], t[1], film(D.videos && D.videos[vk]), '', 'Short loop'); }"],
   ['quality film', "var FT = { benefits:", "var FT = { quality: ['Durability Pressure Test', 'Small visual proof of resilience, pressure response and long-term material stability.'], benefits:"],
   ['hero title', "title = 'Botanic Original – 100% Organic Latex Mattress'; sub = 'Everything about the mattress, topic by topic.';", "title = D.product.name; sub = 'Everything about the system, topic by topic.';"],
   ['hero film', "filmPanel('Comfortable natural environment', 'Watch the whole film, full screen, with sound.'", "filmPanel('Botanic Dual Plush', 'Watch the Dual Plush film, full screen.'"],

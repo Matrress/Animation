@@ -60,3 +60,28 @@ A part's own picture wins over its topic's. A part without one shows the topic's
 - **Live Preview:** the films are now copied into the artifact (the artifact may only play its own files). Every frame sheet was reviewed before publishing.
 - **A002** stays YouTube only: an external player cannot run inside the artifact or the shop's TV, so "Watch full screen" plays A001.
 - **A024** (the blue 7-zone pressure picture) is no longer in any gallery. Its content (seven zones, concentrated and distributed load) is drawn by the engineering visual in Support and 7-Zone.
+
+## Revision 03
+
+The Second Galeri set replaces every earlier gallery picture. The originals are untouched: each file below is an adapted copy (WebP, at most 1 600 px wide, quality 84; cut-outs have their transparent margin trimmed). Facts per file are in `assets/gallery-rev03.json` (size, sha256, published name, source file).
+
+| Stem | Source file | Cut-out | Shown in |
+|---|---|---|---|
+| `dual-plush-g-cutaway` | FRONT GENERAL PICTURE DUAL PLUSH .png | yes | WHY › The Concept and Between Firmnesses (beside the drawing), Support, Quality |
+| `dual-plush-g-layers` | Front picture .webp | no | WHY › Combined Comfort, Comfort, What To Expect, Regulated Freedom |
+| `dual-plush-g-bare-cores` | Mattress plus Topper from 100% organic latex rubber foam.png | yes | WHY › Confidence, Precision, Benefits, Hypoallergenic |
+| `dual-plush-g-hands` | DP latex mattress .webp | no | WHY › Adapt Your Comfort, Adaptation › Dual; the WHY film poster |
+| `dual-plush-g-lake` | IMG_6543.WEBP | no | Discover; the closing aside of the standard module |
+| `dual-plush-g-bedframe` | Latex mattress + latex topper in design .webp | no | Custom Made, Pillars, Botanic or Dual Plush? |
+| `dual-plush-g-latex-sheet` | Latex mattress + latex topper .webp | no | Benefits, Quality › Origin |
+| `dual-plush-g-latex-roll` | Latex topper with latex mattress dual plush .webp | no | Adaptation |
+| `dual-plush-g-adjustable` | Best adaptation and flexibility .png | yes | Adaptation › Adjustable Beds |
+| `dual-plush-g-zones` | 7 zones latex mattress dual plush .webp | no | 7-Zone |
+| `dual-plush-g-cores` | Best latex mattress plus best latex topper .webp | no | Ventilation |
+| `dual-plush-g-interior` | Dual plush in interior latex mattress .webp | no | Delivery |
+| `dual-plush-g-covered` | Main Pictures with Cover .png | yes | The product picture in Your Selection |
+
+- **Publishing:** one DDTV job per picture (`ddtv-<stem>-rev03-20261205`) plus `ddtv-dual-plush-tv-rev03-20261205` for the TV bundle, in bridge PR #113 (commit `0f0028f`). Each manifest passes `read_manifest`. Published names are `<stem>-<sha20>.webp` under `media.divinedunlop.com/ddtv/`; nothing is overwritten.
+- **Films first:** every section that has a film opens with it. Ventilation is a film instead of a drawing; Quality Overview and Origin & Manufacturing each carry a film.
+- **SVG resources:** the owner's "Dual Plush icon .svg" is used as a line icon among the five reasons. `ressources.svg` embeds raster pictures rather than vector icons, so it was not split.
+- **Old pictures:** none of the 775209252 pictures appear in the TV bundle or the description (checked by search in both files). They stay in the store and the library.

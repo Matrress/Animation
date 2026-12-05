@@ -84,13 +84,13 @@ const quality = { id: 'quality', label: 'Quality', head: C.QUALITY.head, media: 
     if (t.t === before) { console.error('BUILD STOPPED: the warranty conditions text changed; review C8a'); process.exit(1); }
     return Object.assign(c, { label: 'Warranty conditions' }); })(),
   Object.assign({}, certs.panels.find((p) => p.id === 'bodies'), { label: 'Certificates & Standards' }),
-  { id: 'origin', kind: 'points', label: 'Origin & Manufacturing', title: 'Natural Latex, Made In Europe', items: C.QUALITY.origin },
+  { id: 'origin', kind: 'points', label: 'Origin & Manufacturing', title: 'Natural Latex, Made In Europe', items: C.QUALITY.origin, video: 'benefits' },   // Revision 03: the origin film (latex milk to foam)
   Object.assign({}, warr.panels.find((p) => p.id === 'covers'), { label: 'Covers and warranty' })
 ] };
 /* Revision 02, task 15: each topic opens with Dual Plush; the inherited general panels follow (one renamed where the new lead takes its place) */
 const dpFirst = (c) => { const X = C.DP_FIRST[c.id]; if (!X) return c; if (X.head) c.head = Object.assign({}, c.head, X.head);
   if (X.general) { const g = c.panels.find((p) => p.id === X.general.from); if (!g) fail('general panel ' + X.general.from + ' missing in ' + c.id); g.id = X.general.id; g.label = X.general.label; }
-  c.panels.unshift(...X.panels); return c; };
+  c.panels.unshift(...X.panels); if (C.VIDEOS[c.id]) c.panels[0].film = c.id; return c; };   // Revision 03: the topic's film opens its first part
 const chapters = [
   Object.assign({ media: null }, C.WHY),
   { id: 'discover', label: 'Discover', head: { title: C.PRODUCT.name, sub: null }, media: null, panels: C.DISCOVER_PANELS },
@@ -126,10 +126,10 @@ Object.assign(curated, {
 
 const NEW = Object.assign({}, D, {
   product: { name: C.PRODUCT.name, intro: C.PRODUCT.intro },
-  images: [C.MEDIA.main.url, C.MEDIA.A013.url, C.MEDIA.A015.url, C.MEDIA.A021.url, C.MEDIA.A019.url],   // A034/A035 carry the legacy 'two mattresses' wording (C5): not shown
+  images: C.GALLERY.map((g) => g.url),   // Revision 03: the stand-in standard view shows the new gallery only; the shop's main picture serves the category list (as in Botanic)
   keyFeatures: C.FEATURES, features: C.FEATURES, reviewFacts: C.REVIEW_FACTS,
   firmness: { notice: D.firmness.notice, sub: C.FIRM_SUB, decision2: '', cards: [], guide: C.RANGE_NOTE },
-  mixes: C.MIXES, rangeNote: C.RANGE_NOTE, dpDepths: C.DEPTHS, pillars: C.PILLARS, quality: C.QUALITY, zonesDp: C.ZONES_DP, whyPhoto: C.MEDIA.A019.url,
+  mixes: C.MIXES, rangeNote: C.RANGE_NOTE, dpDepths: C.DEPTHS, pillars: C.PILLARS, quality: C.QUALITY, zonesDp: C.ZONES_DP, whyPhoto: C.MEDIA['dual-plush-g-hands'].url,
   finishes: C.FINISHES, finishNote: C.FINISH_NOTE,
   depths, covers, sizes,
   coverFacts: { height: 'Zip-off · washable at 40°C' },
@@ -137,7 +137,7 @@ const NEW = Object.assign({}, D, {
   why: { size: 'Every system is made to your confirmed specification – not supplied from stock.', firmness: C.FIRM_SUB, depth: C.DEPTH_SUB, cover: C.COVER_SUB, finish: C.FINISH_NOTE },
   hero: C.HERO, facts: C.FACTS, factsTitle: 'Your Configuration at a Glance', factsNote: 'Mattress and topper are selected together as one system.',
   chapters, curated,
-  photo: C.MEDIA.CUT.url, photoW: C.MEDIA.CUT.w, photoH: C.MEDIA.CUT.h,
+  photo: C.MEDIA['dual-plush-g-covered'].url, photoW: C.MEDIA['dual-plush-g-covered'].w, photoH: C.MEDIA['dual-plush-g-covered'].h,   // Revision 03: the new covered cut-out
   videos: C.VIDEOS, gallery: C.GALLERY.map(({ src: _s, ...g }) => g),
   ignition: Object.assign({}, D.ignition, C.IGNITION),
   terms: Object.assign({}, D.terms, { model: MODEL, bold: C.TERMS_BOLD, tones: { green: '#C8CA62', sky: '#D9D3A6' } }),
@@ -148,7 +148,7 @@ const NEW = Object.assign({}, D, {
 /* the leftovers check: Original-only facts must not survive in the Dual Plush content */
 const LEFT = [/\b(24|26)\s?cm\b/, /\b16\s*\+\s*7\b/, /\b7 cm topper/i, /20 \/ 24/, /three heights/i, /Botanic Original/, /one correct level/i, /two mattresses/i];
 const leftovers = [];
-(function scan(o, p) { if (typeof o === 'string') { LEFT.forEach((re) => { if (re.test(o) && !/^chapters\.0\.panels\.6\./.test(p) && p !== 'hero.note') leftovers.push(p + ': ' + o.slice(0, 90)); }); }
+(function scan(o, p) { if (typeof o === 'string') { LEFT.forEach((re) => { if (re.test(o) && !new RegExp('^chapters\\.0\\.panels\\.' + C.WHY.panels.findIndex((x) => x.id === 'compare') + '\\.').test(p) && p !== 'hero.note') leftovers.push(p + ': ' + o.slice(0, 90)); }); }
   else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => scan(v, p ? p + '.' + k : k)); })({ chapters: NEW.chapters, curated: NEW.curated, hero: NEW.hero, facts: NEW.facts, why: NEW.why }, '');
 if (leftovers.length) { console.error(leftovers.join('\n')); fail(leftovers.length + ' Original-only facts left in the content'); }
 

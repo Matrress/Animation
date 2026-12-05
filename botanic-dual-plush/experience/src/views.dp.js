@@ -1,9 +1,6 @@
   /* ===== BOTANIC DUAL PLUSH, Revision 01: the model's own views (inserted into the inherited engine by build.mjs) ===== */
   function coverStage() { return (!S.cover || S.edit.cover) ? 1 : (!S.finish || S.edit.finish) ? 2 : 3; }   // Covers: 1 fabric, 2 Cover Finish, 3 both confirmed
   function stQ(st) { if (st.id === 'cover' && coverStage() === 2) return ['One cover or two?', 'Step 2 of 2 · Cover Finish. Separate Covers is recommended; both keep the two firmnesses.']; if (st.id === 'cover' && coverStage() === 1) return [st.q, 'Step 1 of 2 · Fabric. ' + st.sub]; return [st.q, st.sub]; }
-  var FIRMR = { 'Soft': 3.1, 'Medium': 2.5, 'Firm': 1.9, 'Extra Firm': 1.4 };
-  var LX = { top: '#F2EFD9', mat: '#E7E2C4', edge: '#4B4732', ink: '#2C2A1E', acc: '#A7A93B', mute: '#7A7552' };
-  function pores(id, f, col) { var r = FIRMR[f] || 2.2, g = 11; return '<pattern id="' + id + '" width="' + g + '" height="' + g + '" patternUnits="userSpaceOnUse"><circle cx="' + g / 2 + '" cy="' + g / 2 + '" r="' + r + '" fill="' + (col || '#CFC8A6') + '"/></pattern>'; }
   /* the personalised system: the support mattress, the comfort topper, their firmnesses, the depth in proportion, the covers.
      o = { depth: {cm, mat, top} | null, mix: {mattress, topper} | null, fabric: name | null, finish: 0|1|null, w, lab: true|false, id } */
   /* Revision 02, task 04: THE ENGINEERING VISUAL. The perspective of the original vector "Dual Plush icon .svg" (its top face L-B-R-F,
@@ -11,8 +8,13 @@
      component, Separate Covers or One Shared Cover, labels and dimension lines; every view that shows the system uses it.
      o = { depth, mix, fabric, finish, lab, dim, theme:'dark', hi:'top'|'mat', load:'sit'|'lie', zones, layers:[{cm,f,role,ghost}], w, id } */
   var ISO = { L: [0, 43.8], B: [310.2, 0], R: [600, 34.5], F: [316.8, 116.4], fL: .65, fR: .53, fB: .5, k: 4.4 };
-  var FTONE = { 'Soft': '#F5F2E0', 'Medium': '#E9E3C4', 'Firm': '#D8D0A5', 'Extra Firm': '#C5BD8B' };
-  function shade(hex, t) { var n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(function (v) { return Math.round(t < 0 ? v * (1 + t) : v + (255 - v) * t); }); return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); }
+  /* Revision 03: THE PENCIL DRAWING. The owner: no light and shadow, a classic engineering drawing in a 0.5 mm pencil, thin lines,
+     on parchment. Every face is paper; the firmness of a component is read in its pore pattern (softer = larger, sparser pores),
+     never in a shade. Leaders end in a dot on the part they name. */
+  var PEN = { ink: '#2C2A1E', line: '#3B3727', paper: '#FBF8EC', mute: '#5E5A44', acc: '#6E7020', cov: '#7E8027' };
+  var PORE = { 'Soft': [3.1, 15], 'Medium': [2.5, 13], 'Firm': [1.9, 11], 'Extra Firm': [1.4, 9] };
+  var FTONE = { 'Soft': '#FCFAF0', 'Medium': '#F6F1DC', 'Firm': '#EEE7C8', 'Extra Firm': '#E4DCB4' };
+  function porePat(id, f, sc) { var q = PORE[f] || [2.2, 12], g = q[1] * (sc || 1), r = q[0] * (sc || 1); return '<pattern id="' + id + '" width="' + g.toFixed(1) + '" height="' + g.toFixed(1) + '" patternUnits="userSpaceOnUse"><circle cx="' + (g / 2).toFixed(1) + '" cy="' + (g / 2).toFixed(1) + '" r="' + r.toFixed(2) + '" fill="none" stroke="' + PEN.line + '" stroke-width=".8" stroke-opacity=".55"/></pattern>'; }
   function rpath(pts, r) {   // a closed outline with rounded corners (the original's fillets)
     var n = pts.length, d = '';
     for (var i = 0; i < n; i++) { var p0 = pts[(i + n - 1) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
@@ -21,96 +23,102 @@
       d += (i ? 'L' : 'M') + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + 'Q' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' ' + Bq[0].toFixed(1) + ' ' + Bq[1].toFixed(1); }
     return d + 'Z';
   }
+  function lerp(a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; }
+  function pt(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  /* o = { depth, mix, fabric, finish, lab, dim, hi:'top'|'mat', load:'sit'|'lie', zones, cut, explode, layers:[{cm,f,role,note,ghost}], fs, id } */
   function isoSvg(o) {
     var dp = o.depth || null, comp = dp ? D.dpDepths.filter(function (x) { return x.cm === +dp.cm; })[0] : null, mx = o.mix || null, id = 'iso' + (o.id || '0');
-    var dark = o.theme === 'dark', ink = dark ? '#F3F1E0' : '#2C2A1E', mute = dark ? 'rgba(243,241,224,.74)' : '#6A6530', edge = '#4B4732', acc = '#A7A93B', cov = '#8C8E2A';
-    var lay = o.layers || [{ cm: comp ? comp.mat : 18, f: mx ? mx.mattress : null, role: 'Support Mattress' }, { cm: comp ? comp.top : 5, f: mx ? mx.topper : null, role: 'Comfort Topper' }];
-    var k = o.ik || ISO.k, one = o.finish === 1, cv = o.finish != null, gap = o.explode || (cv && one ? 0 : cv ? 2 : 1.1), ox = (o.dim !== false && o.lab !== false) ? 58 : 8, oy = (o.load ? 58 : 14);
+    var ink = PEN.ink, mute = PEN.mute, line = PEN.line, acc = PEN.acc, cov = PEN.cov;
+    var lay = o.layers || [{ cm: comp ? comp.mat : 20, f: mx ? mx.mattress : null, role: 'Support Mattress' }, { cm: comp ? comp.top : 8, f: mx ? mx.topper : null, role: 'Comfort Topper' }];
+    var k = o.ik || ISO.k, one = o.finish === 1, cv = o.finish != null, gap = o.explode || (cv && one ? 0 : cv ? 2 : 1.4), showDim = o.dim !== false && o.lab !== false && (!!comp || !!o.layers);
+    var ox = showDim ? 58 : 10, oy = (o.load ? 58 : 14);
     var tot = lay.reduce(function (a, l) { return a + l.cm; }, 0) + gap * (lay.length - 1);
     var P = function (c, dy, f) { return [ISO[c][0] + ox, ISO[c][1] + oy + dy * (f == null ? (c === 'L' ? ISO.fL : c === 'R' ? ISO.fR : c === 'B' ? ISO.fB : 1) : f)]; };
-    var zip = function (a, b, c) { return '<path d="M' + (a[0] + 14) + ' ' + (a[1] - 3) + 'L' + b[0] + ' ' + (b[1] - 5) + 'L' + (c[0] - 14) + ' ' + (c[1] - 3) + '" fill="none" stroke="' + cov + '" stroke-width="2" stroke-dasharray="2 4"/>'; };
-    var h = '', defs = '', y = 0, blocks = [];
-    for (var i = lay.length - 1; i >= 0; i--) { blocks.unshift({ l: lay[i], y0: 0 }); }
-    y = 0; for (var j = lay.length - 1; j >= 0; j--) { blocks[j].y0 = y; y += lay[j].cm * k + (j ? gap * k : 0); }   // top layer first from the top face down
+    var zip = function (a, b, c) { return '<path d="M' + (a[0] + 14) + ' ' + (a[1] - 3) + 'L' + b[0] + ' ' + (b[1] - 5) + 'L' + (c[0] - 14) + ' ' + (c[1] - 3) + '" fill="none" stroke="' + cov + '" stroke-width="1.3" stroke-dasharray="2 4"/>'; };
+    var h = '', defs = '', y = 0, blocks = lay.map(function (l) { return { l: l, y0: 0 }; });
+    for (var j = lay.length - 1; j >= 0; j--) { blocks[j].y0 = y; y += lay[j].cm * k + (j ? gap * k : 0); }   // the top layer first, from the top face down
     var base = tot * k;
-    h += '<ellipse cx="' + (ISO.F[0] + ox) + '" cy="' + (ISO.F[1] + oy + base + 10) + '" rx="300" ry="16" fill="rgba(35,33,20,.16)"/>';
-    var face = function (pts, fill, extra) { return '<path d="' + rpath(pts, 5) + '" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.7" stroke-linejoin="round"' + (extra || '') + '/>'; };
+    var face = function (pts, fill, extra) { return '<path d="' + rpath(pts, 5) + '" fill="' + fill + '" stroke="' + line + '" stroke-width="1.5" stroke-linejoin="round"' + (extra || '') + '/>'; };
+    var wave = function (a, b, c2, d2, n, amp) {   // quilting: thin waves across a face (a-b the long edge, c2-d2 the opposite edge)
+      var w = ''; for (var r = 1; r <= n; r++) { var u = r / (n + 1), s0 = lerp(a, c2, u), s1 = lerp(b, d2, u), dd = 'M' + pt(s0);
+        for (var t = 1; t <= 24; t++) { var q = lerp(s0, s1, t / 24); dd += 'L' + q[0].toFixed(1) + ' ' + (q[1] + Math.sin(t * Math.PI / 2) * amp).toFixed(1); }
+        w += '<path d="' + dd + '" fill="none" stroke="' + line + '" stroke-width=".9" stroke-opacity=".6"/>'; } return w; };
     blocks.forEach(function (bl, bi) {
-      var l = bl.l, t0 = bl.y0, t1 = bl.y0 + l.cm * k, tone = FTONE[l.f] || (bi === blocks.length - 1 ? '#F2EFD9' : '#E7E2C4'), pid = id + 'p' + bi, dash = (!dp && !o.layers) || l.ghost ? ' stroke-dasharray="7 5"' : '';
-      var rr = (FIRMR[l.f] || 2.2) * 1.15;
-      defs += '<pattern id="' + pid + '" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="6.5" cy="6.5" r="' + rr.toFixed(2) + '" fill="' + shade(tone, -.13) + '"/></pattern>';
+      var l = bl.l, t0 = bl.y0, t1 = bl.y0 + l.cm * k, tone = o.tone ? (FTONE[l.f] || PEN.paper) : PEN.paper, pid = id + 'p' + bi, dash = (!dp && !o.layers && !o.concept) || l.ghost ? ' stroke-dasharray="7 5"' : '';
+      defs += porePat(pid, l.f, 1.15);
       var Lt = P('L', t0), Bt = P('B', t0), Rt = P('R', t0), Ft = P('F', t0), Lb = P('L', t1), Rb = P('R', t1), Fb = P('F', t1);
-      var g = '<g' + (l.ghost ? ' opacity=".55"' : '') + '>';
-      g += face([Lt, Ft, Fb, Lb], tone, dash) + face([Ft, Rt, Rb, Fb], shade(tone, -.07), dash);
-      g += '<path d="' + rpath([Lt, Ft, Fb, Lb], 5) + '" fill="url(#' + pid + ')" opacity=".9"/><path d="' + rpath([Ft, Rt, Rb, Fb], 5) + '" fill="url(#' + pid + ')" opacity=".75"/>';
-      if (o.zones) {   // seven zones along the length of each core (task 14): same order, the firmness of each core
-        var zt = [.05, -.06, .02, -.12, .02, -.04, .07];
-        for (var z = 0; z < 7; z++) { var u0 = z / 7, u1 = (z + 1) / 7, q = function (a, b, u) { return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
-          g += '<path d="M' + q(Ft, Rt, u0) + 'L' + q(Ft, Rt, u1) + 'L' + q(Fb, Rb, u1) + 'L' + q(Fb, Rb, u0) + 'Z" fill="' + shade(tone, zt[z]) + '" stroke="' + edge + '" stroke-width=".8" opacity=".95"/>'; }
-      }
-      if (bi === blocks.length - 1 || gap) g += face([Lt, Bt, Rt, Ft], shade(tone, .35), dash);
-      if (o.zones && (bi === blocks.length - 1 || gap > 3)) for (var zl = 1; zl < 7; zl++) { var qq = function (a2, b2, u) { return [a2[0] + (b2[0] - a2[0]) * u, a2[1] + (b2[1] - a2[1]) * u]; }, z1 = qq(Ft, Rt, zl / 7), z2 = qq(Lt, Bt, zl / 7); g += '<path d="M' + z1[0].toFixed(1) + ' ' + z1[1].toFixed(1) + 'L' + z2[0].toFixed(1) + ' ' + z2[1].toFixed(1) + '" stroke="' + edge + '" stroke-width="1" stroke-dasharray="5 5" opacity=".55"/>'; }
-      if (o.hi && ((o.hi === 'top' && bi === blocks.length - 1) || (o.hi === 'mat' && bi === 0))) g += '<path d="' + rpath([Lt, Bt, Rt, Rb, Fb, Lb], 6) + '" fill="none" stroke="' + acc + '" stroke-width="4" stroke-linejoin="round"/>';
-      if (cv && !one) g += '<path d="' + rpath([P('L', t0 - 3), P('B', t0 - 3), P('R', t0 - 3), P('R', t1 + 3), P('F', t1 + 3), P('L', t1 + 3)], 8) + '" fill="none" stroke="' + cov + '" stroke-width="4.5" stroke-linejoin="round"/>' + zip(P('L', t1 - 7), P('F', t1 - 7), P('R', t1 - 7));
-      h += g + '</g>'; bl.P = { Lt: Lt, Lb: Lb, Ft: Ft, Fb: Fb, Rt: Rt, Rb: Rb };
+      var g = '<g' + (l.ghost ? ' opacity=".5"' : '') + '>';
+      g += face([Lt, Ft, Fb, Lb], tone, dash) + face([Ft, Rt, Rb, Fb], tone, dash);
+      var cutU = o.cut ? .46 : 0, top = bi === blocks.length - 1;
+      if (o.cut) {   // the cut-away of the photograph: the quilted cover on the left, the bare natural latex core on the right
+        var c0 = lerp(Ft, Rt, cutU), c1 = lerp(Fb, Rb, cutU);
+        g += '<path d="M' + pt(c0) + 'L' + pt(Rt) + 'L' + pt(Rb) + 'L' + pt(c1) + 'Z" fill="url(#' + pid + ')"/>' + '<path d="M' + pt(c0) + 'L' + pt(c1) + '" stroke="' + line + '" stroke-width="1.3"/>';
+        g += '<path d="' + rpath([Lt, Ft, Fb, Lb], 5) + '" fill="url(#' + pid + ')"/>';
+        g += wave(Ft, c0, Fb, c1, Math.max(1, Math.round(l.cm / 6)), 2.2);
+      } else g += '<path d="' + rpath([Lt, Ft, Fb, Lb], 5) + '" fill="url(#' + pid + ')"/><path d="' + rpath([Ft, Rt, Rb, Fb], 5) + '" fill="url(#' + pid + ')"/>';
+      if (o.zones) for (var z = 1; z < 7; z++) { var za = lerp(Ft, Rt, z / 7), zb = lerp(Fb, Rb, z / 7); g += '<path d="M' + pt(za) + 'L' + pt(zb) + '" stroke="' + line + '" stroke-width="1" stroke-dasharray="4 4"/>'; }
+      if (top || gap) { g += face([Lt, Bt, Rt, Ft], tone, dash); if (o.cut && top) g += wave(Lt, lerp(Bt, Rt, 0), Ft, Rt, 4, 3).replace(/stroke-opacity=".6"/g, 'stroke-opacity=".45"'); }
+      if (o.zones && (top || gap > 3)) for (var zl = 1; zl < 7; zl++) { var z1 = lerp(Ft, Rt, zl / 7), z2 = lerp(Lt, Bt, zl / 7); g += '<path d="M' + pt(z1) + 'L' + pt(z2) + '" stroke="' + line + '" stroke-width=".9" stroke-dasharray="4 5" opacity=".7"/>'; }
+      if (o.hi && ((o.hi === 'top' && top) || (o.hi === 'mat' && bi === 0))) g += '<path d="' + rpath([Lt, Bt, Rt, Rb, Fb, Lb], 6) + '" fill="none" stroke="' + acc + '" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="10 5"/>';
+      if (cv && !one) g += '<path d="' + rpath([P('L', t0 - 3), P('B', t0 - 3), P('R', t0 - 3), P('R', t1 + 3), P('F', t1 + 3), P('L', t1 + 3)], 8) + '" fill="none" stroke="' + cov + '" stroke-width="1.8" stroke-linejoin="round"/>' + zip(P('L', t1 - 7), P('F', t1 - 7), P('R', t1 - 7));
+      h += g + '</g>'; bl.P = { Lt: Lt, Lb: Lb, Ft: Ft, Fb: Fb, Rt: Rt, Rb: Rb, Bt: Bt };
     });
-    if (o.zones) { var mb = blocks[0].P; for (var zn = 0; zn < 7; zn++) { var u = (zn + .5) / 7, zx = mb.Fb[0] + (mb.Rb[0] - mb.Fb[0]) * u, zy = mb.Fb[1] + (mb.Rb[1] - mb.Fb[1]) * u + 22; h += '<text x="' + zx.toFixed(1) + '" y="' + zy.toFixed(1) + '" text-anchor="middle" class="ik" font-family="Chillax, sans-serif" font-size="16" font-weight="700" fill="' + ink + '">' + (zn + 1) + '</text>'; } }
-    if (cv && one) { var T0 = -.6, T1 = base / k + .6; h += '<path d="' + rpath([P('L', T0 * k), P('B', T0 * k), P('R', T0 * k), P('R', T1 * k), P('F', T1 * k), P('L', T1 * k)], 9) + '" fill="none" stroke="' + cov + '" stroke-width="5" stroke-linejoin="round"/>' + zip(P('L', base - 7), P('F', base - 7), P('R', base - 7)); }
-    if (cv) { var tp = blocks[blocks.length - 1].P; h += '<path d="M' + (tp.Lt[0] + 30) + ' ' + (tp.Lt[1] + 12) + 'L' + (tp.Ft[0]) + ' ' + (tp.Ft[1] + 6) + 'L' + (tp.Rt[0] - 30) + ' ' + (tp.Rt[1] + 8) + '" fill="none" stroke="' + cov + '" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8"/>'; }
-    if (o.load) {   // concentrated (sitting) or distributed (lying) load on the comfort surface
-      var tb = blocks[blocks.length - 1].P, A = [(tb.Lt[0] + tb.Ft[0]) / 2, (tb.Lt[1] + tb.Ft[1]) / 2], Bm = [(P('B', 0)[0] + tb.Rt[0]) / 2, (P('B', 0)[1] + tb.Rt[1]) / 2], at = function (u) { return [A[0] + (Bm[0] - A[0]) * u, A[1] + (Bm[1] - A[1]) * u]; };
-      var us = o.load === 'sit' ? [.44, .5, .56] : [.1, .2, .3, .4, .5, .6, .7, .8, .9], sw = o.load === 'sit' ? 6 : 3, len = o.load === 'sit' ? 52 : 34;
-      var c = at(.5), rx = o.load === 'sit' ? 40 : 250, ang = Math.atan2(Bm[1] - A[1], Bm[0] - A[0]) * 180 / Math.PI;
-      h += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + rx + '" ry="' + (o.load === 'sit' ? 16 : 26) + '" transform="rotate(' + ang.toFixed(1) + ' ' + c[0] + ' ' + c[1] + ')" fill="' + (o.load === 'sit' ? 'rgba(106,101,48,.42)' : 'rgba(167,169,59,.32)') + '"/>';
-      us.forEach(function (u) { var q = at(u); h += '<path d="M' + q[0] + ' ' + (q[1] - len - 4) + 'V' + (q[1] - 8) + '" stroke="' + (dark ? '#CACA4A' : '#4B4732') + '" stroke-width="' + sw + '" stroke-linecap="round"/><path d="M' + (q[0] - sw * 1.6) + ' ' + (q[1] - 8 - sw * 1.8) + 'L' + q[0] + ' ' + (q[1] - 4) + 'L' + (q[0] + sw * 1.6) + ' ' + (q[1] - 8 - sw * 1.8) + '" fill="none" stroke="' + (dark ? '#CACA4A' : '#4B4732') + '" stroke-width="' + Math.max(2.4, sw * .7) + '" stroke-linecap="round" stroke-linejoin="round"/>'; });
+    if (o.zones) { var mb = blocks[0].P; for (var zn = 0; zn < 7; zn++) { var zq = lerp(mb.Fb, mb.Rb, (zn + .5) / 7); h += '<text x="' + zq[0].toFixed(1) + '" y="' + (zq[1] + 22).toFixed(1) + '" text-anchor="middle" class="ik" font-family="Chillax, sans-serif" font-size="16" font-weight="600" fill="' + ink + '">' + (zn + 1) + '</text>'; } }
+    if (cv && one) { var T0 = -.6, T1 = base / k + .6; h += '<path d="' + rpath([P('L', T0 * k), P('B', T0 * k), P('R', T0 * k), P('R', T1 * k), P('F', T1 * k), P('L', T1 * k)], 9) + '" fill="none" stroke="' + cov + '" stroke-width="2" stroke-linejoin="round"/>' + zip(P('L', base - 7), P('F', base - 7), P('R', base - 7)); }
+    if (o.load) {   // concentrated (sitting) or distributed (lying) load on the comfort surface: thin arrows, a dashed contact outline
+      var tb = blocks[blocks.length - 1].P, A = lerp(tb.Lt, tb.Ft, .5), Bm = lerp(tb.Bt, tb.Rt, .5), c = lerp(A, Bm, .5);
+      var us = o.load === 'sit' ? [.44, .5, .56] : [.1, .2, .3, .4, .5, .6, .7, .8, .9], len = o.load === 'sit' ? 52 : 34, ang = Math.atan2(Bm[1] - A[1], Bm[0] - A[0]) * 180 / Math.PI;
+      h += '<ellipse cx="' + c[0] + '" cy="' + c[1] + '" rx="' + (o.load === 'sit' ? 40 : 250) + '" ry="' + (o.load === 'sit' ? 16 : 26) + '" transform="rotate(' + ang.toFixed(1) + ' ' + c[0] + ' ' + c[1] + ')" fill="none" stroke="' + acc + '" stroke-width="1.4" stroke-dasharray="6 4"/>';
+      us.forEach(function (u) { var q = lerp(A, Bm, u); h += '<path d="M' + q[0] + ' ' + (q[1] - len - 4) + 'V' + (q[1] - 6) + 'M' + (q[0] - 5) + ' ' + (q[1] - 14) + 'L' + q[0] + ' ' + (q[1] - 5) + 'L' + (q[0] + 5) + ' ' + (q[1] - 14) + '" fill="none" stroke="' + line + '" stroke-width="' + (o.load === 'sit' ? 2 : 1.3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; });
     }
     var VW = ox + 600 + 12, lab = o.lab !== false, fs = o.fs || 24;
     var TX = function (x, yy, a, st) { return '<text x="' + x + '" y="' + yy + '" font-family="Chillax, sans-serif" ' + st + '>' + esc(a) + '</text>'; };
-    if (lab) {   // leaders from the right face to the labels; names and firmness of each component
-      VW += o.zones ? 350 : 310; var prev = -1e9;
-      blocks.slice().reverse().forEach(function (bl) { var l = bl.l, R0 = bl.P.Rt, R1 = bl.P.Rb, my = (R0[1] + R1[1]) / 2, lx = R0[0] + 46, ly = Math.max(my, prev + fs * 2.5); prev = ly;
-        h += '<path d="M' + (R0[0] - 2) + ' ' + my + 'H' + (lx - 26) + 'L' + (lx - 8) + ' ' + (ly - fs * .35) + '" fill="none" stroke="' + acc + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
-        h += TX(lx, ly - fs * .15, l.role, 'class="ik" font-size="' + fs + '" font-weight="700" fill="' + ink + '"') + TX(lx, ly + fs * .95, (l.f ? l.f + ' · ' : '') + l.cm + ' cm' + (o.zones ? ' · 7 zones' : '') + (l.ghost ? ' · not needed' : ''), 'class="mt" font-size="' + (fs - 2) + '" fill="' + mute + '"'); });
-      if (o.fabric || cv) h += TX(ox + 8, ISO.F[1] + oy + base + 50, (o.fabric ? o.fabric + ' · ' : '') + (cv ? (one ? 'One Shared Cover' : 'Separate Covers') : ''), 'class="mt" font-size="' + (fs - 2) + '" fill="' + mute + '"');
+    if (lab) {   // leaders: a dot on the part, a thin line, the name and what it does
+      VW += o.wide || (o.zones ? 350 : 330); var prev = -1e9;
+      blocks.slice().reverse().forEach(function (bl) { var l = bl.l, R0 = bl.P.Rt, R1 = bl.P.Rb, my = (R0[1] + R1[1]) / 2, dx0 = R0[0] - 26, lx = R0[0] + 44, ly = Math.max(my, prev + fs * (l.note2 ? 3.4 : 2.5)); prev = ly;
+        h += '<circle cx="' + dx0 + '" cy="' + my + '" r="3.2" fill="' + line + '"/><path d="M' + dx0 + ' ' + my + 'H' + (lx - 24) + 'L' + (lx - 8) + ' ' + (ly - fs * .35) + '" fill="none" stroke="' + line + '" stroke-width="1.2" stroke-linejoin="round"/>';
+        h += TX(lx, ly - fs * .15, l.role, 'class="ik" font-size="' + fs + '" font-weight="600" fill="' + ink + '"');
+        var sub = l.note != null ? l.note : (l.f ? l.f + (showDim ? ' · ' + l.cm + ' cm' : '') : (showDim ? l.cm + ' cm' : '')) + (o.zones ? ' · 7 zones' : '') + (l.ghost ? ' · not needed' : '');
+        if (sub) h += TX(lx, ly + fs * .95, sub, 'class="mt" font-size="' + (fs - 3) + '" fill="' + (l.note != null ? acc : mute) + '"' + (l.note != null ? ' font-weight="600" letter-spacing="1"' : ''));
+        if (l.note2) h += TX(lx, ly + fs * 2.0, l.note2, 'class="mt" font-size="' + (fs - 4) + '" fill="' + mute + '"'); });
+      if (o.fabric || cv) h += TX(ox + 8, ISO.F[1] + oy + base + 46, (o.fabric ? o.fabric + ' · ' : '') + (cv ? (one ? 'One Shared Cover' : 'Separate Covers') : ''), 'class="mt" font-size="' + (fs - 3) + '" fill="' + mute + '"');
     }
-    if (lab && o.dim !== false) {   // dimension lines on the left edge: each component and the total depth
-      var dx = 20, top = blocks[blocks.length - 1].P.Lt[1], bot = blocks[0].P.Lb[1];
-      var pd = -1e9; blocks.slice().reverse().forEach(function (bl) { var a = bl.P.Lt[1], b = bl.P.Lb[1], ty = Math.max((a + b) / 2 + 6, pd + fs - 2); pd = ty; h += '<path d="M' + (ox - 8) + ' ' + a + 'H' + (dx - 4) + 'M' + (ox - 8) + ' ' + b + 'H' + (dx - 4) + 'M' + dx + ' ' + (a + 2) + 'V' + (b - 2) + '" stroke="' + mute + '" stroke-width="1.4"/>' + TX(dx + 6, ty, String(bl.l.cm), 'class="ik" font-size="' + (fs - 3) + '" font-weight="700" fill="' + ink + '"'); });
-      if (!o.layers) h += TX(0, top - 12, (comp ? comp.cm : tot) + ' cm', 'class="ik" font-size="' + (fs - 1) + '" font-weight="700" fill="' + ink + '"');
+    if (showDim) {   // dimension lines on the left edge, with ticks: each component, then the total
+      var dx = 20, topY = blocks[blocks.length - 1].P.Lt[1];
+      var pd = -1e9; blocks.slice().reverse().forEach(function (bl) { var a = bl.P.Lt[1], b = bl.P.Lb[1], ty = Math.max((a + b) / 2 + 6, pd + fs - 2); pd = ty; h += '<path d="M' + (ox - 8) + ' ' + a + 'H' + (dx - 6) + 'M' + (ox - 8) + ' ' + b + 'H' + (dx - 6) + 'M' + dx + ' ' + a + 'V' + b + 'M' + (dx - 4) + ' ' + (a + 4) + 'L' + (dx + 4) + ' ' + (a - 4) + 'M' + (dx - 4) + ' ' + (b + 4) + 'L' + (dx + 4) + ' ' + (b - 4) + '" stroke="' + mute + '" stroke-width="1"/>' + TX(dx + 6, ty, String(bl.l.cm), 'class="ik" font-size="' + (fs - 4) + '" font-weight="600" fill="' + ink + '"'); });
+      if (!o.layers) h += TX(0, topY - 12, (comp ? comp.cm : tot) + ' cm', 'class="ik" font-size="' + (fs - 2) + '" font-weight="600" fill="' + ink + '"');
     }
-    var y0v = Math.min(0, oy - (o.load ? 70 : 0)), H = ISO.F[1] + oy + base + (lab && (o.fabric || cv) ? 64 : 34);
-    return '<svg class="sys iso" viewBox="0 ' + y0v + ' ' + VW + ' ' + (H - y0v) + '" role="img" aria-label="' + esc(blocks.slice().reverse().map(function (b) { return b.l.role + (b.l.f ? ' ' + b.l.f : '') + ' ' + b.l.cm + ' cm'; }).join(', ') + (cv ? (one ? ', one shared cover' : ', separate covers') : '') + (o.fabric ? ', ' + o.fabric : '')) + '"><defs>' + defs + '</defs>' + h + '</svg>';
+    var y0v = Math.min(0, oy - (o.load ? 70 : 0)), H = ISO.F[1] + oy + base + (lab && (o.fabric || cv) ? 60 : 24);
+    return '<svg class="sys iso pen" viewBox="0 ' + y0v + ' ' + VW + ' ' + (H - y0v) + '" role="img" aria-label="' + esc(blocks.slice().reverse().map(function (b) { return b.l.role + (b.l.f ? ' ' + b.l.f : '') + (showDim ? ' ' + b.l.cm + ' cm' : ''); }).join(', ') + (cv ? (one ? ', one shared cover' : ', separate covers') : '') + (o.fabric ? ', ' + o.fabric : '')) + '"><defs>' + defs + '</defs>' + h + '</svg>';
   }
   function sysSvg(o) { return o.flat ? flatSvg(o) : isoSvg(o); }
+  /* Revision 03, point 8: the CROSS-SECTION. Two rectangles in true proportion, each filled with the pore pattern of its firmness
+     and named inside: what the layer is, its firmness, what it does. Used for the firmness mixes and wherever two layers are compared. */
   function flatSvg(o) {
     var dp = o.depth || null, comp = dp ? D.dpDepths.filter(function (x) { return x.cm === +dp.cm; })[0] : null, mx = o.mix || null, id = 'sv' + (o.id || '0');
-    var mat = comp ? comp.mat : 18, top = comp ? comp.top : 5, k = o.k || 4.4, W = o.w || 220, x0 = 6, base = 18 + (20 + 8) * k + 14;
-    var hm = mat * k, ht = top * k, gap = o.finish === 1 ? 0 : 3, ym = base - hm, yt = ym - gap - ht, lab = o.lab !== false, VW = lab ? W + 128 : W + 14;
-    var sep = o.finish === 0, one = o.finish === 1, cov = o.fabric != null && o.finish != null;
-    var h = '<svg class="sys" viewBox="0 ' + (yt - 16) + ' ' + VW + ' ' + (base - yt + 30) + '" role="img" aria-label="' + esc((mx ? mx.mattress + ' support mattress with a ' + mx.topper + ' comfort topper' : 'Support mattress with a comfort topper') + (comp ? ', ' + comp.mat + ' + ' + comp.top + ' cm' : '') + (o.fabric ? ', ' + o.fabric : '') + (o.finish != null ? (one ? ', one shared cover' : ', separate covers') : '')) + '">';
-    h += '<defs>' + pores(id + 'a', mx ? mx.topper : '', '#D6CFAD') + pores(id + 'b', mx ? mx.mattress : '', '#CBC39C') + '</defs>';
-    h += '<ellipse cx="' + (x0 + W / 2) + '" cy="' + (base + 8) + '" rx="' + (W / 2) + '" ry="6" fill="rgba(35,33,20,.18)"/>';
-    var lay = function (y, hh, fill, pat, dash) { return '<rect x="' + x0 + '" y="' + y + '" width="' + W + '" height="' + hh + '" rx="7" fill="' + fill + '" stroke="' + LX.edge + '" stroke-width="1.6"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/><rect x="' + (x0 + 3) + '" y="' + (y + 3) + '" width="' + (W - 6) + '" height="' + (hh - 6) + '" rx="5" fill="url(#' + pat + ')" opacity="' + (mx ? 1 : .45) + '"/>'; };
-    h += lay(ym, hm, LX.mat, id + 'b', !dp) + lay(yt, ht, LX.top, id + 'a', !dp);
-    if (cov) {   // the covers: one outline per component (Separate Covers) or one around both (One Shared Cover); a quilting line on top
-      var c = '#6A6530';
-      if (sep) h += '<rect x="' + (x0 - 3) + '" y="' + (ym - 2) + '" width="' + (W + 6) + '" height="' + (hm + 4) + '" rx="9" fill="none" stroke="' + c + '" stroke-width="2.4"/><rect x="' + (x0 - 3) + '" y="' + (yt - 3) + '" width="' + (W + 6) + '" height="' + (ht + 5) + '" rx="9" fill="none" stroke="' + c + '" stroke-width="2.4"/>';
-      else h += '<rect x="' + (x0 - 4) + '" y="' + (yt - 4) + '" width="' + (W + 8) + '" height="' + (base - yt + 6) + '" rx="10" fill="none" stroke="' + c + '" stroke-width="2.6"/>';
-      h += '<path d="M' + (x0 + 8) + ' ' + (yt + 2.5) + 'h' + (W - 16) + '" stroke="' + c + '" stroke-width="1.2" stroke-dasharray="3 5" opacity=".8"/>';
-    }
-    if (lab) {
-      var lx = x0 + W + 16, t = function (y, a, b) { return '<text x="' + lx + '" y="' + y + '" font-family="Chillax, sans-serif" font-size="12" font-weight="700" fill="' + LX.ink + '">' + esc(a) + '</text><text x="' + lx + '" y="' + (y + 15) + '" font-family="Chillax, sans-serif" font-size="11.5" fill="' + LX.mute + '">' + esc(b) + '</text>'; };
-      h += '<path d="M' + (x0 + W + 4) + ' ' + (yt + ht / 2) + 'h9M' + (x0 + W + 4) + ' ' + (ym + hm / 2) + 'h9" stroke="' + LX.acc + '" stroke-width="2"/>';
-      h += t(yt + ht / 2 - 3, mx ? mx.topper + ' topper' : 'Topper', comp ? comp.top + ' cm · comfort' : 'comfort layer');
-      h += t(ym + hm / 2 - 3, mx ? mx.mattress + ' mattress' : 'Mattress', comp ? comp.mat + ' cm · support' : 'support layer');
-      if (o.fabric) h += '<text x="' + x0 + '" y="' + (base + 24) + '" font-family="Chillax, sans-serif" font-size="11.5" fill="' + LX.mute + '">' + esc(o.fabric + (o.finish != null ? (one ? ' · One Shared Cover' : ' · Separate Covers') : '')) + '</text>';
+    var mat = comp ? comp.mat : 20, top = comp ? comp.top : 8, W = o.W || 300, kk = o.kk || 5.2, hm = mat * kk, ht = Math.max(top * kk, 34), gap = o.finish === 1 ? 0 : 5, x0 = 6, yt = 6 + (o.name ? 26 : 0), ym = yt + ht + gap, base = ym + hm;
+    var one = o.finish === 1, cv = o.fabric != null && o.finish != null, fs = o.ffs || 15;
+    var h = '<svg class="sys flat pen" viewBox="0 0 ' + (W + 12) + ' ' + (base + (cv ? 30 : 10)) + '" role="img" aria-label="' + esc((mx ? mx.mix + ': ' + mx.mattress + ' support mattress with a ' + mx.topper + ' comfort topper' : 'Support mattress with a comfort topper') + (comp ? ', ' + comp.mat + ' + ' + comp.top + ' cm' : '')) + '">';
+    h += '<defs>' + porePat(id + 'a', mx ? mx.topper : 'Soft', .8) + porePat(id + 'b', mx ? mx.mattress : 'Firm', .8) + '</defs>';
+    if (o.name && mx) h += '<text x="' + (x0 + W / 2) + '" y="20" text-anchor="middle" font-family="Chillax, sans-serif" font-size="' + (fs + 2) + '" font-weight="600" fill="' + PEN.ink + '">' + esc(mx.mix) + '</text>';
+    var lay = function (y, hh, f, pat, name, fn) { var tone = FTONE[f] || PEN.paper, cy = y + hh / 2, txt = name + (f ? ' · ' + f : ''), tw = txt.length * fs * .56 + 18;
+      return '<rect x="' + x0 + '" y="' + y + '" width="' + W + '" height="' + hh + '" rx="5" fill="' + tone + '" stroke="' + PEN.line + '" stroke-width="1.3"/><rect x="' + x0 + '" y="' + y + '" width="' + W + '" height="' + hh + '" rx="5" fill="url(#' + pat + ')"/>' +
+        '<rect x="' + (x0 + W / 2 - tw / 2) + '" y="' + (cy - fs * (fn ? 1.25 : .8)) + '" width="' + tw + '" height="' + (fs * (fn ? 2.5 : 1.6)) + '" rx="4" fill="' + PEN.paper + '" fill-opacity=".92"/>' +
+        '<text x="' + (x0 + W / 2) + '" y="' + (cy + (fn ? -fs * .2 : fs * .35)) + '" text-anchor="middle" font-family="Chillax, sans-serif" font-size="' + fs + '" font-weight="600" fill="' + PEN.ink + '">' + esc(txt) + '</text>' +
+        (fn ? '<text x="' + (x0 + W / 2) + '" y="' + (cy + fs * .95) + '" text-anchor="middle" font-family="Chillax, sans-serif" font-size="' + (fs - 3) + '" fill="' + PEN.acc + '" font-weight="600" letter-spacing=".8">' + esc(fn) + '</text>' : ''); };
+    var showFn = o.fn !== false && hm > 60;
+    h += lay(ym, hm, mx ? mx.mattress : null, id + 'b', 'Mattress', showFn ? 'SUPPORT' + (comp ? ' · ' + comp.mat + ' cm' : '') : '') + lay(yt, ht, mx ? mx.topper : null, id + 'a', 'Topper', ht >= 40 && showFn ? 'COMFORT' + (comp ? ' · ' + comp.top + ' cm' : '') : '');
+    if (cv) {
+      if (!one) h += '<rect x="' + (x0 - 3) + '" y="' + (ym - 2) + '" width="' + (W + 6) + '" height="' + (hm + 4) + '" rx="8" fill="none" stroke="' + PEN.cov + '" stroke-width="1.6"/><rect x="' + (x0 - 3) + '" y="' + (yt - 2) + '" width="' + (W + 6) + '" height="' + (ht + 4) + '" rx="8" fill="none" stroke="' + PEN.cov + '" stroke-width="1.6"/>';
+      else h += '<rect x="' + (x0 - 4) + '" y="' + (yt - 4) + '" width="' + (W + 8) + '" height="' + (base - yt + 8) + '" rx="9" fill="none" stroke="' + PEN.cov + '" stroke-width="1.8"/>';
+      h += '<text x="' + x0 + '" y="' + (base + 24) + '" font-family="Chillax, sans-serif" font-size="' + (fs - 2) + '" fill="' + PEN.mute + '">' + esc((o.fabric || '') + (one ? ' · One Shared Cover' : ' · Separate Covers')) + '</text>';
     }
     return h + '</svg>';
   }
   function mySys(extra) { var m = S.firmness ? mixOf(S.firmness) : null; return Object.assign({ depth: S.depth, mix: m, fabric: S.cover ? SHORT[S.cover.i] : null, finish: S.finish ? S.finish.i : null }, extra || {}); }
   function sysKey() { return [S.depth && S.depth.cm, S.firmness, S.cover && S.cover.i, S.finish && S.finish.i].join('|'); }
   function finishSvg(i) {   // the two Cover Finish schemes, in the module's palette (A034/A035 carry legacy wording, C5)
-    return sysSvg({ depth: S.depth || { cm: 23 }, mix: S.firmness ? mixOf(S.firmness) : null, fabric: S.cover ? SHORT[S.cover.i] : 'Cover', finish: i, w: 190, k: 3.6, lab: false, id: 'f' + i });
+    return sysSvg({ flat: true, depth: S.depth, mix: S.firmness ? mixOf(S.firmness) : null, fabric: S.cover ? SHORT[S.cover.i] : 'Cover', finish: i, fn: false, id: 'f' + i });
   }
   function finishPick() {
     var pk = S.pick.finish, fab = S.cover;
@@ -141,9 +149,9 @@
   function qualityView() {   // QUALITY overview: Warranty & Durability, Certificates & Standards, Origin & Manufacturing
     var Q = D.quality, L = (LOGOS(), D.logos || {});
     var logos = [L.oeko, L.hohenstein, L.iso9001, L.siemens, L.eurogarant].filter(Boolean).map(function (u) { return '<img src="' + u + '" alt="">'; }).join('');
-    return '<div class="qov">' + Q.overview.map(function (t, i) {
+    return '<div class="qwrap"><div class="qov">' + Q.overview.map(function (t, i) {
       var body = t.nums ? '<div class="qn">' + t.nums.map(function (n) { return '<span><b>' + esc(n[0]) + '</b><small>' + esc(n[1]) + '</small></span>'; }).join('') + '</div>' : t.logos ? '<div class="ql" aria-label="' + esc(t.line) + '">' + logos + '</div><p>' + esc(t.line) + '</p>' : '<div class="qo">' + LEAFS + '</div><p>' + esc(t.line) + '</p>';
-      return '<button class="qt q' + i + '" data-goto="' + esc(t.go) + '"><span class="qk">' + esc(t.k) + '</span>' + body + '<span class="qm">Open <i aria-hidden="true">&rarr;</i></span></button>'; }).join('') + '</div>';
+      return '<button class="qt q' + i + '" data-goto="' + esc(t.go) + '"><span class="qk">' + esc(t.k) + '</span>' + body + '<span class="qm">Open <i aria-hidden="true">&rarr;</i></span></button>'; }).join('') + '</div>' + '<div class="qfilm">' + filmHtml('quality') + '</div></div>';   // Revision 03: the durability film beside the three proofs
   }
   function zonesDpView(p) {   // C7: the 7-zone ideology for Dual Plush, without kg calibration
     var Z = D.zonesDp, ws = [12, 16, 14, 16, 14, 16, 12], tone = { 'More adaptive': '#E9E4C6', 'Reinforced': '#B9B27F', 'Firmer': '#8E8550', 'Softer': '#F3F0DC', 'Neutral': '#D3CCA4' }, x = 10, sv = '';
@@ -152,43 +160,86 @@
     sv += '<path d="M40 14 H580" stroke="#A7A93B" stroke-width="3" stroke-linecap="round"/><path d="M40 14l10-6M40 14l10 6M580 14l-10-6M580 14l-10 6" stroke="#A7A93B" stroke-width="3" stroke-linecap="round"/>';
     return '<div class="zdp"><svg viewBox="0 0 620 130" role="img" aria-label="Seven zones of the support mattress under the comfort topper: shoulders more adaptive, lower back and seat reinforced, pelvis firmer, calves softer">' + sv + '</svg><div class="zdl"><ul>' + Z.lines.map(function (t) { return '<li><i class="zb"></i>' + esc(t) + '</li>'; }).join('') + '</ul><p class="zt">' + esc(Z.topper) + '</p></div></div>';
   }
-  /* Revision 02, task 15: the Dual Plush lead of every topic (feature → why → how → what it means), with the engineering visual;
-     where the customer has already chosen, the visual shows their own system */
-  function dpArt(a) {
-    var own = !!(S.depth || S.firmness), base = own ? mySys({}) : { depth: { cm: 23 }, mix: mixOf('Firm + Medium') }, cap = own ? 'Shown: your choices so far.' : 'Example: Safe Mix, 23 cm.';
-    var one = function (o, c) { return '<div class="wsv">' + sysSvg(Object.assign({ fs: 30 }, base, o)) + (c ? '<p class="wcap">' + c + '</p>' : '') + '</div>'; };
+  /* Revision 03, point 5 (the owner's "law"): an engineering drawing, a photograph that shows the same thing, and text that explains it.
+     Text on the left; on the right the film first (where the topic has one), then the drawing and the photograph side by side. */
+  function galPic(keys) {   // the gallery photograph of a part (or its topic), by the same rule as the mini-gallery
+    var hit = null; keys.forEach(function (k) { if (hit) return; MG.forEach(function (m) { if (!hit && (m.key === k || (m.also && m.also.indexOf(k) >= 0))) hit = m; }); });
+    return hit;
+  }
+  function picHtml(m, cls) { return m ? '<figure class="dpic' + (m.cut ? ' cut' : ' whole') + (cls ? ' ' + cls : '') + '"><img src="' + esc(m.url) + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async"><figcaption>' + esc(m.label) + '</figcaption></figure>' : ''; }
+  function filmHtml(key, cap) {
+    var u = D.videos && D.videos[key]; if (!u) return '';
+    return '<figure class="dpfilm"><video src="' + esc(u) + '" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><figcaption><span>' + esc(cap || (FT[key] ? FT[key][0] : 'Film')) + '</span><button class="btn s" type="button" data-playfull="' + esc(key) + '">' + PLAYI + 'Full screen</button></figcaption></figure>';
+  }
+  var PLAYI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
+  function sheet(svg, cap) { return '<div class="dsheet">' + svg + (cap ? '<p class="dcap">' + cap + '</p>' : '') + '</div>'; }
+  function certRow() { var L = (LOGOS(), D.logos || {}); return '<div class="dcert">' + [[L.oeko, 'OEKO-TEX® 100'], [L.hohenstein, 'Hohenstein'], [L.iso9001, 'ISO 9001 / 14001'], [L.siemens, 'Siemens monitoring'], [L.eurogarant, 'Eurogarant']].filter(function (x) { return x[0]; }).map(function (x) { return '<span><img src="' + x[0] + '" alt=""><small>' + esc(x[1]) + '</small></span>'; }).join('') + '</div>'; }
+  function zoneMapSvg() { var z = chap('zones'), m = z && z.panels.filter(function (x) { return x.kind === 'zones'; })[0]; return m ? '<div class="zsk dzmap">' + zoneSvg(m.items) + '</div>' : ''; }
+  function dpArt(a) {   // the drawing of a part: the customer's own system once chosen, otherwise the concept without a forced depth
+    var own = !!(S.depth || S.firmness), base = own ? mySys({}) : { mix: mixOf('Firm + Medium'), concept: true, dim: false }, cap = own ? 'Drawn from your choices so far.' : 'Example: Safe Mix, a Firm mattress under a Medium topper.';
+    var one = function (o, c) { return sheet(sysSvg(Object.assign({ fs: 30 }, base, o)), c); };
     if (a === 'sys-top') return one({ hi: 'top', id: 'dt' }, '<b>The upper layer adapts.</b> ' + cap);
     if (a === 'sys-mat') return one({ hi: 'mat', id: 'dm' }, '<b>The lower layer supports.</b> ' + cap);
     if (a === 'sys-sep') return one({ finish: 0, fabric: null, id: 'ds' }, '<b>Separate Covers:</b> each component in its own cover.');
-    if (a === 'zones') return one({ zones: true, explode: 9, dim: false, id: 'dz' }, '<b>Two 7-zone cores</b>, one coordinated system. ' + cap);
-    if (a === 'mixes') return '<div class="wpairs">' + D.mixes.map(function (m) { return '<div class="wp">' + sysSvg({ depth: { cm: 23 }, mix: m, lab: false, dim: false, id: 'dx' + m.i }) + '<b>' + esc(m.mix) + '</b><small>' + esc(m.mattress + ' + ' + m.topper) + '</small></div>'; }).join('') + '</div>';
-    if (a === 'twothree') return '<div class="w23"><div><span class="w23k">Two functional layers</span>' + sysSvg({ layers: [{ cm: 18, f: 'Firm', role: 'Support Mattress' }, { cm: 5, f: 'Medium', role: 'Comfort Topper' }], fs: 30, id: 'w2' }) + '</div><div class="w23x"><span class="w23k">An unnecessary third</span>' + sysSvg({ layers: [{ cm: 18, f: 'Firm', role: 'Support Mattress' }, { cm: 5, f: 'Medium', role: 'Comfort Topper' }, { cm: 3, f: 'Soft', role: 'Extra layer', ghost: true }], fs: 30, id: 'w3' }) + '</div></div>';
-    if (a === 'load') return '<div class="w23"><div><span class="w23k">Sitting · concentrated load</span>' + sysSvg(Object.assign({}, base, { load: 'sit', lab: false, id: 'ls' })) + '</div><div><span class="w23k">Lying · distributed load</span>' + sysSvg(Object.assign({}, base, { load: 'lie', lab: false, id: 'll' })) + '</div></div>';
+    if (a === 'zones') return one({ zones: true, explode: 9, dim: false, id: 'dz' }, '<b>Two 7-zone cores</b>, one coordinated system.');
+    if (a === 'zonemap') return sheet(zoneMapSvg(), '<b>The seven zones</b> of each core, head to feet. Both cores carry them.');
+    if (a === 'certs') return '<div class="dsheet dcs">' + certRow() + '<p class="dcap"><b>The same certificates</b> for the topper and the mattress.</p></div>';
+    if (a === 'none') return '';
+    if (a === 'mixes') return '<div class="dsheet"><div class="wpairs">' + D.mixes.map(function (m) { return '<div class="wp">' + sysSvg({ flat: true, depth: S.depth, mix: m, name: true, W: 190, kk: 3.6, ffs: 17, id: 'dx' + m.i }) + '<small>' + esc(m.range) + '</small></div>'; }).join('') + '</div></div>';
+    if (a === 'twothree') return '<div class="dsheet w23"><div><span class="w23k">Two functional layers</span>' + sysSvg({ layers: [{ cm: 20, f: 'Firm', role: 'Support Mattress', note: 'SUPPORT' }, { cm: 8, f: 'Medium', role: 'Comfort Topper', note: 'COMFORT' }], dim: false, fs: 34, id: 'w2' }) + '</div><div class="w23x"><span class="w23k">An unnecessary third</span>' + sysSvg({ layers: [{ cm: 20, f: 'Firm', role: 'Support Mattress', note: 'SUPPORT' }, { cm: 8, f: 'Medium', role: 'Comfort Topper', note: 'COMFORT' }, { cm: 4, f: 'Soft', role: 'Extra layer', note: 'NO FUNCTION', ghost: true }], dim: false, fs: 34, id: 'w3' }) + '</div></div>';
+    if (a === 'load') return '<div class="dsheet w23"><div><span class="w23k">Sitting · concentrated load</span>' + sysSvg(Object.assign({}, base, { load: 'sit', lab: false, id: 'ls' })) + '</div><div><span class="w23k">Lying · distributed load</span>' + sysSvg(Object.assign({}, base, { load: 'lie', lab: false, id: 'll' })) + '</div></div>';
     return one({ id: 'dd' }, cap);
   }
   function dpfView(p) {
     var more = p.more ? (/^go:/.test(p.more[1]) ? '<button class="btn s" data-go="' + p.more[1].slice(3) + '">' : '<button class="btn s" data-goto="' + esc(p.more[1]) + '">') + esc(p.more[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '';
-    return '<div class="why dpf"><ol class="wch">' + p.chain.map(function (c, i) { return '<li class="wc-' + (i === p.chain.length - 1 ? 'g' : 'n') + '"><span class="wi">' + (i + 1) + '</span><div><small>' + esc(c[0]) + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol><div class="wart a-dp">' + dpArt(p.art) + '</div></div>' +
-      '<div class="dpgen"><span><small>Dual Plush first</small>The general latex principles follow in this topic.</span>' + more + '</div>';
+    var pic = galPic([S.ch + '/' + p.id, S.ch]), art = dpArt(p.art), fm = p.film ? filmHtml(p.film) : '';
+    var right = (fm ? fm : '') + ((art || pic) ? '<div class="drow' + (art && pic ? '' : ' solo') + '">' + art + picHtml(pic) + '</div>' : '');
+    return '<div class="dpx' + (fm ? ' hasfilm' : '') + '"><div class="dpt"><ol class="dch">' + p.chain.map(function (c, i) { return '<li><span class="wi">' + (i + 1) + '</span><div><small>' + esc(c[0]) + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol>' + (more ? '<div class="dmore">' + more + '</div>' : '') + '</div><div class="dps">' + right + '</div></div>';
   }
-  /* WHY DUAL PLUSH?: every part is its own composition (the chain on the left, its own visual on the right) */
+  /* WHY DUAL PLUSH?: the landing (the film and the logic of the model), then every part as its own composition */
+  var DPWICO = [
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 21h24v5H4zM6 15h20v5H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 4v8M12.5 8.5L16 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    '<svg viewBox="80 60 1240 470" aria-hidden="true" fill="none" style="fill:none;fill-rule:evenodd;stroke-linecap:round;stroke-linejoin:round"><g ><g transform="matrix(1.09065,0,0,1.35976,-95.9009,-471.421)"><g transform="matrix(3.9566,0,0,3.9566,-7130.96,-2596.56)"><path d="M1835.26,769.928L1985.34,798.633C1985.34,798.633 1990.66,799.184 1993.31,798.983C1996.37,798.751 2000.29,798.03 2003.71,797.239C2027.23,791.807 2135.94,766.093 2134.4,766.39C2132.86,766.687 2040.61,788.244 1994.49,799.022" style="fill:none;stroke:currentColor;stroke-width:14px;"/></g><g transform="matrix(3.9566,0,0,3.9566,-7130.96,-2596.56)"><path d="M1834.22,779.722L1834.6,769.453C1834.6,769.453 1845.4,766.834 1862.62,764.911C1901.54,760.562 1968.87,754.462 1987.17,752.497C1989.07,752.293 1991.01,752.289 1992.92,752.449C2016.47,754.424 2104.82,762.065 2128.48,764.349C2130.68,764.561 2133.63,764.49 2134.87,766.153C2136.1,767.815 2136,772.585 2135.89,774.325C2135.83,775.263 2135.13,776.344 2134.22,776.596C2111.39,782.956 2023.41,806.3 1998.91,812.486C1995.09,813.449 1991.03,814.483 1987.17,813.716C1959.72,808.255 1834.22,779.722 1834.22,779.722Z" style="fill:none;stroke:currentColor;stroke-width:14px;"/><path d="M1997.91,845.653C2023.59,837.687 2111.82,807.097 2135.12,798.503C2136.72,797.911 2137.58,795.787 2137.71,794.085C2137.96,790.983 2136.92,782.659 2136.61,779.895C2136.51,779.061 2136.65,777.694 2135.84,777.5C2134.82,777.26 2132.28,777.991 2130.55,778.454C2108.37,784.396 2025.83,807.043 2002.76,813.15C1999.28,814.072 1995.73,815.068 1992.12,815.092C1987.94,815.12 1982.43,814.33 1977.69,813.317C1951.93,807.816 1861.56,787.472 1837.6,782.086C1836.34,781.804 1834.59,780.72 1833.9,780.999C1833.21,781.279 1833.5,782.831 1833.45,783.764C1833.34,786.302 1833.22,793.306 1833.23,796.225C1833.23,797.912 1833.3,799.883 1833.52,801.279C1833.7,802.422 1833.96,803.864 1834.53,804.599C1835.07,805.297 1836.09,805.45 1836.94,805.692C1861.36,812.641 1954.2,839.636 1981.03,846.297C1986.49,847.653 1992.53,847.321 1997.91,845.653Z" style="fill:none;stroke:currentColor;stroke-width:14px;"/></g></g></g></svg>',   // the owner's own line icon of the system ("Dual Plush icon .svg"), in the ink colour
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20c4 0 5-6 12-6s8 6 12 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 25h24" stroke="currentColor" stroke-width="1.6"/><path d="M16 4v6M13 7l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="6" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="12" width="6" height="8" rx="1.5" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="12" width="6" height="8" rx="1.5" fill="currentColor" fill-opacity=".45" stroke="currentColor" stroke-width="1.6"/><rect x="24" y="12" width="6" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 9h9" stroke="currentColor" stroke-width="1.6"/></svg>',
+    '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 16.5l3.5 3.5 6.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  ];
+  function whylandView(p) {
+    var go = (p.go || []).map(function (g, i) { return /^go:/.test(g[1]) ? '<button class="btn ' + (i ? 'p' : 's') + '" data-go="' + g[1].slice(3) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '<button class="btn ' + (i ? 'p' : 's') + '" data-goto="' + esc(g[1]) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>'; }).join('');
+    return '<div class="wland"><div class="wlt"><ul class="wrs">' + p.reasons.map(function (r, i) { return '<li><span class="wri">' + DPWICO[i % DPWICO.length] + '</span><div><span class="wrt">' + esc(r[0]) + '</span><p>' + fmt(r[1]) + '</p></div></li>'; }).join('') + '</ul><div class="wgo">' + go + '</div></div>' +
+      '<div class="wlv">' + filmHtml('discover', 'Botanic Dual Plush: the film') + picHtml(galPic(['why/concept']), 'wlp') + '</div></div>';
+  }
+  function scaleSvg() {   // the firmness scale as a pencil section: four levels, the two neighbours that Dual Plush combines
+    var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '', d = '';
+    L.forEach(function (l, i) { var x = 12 + i * 96; d += porePat('sc' + i, l, .9); s += '<rect x="' + x + '" y="58" width="88" height="44" rx="5" fill="' + FTONE[l] + '" stroke="' + PEN.line + '" stroke-width="1.2"/><rect x="' + x + '" y="58" width="88" height="44" rx="5" fill="url(#sc' + i + ')"/><rect x="' + (x + 8) + '" y="70" width="72" height="20" rx="4" fill="' + PEN.paper + '" fill-opacity=".92"/><text x="' + (x + 44) + '" y="85" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" font-weight="600" fill="' + PEN.ink + '">' + l + '</text>'; });
+    s += '<path d="M112 50V40H292V50" fill="none" stroke="' + PEN.line + '" stroke-width="1.2"/><text x="202" y="32" text-anchor="middle" font-family="Chillax, sans-serif" font-size="15" font-weight="600" fill="' + PEN.ink + '">You sit between two levels: combine both</text>';
+    s += '<path d="M156 104v14M248 104v14" stroke="' + PEN.line + '" stroke-width="1.1"/><text x="248" y="134" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" fill="' + PEN.acc + '" font-weight="600">Firm → mattress · SUPPORT</text><text x="156" y="152" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" fill="' + PEN.acc + '" font-weight="600">Medium → topper · COMFORT</text>';
+    return '<svg class="pen" viewBox="0 0 400 160" role="img" aria-label="Firmness scale Soft, Medium, Firm, Extra Firm: between two neighbouring levels, the firmer becomes the support mattress, the softer the comfort topper"><defs>' + d + '</defs>' + s + '</svg>';
+  }
+  function conceptSvg() {   // point 1: the concept drawn, matching the photograph (the covers opened on the topper and the mattress)
+    return isoSvg({ concept: true, cut: true, dim: false, fs: 34, ik: 7.5, wide: 370, id: 'cc', layers: [
+      { cm: 20, f: 'Firm', role: 'Latex Mattress', note: 'SUPPORT FUNCTION', note2: '100% natural latex' },
+      { cm: 8, f: 'Medium', role: 'Latex Topper', note: 'COMFORT FUNCTION', note2: '100% natural latex' }] });
+  }
   function wArt(a) {
-    var T = function (x, y, t, o) { return '<text x="' + x + '" y="' + y + '" font-family="Chillax, sans-serif" font-size="' + ((o && o.s) || 13) + '" font-weight="' + ((o && o.b) || 600) + '" fill="' + ((o && o.c) || '#2C2A1E') + '"' + (o && o.m ? ' text-anchor="middle"' : '') + '>' + esc(t) + '</text>'; };
-    if (a === 'scale') { var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '';
-      L.forEach(function (l, i) { var x = 20 + i * 90, c = ['#F3F0DC', '#E2DCB6', '#B9B27F', '#8E8550'][i]; s += '<rect x="' + x + '" y="70" width="84" height="44" rx="8" fill="' + c + '" stroke="#4B4732" stroke-width="1.2"/>' + T(x + 42, 97, l, { m: 1, s: 12.5, c: i > 2 ? '#F6F4E4' : '#2C2A1E' }); });
-      s += '<path d="M110 60v-10h174v10" fill="none" stroke="#A7A93B" stroke-width="3"/>' + T(197, 40, 'You sit here: combine both', { m: 1, b: 700 }) + '<path d="M197 118v16" stroke="#4B4732" stroke-width="2"/>' + T(197, 154, 'Firm mattress + Medium topper', { m: 1, s: 12, c: '#4B4732' });
-      return '<svg viewBox="0 0 400 170" role="img" aria-label="Firmness scale: between two neighbouring levels, Dual Plush combines both">' + s + '</svg>'; }
-    if (a === 'layers') return '<div class="wsv">' + sysSvg({ depth: { cm: 28 }, mix: { topper: 'Medium', mattress: 'Firm' }, w: 200, k: 4.2, id: 'wl' }) + '<p class="wcap"><b>Topper:</b> adaptive comfort · <b>Mattress:</b> anatomical support</p></div>';
-    if (a === 'pairs') return '<div class="wpairs">' + D.mixes.map(function (m) { return '<div class="wp">' + sysSvg({ flat: true, depth: { cm: 23 }, mix: m, w: 104, k: 3, lab: false, id: 'wp' + m.i }) + '<b>' + esc(m.mix) + '</b><small>' + esc(m.mattress + ' + ' + m.topper) + '</small><em>' + esc(m.range) + '</em></div>'; }).join('') + '</div>';
-    if (a === 'flow') return '<div class="wflow"><span class="wf1"><small>Your body</small><b>Weight · Proportions</b></span><i aria-hidden="true">&darr;</i><span class="wf2"><small>Sets the regulation</small><b>The support mattress</b></span><i aria-hidden="true">&darr;</i><span class="wf3"><small>Your preference refines</small><b>The comfort topper</b></span></div>';
-    if (a === 'precision') { var st = ''; for (var i = 0; i < 7; i++) st += '<rect x="230" y="' + (40 + i * 13) + '" width="130" height="10" rx="3" fill="#D9D5C2" stroke="#9C977F"/>';
-      return '<svg viewBox="0 0 400 170" role="img" aria-label="Two functional layers compared with many thin layers">' + '<rect x="30" y="40" width="140" height="26" rx="6" fill="#F2EFD9" stroke="#4B4732" stroke-width="1.5"/><rect x="30" y="70" width="140" height="62" rx="6" fill="#E7E2C4" stroke="#4B4732" stroke-width="1.5"/>' + T(100, 57, 'Comfort', { m: 1, s: 12 }) + T(100, 106, 'Support', { m: 1, s: 12 }) + T(100, 158, 'Dual Plush: 2 functions', { m: 1, s: 12.5, b: 700, c: '#4B4732' }) + st + T(295, 158, 'Layer count', { m: 1, s: 12.5, c: '#8A856C' }) + '<path d="M190 86h22" stroke="#A7A93B" stroke-width="3"/>' + T(201, 78, '≠', { m: 1, s: 16, b: 700, c: '#4B4732' }) + '</svg>'; }
-    if (a === 'photo') return '<span class="wph" role="img" aria-label="Hands lifting the topper from the mattress: two components, one system" style="background-image:url(' + esc(D.whyPhoto) + ')"></span>';
-    if (a === 'compare') return '<div class="wcmp"><div><span class="wb1"></span><b>Botanic Original</b><small>One regulated firmness</small></div><div><span class="wb2"><i></i><i></i></span><b>Botanic Dual Plush</b><small>Support + comfort topper</small></div></div>';
+    if (a === 'scale') return sheet(scaleSvg());
+    if (a === 'layers') return sheet(sysSvg({ mix: { topper: 'Medium', mattress: 'Firm' }, concept: true, dim: false, fs: 30, id: 'wl', layers: [{ cm: 20, f: 'Firm', role: 'Support Mattress', note: 'SUPPORT · Firm' }, { cm: 8, f: 'Medium', role: 'Comfort Topper', note: 'COMFORT · Medium' }] }), '<b>Topper:</b> adaptive comfort · <b>Mattress:</b> anatomical support');
+    if (a === 'pairs') return '<div class="dsheet"><div class="wpairs">' + D.mixes.map(function (m) { return '<div class="wp">' + sysSvg({ flat: true, mix: m, name: true, W: 190, kk: 3.6, ffs: 17, id: 'wp' + m.i }) + '<em>' + esc(m.range) + '</em></div>'; }).join('') + '</div></div>';
+    if (a === 'flow') return '<div class="dsheet"><div class="wflow"><span class="wf1"><small>Your body</small><b>Weight · Proportions</b></span><i aria-hidden="true">&darr;</i><span class="wf2"><small>Sets the regulation</small><b>The support mattress</b></span><i aria-hidden="true">&darr;</i><span class="wf3"><small>Your preference refines</small><b>The comfort topper</b></span></div></div>';
+    if (a === 'precision') { var st = '', T = function (x, y, t, o) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Chillax, sans-serif" font-size="' + ((o && o.s) || 13) + '" font-weight="' + ((o && o.b) || 600) + '" fill="' + ((o && o.c) || PEN.ink) + '">' + esc(t) + '</text>'; };
+      for (var i = 0; i < 7; i++) st += '<rect x="230" y="' + (40 + i * 13) + '" width="130" height="10" rx="2" fill="none" stroke="' + PEN.mute + '" stroke-width=".9"/>';
+      return sheet('<svg class="pen" viewBox="0 0 400 170" role="img" aria-label="Two functional layers compared with many thin layers"><defs>' + porePat('pr1', 'Medium', .8) + porePat('pr2', 'Firm', .8) + '</defs><rect x="30" y="40" width="140" height="26" rx="4" fill="' + FTONE.Medium + '" stroke="' + PEN.line + '" stroke-width="1.2"/><rect x="30" y="40" width="140" height="26" rx="4" fill="url(#pr1)"/><rect x="30" y="70" width="140" height="62" rx="4" fill="' + FTONE.Firm + '" stroke="' + PEN.line + '" stroke-width="1.2"/><rect x="30" y="70" width="140" height="62" rx="4" fill="url(#pr2)"/>' + T(100, 58, 'Comfort', { s: 12 }) + T(100, 106, 'Support', { s: 12 }) + T(100, 158, 'Dual Plush: 2 functions', { s: 12.5, c: PEN.acc }) + st + T(295, 158, 'Layer count', { s: 12.5, c: PEN.mute }) + '<path d="M190 86h22" stroke="' + PEN.line + '" stroke-width="1.2"/>' + T(201, 80, '≠', { s: 16 }) + '</svg>'); }
+    if (a === 'photo') return '';
+    if (a === 'compare') { var one1 = '<svg class="sys flat pen" viewBox="0 0 312 150" role="img" aria-label="Botanic Original: one natural latex mattress at one regulated firmness"><defs>' + porePat('cmo', 'Medium', .8) + '</defs><rect x="6" y="6" width="300" height="138" rx="5" fill="' + FTONE.Medium + '" stroke="' + PEN.line + '" stroke-width="1.3"/><rect x="6" y="6" width="300" height="138" rx="5" fill="url(#cmo)"/><rect x="66" y="58" width="180" height="36" rx="4" fill="' + PEN.paper + '" fill-opacity=".92"/><text x="156" y="74" text-anchor="middle" font-family="Chillax, sans-serif" font-size="15" font-weight="600" fill="' + PEN.ink + '">Mattress · one level</text><text x="156" y="89" text-anchor="middle" font-family="Chillax, sans-serif" font-size="12" font-weight="600" fill="' + PEN.acc + '" letter-spacing=".8">SUPPORT + COMFORT</text></svg>';
+      return '<div class="dsheet"><div class="wcmp"><div>' + one1 + '<b>Botanic Original</b><small>One regulated firmness</small></div><div>' + sysSvg({ flat: true, mix: mixOf('Firm + Medium'), id: 'cm2' }) + '<b>Botanic Dual Plush</b><small>Support mattress + comfort topper</small></div></div></div>'; }
     return '';
   }
   function whyView(p) {
     var ch = [['Your need', p.need, 'n'], ['The engineering principle', p.principle, 'p'], ['Our solution', p.solution, 's'], ['What you gain', p.benefit, 'g']];
-    return '<div class="why"><ol class="wch">' + ch.map(function (c, i) { return '<li class="wc-' + c[2] + '"><span class="wi">' + (i + 1) + '</span><div><small>' + c[0] + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol><div class="wart a-' + p.art + '">' + wArt(p.art) + '</div></div>' +
-      '<div class="wsel"><span><small>Your selection</small>' + esc(p.sel.t) + '</span><button class="btn cgo" data-go="' + p.sel.go + '">' + esc(p.sel.label) + ' <i aria-hidden="true">&rarr;</i></button></div>';
+    var sel = '<div class="wsel"><span><small>Your selection</small>' + esc(p.sel.t) + '</span><button class="btn cgo" data-go="' + p.sel.go + '">' + esc(p.sel.label) + ' <i aria-hidden="true">&rarr;</i></button></div>';
+    var chain = function (cls) { return '<ol class="dch' + (cls || '') + '">' + ch.map(function (c, i) { return '<li><span class="wi">' + (i + 1) + '</span><div><small>' + c[0] + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol>'; };
+    if (p.art === 'concept') return '<div class="wcon"><div class="dsheet wdraw">' + conceptSvg() + '<p class="dcap"><b>Concept drawing</b> · a latex topper on a latex mattress, covers opened · not to scale</p></div>' + picHtml(galPic(['why/concept']), 'wcp') + '</div>' +
+      '<div class="wcs">' + chain(' two') + sheet(scaleSvg()) + '</div>' + sel;
+    var pic = galPic(['why/' + p.id]), art = wArt(p.art);
+    return '<div class="dpx"><div class="dpt">' + chain() + '</div><div class="dps"><div class="drow' + (art && pic ? '' : ' solo') + (p.art === 'pairs' || p.art === 'compare' ? ' stack' : '') + '">' + art + picHtml(pic) + '</div></div></div>' + sel;
   }

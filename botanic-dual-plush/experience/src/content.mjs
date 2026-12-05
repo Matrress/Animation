@@ -6,6 +6,7 @@
    23 cm = 18 + 5 and 28 cm = 20 + 8, the Botanic certificates, warranty (15 years, 50-day trial, 20-25 years lifespan) and 7-zone ideology
    apply. The legacy 16 + 7 split is dropped everywhere. */
 
+import fs from 'node:fs';
 const EC = 'https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/';
 const MD = 'https://media.divinedunlop.com/';
 
@@ -37,6 +38,10 @@ export const MEDIA = {
   A043: { url: EC + '5235870680.webp', w: 2732, h: 2048 },
   A044: { url: EC + '5646247471.webp', w: 2732, h: 2048 }
 };
+/* Revision 03: the owner's new gallery ("Second Galeri"), converted to webp (cut-outs keep their transparency) and published through the
+   DDTV publisher under <stem>-<sha20>.webp; the originals in the owner's folder are not changed. Every old photograph left the gallery. */
+const G2 = JSON.parse(fs.readFileSync(new URL('../assets/gallery-rev03.json', import.meta.url), 'utf8'));
+Object.entries(G2).forEach(([stem, x]) => { MEDIA[stem] = { url: MD + 'ddtv/' + x.published, w: x.w, h: x.h, cut: x.cut, local: 'assets/' + x.file }; });
 export const VIDEOS = {
   /* Revision 02, task 05: A001 has its index (moov) after the picture data, so it cannot start before the whole file has loaded
      (measured on the test page: still not playing after 6 s). The same film, remuxed with the index first (no re-encoding), is published
@@ -50,30 +55,22 @@ export const VIDEOS = {
   quality: MD + 'videos/natural-latex-durability-pressure-test.mp4'         // A008 shared
 };
 
-const g = (key, id, label, alt, also) => ({ key, also: also || [], url: MEDIA[id].url, alt, label, cut: false, w: MEDIA[id].w, h: MEDIA[id].h, src: id });
-/* the mini-gallery: a part wins over its topic (mgFor). Dual Plush pictures first, shared engineering pictures second. */
+const g = (key, id, label, alt, also) => ({ key, also: also || [], url: MEDIA[id].url, alt, label, cut: !!MEDIA[id].cut, w: MEDIA[id].w, h: MEDIA[id].h, src: id });
+/* the mini-gallery (Revision 03): only the new photographs, each once, named by its topic; a part wins over its topic (mgFor).
+   Order: the system first (the concept and its layers), then the topics in the order of Explore. */
 export const GALLERY = [
-  g('discover', 'A027', 'In the room', 'Botanic Dual Plush mattress and topper on a platform by a lake at sunset'),
-  g('discover/custommade', 'A013', 'Custom made', 'Botanic Dual Plush: two combined firmnesses, support and comfort in one conception'),
-  g('why', 'A015', 'Two firmnesses, one system', 'Exploded view: natural latex topper as the comfort layer, natural latex mattress as the support layer', ['why/freedom']),
-  g('why/between', 'A013', 'Between firmnesses', 'Botanic Dual Plush: two combined firmnesses in one system'),
-  g('why/combined', 'A021', 'Combined comfort', 'The comfort plush latex topper above the base support latex mattress', ['comfort/expect']),
-  g('why/confidence', 'A019', 'Confidence', 'Hands lifting the topper from the mattress: the two components of one comfort system'),
-  g('why/precision', 'A020', 'Precision', 'Controlled softness: the topper and mattress shown as two separate layers'),
-  g('why/adapt', 'A018', 'Adapt your comfort', 'Botanic Dual Plush on a bed frame, topper on the mattress'),
-  g('why/compare', 'A032', 'Botanic or Dual Plush?', 'Botanic Dual Plush mattress with topper'),
-  g('comfort', 'A014', 'Surface comfort', 'A hand pressing the quilted cover of the Dual Plush topper'),
-  g('benefits', 'A031', 'Natural latex', 'Natural latex foam with ventilation channels and its advantages'),
-  /* Revision 02, task 09: A024 (the blue 7-zone pressure picture) is no longer shown; it stays in MEDIA and in the shared library.
-     Its information (seven zones, concentrated and distributed load) is drawn by the engineering visual in Support and 7-Zone. */
-  g('support', 'A015', 'Support and comfort', 'Exploded view: natural latex topper as the comfort layer, natural latex mattress as the support layer'),
-  g('zones', 'A028', '7 zones', 'Spinal alignment across seven zones on natural latex'),
-  g('adaptation', 'A022', 'Adaptation', 'Natural latex topper layer, perforated for airflow'),
-  g('adaptation/adjustable', 'A029', 'Adjustable beds', 'Natural latex flexing for adjustable beds'),
-  g('ventilation', 'A017', 'Breathable', 'Natural latex with vertical ventilation channels'),
-  g('hygiene', 'A023', 'Clean sleep', 'Natural latex topper with open-cell structure'),
-  g('quality', 'A033', 'Standards', 'Certification and management-system logos shown on the product page', ['quality/bodies']),
-  g('delivery', 'A003', 'Made to order', 'Botanic Dual Plush in a bedroom, side view')
+  g('why/concept', 'dual-plush-g-cutaway', 'Topper + Mattress, One Concept', 'Botanic Dual Plush opened up: the quilted covers, the natural latex topper and the natural latex mattress', ['why', 'why/between', 'support', 'support/dual', 'support/dunlop', 'quality', 'quality/dual', 'quality/overview', 'quality/bodies']),
+  g('why/combined', 'dual-plush-g-layers', 'Comfort Layer + Support Layer', 'Botanic Dual Plush: the 100% natural latex topper as the comfort layer, the 100% natural latex mattress as the support layer', ['comfort', 'comfort/expect', 'why/freedom']),
+  g('why/confidence', 'dual-plush-g-bare-cores', 'Two Cores, Two Firmnesses', 'The two bare natural latex cores of Botanic Dual Plush, the topper resting on the mattress', ['why/precision', 'benefits/dual', 'benefits/twothree', 'hygiene', 'hygiene/dual']),
+  g('why/adapt', 'dual-plush-g-hands', 'Lift The Topper', 'Hands lifting the quilted topper from the mattress: two components, two covers', ['adaptation/dual']),
+  g('discover', 'dual-plush-g-lake', 'In Nature', 'Botanic Dual Plush on a wooden platform by a lake at sunset'),
+  g('discover/custommade', 'dual-plush-g-bedframe', 'Made To Your Bed', 'Botanic Dual Plush on a wooden bed frame', ['discover/pillars', 'why/compare']),
+  g('benefits', 'dual-plush-g-latex-sheet', 'Natural Latex', 'A sheet of perforated natural latex curling back', ['quality/origin']),
+  g('adaptation', 'dual-plush-g-latex-roll', 'Elastic Latex', 'A rolled natural latex topper: the elasticity of the material'),
+  g('adaptation/adjustable', 'dual-plush-g-adjustable', 'Adjustable Beds', 'The natural latex topper and mattress flexing together, as on an adjustable bed'),
+  g('zones', 'dual-plush-g-zones', '7 Zones', 'Seven zones from head to ankle on Botanic Dual Plush: the Stretching Effect'),
+  g('ventilation', 'dual-plush-g-cores', 'Open-Cell Ventilation', 'Close-up of the perforated natural latex cores of the topper and the mattress'),
+  g('delivery', 'dual-plush-g-interior', 'Made To Order, In Your Room', 'Botanic Dual Plush in a bedroom, side view')
 ];
 
 /* ---------- selection data (from the native Ecwid options; keys must match the host binding) ---------- */
@@ -105,7 +102,17 @@ export const WHY = {
   id: 'why', label: 'WHY DUAL PLUSH?', sig: true,
   head: { title: 'Why Dual Plush?', sub: 'Two firmnesses. One intelligent system.' },
   panels: [
-    W('between', 'Between Firmnesses', 'When You Sit Between Two Firmness Levels', 'Why choose between two when you can combine both?', 'scale',
+    /* Revision 03, point 12: the landing. The film at once, and the logic of the model in five reasons; the details follow part by part */
+    { id: 'concept', kind: 'whyland', label: 'The Concept', title: 'A Latex Topper And A Latex Mattress. One Concept.', sub: 'Combined comfort, regulated from below.',
+      reasons: [
+        ['Combined comfort', 'Support and softness in one system. The mattress carries you, the topper meets you, so you do not trade one for the other.'],
+        ['One concept, two components', 'A 100% natural latex topper on a 100% natural latex mattress, made together to your order, so the two always fit and work as one.'],
+        ['More specific, more adaptive', 'Because the topper is a separate, softer layer, the surface follows your shoulders and hips more closely than one block can, while the support stays regulated.'],
+        ['Two close firmnesses', 'The two levels are neighbours, chosen close to the regulation your body needs. That is why the comfort grows without the support drifting away.'],
+        ['Made for the in-between', 'For you if you hesitate between two firmnesses, sit on the edge of two levels, or simply want more comfort on the same support.']
+      ],
+      go: [['See the concept drawn', 'why/between'], ['Start your configuration', 'go:0']] },
+    W('between', 'Between Firmnesses', 'When You Sit Between Two Firmness Levels', 'Why choose between two when you can combine both?', 'concept',
       'Your body sits close to the boundary between two firmness levels, and both feel almost right.',
       'Your body weight and proportions set the regulation. Near a boundary, the neighbouring level is the natural partner, not a compromise.',
       'Dual Plush pairs the two neighbouring levels: the firmer one becomes the support mattress, the softer one the comfort topper.',
@@ -334,7 +341,7 @@ export const DP_FIRST = {
   },
   zones: {
     head: { title: 'Dual Plush 7-Zone Concept', sub: 'Two cores. One coordinated 7-zone system.' },
-    panels: [F('concept', 'Dual Plush 7-Zone Concept', 'Two Cores. One Coordinated 7-Zone System.', 'Seven zones, two firmnesses, one system.', 'zones', [
+    panels: [F('concept', 'Dual Plush 7-Zone Concept', 'Two Cores. One Coordinated 7-Zone System.', 'Seven zones, two firmnesses, one system.', 'zonemap', [
       ['The feature', 'Both components are 7-zone cores: the support mattress and the comfort topper, each at its own firmness.'],
       ['Why it matters', 'The body is not uniform. The shoulders need room to sink in; the pelvis needs to be held.'],
       ['How it works', 'The two cores work as one coordinated system: the firmer mattress sets the support of each zone, the softer topper refines the contact above it.'],
@@ -343,7 +350,7 @@ export const DP_FIRST = {
   },
   ventilation: {
     head: { title: 'Dual Plush Ventilation', sub: 'Two breathable components, each in its own cover.' },
-    panels: [F('dual', 'Dual Plush Airflow', 'Two Breathable Components', 'Open-cell latex above and below.', 'sys-sep', [
+    panels: [F('dual', 'Dual Plush Airflow', 'Two Breathable Components', 'Open-cell latex above and below.', 'none', [
       ['The feature', 'Both the support mattress and the comfort topper are made of open-cell natural latex, the breathable structure described below.'],
       ['Why it matters', 'A dry, comfortable sleep climate depends on air moving through the latex, not being trapped in it.'],
       ['How it works', 'With Separate Covers, each component has its own breathable cover, and the topper lifts off for airing.'],
@@ -360,7 +367,7 @@ export const DP_FIRST = {
     ])]
   },
   quality: {
-    panels: [F('dual', 'Dual Plush Quality', 'Two Components, One Standard', 'The same latex, certificates and warranty in both components.', 'sys', [
+    panels: [F('dual', 'Dual Plush Quality', 'Two Components, One Standard', 'The same latex, certificates and warranty in both components.', 'certs', [
       ['The feature', 'The support mattress and the comfort topper are made to the same standard: natural Dunlop latex, the same certificates, the same European production.'],
       ['Why it matters', 'A sleep system is only as good as its weakest component.'],
       ['How it works', 'Both components are made to order from your confirmed choices, under the same independent control.'],

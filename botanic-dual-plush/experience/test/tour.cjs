@@ -10,14 +10,15 @@ const W = +process.argv[2] || 1440, H = +process.argv[3] || 900, tag = process.a
   const shot = async (n) => page.screenshot({ path: tag + '-' + n + '.png' });
   const out = [];
   try {
-    await page.locator('#chbar').scrollIntoViewIfNeeded(); await shot('discover');
-    await c('#rail [data-pn="pillars"]'); await shot('pillars');
-    await c('#chbar [data-ch="why"]'); await shot('why-between');
+    await page.locator('#chbar').scrollIntoViewIfNeeded(); await shot('why-concept');   // Revision 03: the page opens on WHY DUAL PLUSH? (the film and the concept)
+    await c('#rail [data-pn="between"]'); await shot('why-between');
     for (const p of ['combined', 'confidence', 'freedom', 'precision', 'adapt', 'compare']) { await c('#rail [data-pn="' + p + '"]'); await shot('why-' + p); }
+    await c('#chbar [data-ch="discover"]'); await shot('discover');
+    await c('#rail [data-pn="pillars"]'); await shot('pillars');
     await c('#chbar [data-ch="quality"]'); await shot('quality');
     await c('#rail [data-pn="warranty"]'); await shot('quality-warranty');
     await c('#rail [data-pn="origin"]'); await shot('quality-origin');
-    await c('#chbar [data-ch="zones"]'); await c('#rail [data-pn="dual"]'); await shot('zones');
+    await c('#chbar [data-ch="zones"]'); await shot('zones'); await c('#rail [data-pn="map"]'); await shot('zones-map');
     await c('#chbar .dchip'); await shot('delivery');
     out.push(await page.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; const g = r.querySelector('.exg'); const b = [...g.querySelectorAll('.ch')].map(x => x.getBoundingClientRect()); return { buttons: b.length, rows: [...new Set(b.map(x => Math.round(x.top)))].length, chip: !!r.querySelector('.dchip') }; }));
   } catch (e) { out.push('ERROR ' + e.message.slice(0, 200)); await shot('err'); }
