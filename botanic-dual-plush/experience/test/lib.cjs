@@ -1,0 +1,26 @@
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const DIST = path.join(__dirname, '..', 'dist');
+const tvFile = () => fs.readdirSync(DIST).find(f => /^botanic-dual-plush-tv-.*\.js$/.test(f));
+const phoneFile = () => fs.readdirSync(DIST).find(f => /^botanic-dual-plush-phone-.*\.js$/.test(f));
+async function open(opts = {}) {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 } }, opts.ctx || {}));
+  const tv = tvFile(), ph = phoneFile() || '';
+  await ctx.route(/media\.divinedunlop\.com\/ddtv\/botanic-dual-plush-(tv|phone)-[0-9a-f]{20}\.js/, r => {
+    const f = r.request().url().split('/').pop().split('?')[0];
+    r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(path.join(DIST, f), 'utf8') });
+  });
+  if (!opts.livePointer) await ctx.addInitScript(({ tv, ph }) => {
+    const add = () => { const n = document.querySelector('.ecwid-productBrowser-ProductPage-881185369 .product-details__description, .ecwid-productBrowser-ProductPage-881185369 .product-details-module__content');
+      if (n && !document.getElementById('ddtv-pointer')) { const d = document.createElement('div'); d.id = 'ddtv-pointer'; d.hidden = true;
+        Object.entries({ 'data-ddtv-v': '1', 'data-ddtv-model': 'botanic-dual-plush', 'data-ddtv-channel': 'test', 'data-ddtv-product': '881185369', 'data-ddtv-tv': tv, 'data-ddtv-phone': ph }).forEach(([k, v]) => d.setAttribute(k, v)); n.appendChild(d); } };
+    new MutationObserver(add).observe(document, { childList: true, subtree: true });
+  }, { tv, ph });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 200)); });
+  return { browser, ctx, page, errors, tv };
+}
+module.exports = { open, tvFile };
