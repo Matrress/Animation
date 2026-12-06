@@ -50,6 +50,17 @@ addSlot('bp-firmness', 'firmness', 'Choose your firmness in the FIRMNESS selecto
 addSlot('bp-height', 'depth', 'Choose your depth in the DEPTH selector beside this text.');
 addSlot('bp-covers', 'cover', 'Choose your cover in the COVERS selector beside this text.');
 
+// 4b. the gallery slides carry their own script-free lightbox (details/summary): a visitor without the television still enlarges a picture and closes it
+//     with a second tap. When the television is on the page it handles the click itself (its richer lightbox) and the summary does not open.
+let nSlides = 0;
+h = h.replace(/<div class="dd-gal__s([^"]*)">(<img [^>]*?alt="([^"]*)"[^>]*>)<\/div>/g, (m, cls, img, alt) => { nSlides++;
+  return '<div class="dd-gal__s' + cls + '"><details class="dd-lbx"><summary aria-label="Enlarge: ' + alt + '">' + img + '<span class="dd-lbx__x" aria-hidden="true">Close &times;</span></summary></details></div>'; });
+if (!nSlides) fail('no gallery slides found to give a script-free lightbox');
+const LBX = '#bp-top.dd-std .dd-gal__s>.dd-lbx{width:100%;height:100%}#bp-top.dd-std .dd-lbx>summary{list-style:none;cursor:zoom-in;display:block;width:100%;height:100%;position:relative}#bp-top.dd-std .dd-lbx>summary::-webkit-details-marker{display:none}#bp-top.dd-std .dd-lbx__x{display:none}' +
+  '#bp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(24,29,27,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}' +
+  '#bp-top.dd-std .dd-lbx[open]>summary img{width:min(94vw,1500px);height:88vh;object-fit:contain;cursor:zoom-out;border-radius:0;filter:none;padding:0}' +
+  '#bp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv1);border:1.5px solid var(--lime);border-radius:8px;padding:8px 14px}';
+h = once(h, '</style>', LBX + '</style>');
 // 5. nothing approved was lost: every word of the source is still in the result, in the same order
 const words = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&uarr;/g, ' ').split(/\s+/).filter(Boolean);
 const a = words(src), b = words(h); let j = 0, lost = 0;
