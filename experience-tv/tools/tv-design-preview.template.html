@@ -2468,10 +2468,10 @@ var D = /*__DATA__*/;
     if (r === 'depth') return '<div class="pk-row pk-n3">' + D.depths.map(function (d, i) { var on = !!S.depth && String(S.depth.cm) === String(d.cm);
       return btn('depth', String(d.cm), on, 'pk-dp', '<span class="pk-art">' + depthSvg(+d.cm, i) + '</span><b>' + d.cm + ' cm</b><span>' + esc(d.name) + '</span><small>' + esc(d.inch.replace(/^cm · /, '')) + (d.mod ? ' · +£' + d.mod : '') + '</small>'); }).join('') + '</div>' +
       '<p class="pk-now">' + (S.depth ? 'Your depth: <b>' + S.depth.cm + ' cm</b>, ' + esc(S.depth.name) + '.' : 'No depth chosen yet.') + ' The same choice as the shop\'s DEPTH selector.</p>';
-    if (r === 'firmness') { var B = DDFirmnessCore.bands, cards = [['Soft', 'Up to ' + B.softMax + ' kg'], ['Medium', (B.softMax + 1) + ' – ' + B.mediumMax + ' kg'], ['Firm', (B.mediumMax + 1) + ' – ' + B.firmMax + ' kg'], ['Extra Firm', 'Over ' + B.firmMax + ' kg']];
-      return '<div class="pk-row pk-n4">' + cards.map(function (c) { var on = S.firmness === c[0];
-        if (c[0] === 'Extra Firm') return '<a class="pk-c pk-fm pk-xf" href="' + esc(D.specialist.url) + '" target="_blank" rel="noopener"><b>Extra Firm</b><span>' + c[1] + '</span><small>Specialist model: Orthopaedic Coconut Core. Opens its product page.</small></a>';
-        return btn('firmness', c[0], on, 'pk-fm', '<b>' + c[0] + '</b><span>' + c[1] + '</span>'); }).join('') + '</div>' +
+    if (r === 'firmness') { var cards = ['Soft', 'Medium', 'Firm', 'Extra Firm'];   // the ranges are written in the shop's own FIRMNESS selector beside the text; the picker never states a second set of numbers
+      return '<div class="pk-row pk-n4">' + cards.map(function (c) { var on = S.firmness === c;
+        if (c === 'Extra Firm') return '<a class="pk-c pk-fm pk-xf" href="' + esc(D.specialist.url) + '" target="_blank" rel="noopener"><b>Extra Firm</b><small>Specialist model: Orthopaedic Coconut Core. Opens its product page.</small></a>';
+        return btn('firmness', c, on, 'pk-fm', '<b>' + c + '</b>'); }).join('') + '</div>' +
         '<p class="pk-now">' + (S.firmness ? 'Your firmness: <b>' + esc(S.firmness) + '</b>.' : 'Firmness follows your body weight. No firmness chosen yet.') + ' The same choice as the shop\'s FIRMNESS selector.</p>'; }
     if (r === 'cover') { var c = S.cover;
       return '<div class="pk-row pk-n4">' + D.covers.map(function (x, i) { var on = !!c && c.i === i;

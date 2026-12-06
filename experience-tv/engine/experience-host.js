@@ -443,13 +443,13 @@
      fills its drawings and pickers, keeps them in step with the shop's own dropdowns, and, when the customer opens a dropdown beside the text,
      brings the topic of that choice into view. A picker never orders anything: it sets the shop's dropdown, as the customer would. ===== */
   var stdFam = null, stdSig = '';
-  var STD_SEC = { size: 'bo-size', depth: 'bo-depth', firmness: 'bo-firmness', cover: 'bo-covers' };
+  var STD_SEC = { size: 'bp-size', depth: 'bp-height', firmness: 'bp-firmness', cover: 'bp-covers' };
 
   /* ===== Revision 08: THE GUIDED SELECTION. The television guides the visitor from one choice to the next; so does the Standard Module.
      Whatever the visitor chooses first (a picker beside the text, or the shop's own dropdown), the next choice still to make opens,
      comes into view and is marked "Step n of 4". When the four choices are made, the page leads to Add to Bag. Nothing is ordered: the
      visitor presses Add to Bag. ===== */
-  var STD_ORDER = ['size', 'depth', 'firmness', 'cover'];
+  var STD_ORDER = ['size', 'firmness', 'depth', 'cover'];
   var STD_ASK = { size: 'Choose your size', depth: 'Choose your depth', firmness: 'Choose your firmness', cover: 'Choose your cover' };
   function stdClearNext() { var o = doc.querySelectorAll('.dd-next'); for (var i = 0; i < o.length; i++) { o[i].classList.remove('dd-next'); o[i].removeAttribute('data-dd-step'); } }
   function stdAdvance(e) {
@@ -507,7 +507,7 @@
     if (old.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', old);
     if (old.__h !== h) { old.__h = h; old.innerHTML = h; }
   }
-  function stdTop() { return doc.getElementById('bo-top'); }
+  function stdTop() { return doc.getElementById('bp-top'); }
   function stdLive(force) {
     try { stdOrder(); } catch (e) { /* the order card is an extra */ }
     var top = stdTop(); if (!top || !A || !A.art || !A.pick) return;
@@ -525,19 +525,19 @@
     for (var i = 0; i < sel.options.length; i++) if (shopKey(r, txt(sel.options[i])) === k && !sel.options[i].disabled) { if (sel.selectedIndex !== i) { sel.selectedIndex = i; fire(sel, 'input'); fire(sel, 'change'); } return true; }
     return false;
   }
-  function stdOff() { var b = doc.getElementById('bo-bar'); return (b ? b.offsetHeight : 0) + 18; }
+  function stdOff() { var b = doc.getElementById('bp-bar'); return (b ? b.offsetHeight : 0) + 18; }
   function stdScrollTo(el) { if (!el) return; var y = el.getBoundingClientRect().top + (global.pageYOffset || 0) - stdOff(); try { global.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { global.scrollTo(0, Math.max(0, y)); } }
   function stdOpen(el) { for (var e = el; e && e !== doc.body; e = e.parentNode) if (e.tagName === 'DETAILS') e.open = true;
-    if (el && el.classList && el.classList.contains('bo-tw')) { var dd = el.querySelector(':scope > details'); if (dd) dd.open = true; } }   // Revision 07: a preview card (film or photograph) sits outside its section; opening the card's id opens the section below it
+    if (el && el.classList && el.classList.contains('bp-tw')) { var dd = el.querySelector(':scope > details'); if (dd) dd.open = true; } }   // Revision 07: a preview card (film or photograph) sits outside its section; opening the card's id opens the section below it
   function stdJump(id) { var el = doc.getElementById(id); if (!el) return; stdOpen(el); stdScrollTo(el); stdHit(el); }
   function stdHit(el) { el.classList.add('dd-hit'); clearTimeout(el.__hit); el.__hit = setTimeout(function () { el.classList.remove('dd-hit'); }, 1700); }
   function stdClick(e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-pk],[data-dd-jump],[data-dd-top],[data-dd-compact],[data-dd-yt]') : null; if (!t) return;
     if (t.hasAttribute('data-dd-jump')) { e.preventDefault(); stdJump(t.getAttribute('data-dd-jump')); return; }
-    if (t.hasAttribute('data-dd-top')) { e.preventDefault(); stdScrollTo(doc.getElementById('bo-top-head')); return; }
+    if (t.hasAttribute('data-dd-top')) { e.preventDefault(); stdScrollTo(doc.getElementById('bp-top-head')); return; }
     if (t.hasAttribute('data-dd-compact')) { e.preventDefault(); tvOn(); return; }
     if (t.hasAttribute('data-dd-yt')) {   // Revision 07: the full film loads only now, in the privacy-enhanced player; the plain YouTube link stays under it in case the shop blocks embedded players
-      e.preventDefault(); var yid = t.getAttribute('data-dd-yt'), yb = doc.createElement('div'); yb.className = 'bo-ytp';
+      e.preventDefault(); var yid = t.getAttribute('data-dd-yt'), yb = doc.createElement('div'); yb.className = 'bp-ytp';
       yb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1" title="The full film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/watch?v=' + yid + '" target="_blank" rel="noopener">Open the film on YouTube</a>';
       t.parentNode.replaceChild(yb, t); return;
     }

@@ -1,0 +1,164 @@
+{
+ "product_id": 876405767,
+ "base_price": 0,
+ "name": "Botanic Experience TV | TEST DRAFT",
+ "snapshot": "6 Dec 2026, read-only get_product",
+ "options": [
+  {
+   "name": "SIZE",
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm./ 29.5” x 74.8”",
+     "priceModifier": 788
+    },
+    {
+     "text": "Small Special Single 75x200 cm.",
+     "priceModifier": 793
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 794
+    },
+    {
+     "text": "Single 90x190 cm / 35.4” x 74.8”",
+     "priceModifier": 797
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 800
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 988
+    },
+    {
+     "text": "Small Double 120x190 cm. / 47.2” x 74.8”",
+     "priceModifier": 1000
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 1100
+    },
+    {
+     "text": "UK Double 135x190 cm. /53.1” x 74.8”",
+     "priceModifier": 1111
+    },
+    {
+     "text": "Compact Double – 140×190 cm",
+     "priceModifier": 1230
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 1237
+    },
+    {
+     "text": "UK King 150x200 cm. / 59.1” x 78.7”",
+     "priceModifier": 1333
+    },
+    {
+     "text": "King Long – 150×210 cm",
+     "priceModifier": 1340
+    },
+    {
+     "text": "Euro King 160x200 cm. / 63.0” x 78.7”",
+     "priceModifier": 1444
+    },
+    {
+     "text": "Euro King Long – 160×210 cm",
+     "priceModifier": 1488
+    },
+    {
+     "text": "Euro King XL – 160×220 cm",
+     "priceModifier": 1544
+    },
+    {
+     "text": "Super King 180x200 cm. / 70.9” x 78.7”",
+     "priceModifier": 1555
+    },
+    {
+     "text": "Super King Long – 180×210 cm",
+     "priceModifier": 1639
+    },
+    {
+     "text": "Super King XL – 180×220 cm",
+     "priceModifier": 1699
+    },
+    {
+     "text": "Emperor 200x200 cm. / 78.7” x 78.7”",
+     "priceModifier": 1777
+    },
+    {
+     "text": "Emperor Long – 200×210 cm",
+     "priceModifier": 1818
+    },
+    {
+     "text": "Emperor XL – 200×220 cm",
+     "priceModifier": 1888
+    },
+    {
+     "text": "For More Options CONTACT US",
+     "priceModifier": 0
+    }
+   ]
+  },
+  {
+   "name": "Select Mattress Depth",
+   "choices": [
+    {
+     "text": "H- 20 cm (8”)  Balanced Comfort",
+     "priceModifier": 0
+    },
+    {
+     "text": "H -24 cm (9.5”)  Deep Comfort",
+     "priceModifier": 156
+    },
+    {
+     "text": "H- 26 cm (10.25”)  Premium Deep Comfort",
+     "priceModifier": 190
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS BY BODY WEIGHT",
+   "choices": [
+    {
+     "text": "Up to 47 kg / up to 7.4 st body weight – SOFT",
+     "priceModifier": 0
+    },
+    {
+     "text": "48–85 kg / 7.6–13.4 st body weight – MEDIUM",
+     "priceModifier": 0
+    },
+    {
+     "text": "85–110 kg / 13.4–17.3 st body weight – FIRM",
+     "priceModifier": 0
+    },
+    {
+     "text": "Over 120 kg / over 18.9 st body weight – EXTRA FIRM",
+     "priceModifier": 88
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77
+    }
+   ]
+  }
+ ]
+}
