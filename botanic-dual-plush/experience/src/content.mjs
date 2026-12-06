@@ -73,7 +73,7 @@ export const GALLERY = [
   g('adaptation/adjustable', 'dual-plush-g-adjustable', 'Adjustable Beds', 'The natural latex topper and mattress flexing together, as on an adjustable bed'),
   g('zones', 'dual-plush-g-zones', '7 Zones', 'Seven zones from head to ankle on Botanic Dual Plush: the Stretching Effect'),
   g('ventilation', 'dual-plush-g-cores', 'Open-Cell Ventilation', 'Close-up of the perforated natural latex cores of the topper and the mattress'),
-  g('delivery', 'dual-plush-g-interior', 'Made To Order, In Your Room', 'Botanic Dual Plush in a bedroom, side view')
+  g('delivery', 'dual-plush-g-interior', 'Made to Order. Final Vision', 'Botanic Dual Plush in a bedroom, side view')
 ];
 
 /* ---------- selection data (from the native Ecwid options; keys must match the host binding) ---------- */
@@ -264,7 +264,7 @@ export const ZONES_DP = {
   topper: 'Both cores carry the seven zones. The softer zones of the comfort topper work above the firmer zones of the support mattress as one coordinated system, the Stretching Effect: the spine is gently lengthened, not bent.'
 };
 
-export const TERMS_BOLD = ['Dual Plush', 'Natural Latex', 'natural latex', 'Support', 'Adaptation', 'support mattress', 'comfort topper', 'Separate Covers', 'firmness scale', 'pressure relief', 'ventilation', 'airflow', 'Custom Made'];
+export const TERMS_BOLD = ['Dual Plush', 'Natural Latex', 'natural latex', 'Support', 'Adaptation', 'support mattress', 'comfort topper', 'Separate Covers', 'firmness scale', 'pressure relief', 'ventilation', 'airflow', 'Custom Made', 'body weight', 'made to order', '15-year warranty', '50-day trial', '20 days', 'open-cell', 'ventilation channels', 'Safe Mix', 'Light Mix', 'Power Mix', 'seven zones'];
 export const IGNITION = {
   name: 'DUAL PLUSH',
   facts: [['Material', '100% Natural Latex'], ['System', 'Mattress + Topper']],

@@ -453,3 +453,24 @@ svg.sys.iso{display:block;width:100%;height:auto;overflow:visible;}
 .ddx .dpfilm.hasyt figcaption>span{flex:1 0 100%;}
 .ddx .dpfilm.hasyt figcaption .btn.s{margin-left:0;}
 .ddx .dpfilm figcaption .btn.s.ytbtn{background:#F3F1E0;color:#2C2A1E;}
+
+/* Revision 08: the primary button keeps strong contrast at rest and on hover (light text on a dark ground) */
+.ddx .btn.p{background-image:linear-gradient(160deg,#6B6743 0%,#3A3932 100%)!important;color:#FFFEF7!important;}
+.ddx .btn.p:hover,.ddx .btn.p:focus-visible{background-image:linear-gradient(160deg,#5A5636 0%,#2E2D26 100%)!important;color:#FFFEF7!important;}
+
+/* Revision 08: the enlarged picture takes about a quarter more of the layer; its close and arrow buttons sit close to the picture */
+.ddx .mg-zb{width:90%;height:86%;}
+.ddx .mg-z{gap:6px;}
+.ddx .mg-zc{top:10px;right:10px;}
+.ddx .mg-zn[data-mgzn="-1"]{left:10px;}
+.ddx .mg-zn[data-mgzn="1"]{right:10px;}
+
+/* Revision 08: THE TYPE SCALE of the Compact Module (the same five weights as the Standard Module).
+   Light 300: the big question and the lead line. Regular 400: reading text. Medium 500: captions and small notes.
+   Semi-bold 600: buttons, tabs and small headings. Bold 700: key words, key facts and the sentence to remember. */
+.ddx .rc h2,.ddx .hero h2{font-weight:300}
+.ddx .rc p,.ddx .abpts span,.ddx .fnote{font-weight:400}
+.ddx .cap,.ddx .fbt,.ddx figcaption,.ddx .dcap,.ddx .nt{font-weight:500}
+.ddx .btn,.ddx .qt,.ddx .tp{font-weight:600}
+.ddx .rc p b,.ddx .rc p strong,.ddx .term,.ddx b.tm{font-weight:700}
+.ddx .key{font-weight:700;font-size:1.04em}

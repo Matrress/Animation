@@ -60,7 +60,11 @@ const header = `<header class="dd-hd" id="bdp-top-head"><div class="dd-hd__t dd-
 const TVC = JSON.parse(fs.readFileSync(path.join(ROOT, 'ecwid/tv-content.json'), 'utf8'));
 const chap = (id) => TVC.chapters.find((c) => c.id === id);
 const CUR = (k) => TVC.curated[k] || {};
-const tx = (t) => bo(t == null ? '' : t).replace(/\{([^}]+)\}/g, '<span class="dd-acc">$1</span>').replace(/\[([^\]]+)\]/g, '<strong>$1</strong>');
+/* Revision 08: key words are bold (Bold 700) wherever they stand; a short list, so that bold keeps its meaning */
+const KWS = ['Separate Covers', 'pressure relief', 'body weight', 'made to order', '15-year warranty', '50-day trial', '20 days', 'open-cell', 'ventilation channels', 'Safe Mix', 'Light Mix', 'Power Mix', 'seven zones'].sort((a, b) => b.length - a.length);
+const KWRE = new RegExp('(^|[^A-Za-z0-9_-])(' + KWS.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).join('|') + ')(?![A-Za-z0-9_-])', 'gi');
+const kw = (s) => s.split(/(\[[^\]]+\]|\{[^}]+\})/).map((seg, i) => (i % 2 ? seg : seg.replace(KWRE, '$1[$2]'))).join('');
+const tx = (t) => kw(bo(t == null ? '' : t)).replace(/\{([^}]+)\}/g, '<span class="dd-acc">$1</span>').replace(/\[([^\]]+)\]/g, '<strong>$1</strong>');
 const pid = (cid, id) => `bdp-p-${cid}-${id}`;
 const STEPS = ['bdp-size', 'bdp-depth', 'bdp-firmness', 'bdp-covers'];
 const jumpTo = (t) => /^go:/.test(t) ? STEPS[+t.slice(3)] || 'bdp-size' : pid(...t.split('/'));
@@ -113,6 +117,10 @@ const learn = (cid, p) => { const body = panelBody(cid, p); return body ? `<deta
 /* a Dual Plush part: the explanation on the left, its approved drawing on the right (and a photograph only where the topic has no film) */
 const dpRow = (cid, p, photo) => `<div class="bdp-row" id="${pid(cid, p.id)}"><div class="bdp-tx"><h3>${tx(p.title)}</h3>${p.slogan ? `<p class="bdp-sl">${tx(p.slogan)}</p>` : ''}${(p.chain || []).map(([h, t]) => `<h4>${tx(h)}</h4><p>${tx(t)}</p>`).join('')}${p.more ? `<p>${jl(p.more[0], jumpTo(p.more[1]))}</p>` : ''}</div><div class="bdp-vis">${art('dp:' + p.art)}${photo ? pic(photo) : ''}</div></div>`;
 const PHOTO = { comfort: 'why/combined', support: 'why/confidence', delivery: 'delivery' };
+/* Revision 08: every topic ends with where to go next: the next topic, or straight to the choices */
+const NAVORD = [['why', 'Why Dual Plush?'], ['discover', 'Discover'], ['comfort', 'Comfort'], ['benefits', 'Benefits'], ['support', 'Support'], ['adaptation', 'Adaptation'], ['zones', '7-Zone'], ['ventilation', 'Ventilation'], ['hygiene', 'Hypoallergenic'], ['quality', 'Quality'], ['delivery', 'Delivery']];
+const navNext = (cid) => { const i = NAVORD.findIndex((x) => x[0] === cid); if (i < 0) return ''; const n = NAVORD[i + 1];
+  return `<p class="bdp-next"><span>What next?</span>${n ? `<a href="#bdp-${n[0]}" data-dd-jump="bdp-${n[0]}">Next topic: ${esc(n[1])} <span aria-hidden="true">&darr;</span></a>` : ''}<a class="bdp-next__buy" href="#bdp-size" data-dd-jump="bdp-size">Ready? Choose your size <span aria-hidden="true">&rarr;</span></a></p>`; };
 function topic(cid, grp, open, h) {
   const ch = chap(cid), head = (C.DP_FIRST[cid] && C.DP_FIRST[cid].head) || ch.head || {};
   const dpf = ch.panels.filter((p) => p.kind === 'dpf'), rest = ch.panels.filter((p) => p.kind !== 'dpf');
@@ -120,14 +128,14 @@ function topic(cid, grp, open, h) {
   if (open) {   // an open section: the film (or photograph) is already outside any collapse; it carries the section's name
     return sec('section', grp, cid, h, head.title || ch.label,
       (f ? film(f.film, FILMT[f.film] || h, 'Film · ' + h) : '') + (!dpf.length && PHOTO[cid] ? `<div class="bdp-row"><div class="bdp-tx"><p class="dd-lead">${tx(head.sub || '')}</p></div><div class="bdp-vis">${pic(PHOTO[cid])}</div></div>` : head.sub ? `<p class="dd-lead">${tx(head.sub)}</p>` : '') +
-      dpf.map((p, i) => dpRow(cid, p, !f && i === 0 ? PHOTO[cid] : null)).join('') + rest.map((p) => learn(cid, p)).join(''));
+      dpf.map((p, i) => dpRow(cid, p, !f && i === 0 ? PHOTO[cid] : null)).join('') + rest.map((p) => learn(cid, p)).join('') + navNext(cid));
   }
   /* Revision 07: a collapsed section keeps its film (or photograph) OUTSIDE the collapse, as a preview card that names the section it belongs to
      and opens it; the section itself (the details) follows directly below, so the two always read as one piece. */
   const kind = f ? 'Film' : 'Photo';
   const media = f ? film(f.film, FILMT[f.film] || h) : (PHOTO[cid] ? pic(PHOTO[cid]) : '');
   const body = (!dpf.length && PHOTO[cid] ? '' : '') + (head.sub ? `<p class="dd-lead">${tx(head.sub)}</p>` : '') +
-    dpf.map((p) => dpRow(cid, p, null)).join('') + rest.map((p) => learn(cid, p)).join('');
+    dpf.map((p) => dpRow(cid, p, null)).join('') + rest.map((p) => learn(cid, p)).join('') + navNext(cid);
   const det = sec('details', grp, cid, h, head.title || ch.label, body).replace(`id="bdp-${cid}"`, `id="bdp-${cid}-d"`);
   if (!media) return det.replace(`id="bdp-${cid}-d"`, `id="bdp-${cid}"`);
   const br = f ? BRIEF[`${cid}/${f.id}`] : null;
@@ -194,6 +202,22 @@ const EXTRA = `<style>
 #bdp-top.dd-std #bdp-bar a.bdp-up{margin-left:auto;background:var(--lime);border-color:var(--lime);color:#2C2A1E!important}
 #bdp-top.dd-std .dd-t,#bdp-top.dd-std .dd-m,#bdp-top.dd-std .bdp-row{scroll-margin-top:96px}
 #bdp-top.dd-std .dd-hit{outline:3px solid var(--lime);outline-offset:2px}
+#bdp-top.dd-std .bdp-next{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 4px;padding-top:12px;border-top:1px solid rgba(58,57,50,.18)}
+#bdp-top.dd-std .bdp-next>span:first-child{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6A6530}
+#bdp-top.dd-std .bdp-next a{display:inline-block;padding:8px 14px;border-radius:9px;border:1.5px solid #3A3932;background:#F7F5E8;color:#2C2A1E!important;font-weight:600;font-size:14px;text-decoration:none}
+#bdp-top.dd-std .bdp-next a:hover,#bdp-top.dd-std .bdp-next a:focus-visible{background:#3A3932;color:#F7F5E8!important}
+#bdp-top.dd-std .bdp-next a.bdp-next__buy{background:#3A3932;color:#F7F5E8!important}
+#bdp-top.dd-std .bdp-next a.bdp-next__buy:hover,#bdp-top.dd-std .bdp-next a.bdp-next__buy:focus-visible{background:#6E8601;border-color:#6E8601;color:#FFFFFF!important}
+/* Revision 08: THE TYPE SCALE of the Standard Module. Light 300: the big question and the lead line. Regular 400: reading text. Medium 500: captions and small notes.
+   Semi-bold 600: topic titles, buttons and small headings. Bold 700: key words, key facts and the one sentence to remember in a paragraph. */
+#bdp-top.dd-std{font-weight:400}
+#bdp-top.dd-std .dd-lead{font-weight:300;font-size:1.12em;line-height:1.55}
+#bdp-top.dd-std summary{font-weight:600}
+#bdp-top.dd-std p small,#bdp-top.dd-std figcaption,#bdp-top.dd-std .dcap{font-weight:500}
+#bdp-top.dd-std strong,#bdp-top.dd-std b{font-weight:700}
+#bdp-top.dd-std .dd-key{font-weight:700;font-size:1.04em}
+#bdp-top.dd-std a.bdp-go,#bdp-top.dd-std .bdp-pv__l{font-weight:600}
+#bdp-top.dd-std .dd-next::before{content:attr(data-dd-step);display:inline-block;margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#3A3932;color:#F7F5E8;font-weight:700;font-size:13px;letter-spacing:.02em;border:1.5px solid var(--lime)}
 #bdp-top.dd-std .bdp-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start;margin:14px 0;padding:14px 0 0;border-top:1px solid var(--line)}
 #bdp-top.dd-std .bdp-row:has(>.bdp-vis>.on,>.bdp-vis>.bdp-ph){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 @container ddt (max-width:620px){#bdp-top.dd-std .bdp-row:has(>.bdp-vis>.on,>.bdp-vis>.bdp-ph){grid-template-columns:minmax(0,1fr)}}
@@ -359,6 +383,10 @@ const EXTRA = `<style>
 #bdp-top.dd-std .bdp-cosmos .pk-mx b,#bdp-top.dd-std .bdp-cosmos .pk-mx span:not(.pk-art):not(.pk-tex){color:#2C2A1E!important}
 #bdp-top.dd-std .bdp-cosmos .pk-c.pk-mx small{color:#5E5A44!important}
 #bdp-top.dd-std .bdp-cosmos .pk-mx[aria-pressed=true]{background:#FCFAF8;color:#2C2A1E}
+/* Revision 08: a hovered (dark) card always carries light text; a pressed (light) card keeps dark text */
+#bdp-top.dd-std .bdp-cosmos .pk-mx:hover,#bdp-top.dd-std .bdp-cosmos .pk-mx[aria-pressed=true]:hover{background:linear-gradient(165deg,#57523A,#47432F);border-color:#8E8A66}
+#bdp-top.dd-std .bdp-cosmos .pk-mx:hover b,#bdp-top.dd-std .bdp-cosmos .pk-mx:hover span:not(.pk-art):not(.pk-tex){color:#FFFEF7!important}
+#bdp-top.dd-std .bdp-cosmos .pk-c.pk-mx:hover small{color:rgba(246,245,236,.9)!important}
 #bdp-top.dd-std .bdp-cosmos .pk-info{background:rgba(251,251,237,.92)}
 #bdp-top.dd-std .bdp-cosmos .pk-info,#bdp-top.dd-std .bdp-cosmos .pk-info li,#bdp-top.dd-std .bdp-cosmos .pk-info b{color:#2C2A1E!important}
 #bdp-top.dd-std .bdp-cosmos .pk-art{background:#FBF8EC}

@@ -50,5 +50,5 @@ const shop = fs.readFileSync(path.join(HERE, 'shop.template.html'), 'utf8')
   .replace('{{OPTIONS}}', opts).replace('{{DESC}}', swap(DESC)).replace('{{MAIN}}', main).replace('{{SIM}}', JSON.stringify(sim).replace(/</g, '\\u003c'))
   .replace(/{{TV}}/g, man.tv).replace(/{{PHONE}}/g, man.phone);
 fs.writeFileSync(path.join(OUT, 'shop.html'), shop);
-fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(path.join(HERE, 'index.template.html'), 'utf8').replace(/{{TV}}/g, man.tv).replace(/{{PHONE}}/g, man.phone).replace(/{{DATE}}/g, new Date().toISOString().slice(0, 10)));
+fs.writeFileSync(path.join(OUT, 'index.html'), fs.readFileSync(path.join(HERE, 'index.template.html'), 'utf8').replace(/{{PTR_TEST}}/g, () => esc(fs.readFileSync(path.join(HERE, '..', 'ecwid/install-pointer.test-881185369.html'), 'utf8').trim())).replace(/{{PTR_MAIN}}/g, () => esc(fs.readFileSync(path.join(HERE, '..', 'ecwid/install-pointer.MAIN-775209252.test-channel.html'), 'utf8').trim())).replace(/{{TV}}/g, man.tv).replace(/{{PHONE}}/g, man.phone).replace(/{{DATE}}/g, new Date().toISOString().slice(0, 10)));
 console.log('preview: ' + OUT + ' · ' + urls.length + ' media files' + (missing.length ? ' · MISSING ' + missing.join(', ') : ''));

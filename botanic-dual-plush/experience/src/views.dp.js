@@ -175,7 +175,7 @@
   function picHtml(m, cls) { return m ? '<figure class="dpic' + (m.cut ? ' cut' : ' whole') + (cls ? ' ' + cls : '') + '"><img src="' + esc(m.url) + '" alt="' + esc(m.alt) + '" loading="lazy" decoding="async"><figcaption>' + esc(m.label) + '</figcaption></figure>' : ''; }
   function filmHtml(key, cap) {
     var u = D.videos && D.videos[key]; if (!u) return '';
-    return '<figure class="dpfilm' + (key === 'discover' && D.videos && D.videos.youtube ? ' hasyt' : '') + '"><video src="' + esc(u) + '" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><figcaption><span>' + esc(cap || (FT[key] ? FT[key][0] : 'Film')) + '</span><button class="btn s" type="button" data-playfull="' + esc(key) + '">' + PLAYI + (key === 'discover' ? 'Preview full screen' : 'Full screen') + '</button>' + (key === 'discover' && D.videos && D.videos.youtube ? '<button class="btn s ytbtn" type="button" data-playfull="youtube">' + PLAYI + 'Watch the full film (YouTube)</button>' : '') + '</figcaption></figure>';
+    return '<figure class="dpfilm' + (key === 'discover' && D.videos && D.videos.youtube ? ' hasyt' : '') + '"><video src="' + esc(u) + '" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><figcaption><span>' + esc(cap || (FT[key] ? FT[key][0] : 'Film')) + '</span>' + (key === 'discover' && D.videos && D.videos.youtube ? '<button class="btn s ytbtn" type="button" data-playfull="youtube">' + PLAYI + 'Watch the full film (YouTube)</button>' : '') + '</figcaption></figure>';
   }
   var PLAYI = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>';
   function sheet(svg, cap) { return '<div class="dsheet">' + svg + (cap ? '<p class="dcap">' + cap + '</p>' : '') + '</div>'; }
@@ -207,7 +207,7 @@
     'support/dunlop': ['One natural material, two firmnesses, the same elastic response.', ['Both components are natural Dunlop latex', 'The support follows your body weight', 'Guidance for choosing, not a medical promise']],
     'adaptation/dual': ['A light, enveloping first contact on a firm base.', ['The topper follows shoulders, hips and waist', 'The mattress limits how far you sink', 'A character of the feel, not a medical claim']],
     'zones/concept': ['Seven zones, two firmnesses, one coordinated system.', ['Both cores are 7-zone cores', 'The mattress sets the support of each zone', 'The topper refines the contact above it']],
-    'ventilation/dual': ['Open-cell natural latex above and below.', ['Air moves through both layers', 'Separate Covers: the topper lifts off for airing', 'One Shared Cover: the whole piece airs together']],
+    'ventilation/dual': ['Two things keep the air moving: first the ventilation system, then the open-cell latex.', ['The ventilation system: breathable channels through the latex mattress and the latex topper', 'Open-cell natural latex, above and below']],
     'hygiene/dual': ['The layer you touch can be aired, and its cover washed, on its own.', ['Zip-off covers, washable at 40°C', 'Separate Covers: each layer cared for on its own', 'A cleaner sleep environment, not a treatment']],
     'quality/dual': ['One standard for both components.', ['The same natural Dunlop latex', 'The same certificates and warranty', '15-year warranty and 50-day trial']],
     'why/concept': ['Support and softness in one system, built on a firm base.', ['A natural Dunlop latex support mattress', 'A separate natural latex comfort topper', 'Two close firmnesses, made for the in-between']],
@@ -248,15 +248,17 @@
     var go = (p.go || []).map(function (g, i) { return /^go:/.test(g[1]) ? '<button class="btn ' + (i ? 'p' : 's') + '" data-go="' + g[1].slice(3) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '<button class="btn ' + (i ? 'p' : 's') + '" data-goto="' + esc(g[1]) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>'; }).join('');
     return '<div class="dpx2 hasfilm">' + prevBand(filmHtml('discover', 'Botanic Dual Plush: a short preview'), 'why/concept', 'Watch · in brief', '<div class="wgo">' + go + '</div>', p.sub) + qMenu(p.reasons, 'why/concept', DPWICO) + '</div>';   // Revision 06: the film on top with the short text beside it; the reasons are collapse menus
   }
-  function scaleSvg() {   // the firmness scale as a pencil section: four levels, the two neighbours that Dual Plush combines
-    var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '', d = '';
-    L.forEach(function (l, i) { var x = 12 + i * 96; d += porePat('sc' + i, l, .9); s += '<rect x="' + x + '" y="58" width="88" height="44" rx="5" fill="' + FTONE[l] + '" stroke="' + PEN.line + '" stroke-width="1.2"/><rect x="' + x + '" y="58" width="88" height="44" rx="5" fill="url(#sc' + i + ')"/><rect x="' + (x + 8) + '" y="70" width="72" height="20" rx="4" fill="' + PEN.paper + '" fill-opacity=".92"/><text x="' + (x + 44) + '" y="85" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" font-weight="600" fill="' + PEN.ink + '">' + l + '</text>'; });
-    s += '<path d="M112 50V40H292V50" fill="none" stroke="' + PEN.line + '" stroke-width="1.2"/><text x="202" y="32" text-anchor="middle" font-family="Chillax, sans-serif" font-size="15" font-weight="600" fill="' + PEN.ink + '">You sit between two levels: combine both</text>';
-    s += '<path d="M156 104v14M248 104v14" stroke="' + PEN.line + '" stroke-width="1.1"/><text x="248" y="134" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" fill="' + PEN.acc + '" font-weight="600">Firm → mattress · SUPPORT</text><text x="156" y="152" text-anchor="middle" font-family="Chillax, sans-serif" font-size="14" fill="' + PEN.acc + '" font-weight="600">Medium → topper · COMFORT</text>';
-    return '<svg class="pen" viewBox="0 0 400 160" role="img" aria-label="Firmness scale Soft, Medium, Firm, Extra Firm: between two neighbouring levels, the firmer becomes the support mattress, the softer the comfort topper"><defs>' + d + '</defs>' + s + '</svg>';
+  function scaleSvg() {   // Revision 08: the firmness scale as OPTIONS: four levels and three equal ways to pair neighbours (none is "the rule")
+    var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '', d = '', T = function (x, y, t, sz, wt, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-family="Chillax, sans-serif" font-size="' + sz + '" font-weight="' + wt + '" fill="' + c + '">' + esc(t) + '</text>'; };
+    L.forEach(function (l, i) { var x = 12 + i * 96; d += porePat('sc' + i, l, .9); s += '<rect x="' + x + '" y="46" width="88" height="44" rx="5" fill="' + FTONE[l] + '" stroke="' + PEN.line + '" stroke-width="1.2"/><rect x="' + x + '" y="46" width="88" height="44" rx="5" fill="url(#sc' + i + ')"/><rect x="' + (x + 8) + '" y="58" width="72" height="20" rx="4" fill="' + PEN.paper + '" fill-opacity=".92"/>' + T(x + 44, 73, l, 13, 600, PEN.ink); });
+    s += T(200, 28, 'Four firmness levels. Three ways to pair them.', 15, 600, PEN.ink);
+    [['Light Mix', 'Soft + Medium'], ['Safe Mix', 'Medium + Firm'], ['Power Mix', 'Firm + Extra Firm']].forEach(function (m, i) {
+      var x1 = 14 + i * 96, x2 = x1 + 180, y = 112 + i * 26;
+      s += '<path d="M' + x1 + ' ' + (y - 10) + 'V' + y + 'H' + x2 + 'V' + (y - 10) + '" fill="none" stroke="' + PEN.acc + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' + T((x1 + x2) / 2, y + 15, m[0] + ' · ' + m[1], 13, 600, PEN.acc); });
+    return '<svg class="pen" viewBox="0 0 400 190" role="img" aria-label="Four firmness levels, Soft, Medium, Firm and Extra Firm, and three ways to pair neighbouring levels: Light Mix, Safe Mix and Power Mix"><defs>' + d + '</defs>' + s + '</svg>';
   }
   function conceptSvg() {   // point 1: the concept drawn, matching the photograph (the covers opened on the topper and the mattress)
-    return isoSvg({ concept: true, cut: true, dim: false, fs: 34, ik: 7.5, wide: 370, id: 'cc', layers: [
+    return isoSvg({ concept: true, cut: true, dim: false, fs: 34, ik: 4.2, wide: 370, id: 'cc', layers: [
       { cm: 20, f: 'Firm', role: 'Latex Mattress', note: 'SUPPORT FUNCTION', note2: '100% natural latex' },
       { cm: 8, f: 'Medium', role: 'Latex Topper', note: 'COMFORT FUNCTION', note2: '100% natural latex' }] });
   }
