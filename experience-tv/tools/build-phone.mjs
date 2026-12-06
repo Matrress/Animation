@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(root, 'docs', 'mobile', 'premium', 'src');
-const out = join(root, 'dist', 'experience'); mkdirSync(out, { recursive: true });
+const outArg = (process.argv.find((x) => x.startsWith('--out=')) || '').slice(6);
+const out = join(root, outArg || join('dist', 'experience')); mkdirSync(out, { recursive: true });   // --out=dist/experience-next builds beside the published set
 const S = (f) => readFileSync(join(SRC, f), 'utf8');
 const preview = readFileSync(join(root, 'docs', 'mobile', 'premium', 'preview', 'graphite.html'), 'utf8');
 const FONT = 'https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600,700&display=swap';

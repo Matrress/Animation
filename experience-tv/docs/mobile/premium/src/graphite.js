@@ -118,15 +118,33 @@
   }
   /* the header's leaf (divine-hero .ddh__leaf: fresh green, two opposite round corners, one pale vein), as a small static mark */
   var LEAF = '<svg class="lf" viewBox="0 0 28 20" aria-hidden="true"><defs><linearGradient id="lfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BD26B"/><stop offset="1" stop-color="#63B963"/></linearGradient></defs><g transform="rotate(-28 14 10)"><path d="M2 16C2 7 8 3 26 3C26 12 19 16 2 16Z" fill="url(#lfg)"/><path d="M5 14.5L22 4.6" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round"/></g></svg>';
+
+  /* the number inside one of Ecwid's price texts: £1 003 · £1,003.50 · 1.003,50 € */
+  function ddNum(t) {
+    var s = String(t || '').replace(/[\s\u00a0\u202f]/g, '').replace(/[^\d.,]/g, ''); if (!s) return NaN;
+    var c = s.lastIndexOf(','), d = s.lastIndexOf('.'), k = Math.max(c, d); if (k < 0) return +s;
+    var frac = s.length - k - 1;
+    if ((c >= 0 && d >= 0) || frac <= 2) return +(s.slice(0, k).replace(/[.,]/g, '') + '.' + s.slice(k + 1));
+    return +s.replace(/[.,]/g, '');
+  }
+  /* { amount: '£100', pct: 10 } when the shop shows an earlier, higher price; otherwise null */
+  function ddSave(cur, old) {
+    var a = ddNum(old), b = ddNum(cur); if (!(a > b) || !(b > 0)) return null;
+    var diff = a - b, c = String(cur), pre = (c.match(/^[^\d]*/) || [''])[0].replace(/[\s\u00a0]+$/, ''), post = pre ? '' : ((c.match(/[^\d]*$/) || [''])[0]);
+    var sep = /\d[\s\u00a0\u202f]\d{3}/.test(c) ? ' ' : /\d,\d{3}/.test(c) ? ',' : '';
+    var two = /[.,]\d{2}\s*[^\d]*$/.test(c) || Math.abs(diff - Math.round(diff)) > 0.004, n = two ? diff.toFixed(2) : String(Math.round(diff));
+    var parts = n.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+$)/g, sep || '');
+    return { amount: pre + parts.join('.') + post, pct: Math.round(diff / a * 100) };
+  }
   function dock() {
     var n = S.native, st = S.step, rv = st === 'review', cur = rv ? null : chosen(st), size = chosen('size'), only = startingOnly();
     var others = STEPS.filter(function (r) { return r !== st && chosen(r); }).map(label).join(' · ');
     var left = rv ? done() + ' of 4 chosen' : (cur ? label(st) : '—');
-    var price = n.price, cmp = n.compare, dsc = n.discount, contact = size && !dims(size.label);
+    var price = n.price, cmp = n.compare, dsc = n.discount, sv = ddSave(n.price, n.compare), contact = size && !dims(size.label);
     var pv = contact ? 'Contact us' : (!size && !done() ? '—' : price);
     var pl = rv || !only ? 'Your price' : 'Starting price';
     var miss = DDRules.missing(selNow());
-    var cap = miss.length ? 'Still to choose: ' + miss.join(' · ') : cmp && !contact ? (only ? '20 cm base depth · Discount included' : 'Discount included · Price from Ecwid') : (only ? '20 cm base depth · Price loaded from Ecwid' : 'Price loaded from Ecwid');
+    var cap = miss.length ? 'Still to choose: ' + miss.join(' · ') : cmp && !contact ? (sv ? 'You save ' + sv.amount + ' (' + sv.pct + '%) · Discount included' : (only ? '20 cm base depth · Discount included' : 'Discount included · Price from Ecwid')) : (only ? '20 cm base depth · Price loaded from Ecwid' : 'Price loaded from Ecwid');
     var nxt = { size: 'Continue to <b>Firmness</b>', firmness: 'Continue to <b>Depth</b>', depth: 'Continue to <b>Cover</b>', cover: 'Review Your <b>Order</b>', review: done() === 4 ? (bagged() ? 'Go to <b>Checkout</b>' : 'Add to <b>Bag</b>') : 'See <b>Ecwid’s options</b>' }[st];
     var dis = !rv && !cur;
     return '<section class="gx-dock' + (st === 'firmness' ? ' gx-dock--firm' : '') + '" aria-label="Your selection"><div class="gx-sel"><div><small>' + (rv ? 'Your configuration' : 'Your selection') + '</small><b>' + esc(left) + '</b>' + (others ? '<em>' + esc(others) + '</em>' : '') + '</div><div class="gx-r' + (S.upd ? ' upd' : '') + '"><small>' + pl + '</small>' + ((dsc || cmp) && !contact ? '<span class="gx-promo">' + (dsc ? '<span class="gx-sv">' + esc(dsc) + '</span>' : '') + (cmp ? '<s class="gx-old">' + esc(cmp) + '</s>' : '') + '</span>' : '') + '<b>' + (st === 'firmness' ? LEAF : '') + esc(pv) + '</b></div></div><p class="gx-cap">' + esc(cap) + '</p><button class="gx-btn' + (rv && done() === 4 ? ' gx-btn--bag' + (bagged() ? '' : ' gx-btn--ready') : '') + '" data-act="next" aria-disabled="' + dis + '">' + nxt + '</button><button class="gx-alt" data-act="native">Use Ecwid’s own menus instead</button></section>';
