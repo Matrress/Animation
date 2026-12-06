@@ -23,11 +23,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const out = join(root, 'dist', 'experience'); mkdirSync(out, { recursive: true });
+const arg = (k) => ((process.argv.find((x) => x.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=')) || '';
+const out = join(root, arg('out') || join('dist', 'experience')); mkdirSync(out, { recursive: true });   // --out=dist/experience-next builds beside the published set without touching it
 const page = readFileSync(join(root, 'docs', 'tv-preview', 'large-screen-design.html'), 'utf8');
 const hostJs = readFileSync(join(root, 'engine', 'experience-host.js'), 'utf8');
 
-const arg = (k) => ((process.argv.find((x) => x.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=')) || '';
 const BASE = (arg('base') || 'https://media.divinedunlop.com/ddtv/').replace(/\/?$/, '/');   // where the files are uploaded (--base=...)
 const FONT = 'https://api.fontshare.com/v2/css?f[]=chillax@300,400,500,600,700&display=swap';
 const PRODUCTS = (arg('products') || '876405767').split(',').map(Number).filter(Boolean);   // the test product only; the live one after the owner's word (--products=831592302)
@@ -132,7 +132,12 @@ body = replaceExact(body, "if (S.view === 'tv') ignite();", "if (S.view === 'tv'
 // the television tells the host where its state is, before the first picture
 const tail = body.lastIndexOf('  draw();');
 must(tail > 0, 'the first draw');
-body = body.slice(0, tail) + '  H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D });\n' + body.slice(tail);
+body = body.slice(0, tail) + '  H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick });   // the Standard Module asks for its drawings and pickers\n' + body.slice(tail);
+// the Standard Module is what a visitor sees first; the Compact Module (the television) is the visitor's option; ?view=tv opens the compact one
+body = replaceExact(body, "var S = { promo: 10, view: 'tv',", "var S = { promo: 10, view: 'std',");
+body = replaceExact(body, "if (/view=std/.test(location.search)) S.view = 'std';", "if (/view=std/.test(location.search)) S.view = 'std'; if (/view=tv/.test(location.search)) S.view = 'tv';");
+// the saving in money and per cent, from the shop's own two prices (the host computes it; the television only says it)
+body = replaceExact(body, `(sh.old ? '<span class="inc">Discount included: this is the price you pay.</span>' : '')`, `(sh.old ? '<span class="inc">' + (sh.save ? '<b>You save ' + esc(sh.save.amount) + '</b> (' + sh.save.pct + '%). ' : '') + 'Discount included: this is the price you pay.</span>' : '')`);
 must(!/Stand-in|stand-in:|Preview only/.test(body.replace(/function shop_standin[\s\S]*?\n  \}/, '').replace(/function drawStd\(\)[\s\S]*?\n  \}\n/, '')), 'no stand-in message left (the unreachable Standard Product View aside)');
 
 const factory = `

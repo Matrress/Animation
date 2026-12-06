@@ -121,6 +121,24 @@
   }
 
   /* ---------- price: Ecwid's own texts ---------- */
+
+  /* the number inside one of Ecwid's price texts: £1 003 · £1,003.50 · 1.003,50 € */
+  function ddNum(t) {
+    var s = String(t || '').replace(/[\s\u00a0\u202f]/g, '').replace(/[^\d.,]/g, ''); if (!s) return NaN;
+    var c = s.lastIndexOf(','), d = s.lastIndexOf('.'), k = Math.max(c, d); if (k < 0) return +s;
+    var frac = s.length - k - 1;
+    if ((c >= 0 && d >= 0) || frac <= 2) return +(s.slice(0, k).replace(/[.,]/g, '') + '.' + s.slice(k + 1));
+    return +s.replace(/[.,]/g, '');
+  }
+  /* { amount: '£100', pct: 10 } when the shop shows an earlier, higher price; otherwise null */
+  function ddSave(cur, old) {
+    var a = ddNum(old), b = ddNum(cur); if (!(a > b) || !(b > 0)) return null;
+    var diff = a - b, c = String(cur), pre = (c.match(/^[^\d]*/) || [''])[0].replace(/[\s\u00a0]+$/, ''), post = pre ? '' : ((c.match(/[^\d]*$/) || [''])[0]);
+    var sep = /\d[\s\u00a0\u202f]\d{3}/.test(c) ? ' ' : /\d,\d{3}/.test(c) ? ',' : '';
+    var two = /[.,]\d{2}\s*[^\d]*$/.test(c) || Math.abs(diff - Math.round(diff)) > 0.004, n = two ? diff.toFixed(2) : String(Math.round(diff));
+    var parts = n.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+$)/g, sep || '');
+    return { amount: pre + parts.join('.') + post, pct: Math.round(diff / a * 100) };
+  }
   function priceTexts() {
     var r = shopRoot(); if (!r) return null;
     var cur = txt(r.querySelector('.details-product-price__value'));
@@ -128,7 +146,8 @@
        amount, a sale price), the television shows the shop's own texts and nothing else */
     var old = txt(r.querySelector('.details-product-price-compare__container s, .details-product-price-compare__container del, .details-product-price-compare__price, .product-details__product-price s, .product-details__product-price del'));
     var badge = txt(r.querySelector('.product-details__product-price-discount, .details-product-price-compare__discount'));
-    return { cur: cur, old: old && old !== cur ? old : '', badge: badge };
+    old = old && old !== cur ? old : '';
+    return { cur: cur, old: old, badge: badge, save: ddSave(cur, old) };
   }
   function priceSig() { var p = priceTexts(); return p ? p.cur + '|' + p.old + '|' + p.badge : ''; }
   /* what the television shows: nothing before a size, Ecwid's texts after it, a quiet ellipsis while Ecwid is still updating */
@@ -186,13 +205,14 @@
     '.ddtv-fold{border:1.5px solid #384442!important;background:#FEFEF6!important;color:#2E3633!important}' +
     '.ddtv-fold:hover{background:#384442!important;color:#FBFBED!important}' +
     'html.ddtv-classic #ddtv-info{display:none!important}' +
+    '#ddtv-backbox.ddtv-info{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:10px 22px!important;margin:6px 0 18px!important;padding:14px 18px!important}#ddtv-backbox .ddtv-sw__t{flex:1 1 360px;min-width:0}#ddtv-backbox .ddtv-sw__t p{margin:0 0 4px!important;line-height:1.5!important}#ddtv-backbox .ddtv-info__a{margin:0!important;flex:0 0 auto}#ddtv-backbox .ddtv-info__h{margin:0 0 4px!important}' +
     /* owner, 26-27 Nov: the gallery of the standard module: dots that can be tapped, and its enlargement (a picture at most 70 % of the screen, no field behind it, a close X; Esc and a tap outside close it) */
     '.dd-gal__dot:focus-visible{outline:2px solid #6E8601;outline-offset:2px}' +
     '#ddtv-lb{position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;background:rgba(24,29,27,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:Chillax,"Helvetica Neue",Arial,sans-serif}' +
-    '#ddtv-lb .ddtv-lb__b{flex:none;width:70vw;height:70vh;display:flex;align-items:center;justify-content:center;background:none}#ddtv-lb img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;background:none;-webkit-user-drag:none;user-select:none}#ddtv-lb .ddtv-lb__b.cut img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}#ddtv-lb .ddtv-lb__b.whole img{border-radius:12px}' +
+    '#ddtv-lb .ddtv-lb__b{flex:none;position:relative;width:auto;height:auto;max-width:90vw;max-height:82vh;display:flex;align-items:center;justify-content:center;background:none}#ddtv-lb img{display:block;width:auto;height:auto;max-width:90vw;max-height:82vh;object-fit:contain;background:none;-webkit-user-drag:none;user-select:none}#ddtv-lb .ddtv-lb__b.cut img{filter:drop-shadow(0 14px 16px rgba(0,0,0,.45))}#ddtv-lb .ddtv-lb__b.whole img{border-radius:12px}' +
     '#ddtv-lb .ddtv-lb__t{flex:none;color:rgba(251,251,237,.88);font:600 12px/16px Chillax,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}#ddtv-lb .ddtv-lb__d{flex:none;display:flex;justify-content:center;height:15px}' +
     '#ddtv-lb .ddtv-lb__d i{all:unset;box-sizing:content-box;width:7px;height:7px;padding:4px;background:rgba(254,254,246,.42) content-box;border-radius:50%;cursor:pointer}#ddtv-lb .ddtv-lb__d i.on{background-color:#FBFBED}' +
-    '#ddtv-lb button{all:unset;box-sizing:border-box;position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(46,54,51,.86);color:#FBFBED;cursor:pointer;border:1.5px solid rgba(251,251,237,.5);z-index:2}#ddtv-lb button:hover{background:#FBFBED;color:#2E3633}#ddtv-lb button:focus-visible{outline:2px solid #FBFBED;outline-offset:2px}' +
+    '#ddtv-lb button{all:unset;box-sizing:border-box;position:absolute;top:-12px;right:-12px;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(46,54,51,.86);color:#FBFBED;cursor:pointer;border:1.5px solid rgba(251,251,237,.5);z-index:2}#ddtv-lb button:hover{background:#FBFBED;color:#2E3633}#ddtv-lb button:focus-visible{outline:2px solid #FBFBED;outline-offset:2px}' +
     '#ddtv-lb button[data-s="p"],#ddtv-lb button[data-s="n"]{top:50%;margin-top:-23px;right:auto}#ddtv-lb button[data-s="p"]{left:max(12px,env(safe-area-inset-left))}#ddtv-lb button[data-s="n"]{right:max(12px,env(safe-area-inset-right))}' +
     'html.ddtv-on,html.ddtv-on body{overflow-x:hidden}@supports (overflow:clip){html.ddtv-on,html.ddtv-on body{overflow-x:clip}}' +
     '#ddtv-experience{display:block;width:100%;margin:0 0 24px;clear:both}' +
@@ -208,9 +228,10 @@
   }
   var BOTH = 'Both show the same mattress and the same choices, so you only need one of them.';
   function infoHtml(inStd) {
-    var tv = '<div class="ddtv-info__c"><b>Optimised Preview</b>The modern, guided way: explore the information and make your choices in one screen.</div>',
-        sd = '<div class="ddtv-info__c"><b>Standard Product View</b>The familiar page: dropdown selectors beside the text and all the information in menus.</div>';
-    return '<p class="ddtv-info__h">' + (inStd ? 'You are in the Standard Product View' : 'Two ways to view this mattress') + '</p><div class="ddtv-info__g">' + (inStd ? sd + tv : tv + sd) + '</div><p>' + BOTH + '</p>';
+    if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are in the Standard Module</p><p>The full page: every detail, every question in a menu and the drop-down selectors beside the text. Prefer a quicker, guided screen? The Compact Module shows the same mattress and the same choices in one screen.</p></div>';
+    var tv = '<div class="ddtv-info__c"><b>Compact Module</b>The quick, guided way: explore the information and make your choices in one screen.</div>',
+        sd = '<div class="ddtv-info__c"><b>Standard Module</b>The full page: drop-down selectors beside the text and all the information in menus.</div>';
+    return '<p class="ddtv-info__h">You are in the Compact Module</p><div class="ddtv-info__g">' + tv + sd + '</div><p>' + BOTH + '</p>';
   }
   function ensureFold() {
     if (doc.documentElement.classList.contains('ddtv-classic')) return;   // the standard view has its own block and no fold
@@ -231,7 +252,7 @@
 
   /* the classic view: the shop's own page, the television steps aside; one button brings it back */
   function classic() {
-    if (!host) return;
+    if (!host) return; var wasStd = doc.documentElement.classList.contains('ddtv-classic') || !classic.done; classic.done = true;   /* the page's first draw is the start, not a step: no scrolling */
     if (fallback) inlineApply(false);
     doc.documentElement.classList.remove('ddtv-on', 'ddtv-desc-open');
     doc.documentElement.classList.add('ddtv-classic');
@@ -243,7 +264,7 @@
       var bk = doc.createElement('button'); bk.id = 'ddtv-back'; bk.type = 'button'; bk.textContent = 'Open the Optimised Preview'; bk.onclick = tvOn;
       bx.querySelector('.ddtv-info__a').appendChild(bk); r.parentNode.insertBefore(bx, r);
     }
-    try { global.scrollTo && global.scrollTo(0, Math.max(0, (doc.getElementById('ddtv-backbox').getBoundingClientRect().top + (global.pageYOffset || 0)) - 80)); } catch (e) { /* the page stays where it is */ }
+    if (!wasStd) try { global.scrollTo && global.scrollTo(0, Math.max(0, (doc.getElementById('ddtv-backbox').getBoundingClientRect().top + (global.pageYOffset || 0)) - 80)); } catch (e) { /* the page stays where it is */ }
   }
   function tvOn() {
     doc.documentElement.classList.remove('ddtv-classic');
@@ -251,6 +272,9 @@
     var bx = doc.getElementById('ddtv-backbox'); if (bx && bx.parentNode) bx.parentNode.removeChild(bx);
     if (A) { A.S.view = 'tv'; A.draw(); }
     ensureFold();
+    try { var hy = host ? host.getBoundingClientRect().top + (global.pageYOffset || 0) : 0; global.scrollTo(0, Math.max(0, hy - 8)); } catch (e) { /* the page stays where it is */ }   /* the Compact Module opens at its own top, wherever the visitor was in the Standard Module */
+    /* the television's start-up plays the first time the visitor opens the Compact Module (never in automated browsers or with ?ignite=0) */
+    if (!ignited && !(global.navigator && global.navigator.webdriver) && !/ignite=0/.test(global.location.search)) { ignited = true; try { global.__ignite && global.__ignite(); } catch (e) { /* the module simply opens without it */ } }
   }
 
   /* The approved design is drawn for the whole width of the screen (its own maximum is 1440 px, centred); the shop's column is
@@ -275,7 +299,7 @@
   var onResize = function () { clearTimeout(onResize.t); onResize.t = setTimeout(bleed, 60); };
 
   /* ---------- mount and unmount (Ecwid swaps product pages without reloading) ---------- */
-  function schedule() { if (pending) return; pending = setTimeout(function () { pending = null; pull(); ensureFold(); galScan(); bleed(); }, 80); }
+  function schedule() { if (pending) return; pending = setTimeout(function () { pending = null; pull(); ensureFold(); galScan(); stdLive(); bleed(); }, 80); }
   function mount(pid) {
     if (host && doc.body.contains(host)) return host;
     if (isPhone() && !global.__ddtvForceTv) return null;
@@ -300,7 +324,7 @@
     ensureFold();
     mo = new MutationObserver(schedule);
     mo.observe(pd, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class', 'selected', 'disabled'] });
-    doc.addEventListener('change', onNativeChange, true);
+    doc.addEventListener('change', onNativeChange, true); doc.addEventListener('focusin', stdFocus, true); doc.addEventListener('pointerdown', stdFocus, true);
     poll = setInterval(function () { if (!doc.hidden) { keep(); pull(); } }, 1500);
     lastPid = pid;
     galScan();
@@ -321,7 +345,7 @@
   function onNativeChange(e) { if (e.target && e.target.closest && e.target.closest('.details-product-option')) schedule(); }
   function unmount() {
     if (mo) mo.disconnect(); mo = null; clearInterval(poll); poll = null;
-    doc.removeEventListener('change', onNativeChange, true); global.removeEventListener('resize', onResize);
+    doc.removeEventListener('change', onNativeChange, true); doc.removeEventListener('focusin', stdFocus, true); doc.removeEventListener('pointerdown', stdFocus, true); global.removeEventListener('resize', onResize);
     global.removeEventListener('orientationchange', onResize); if (global.visualViewport) global.visualViewport.removeEventListener('resize', onResize); if (ro) ro.disconnect(); ro = null;
     if (host && host.parentNode) host.parentNode.removeChild(host);
     if (infoBox && infoBox.parentNode) infoBox.parentNode.removeChild(infoBox);
@@ -395,7 +419,7 @@
       doc.addEventListener('keydown', lbKey, true); doc.documentElement.style.overflow = 'hidden'; (doc.body || doc.documentElement).appendChild(lb);
     }
     lb.__i = i; var dots = ''; for (var k = 0; k < items.length; k++) dots += '<i data-i="' + k + '"' + (k === i ? ' class="on"' : '') + '></i>';
-    lb.innerHTML = '<div class="ddtv-lb__b' + (it.cut ? ' cut' : ' whole') + '"><img alt=""></div><div class="ddtv-lb__t"></div><div class="ddtv-lb__d">' + dots + '</div><button type="button" data-s="x" aria-label="Close the picture">' + AX + '</button>' + (items.length > 1 ? '<button type="button" data-s="p" aria-label="Previous picture">' + AP + '</button><button type="button" data-s="n" aria-label="Next picture">' + AN + '</button>' : '');
+    lb.innerHTML = '<div class="ddtv-lb__b' + (it.cut ? ' cut' : ' whole') + '"><img alt=""><button type="button" data-s="x" aria-label="Close the picture">' + AX + '</button></div><div class="ddtv-lb__t"></div><div class="ddtv-lb__d">' + dots + '</div>' + (items.length > 1 ? '<button type="button" data-s="p" aria-label="Previous picture">' + AP + '</button><button type="button" data-s="n" aria-label="Next picture">' + AN + '</button>' : '');
     lb.querySelector('img').src = it.url; lb.querySelector('img').setAttribute('alt', it.alt || ''); lb.querySelector('.ddtv-lb__t').textContent = it.label || '';
     var c = lb.querySelector('button'); if (c && c.focus) try { c.focus({ preventScroll: true }); } catch (e) { /* none */ }
   }
@@ -413,7 +437,126 @@
     v.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (!moved && Math.abs(dx) > 5) { moved = true; v.className += ' dd-drag'; try { v.setPointerCapture(e.pointerId); } catch (x) { /* none */ } } if (moved) v.scrollLeft = drag.s - dx; });
     var end = function (e) { if (!drag) return; var dd = drag, dx = e.clientX - dd.x; drag = null; v.__moved = moved; if (!moved) return; v.className = v.className.replace(/\s*dd-drag/, ''); var t = Math.round(v.scrollLeft / (v.clientWidth || 1)); if (t === dd.i && Math.abs(dx) > 40) t = dd.i + (dx < 0 ? 1 : -1); go(t, true); };
     v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
-    v.addEventListener('click', function (e) { if (v.__moved) { v.__moved = false; return; } var s = e.target.closest ? e.target.closest('.dd-gal__s') : null; if (!s) return; var i = 0; while ((s = s.previousElementSibling)) i++; lbShow(items, i, e.target); });
+    v.addEventListener('click', function (e) { if (v.__moved) { v.__moved = false; return; } var s = e.target.closest ? e.target.closest('.dd-gal__s') : null; if (!s) return; if (e.target.closest('summary')) e.preventDefault(); var i = 0; while ((s = s.previousElementSibling)) i++; lbShow(items, i, e.target); });
+  }
+  /* ===== Revision 04: THE LIVE LAYER OF THE STANDARD MODULE. The shop's description holds the text; the television (already on the page)
+     fills its drawings and pickers, keeps them in step with the shop's own dropdowns, and, when the customer opens a dropdown beside the text,
+     brings the topic of that choice into view. A picker never orders anything: it sets the shop's dropdown, as the customer would. ===== */
+  var stdFam = null, stdSig = '';
+  var STD_SEC = { size: 'bo-size', depth: 'bo-depth', firmness: 'bo-firmness', cover: 'bo-covers' };
+
+  /* ===== Revision 08: THE GUIDED SELECTION. The television guides the visitor from one choice to the next; so does the Standard Module.
+     Whatever the visitor chooses first (a picker beside the text, or the shop's own dropdown), the next choice still to make opens,
+     comes into view and is marked "Step n of 4". When the four choices are made, the page leads to Add to Bag. Nothing is ordered: the
+     visitor presses Add to Bag. ===== */
+  var STD_ORDER = ['size', 'depth', 'firmness', 'cover'];
+  var STD_ASK = { size: 'Choose your size', depth: 'Choose your depth', firmness: 'Choose your firmness', cover: 'Choose your cover' };
+  function stdClearNext() { var o = doc.querySelectorAll('.dd-next'); for (var i = 0; i < o.length; i++) { o[i].classList.remove('dd-next'); o[i].removeAttribute('data-dd-step'); } }
+  function stdAdvance(e) {
+    if (!doc.documentElement.classList.contains('ddtv-classic') || !stdTop()) return;
+    var o = e && e.target && e.target.closest ? e.target.closest('.details-product-option') : null; if (!o) return;
+    clearTimeout(stdAdvance.t);
+    stdAdvance.t = setTimeout(function () {      // after the television has caught up with the shop's choice
+      var shop = readShop(), done = 0, next = null, r;
+      for (var i = 0; i < STD_ORDER.length; i++) { r = STD_ORDER[i]; if (shop[r]) done++; else if (!next) next = r; }
+      stdClearNext(); try { stdOrder(); } catch (x) { /* extra */ }
+      if (next) {
+        var el = doc.getElementById(STD_SEC[next]); if (!el) return;
+        el.classList.add('dd-next'); el.setAttribute('data-dd-step', 'Next: ' + STD_ASK[next] + ' · ' + done + ' of ' + STD_ORDER.length + ' chosen');
+        stdOpen(el); stdScrollTo(el); stdHit(el);
+      } else {
+        var bag = doc.getElementById('ddtv-order') || doc.querySelector('.details-product-purchase__add-to-bag') || doc.querySelector('.details-product-purchase');
+        if (bag) { try { bag.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { bag.scrollIntoView(); } stdHit(bag); }
+      }
+    }, 260);
+  }
+
+  /* ===== Revision 09: YOUR ORDER. When every choice of the shop is made, the shop's own Add to Bag turns green and a short card under it says that the
+     order is ready for Checkout and Place Your Order. Until then a quiet line says what is still to choose. Nothing is pressed or ordered here:
+     the customer presses Add to Bag. ===== */
+  var DDO_CSS = 'button.dd-ready{background:#3E6B1F!important;color:#fff!important;border-color:#fff!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #3E6B1F!important;animation:ddoGlow 1.7s ease-out 1}' +
+    'button.dd-ready:hover,button.dd-ready:focus-visible{background:#2F5416!important;color:#fff!important}button.dd-ready .form-control__button-text::before{content:"\\2713\\00a0"}' +
+    '@keyframes ddoGlow{0%{box-shadow:0 0 0 3px #fff,0 0 0 3px #3E6B1F}45%{box-shadow:0 0 0 3px #fff,0 0 0 13px rgba(62,107,31,.28)}100%{box-shadow:0 0 0 3px #fff,0 0 0 6px #3E6B1F}}' +
+    '#ddtv-order{margin:12px 0 0;font-family:inherit;color:#26331A}#ddtv-order .ddo__c{background:#fff;border:1.5px solid #3E6B1F;border-radius:12px;padding:12px 14px;box-shadow:0 6px 18px rgba(38,51,26,.10)}' +
+    '#ddtv-order .ddo__h{display:flex;gap:10px;align-items:flex-start}#ddtv-order .ddo__t{flex:none;width:26px;height:26px;border-radius:8px;background:#3E6B1F;color:#fff;display:grid;place-items:center}' +
+    '#ddtv-order b{display:block;font-size:16px;font-weight:600;line-height:1.25;letter-spacing:.005em}#ddtv-order p{margin:3px 0 0;font-size:14px;font-weight:400;line-height:1.45;color:#33412A}#ddtv-order p strong{font-weight:700}' +
+    '#ddtv-order .ddo__p{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:10px 0 0;padding-top:9px;border-top:1px solid #D5DCC8}#ddtv-order .ddo__p span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4B5440;margin-right:auto}#ddtv-order .ddo__p s{font-size:14px;font-weight:500;color:#5A5A44}#ddtv-order .ddo__p b{display:inline;font-size:22px;font-weight:700;color:#26331A}#ddtv-order .ddo__s{margin:4px 0 0;font-size:13px;color:#33412A}#ddtv-order .ddo__s strong{color:#2F5416}' +
+    '#ddtv-order ol{list-style:none;display:flex;gap:6px;margin:11px 0 0;padding:0}#ddtv-order li{flex:1 1 0;min-width:0;text-align:center;padding:6px 4px;border-radius:8px;border:1.5px solid #8A9477;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4B5440;background:#fff;line-height:1.2}' +
+    '#ddtv-order li.on{background:#3E6B1F;border-color:#3E6B1F;color:#fff}#ddtv-order .ddo__hint{margin:0;font-size:13px;font-weight:500;color:#4B4732}' +
+    '@media (prefers-reduced-motion:reduce){button.dd-ready{animation:none}}';
+  function ddEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  var DDO_WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+  function stdOrder() {
+    var old = doc.getElementById('ddtv-order'), btn = doc.documentElement.classList.contains('ddtv-classic') ? shopBagButton() : null;
+    if (!btn) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (!doc.getElementById('ddtv-order-css')) { var st = doc.createElement('style'); st.id = 'ddtv-order-css'; st.textContent = DDO_CSS; (doc.head || doc.documentElement).appendChild(st); }
+    var r = shopRoot(), os = r ? r.querySelectorAll('.details-product-option') : [], n = 0, done = 0, miss = [], i, o, s, ok, t;
+    for (i = 0; i < os.length; i++) {
+      o = os[i]; s = o.querySelector('select');
+      if (s) ok = !!chosenText(s); else if (o.querySelector('input[type=radio]')) ok = !!o.querySelector('input[type=radio]:checked'); else continue;
+      n++; if (ok) done++; else { t = txt(o.querySelector('.details-product-option__title, .product-details-module__title, legend, label.form-control__label')); miss.push(t.charAt(0).toUpperCase() + t.slice(1).toLowerCase()); }
+    }
+    var ready = n > 0 && !miss.length, h = '', pt = ready ? priceTexts() : null, pr = '';
+    if (pt && pt.cur) pr = '<div class="ddo__p"><span>Your price</span>' + (pt.old ? '<s>' + ddEsc(pt.old) + '</s>' : '') + '<b>' + ddEsc(pt.cur) + '</b></div>' + (pt.old ? '<p class="ddo__s">' + (pt.save ? '<strong>You save ' + ddEsc(pt.save.amount) + ' (' + pt.save.pct + '%)</strong>' : '<strong>Promotion applied</strong>') + (!pt.save && pt.badge ? ' &middot; ' + ddEsc(pt.badge) : '') + '. The discount is already in this price.</p>' : '');
+    btn.classList.toggle('dd-ready', ready);
+    if (ready) h = '<div class="ddo__c"><div class="ddo__h"><span class="ddo__t" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Your order is ready</b><p>All ' + (DDO_WORDS[n] || n) + ' choices are made. Press <strong>Add to Bag</strong>, then go on to Checkout and Place Your Order.</p></div></div>' + pr + '<ol aria-label="Your order, step by step"><li class="on">Choices</li><li>Add to Bag</li><li>Checkout</li><li>Place order</li></ol></div>';
+    else if (done) h = '<p class="ddo__hint">Still to choose: ' + miss.join(' &middot; ') + '</p>';
+    if (!h) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (!old) { old = doc.createElement('div'); old.id = 'ddtv-order'; old.setAttribute('role', 'status'); old.setAttribute('aria-live', 'polite'); }
+    var anchor = btn.closest('.details-product-purchase__add-to-bag') || btn;
+    if (old.previousElementSibling !== anchor) anchor.insertAdjacentElement('afterend', old);
+    if (old.__h !== h) { old.__h = h; old.innerHTML = h; }
+  }
+  function stdTop() { return doc.getElementById('bo-top'); }
+  function stdLive(force) {
+    try { stdOrder(); } catch (e) { /* the order card is an extra */ }
+    var top = stdTop(); if (!top || !A || !A.art || !A.pick) return;
+    if (!top.__ddw) { top.__ddw = 1; top.addEventListener('click', stdClick); doc.addEventListener('change', stdAdvance, true); }
+    top.classList.add('dd-live');
+    var sig = JSON.stringify(readShop()) + '|' + stdFam;
+    if (!force && sig === stdSig && top.__ddd) return; stdSig = sig; top.__ddd = 1;
+    var a = top.querySelectorAll('[data-dd-art]'), i, h;
+    for (i = 0; i < a.length; i++) { try { h = A.art(a[i].getAttribute('data-dd-art')); } catch (e) { h = ''; } if (h) { a[i].innerHTML = h; a[i].classList.add('on'); } }
+    var p = top.querySelectorAll('[data-dd-pick]');
+    for (i = 0; i < p.length; i++) { try { h = A.pick(p[i].getAttribute('data-dd-pick'), { fam: stdFam }); } catch (e) { h = ''; } if (h) { p[i].innerHTML = h; p[i].classList.add('on'); } }
+  }
+  function setNative(r, k) {
+    var sel = selectFor(r); if (!sel) return false;
+    for (var i = 0; i < sel.options.length; i++) if (shopKey(r, txt(sel.options[i])) === k && !sel.options[i].disabled) { if (sel.selectedIndex !== i) { sel.selectedIndex = i; fire(sel, 'input'); fire(sel, 'change'); } return true; }
+    return false;
+  }
+  function stdOff() { var b = doc.getElementById('bo-bar'); return (b ? b.offsetHeight : 0) + 18; }
+  function stdScrollTo(el) { if (!el) return; var y = el.getBoundingClientRect().top + (global.pageYOffset || 0) - stdOff(); try { global.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { global.scrollTo(0, Math.max(0, y)); } }
+  function stdOpen(el) { for (var e = el; e && e !== doc.body; e = e.parentNode) if (e.tagName === 'DETAILS') e.open = true;
+    if (el && el.classList && el.classList.contains('bo-tw')) { var dd = el.querySelector(':scope > details'); if (dd) dd.open = true; } }   // Revision 07: a preview card (film or photograph) sits outside its section; opening the card's id opens the section below it
+  function stdJump(id) { var el = doc.getElementById(id); if (!el) return; stdOpen(el); stdScrollTo(el); stdHit(el); }
+  function stdHit(el) { el.classList.add('dd-hit'); clearTimeout(el.__hit); el.__hit = setTimeout(function () { el.classList.remove('dd-hit'); }, 1700); }
+  function stdClick(e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-pk],[data-dd-jump],[data-dd-top],[data-dd-compact],[data-dd-yt]') : null; if (!t) return;
+    if (t.hasAttribute('data-dd-jump')) { e.preventDefault(); stdJump(t.getAttribute('data-dd-jump')); return; }
+    if (t.hasAttribute('data-dd-top')) { e.preventDefault(); stdScrollTo(doc.getElementById('bo-top-head')); return; }
+    if (t.hasAttribute('data-dd-compact')) { e.preventDefault(); tvOn(); return; }
+    if (t.hasAttribute('data-dd-yt')) {   // Revision 07: the full film loads only now, in the privacy-enhanced player; the plain YouTube link stays under it in case the shop blocks embedded players
+      e.preventDefault(); var yid = t.getAttribute('data-dd-yt'), yb = doc.createElement('div'); yb.className = 'bo-ytp';
+      yb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1" title="The full film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://www.youtube.com/watch?v=' + yid + '" target="_blank" rel="noopener">Open the film on YouTube</a>';
+      t.parentNode.replaceChild(yb, t); return;
+    }
+    var r = t.getAttribute('data-pk'), k = t.getAttribute('data-k');
+    if (r === 'fam') { stdFam = k; stdLive(true); return; }
+    if (setNative(r, k)) schedule();
+  }
+  /* the customer opens a dropdown beside the text: the topic of that choice comes into view, open, and answers the choice being made */
+  function stdFocus(e) {
+    if (!doc.documentElement.classList.contains('ddtv-classic')) return;
+    var o = e.target && e.target.closest ? e.target.closest('.details-product-option') : null; if (!o || !stdTop()) return;
+    var t = txt(o.querySelector('.details-product-option__title, .product-details-module__title, legend, label.form-control__label'));
+    for (var r in ROLE) if (ROLE[r].test(t)) {
+      var el = doc.getElementById(STD_SEC[r]); if (!el) return;
+      if (stdFocus.r === r && Date.now() - stdFocus.t < 1500) return; stdFocus.r = r; stdFocus.t = Date.now();
+      stdOpen(el); var rc = el.getBoundingClientRect(), vh = global.innerHeight || 800;
+      if (rc.top < stdOff() - 4 || rc.top > vh * 0.4) stdScrollTo(el);
+      stdHit(el); return;
+    }
   }
   function galScan() { var g = doc.querySelectorAll('.dd-gal:not([data-ddg])'); for (var i = 0; i < g.length; i++) { try { galWire(g[i]); } catch (e) { g[i].setAttribute('data-ddg', 'x'); } } }
 
