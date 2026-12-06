@@ -15,7 +15,7 @@
      "kind": "whyland",
      "label": "The Concept",
      "title": "A Latex Topper And A Latex Mattress. One Concept.",
-     "sub": "Combined comfort, regulated from below.",
+     "sub": "Combined comfort, built on a firm base.",
      "reasons": [
       [
        "Combined comfort",
@@ -27,11 +27,11 @@
       ],
       [
        "More specific, more adaptive",
-       "Because the topper is a separate, softer layer, the surface follows your shoulders and hips more closely than one block can, while the support stays regulated."
+       "Because the topper is a separate, softer layer, the surface follows your shoulders and hips more closely than one block can, while the support stays where your body needs it."
       ],
       [
        "Two close firmnesses",
-       "The two levels are neighbours, chosen close to the regulation your body needs. That is why the comfort grows without the support drifting away."
+       "The two levels are neighbours on the Dunlop firmness scale, chosen close to what your body weight calls for. That is why the comfort grows without the support drifting away."
       ],
       [
        "Made for the in-between",
@@ -57,9 +57,9 @@
      "sub": "Why choose between two when you can combine both?",
      "art": "concept",
      "need": "Your body sits close to the boundary between two firmness levels, and both feel almost right.",
-     "principle": "Your body weight and proportions set the regulation. Near a boundary, the neighbouring level is the natural partner, not a compromise.",
+     "principle": "Your body weight and proportions point to a firmness level. Near the edge between two levels, the neighbouring level is the natural partner, not a compromise.",
      "solution": "Dual Plush pairs the two neighbouring levels: the firmer one becomes the support mattress, the softer one the comfort topper.",
-     "benefit": "You stop rejecting one of two good answers. You sleep on a regulated combination of both.",
+     "benefit": "You stop rejecting one of two good answers. You sleep on a combination of both.",
      "sel": {
       "t": "Compare the three approved mixes.",
       "go": 2,
@@ -75,7 +75,7 @@
      "art": "layers",
      "need": "You want a body that is carried correctly underneath, and a surface that feels soft and responsive on top.",
      "principle": "Support and comfort are two different jobs. A stable base keeps the spine aligned; an elastic surface relieves pressure at the contact points.",
-     "solution": "A natural Dunlop latex support mattress for anatomical Support, and a separate natural latex topper for adaptive comfort, engineered as one system.",
+     "solution": "A natural Dunlop latex support mattress for anatomical Support, and a separate natural latex topper for adaptive comfort, made together as one system.",
      "benefit": "Support and softness arrive together, without the deep sinking and heat of memory foam.",
      "sel": {
       "t": "Your depth decides how much comfort latex sits above the support.",
@@ -91,7 +91,7 @@
      "sub": "Approved combinations give you more room to adapt.",
      "art": "pairs",
      "need": "Online, it is hard to know which single firmness will feel right on the first night.",
-     "principle": "Two neighbouring levels working together cover a wider comfort window than one level alone, while the support stays regulated.",
+     "principle": "Two neighbouring levels working together cover a wider range of comfort than one level alone, while the support stays where your body needs it.",
      "solution": "Only three approved pairs are offered, each built from levels that sit next to each other. No random mixing, no guesswork.",
      "benefit": "A narrower, clearer decision with more room to adapt. We do not promise a perfect feel for everyone, and we tell you so.",
      "sel": {
@@ -103,14 +103,14 @@
     {
      "id": "freedom",
      "kind": "why",
-     "label": "Regulated Freedom",
-     "title": "Your Body Defines The Regulation. Your Preference Refines The Comfort.",
-     "sub": "Freedom of choice, within engineering.",
+     "label": "Your Weight Decides",
+     "title": "Your Body Weight Sets The Support. Your Preference Adds The Comfort.",
+     "sub": "Two components, chosen from your body weight.",
      "art": "flow",
      "need": "You want freedom to choose, but you do not want a guess.",
-     "principle": "At least one of the two firmnesses must follow your applicable regulation. The other is the approved neighbouring level.",
-     "solution": "Each mix carries a recommended weight range as its starting point; your proportions and your preference refine it within the approved pairs.",
-     "benefit": "Personal preference becomes a precise engineering regulation, not a replacement for one.",
+     "principle": "The system works from your body weight. The support mattress follows the firmness your weight calls for, and the comfort topper on top of it is the neighbouring, softer level on the Dunlop firmness scale.",
+     "solution": "Each of the three approved pairs shows a recommended weight range as your starting point. Your proportions and your own preference fine-tune the choice within it.",
+     "benefit": "Your preference sits on top of a sound starting point instead of replacing it.",
      "sel": {
       "t": "Choose within the three approved pairs.",
       "go": 2,
@@ -122,10 +122,10 @@
      "kind": "why",
      "label": "Precision",
      "title": "Precision Before Layer Count",
-     "sub": "Quality or quantity? For body regulation, precision wins.",
+     "sub": "Quality or quantity? For your body, precision wins.",
      "art": "precision",
      "need": "It is easy to assume that more layers and more firmnesses make a better mattress.",
-     "principle": "Correct regulation depends on how well the components work together, not on how many there are. Every layer must have a function.",
+     "principle": "A good fit depends on how well the components work together, not on how many there are. Every layer must have a job.",
      "solution": "Dual Plush uses exactly two functional components with two closely related firmnesses, and nothing added only to lengthen a list.",
      "benefit": "A concentrated, precise system: every centimetre of latex works for your body.",
      "sel": {
@@ -144,7 +144,7 @@
      "need": "Your comfort needs may change over the years.",
      "principle": "A mattress and a separate topper are two components, not one fused block.",
      "solution": "With Separate Covers, each component keeps its own cover: the topper lifts off for airing, turning and care, and the two keep their separate functions.",
-     "benefit": "More ventilation, easier handling and more freedom after you buy. Any change of use is agreed with us first, so the regulation stays correct.",
+     "benefit": "More ventilation, easier handling and more freedom after you buy. Any change of use is agreed with us first, so the support stays right for your body.",
      "sel": {
       "t": "Separate Covers is the recommended construction.",
       "go": 3,
@@ -159,8 +159,8 @@
      "sub": "Two complementary concepts. Neither is ranked above the other.",
      "art": "compare",
      "need": "You are deciding between Botanic Original and Botanic Dual Plush.",
-     "principle": "Botanic Original regulates one firmness for your body. Dual Plush regulates the support and adds a closely related comfort level above it.",
-     "solution": "Choose Original if one regulated level suits you. Choose Dual Plush if you sit between two levels or want more surface comfort.",
+     "principle": "Botanic Original gives you one firmness chosen for your body. Dual Plush gives you that support and adds a closely related, softer comfort level above it.",
+     "solution": "Choose Original if one firmness level suits you. Choose Dual Plush if you sit between two levels or want more surface comfort.",
      "benefit": "The same natural Dunlop latex, the same certificates and warranty: the difference is the comfort architecture.",
      "sel": {
       "t": "Configure your Dual Plush.",
@@ -213,7 +213,7 @@
         },
         {
          "k": "p",
-         "t": "Clear guidance: your body sets the regulation, your preference refines the comfort."
+         "t": "Clear guidance: your body weight sets the starting point, your preference fine-tunes the comfort."
         }
        ]
       },
@@ -265,7 +265,7 @@
      "chain": [
       [
        "What will I feel?",
-       "A lighter, more cushioned first contact than a single regulated latex mattress. The comfort topper meets you first and follows your shape; the firmer mattress beneath keeps you level."
+       "A lighter, more cushioned first contact than a single latex mattress. The comfort topper meets you first and follows your shape; the firmer mattress beneath keeps you level."
       ],
       [
        "What is different?",
@@ -309,7 +309,7 @@
         },
         {
          "k": "p",
-         "t": "At the same time, you still feel lightness, comfort and softness. This is the quality of natural latex foam – a natural material used with engineering precision."
+         "t": "At the same time, you still feel lightness, comfort and softness. This is the quality of natural latex foam – a natural material made with great precision."
         }
        ]
       }
@@ -414,7 +414,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "Support is the reliable bearing force that holds the body and keeps it above the mattress surface. Adaptation is the fine tuning regulated according to your body weight and proportions. This is why the firmness regulation system is based on body weight – it ensures that both forces are correctly calibrated for your specific load."
+         "t": "Support is the reliable bearing force that holds the body and keeps it above the mattress surface. Adaptation is the fine tuning, matched to your body weight and proportions. This is why firmness is chosen by body weight – it makes sure both forces are in the right balance for your own load."
         }
        ]
       },
@@ -450,7 +450,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "Nature gave us this exceptional material – the milk of the rubber tree. Dunlop technology turns it into foam and allows us to regulate it through clear anatomical and orthopaedic rules. The result is a material that is simultaneously supportive, adaptive, breathable and bio-based."
+         "t": "Nature gave us this exceptional material – the milk of the rubber tree. Dunlop technology turns it into foam and allows us to shape it by clear anatomical and orthopaedic rules. The result is a material that is simultaneously supportive, adaptive, breathable and bio-based."
         }
        ]
       }
@@ -468,7 +468,7 @@
    "label": "Benefits",
    "head": {
     "title": "Dual Plush Benefits",
-    "sub": "Two engineered firmnesses. Less uncertainty. More room to adapt."
+    "sub": "Two matched firmnesses. Less uncertainty. More room to adapt."
    },
    "media": "Milk to foam: where latex begins",
    "panels": [
@@ -476,13 +476,13 @@
      "id": "dual",
      "kind": "dpf",
      "label": "Two Close Firmnesses",
-     "title": "Two Close Firmnesses, Engineered Together",
+     "title": "Two Close Firmnesses, Made Together",
      "slogan": "Less uncertainty. More flexibility.",
      "art": "mixes",
      "chain": [
       [
        "The feature",
-       "Two related firmnesses in one regulated system: a support mattress and a comfort topper one level softer."
+       "Two related firmnesses in one system: a support mattress and a comfort topper one level softer."
       ],
       [
        "Why it matters",
@@ -514,11 +514,11 @@
      "chain": [
       [
        "An example",
-       "Your regulation sits close to Firm, and you prefer a slightly softer feel. A Firm support mattress under a Medium comfort topper answers both: the support stays regulated, the surface becomes softer."
+       "Your body weight points to Firm, and you prefer a slightly softer feel. A Firm support mattress under a Medium comfort topper answers both: the support stays firm, the surface becomes softer."
       ],
       [
        "Why not add a third?",
-       "A Soft layer on top would not improve that answer. It would move the surface further from your regulation and add a component without a function."
+       "A Soft layer on top would not improve that answer. It would move the surface further from the support you need and add a component without a function."
       ],
       [
        "The principle",
@@ -526,7 +526,7 @@
       ],
       [
        "In fairness",
-       "This is our engineering choice for Dual Plush, not a rule for every mattress. Other constructions can be right for other goals."
+       "This is our design choice for Dual Plush, not a rule for every mattress. Other constructions can be right for other goals."
       ]
      ],
      "more": null,
@@ -615,7 +615,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "The open-cell matrix of latex foam, combined with engineered ventilation channels, allows far greater airflow than memory or PU foams. This keeps the sleep surface drier, fresher and less prone to heat build-up. This is a structural advantage, not a surface treatment."
+         "t": "The open-cell matrix of latex foam, combined with built-in ventilation channels, allows far greater airflow than memory or PU foams. This keeps the sleep surface drier, fresher and less prone to heat build-up. This is a structural advantage, not a surface treatment."
         }
        ]
       },
@@ -624,7 +624,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "Making latex foam is a very expensive process. It takes real craft, precision and far more engineering accuracy than other foams."
+         "t": "Making latex foam is a very expensive process. It takes real craft, precision and far more accuracy than other foams."
         },
         {
          "k": "p",
@@ -667,11 +667,11 @@
       ],
       [
        "How it works",
-       "The upper component, the comfort topper, gives the lighter adaptive feel. The mattress is always the firmer of the two, so the support follows your regulation, not the surface."
+       "The upper component, the comfort topper, gives the lighter adaptive feel. The mattress is always the firmer of the two, so the support follows your body weight, not the surface."
       ],
       [
        "What it means for you",
-       "You can choose a softer surface without giving up the regulated support underneath."
+       "You can choose a softer surface without giving up the firm support underneath."
       ]
      ],
      "more": null,
@@ -715,7 +715,7 @@
       ],
       [
        "The support",
-       "The firmness of the support mattress follows your regulation: your body weight and your proportions."
+       "The firmness of the support mattress follows your body: your weight and your proportions."
       ],
       [
        "Our limit",
@@ -921,7 +921,7 @@
      "id": "dual",
      "kind": "dpf",
      "label": "Dual Plush Adaptation",
-     "title": "Cloud Comfort, Regulated From Below",
+     "title": "Cloud Comfort, On A Firm Base",
      "slogan": "Cloud Comfort is a character of the feel, not a medical claim.",
      "art": "sys-top",
      "chain": [
@@ -939,7 +939,7 @@
       ],
       [
        "What it means for you",
-       "Cloud Comfort: a light, enveloping first contact on a regulated base, in the mix you choose."
+       "Cloud Comfort: a light, enveloping first contact on a firm base, in the mix you choose."
       ]
      ],
      "more": [
@@ -1866,11 +1866,11 @@
        ]
       },
       {
-       "h": "Engineered for deep, natural sleep",
+       "h": "Made for deep, natural sleep",
        "blocks": [
         {
          "k": "p",
-         "t": "A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort."
+         "t": "A custom-made organic latex mattress built around your body, your firmness and your natural sleep comfort."
         }
        ]
       }
@@ -2003,11 +2003,11 @@
        "blocks": [
         {
          "k": "p",
-         "t": "The support mattress follows your regulation; the comfort topper is the neighbouring, softer level. Together they behave as one combined comfort: the base keeps the spine aligned, the surface relieves pressure."
+         "t": "The support mattress follows the firmness your body weight calls for; the comfort topper is the neighbouring, softer level. Together they behave as one combined comfort: the base keeps the spine aligned, the surface relieves pressure."
         },
         {
          "k": "p",
-         "t": "A level far from your support requirement would add no function, which is why only neighbouring levels are paired."
+         "t": "A level far from your support level would add no function, which is why only neighbouring levels are paired."
         }
        ]
       }
@@ -2016,8 +2016,8 @@
     {
      "id": "regulation",
      "kind": "read",
-     "label": "Firmness is regulation",
-     "title": "Firmness Is Not Hardness. It Is Body Regulation.",
+     "label": "What firmness means",
+     "title": "Firmness Is Not Hardness. It Is How Your Body Is Carried.",
      "groups": [
       {
        "h": null,
@@ -2037,7 +2037,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "Our specialists confirm the applicable regulation with you before production."
+         "t": "Our specialists confirm the right choice with you before production."
         }
        ]
       }
@@ -2050,7 +2050,7 @@
    "label": "Depth",
    "head": {
     "title": "Choose Your Dual Plush Depth",
-    "sub": "Two depths of the same regulated system: 18 + 5 cm, or 20 + 8 cm for a deeper comfort profile."
+    "sub": "Two depths of the same system: 18 + 5 cm, or 20 + 8 cm for a deeper comfort profile."
    },
    "media": null,
    "panels": [
@@ -2095,7 +2095,7 @@
        "blocks": [
         {
          "k": "p",
-         "t": "The same regulated system and the same firmness mixes. Your covers are part of the stated depth."
+         "t": "The same system and the same firmness mixes. Your covers are part of the stated depth."
         }
        ]
       }
@@ -2351,7 +2351,7 @@
      "Natural latex can contour and recover more effectively when supported by a stable internal structure."
     ]
    ],
-   "band": "Density is the foundation. Firmness regulates Support. Elasticity delivers Adaptation.",
+   "band": "Density is the foundation. Firmness sets the Support. Elasticity delivers Adaptation.",
    "note": "Density does not replace firmness or elasticity. It helps them perform more consistently over time."
   },
   "adaptation/adjustable": {
@@ -2391,8 +2391,8 @@
     "Every Botanic Dual Plush is prepared to order on the basis of your confirmed configuration. Size, depth, firmness mix and covers are confirmed before production begins. This is not generic warehouse stock."
    ],
    "engineered": [
-    "Engineered for deep, natural sleep",
-    "A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort."
+    "Made for deep, natural sleep",
+    "A custom-made organic latex mattress built around your body, your firmness and your natural sleep comfort."
    ],
    "made": "Individually made to your specification",
    "custom": "Your Botanic Dual Plush is custom made to your confirmed configuration, including size, depth, firmness mix and covers."
@@ -2475,7 +2475,7 @@
    "bold": [
     "natural Dunlop latex support mattress",
     "separate natural latex comfort topper",
-    "one regulated sleep system",
+    "one sleep system",
     "body weight and proportions"
    ]
   },
@@ -2484,7 +2484,7 @@
    "sub": "For us, customisation is the definition of luxury."
   },
   "firmness/choose": {
-   "kicker": "Firmness Regulated by Proportions of the Body",
+   "kicker": "Firmness Chosen For Your Body",
    "kicker2": "Three approved mixes",
    "title": "Which [firmness mix] suits your body?",
    "sub": "Three approved mixes, each a support mattress with a comfort topper. Your body sets the starting point; your preference refines it."

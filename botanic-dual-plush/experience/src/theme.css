@@ -423,3 +423,33 @@ svg.sys.iso{display:block;width:100%;height:auto;overflow:visible;}
 .ddx .fincmp b{font-size:16px;color:#2C2A1E;}
 .ddx .fincmp span{font-size:13.5px;line-height:1.4;color:#3B3727;}
 @media (max-width:700px){.ddx .finpair{grid-template-columns:1fr}}
+
+/* Revision 07: how Dual Plush works - the topper sits ON TOP of the mattress, both chosen from the body weight */
+.wflow2{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.5fr);align-items:center;gap:10px;width:100%;}
+.wflow2 span{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 12px;}
+.wflow2 small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6A6530;}
+.wflow2 b{font-size:15px;color:#2C2A1E;}
+.wflow2 em{font-style:normal;font-size:12.5px;color:#5E5A44;}
+.wflow2 .wfw{border-radius:12px;background:var(--card);border:1px solid #D6D3BF;}
+.wflow2 .wfa{font-style:normal;font-size:22px;font-weight:700;color:#4B4732;}
+.wflow2 .wfs{display:flex;flex-direction:column;gap:0;}
+.wflow2 .wft{background:#EDE9CF;border:1px solid #CFCAA6;border-radius:12px 12px 0 0;padding:12px;}
+.wflow2 .wfm{background:#4B4732;border:1px solid #4B4732;border-radius:0 0 12px 12px;padding:22px 12px;}
+.wflow2 .wfm small{color:var(--lime);}
+.wflow2 .wfm b{color:#F3F1E0;}
+.wflow2 .wfm em{color:#D9D5B8;}
+@media (max-width:560px){.wflow2{grid-template-columns:1fr;}.wflow2 .wfa{transform:rotate(90deg);justify-self:center;}}
+
+/* Revision 07: the full film from YouTube, in the same full-screen layer; the plain link is always there */
+.vmodal .ytbox{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;background:#000;}
+.vmodal .ytbox iframe{flex:none;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 84px);border:0;background:#000;}
+.vmodal:fullscreen .ytbox{bottom:0;}
+.vmodal:fullscreen .ytbox iframe{flex:1;aspect-ratio:auto;max-height:none;}
+.vmodal .ytl{flex:none;display:block;padding:12px 16px;text-align:center;background:#1c1b14;color:#F3F1E0;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;}
+.fullbtn.ytbtn{background:#F3F1E0!important;color:#2C2A1E!important;}
+
+/* Revision 07: the main film has two buttons (the short preview full screen, the full film on YouTube) */
+.ddx .dpfilm.hasyt figcaption{flex-wrap:wrap;row-gap:6px;}
+.ddx .dpfilm.hasyt figcaption>span{flex:1 0 100%;}
+.ddx .dpfilm.hasyt figcaption .btn.s{margin-left:0;}
+.ddx .dpfilm figcaption .btn.s.ytbtn{background:#F3F1E0;color:#2C2A1E;}

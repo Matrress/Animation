@@ -8,6 +8,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import * as C from './src/content.mjs';
+/* the short texts of the television's topic previews: one source (src/views.dp.js), so the two views say the same */
+const BRIEF = (() => { try { const t = fs.readFileSync(new URL('./src/views.dp.js', import.meta.url), 'utf8'); const m = /var BRIEF = (\{[\s\S]*?\n  \});/.exec(t); return m ? new Function('return ' + m[1])() : {}; } catch (e) { return {}; } })();
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/build-manifest.json'), 'utf8'));
@@ -46,7 +48,8 @@ const header = `<header class="dd-hd" id="bdp-top-head"><div class="dd-hd__t dd-
   `<figure class="dd-ph dd-gal" aria-roledescription="carousel" aria-label="Pictures of Botanic Dual Plush" data-label="Botanic Dual Plush"><div class="dd-gal__v">${C.GALLERY.map((g) => `<div class="dd-gal__s${g.cut ? ' dd-cut' : ''}"><details class="dd-lbx"><summary aria-label="Enlarge: ${esc(g.alt)}"><img src="${g.url}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" draggable="false"><span class="dd-lbx__x" aria-hidden="true">Close &times;</span></summary></details></div>`).join('')}</div><div class="dd-gal__d" aria-hidden="true">${C.GALLERY.map((g, i) => `<span class="dd-gal__dot${i ? '' : ' on'}"></span>`).join('')}</div><figcaption class="dd-gal__h">${C.GALLERY.length} pictures · tap a picture to enlarge it, swipe to browse</figcaption></figure>` +
   `<ul class="dd-key dd-n6">${C.FEATURES.filter((f) => !/50-Day/.test(f)).slice(0, 6).map((f) => `<li>${esc(f)}</li>`).join('')}</ul><p class="dd-how">Choose your size, depth, firmness mix, cover and cover finish in the selector. Every Dual Plush is made to your confirmed choices.</p>` +
   `<h3 class="dd-glance__t">Your Configuration at a Glance</h3><dl class="dd-glance dd-n6">${C.FACTS.slice(0, 6).map((f) => `<div class="dd-dk"><dt>${esc(f.l)}</dt><dd>${esc(f.v || f.pills.join(' · '))}</dd></div>`).join('')}</dl>` +
-  `<figure class="dd-v dd-film"><div class="dd-v__f"><video controls playsinline preload="none" aria-label="Botanic Dual Plush: the film"><source src="${C.VIDEOS.discoverFull}" type="video/mp4"></video></div><figcaption>${BO} Dual Plush: the film</figcaption></figure></header>`;
+  `<div class="bdp-hf"><figure class="dd-v dd-film bdp-hv"><div class="dd-v__f"><video autoplay muted loop playsinline controls preload="auto" aria-label="Botanic Dual Plush: a short preview"><source src="${C.VIDEOS.discoverFull}" type="video/mp4"></video></div><figcaption><span class="k-mode">Preview</span> ${BO} Dual Plush in a few seconds</figcaption></figure>` +
+  `<a class="bdp-yt" href="${C.YOUTUBE_URL}" target="_blank" rel="noopener" data-dd-yt="${C.YOUTUBE_ID}"><span class="bdp-yt__p" aria-hidden="true">&#9654;</span><span class="bdp-yt__t"><small>The full film &middot; YouTube</small><strong>Watch the whole Dual Plush film</strong><em>It opens only when you tap it. Nothing is loaded from YouTube before that.</em></span></a></div></header>`;
 
 /* ===== Revision 04: the standard module carries everything the television carries, in the Botanic Original order: text on the left,
    the shop's selector on the right (sticky, from Botanic's own stylesheet), the gallery between the two. A bar of every topic stays at the
@@ -66,7 +69,8 @@ const ARTS = new Set();   // one drawing once on the page (Revision 04, point 1)
 const art = (k, cls) => { if (!k || /(^|:)(none|photo|undefined)$/.test(k) || ARTS.has(k)) return ''; ARTS.add(k); return `<div class="bdp-art${cls ? ' ' + cls : ''}" data-dd-art="${esc(k)}"></div>`; };
 const USED = new Set();   // one photograph once in the topics below the gallery (Revision 04, point 1)
 const pic = (k) => { const g = gal(k); if (!g || USED.has(k)) return ''; USED.add(k); return `<figure class="bdp-ph${g.cut ? ' cut' : ''}"><img src="${g.url}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async"><figcaption>${esc(g.label || g.alt)}</figcaption></figure>`; };
-const film = (key, title) => C.VIDEOS[key] ? `<figure class="dd-v bdp-film"><div class="dd-v__f"><video controls playsinline preload="none" aria-label="${esc(title)}"><source src="${C.VIDEOS[key]}" type="video/mp4"></video></div><figcaption><strong>${esc(title)}</strong></figcaption></figure>` : '';
+const FILMUSED = new Set();   // one film once on the page
+const film = (key, title, lab) => C.VIDEOS[key] && !FILMUSED.has(key) && FILMUSED.add(key) ? `<figure class="dd-v bdp-film"><div class="dd-v__f"><video controls playsinline preload="metadata" aria-label="${esc(title)}"><source src="${C.VIDEOS[key]}#t=0.4" type="video/mp4"></video></div><figcaption>${lab ? `<span class="k-mode">${esc(lab)}</span> ` : ''}<strong>${esc(title)}</strong></figcaption></figure>` : '';
 const FILMT = { benefits: 'Natural Latex Origin: from latex milk to foam', adaptation: 'Elasticity: latex movement and instant response', zones: '7-Zone Spinal Alignment', ventilation: 'Airflow through the channels', quality: 'Durability pressure test' };
 /* the television's texts: paragraphs, lists and two-column rows; a paragraph repeated in the source is shown once */
 const blocks = (bl) => { const out = []; let li = [], prev = ''; const flush = () => { if (li.length) { out.push('<ul>' + li.join('') + '</ul>'); li = []; } };
@@ -113,16 +117,30 @@ function topic(cid, grp, open, h) {
   const ch = chap(cid), head = (C.DP_FIRST[cid] && C.DP_FIRST[cid].head) || ch.head || {};
   const dpf = ch.panels.filter((p) => p.kind === 'dpf'), rest = ch.panels.filter((p) => p.kind !== 'dpf');
   const f = dpf.find((p) => p.film);
-  return sec(open ? 'section' : 'details', grp, cid, h, head.title || ch.label,
-    (f ? film(f.film, FILMT[f.film] || h) : '') + (!dpf.length && PHOTO[cid] ? `<div class="bdp-row"><div class="bdp-tx"><p class="dd-lead">${tx(head.sub || '')}</p></div><div class="bdp-vis">${pic(PHOTO[cid])}</div></div>` : head.sub ? `<p class="dd-lead">${tx(head.sub)}</p>` : '') +
-    dpf.map((p, i) => dpRow(cid, p, !f && i === 0 ? PHOTO[cid] : null)).join('') + rest.map((p) => learn(cid, p)).join(''));
+  if (open) {   // an open section: the film (or photograph) is already outside any collapse; it carries the section's name
+    return sec('section', grp, cid, h, head.title || ch.label,
+      (f ? film(f.film, FILMT[f.film] || h, 'Film · ' + h) : '') + (!dpf.length && PHOTO[cid] ? `<div class="bdp-row"><div class="bdp-tx"><p class="dd-lead">${tx(head.sub || '')}</p></div><div class="bdp-vis">${pic(PHOTO[cid])}</div></div>` : head.sub ? `<p class="dd-lead">${tx(head.sub)}</p>` : '') +
+      dpf.map((p, i) => dpRow(cid, p, !f && i === 0 ? PHOTO[cid] : null)).join('') + rest.map((p) => learn(cid, p)).join(''));
+  }
+  /* Revision 07: a collapsed section keeps its film (or photograph) OUTSIDE the collapse, as a preview card that names the section it belongs to
+     and opens it; the section itself (the details) follows directly below, so the two always read as one piece. */
+  const kind = f ? 'Film' : 'Photo';
+  const media = f ? film(f.film, FILMT[f.film] || h) : (PHOTO[cid] ? pic(PHOTO[cid]) : '');
+  const body = (!dpf.length && PHOTO[cid] ? '' : '') + (head.sub ? `<p class="dd-lead">${tx(head.sub)}</p>` : '') +
+    dpf.map((p) => dpRow(cid, p, null)).join('') + rest.map((p) => learn(cid, p)).join('');
+  const det = sec('details', grp, cid, h, head.title || ch.label, body).replace(`id="bdp-${cid}"`, `id="bdp-${cid}-d"`);
+  if (!media) return det.replace(`id="bdp-${cid}-d"`, `id="bdp-${cid}"`);
+  const br = f ? BRIEF[`${cid}/${f.id}`] : null;
+  const lead = br ? br[0] : (head.sub || '');
+  const pts = br ? `<ul>${br[1].map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  return `<div class="bdp-tw" id="bdp-${cid}"><div class="bdp-pv"><div class="bdp-pv__m">${media}</div><div class="bdp-pv__b"><small class="bdp-pv__k">${esc(h)} &middot; ${kind}</small><p class="bdp-pv__l">${tx(lead)}</p>${pts}<a class="bdp-go bdp-pv__o" href="#bdp-${cid}" data-dd-jump="bdp-${cid}">Open the &ldquo;${esc(h)}&rdquo; section below <span aria-hidden="true">&darr;</span></a></div></div>${det}</div>`;
 }
 /* ---- WHY DUAL PLUSH: the concept, drawn; the five reasons; the seven parts, each with its drawing ---- */
 const W = chap('why'), WL = W.panels.find((p) => p.kind === 'whyland');
 const why = sec('section', 2, 'why', 'Why Dual Plush?', WL.title, `<p class="dd-lead">${tx(WL.sub)} ${esc(C.SLOGAN_SA)}</p>` +
   `<div class="dd-g dd-n2">${WL.reasons.map(([h, t]) => `<div class="dd-c"><p class="k-n">${tx(h)}</p><p class="k-d">${tx(t)}</p></div>`).join('')}</div>` +
   W.panels.filter((p) => p.kind === 'why').map((p) => `<div class="bdp-row" id="${pid('why', p.id)}"><div class="bdp-tx"><p class="bdp-k">${esc(p.label)}</p><h3>${tx(p.title)}</h3>${p.sub ? `<p class="bdp-sl">${tx(p.sub)}</p>` : ''}` +
-    [['Your need', p.need], ['The engineering principle', p.principle], ['Our solution', p.solution], ['What you gain', p.benefit]].map(([k, t]) => `<h4>${k}</h4><p>${tx(t)}</p>`).join('') +
+    [['Your need', p.need], ['How it works', p.principle], ['Our solution', p.solution], ['What you gain', p.benefit]].map(([k, t]) => `<h4>${k}</h4><p>${tx(t)}</p>`).join('') +
     `</div><div class="bdp-vis">${p.art === 'concept' ? art('concept') + art('scale') : p.art === 'photo' ? pic('why/adapt') : art('w:' + p.art)}</div></div>`).join(''));
 const D0 = chap('discover');
 const discoverS = sec('details', 2, 'discover', 'Discover', D0.head ? D0.head.title || 'Natural Product. Custom Made.' : 'Natural Product. Custom Made.',
@@ -159,7 +177,7 @@ const qualityS = topic('quality', 3, false, 'Quality'), deliveryS = topic('deliv
 const BAR = [['Explore', [['why', 'Why Dual Plush?'], ['discover', 'Discover'], ['comfort', 'Comfort'], ['benefits', 'Benefits'], ['support', 'Support'], ['adaptation', 'Adaptation'], ['zones', '7-Zone'], ['ventilation', 'Ventilation'], ['hygiene', 'Hypoallergenic'], ['quality', 'Quality'], ['delivery', 'Delivery']]],
   ['Select & Buy', [['size', 'Size'], ['depth', 'Depth'], ['firmness', 'Firmness'], ['covers', 'Covers'], ['custom', 'Custom Made']]]];
 const bar = `<nav id="bdp-bar" aria-label="Topics of Botanic Dual Plush">${BAR.map(([k, l], i) => `<div class="bdp-bar__r${i ? ' bdp-buy' : ''}"><span class="bdp-bar__k">${esc(k)}</span>${l.map(([id, n]) => `<a href="#bdp-${id}" data-dd-jump="bdp-${id}">${esc(n)}</a>`).join('')}${i ? '<a class="bdp-cmp" href="#bdp-top-head" data-dd-compact="1">Compact Module</a><a class="bdp-up" href="#bdp-top-head" data-dd-top="1">&uarr; Top</a>' : ''}</div>`).join('')}</nav>`;
-const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${gal('discover').url}" alt="${esc(gal('discover').alt)}" width="${gal('discover').w}" height="${gal('discover').h}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Regulated Support. Personal Comfort.</h3><p>A natural latex topper on a natural latex mattress, made to your confirmed choices: support from below, comfort on top, one system.</p></div></aside>`;
+const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${gal('discover').url}" alt="${esc(gal('discover').alt)}" width="${gal('discover').w}" height="${gal('discover').h}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Firm Support. Personal Comfort.</h3><p>A natural latex topper on a natural latex mattress, made to your confirmed choices: support from below, comfort on top, one system.</p></div></aside>`;
 /* the standard module's own additions to the Botanic stylesheet, in the television's colours (Revision 04, point 10) */
 const EXTRA = `<style>
 #bdp-top.dd-std{--f:Chillax,"Helvetica Neue",Arial,sans-serif;--tv1:#383626;--tv2:#4B4732;--lime:#CACA4A;--acc:#A7A93B;--card:#FCFAF8;--parch:#FBF8EC}
@@ -199,6 +217,29 @@ const EXTRA = `<style>
 #bdp-top.dd-std .bdp-ph.cut img{background:transparent;border-radius:0}
 #bdp-top.dd-std .bdp-ph figcaption{font-size:12px;text-align:center;margin-top:4px;color:var(--mute)!important}
 #bdp-top.dd-std .bdp-film{margin:12px 0}
+#bdp-top.dd-std .bdp-hf{display:grid;gap:12px;margin:14px 0}
+#bdp-top.dd-std .bdp-hv{margin:0}
+#bdp-top.dd-std .bdp-hv video{width:100%;height:auto;aspect-ratio:1546/1080;object-fit:cover;background:#1c1b14;border-radius:12px;display:block}
+#bdp-top.dd-std .bdp-yt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--tv1);color:#F7F5E8!important;text-decoration:none}
+#bdp-top.dd-std .bdp-yt:hover,#bdp-top.dd-std .bdp-yt:focus{background:var(--tv2)}
+#bdp-top.dd-std .bdp-yt__p{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--lime);color:#2C2A1E;font-size:20px}
+#bdp-top.dd-std .bdp-yt__t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#bdp-top.dd-std .bdp-yt small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime)!important}
+#bdp-top.dd-std .bdp-yt strong{font-size:17px;color:#F7F5E8!important}
+#bdp-top.dd-std .bdp-yt em{font-style:normal;font-size:12.5px;color:#D9D5B8!important}
+#bdp-top.dd-std .bdp-ytp{border-radius:12px;overflow:hidden;background:#000}
+#bdp-top.dd-std .bdp-ytp iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#bdp-top.dd-std .bdp-ytp a{display:block;padding:10px 14px;text-align:center;background:var(--tv1);color:#F7F5E8!important;font-weight:600}
+#bdp-top.dd-std .bdp-tw{margin:12px 0;border-radius:12px}
+#bdp-top.dd-std .bdp-pv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid #D9D2B4;border-bottom:0;border-radius:12px 12px 0 0;background:var(--parch)}
+#bdp-top.dd-std .bdp-pv__m .bdp-film,#bdp-top.dd-std .bdp-pv__m .bdp-ph{margin:0}
+#bdp-top.dd-std .bdp-pv__m video{width:100%;height:auto;border-radius:8px;display:block}
+#bdp-top.dd-std .bdp-pv__k{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#F7F5E8!important;background:var(--tv1);border-radius:7px;padding:4px 9px}
+#bdp-top.dd-std .bdp-pv__l{font-size:16px;line-height:1.35;font-weight:600;margin:8px 0 4px}
+#bdp-top.dd-std .bdp-pv__b ul{margin:0 0 8px;padding-left:1.2em;font-size:14px}
+#bdp-top.dd-std .bdp-pv__o{display:inline-block;margin-top:2px}
+#bdp-top.dd-std .bdp-tw>.dd-t{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+@media (max-width:640px){#bdp-top.dd-std .bdp-pv{grid-template-columns:1fr}}
 #bdp-top.dd-std .bdp-go{font-weight:700}
 #bdp-top.dd-std .bdp-band{background:var(--tv1);color:#F7F5E8!important;border-radius:12px;padding:12px 14px;font-weight:600}
 #bdp-top.dd-std .bdp-ol{padding-left:1.4em}
@@ -219,6 +260,23 @@ const EXTRA = `<style>
 #bdp-top.dd-std .wp{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);border-radius:10px;padding:8px 6px;text-align:center}
 #bdp-top.dd-std .wp svg{max-height:64px}
 #bdp-top.dd-std .wp em,#bdp-top.dd-std .wp small{font-style:normal;font-size:11.5px;color:#5E5A44!important;text-align:center}
+
+/* Revision 07: how Dual Plush works - the topper sits ON TOP of the mattress, both chosen from the body weight */
+#bdp-top.dd-std .wflow2{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.5fr);align-items:center;gap:10px;width:100%;}
+#bdp-top.dd-std .wflow2 span{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 12px;}
+#bdp-top.dd-std .wflow2 small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6A6530!important;}
+#bdp-top.dd-std .wflow2 b{font-size:15px;color:#2C2A1E;}
+#bdp-top.dd-std .wflow2 em{font-style:normal;font-size:12.5px;color:#5E5A44;}
+#bdp-top.dd-std .wflow2 .wfw{border-radius:12px;background:var(--card);border:1px solid #D6D3BF;}
+#bdp-top.dd-std .wflow2 .wfa{font-style:normal;font-size:22px;font-weight:700;color:var(--tv2);}
+#bdp-top.dd-std .wflow2 .wfs{display:flex;flex-direction:column;gap:0;}
+#bdp-top.dd-std .wflow2 .wft{background:#EDE9CF;border:1px solid #CFCAA6;border-radius:12px 12px 0 0;padding:12px;}
+#bdp-top.dd-std .wflow2 .wfm{background:var(--tv2);border:1px solid var(--tv2);border-radius:0 0 12px 12px;padding:22px 12px;}
+#bdp-top.dd-std .wflow2 .wfm small{color:var(--lime)!important;}
+#bdp-top.dd-std .wflow2 .wfm b{color:#F3F1E0;}
+#bdp-top.dd-std .wflow2 .wfm em{color:#D9D5B8;}
+@media (max-width:560px){#bdp-top.dd-std .wflow2{grid-template-columns:1fr}#bdp-top.dd-std .wflow2 .wfa{transform:rotate(90deg);justify-self:center}}
+
 #bdp-top.dd-std .wflow{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
 #bdp-top.dd-std .wflow span{display:flex;flex-direction:column;align-items:center;width:88%;padding:9px 12px;border-radius:12px;background:var(--card);border:1px solid #D6D3BF;text-align:center}
 #bdp-top.dd-std .wflow span small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6A6530!important}
@@ -315,4 +373,9 @@ const html = `${css}${EXTRA}<div id="bdp-top" class="dd-std">${header}${bar}` +
   `</div><div id="ddtv-pointer" hidden aria-label="ddtv-pointer-test" data-ddtv-v="1" data-ddtv-model="botanic-dual-plush" data-ddtv-channel="test" data-ddtv-product="${NATIVE.product_id}" data-ddtv-tv="${man.tv}" data-ddtv-phone="${phone}"></div>`;
 fs.mkdirSync(path.join(ROOT, 'ecwid'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'ecwid/description.html'), html);
+/* Revision 07: the installation code. The pointer is the only line the shop's loader reads; the same line, with the main product's number, is what moves to the main model.
+   Nothing is applied to the main product by this build: the file is a document to copy from, after a separate approval. */
+const ptr = (id, ch) => `<div id="ddtv-pointer" hidden aria-label="ddtv-pointer-${ch}" data-ddtv-v="1" data-ddtv-model="botanic-dual-plush" data-ddtv-channel="${ch}" data-ddtv-product="${id}" data-ddtv-tv="${man.tv}" data-ddtv-phone="${phone}"></div>\n`;
+fs.writeFileSync(path.join(ROOT, 'ecwid/install-pointer.test-881185369.html'), ptr(NATIVE.product_id, 'test'));
+fs.writeFileSync(path.join(ROOT, 'ecwid/install-pointer.MAIN-775209252.test-channel.html'), ptr(775209252, 'test'));
 console.log('ecwid/description.html: ' + html.length + ' characters, pointer tv=' + man.tv + ' phone=' + (phone || '(none: phones keep the web view)'));

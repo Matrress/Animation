@@ -46,7 +46,7 @@ const depths = oDepth.choices.map((c) => {
   const comp = c.text.replace(/^.*?cm\.?\s*-\s*/, '').replace(/\s+(Balanced|Deep).*$/i, '').replace(/\s+/g, ' ').trim();   // quoted from the shop's own option
   const name = (c.text.match(/(Balanced Plush Depth|Deep Plush Comfort)/i) || [])[1] || (cm + ' cm');
   const inch = (cm / 2.54).toFixed(1);
-  const desc = (/balanced/i.test(name) ? 'The balanced profile of the regulated mattress-and-topper system.' : 'A deeper system with more natural latex, for a deeper comfort profile.') + ' As listed in the shop: ' + comp + '.';
+  const desc = (/balanced/i.test(name) ? 'The balanced profile of the mattress-and-topper system.' : 'A deeper system with more natural latex, for a deeper comfort profile.') + ' As listed in the shop: ' + comp + '.';
   const dp = C.DEPTHS.find((x) => x.cm === +cm); if (!dp) fail('depth ' + cm + ' cm is not an approved Dual Plush depth');
   const mm = c.text.match(/(\d{2})\s*cm\.?\s*latex\s*mattress\s*\+\s*(\d{1,2})\s*cm\.?\s*latex\s*topper/i);   // C3: the shop's text must say the same composition
   if (!mm || +mm[1] !== dp.mat || +mm[2] !== dp.top) fail('the shop\'s depth ' + cm + ' cm does not state ' + dp.mat + ' + ' + dp.top + ' cm: ' + c.text);
@@ -68,7 +68,20 @@ if (total !== 1056) fail('configuration count is ' + total + ', the approved cop
 
 /* ---------- 3. DATA: the Dual Plush content over the shared engineering chapters ---------- */
 const deep = (o, fn) => typeof o === 'string' ? fn(o) : Array.isArray(o) ? o.map((x) => deep(x, fn)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v, fn)])) : o;
-const rename = (s) => s.replace(/including size, height, firmness level and cover material/g, 'including size, depth, firmness mix and covers').replace(/Botanic Original/g, 'Botanic Dual Plush').replace(/\bBotanic\b(?! Dual)/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush Dual Plush/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush mattress\b/g, 'Botanic Dual Plush').replace(/Size, height, firmness and cover selection are/g, 'Size, depth, firmness mix and covers are');
+const rename0 = (s) => s.replace(/including size, height, firmness level and cover material/g, 'including size, depth, firmness mix and covers').replace(/Botanic Original/g, 'Botanic Dual Plush').replace(/\bBotanic\b(?! Dual)/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush Dual Plush/g, 'Botanic Dual Plush').replace(/Botanic Dual Plush mattress\b/g, 'Botanic Dual Plush').replace(/Size, height, firmness and cover selection are/g, 'Size, depth, firmness mix and covers are');
+/* Revision 07: the owner asked for human language. The inherited Botanic sentences that sound like a machine are said plainly (the facts are unchanged). */
+const PLAIN = [
+  [/a natural material used with engineering precision/g, 'a natural material made with great precision'],
+  [/Adaptation is the fine tuning regulated according to your body weight and proportions/g, 'Adaptation is the fine tuning, matched to your body weight and proportions'],
+  [/This is why the firmness regulation system is based on body weight – it ensures that both forces are correctly calibrated for your specific load/g, 'This is why firmness is chosen by body weight – it makes sure both forces are in the right balance for your own load'],
+  [/allows us to regulate it through clear anatomical and orthopaedic rules/g, 'allows us to shape it by clear anatomical and orthopaedic rules'],
+  [/combined with engineered ventilation channels/g, 'combined with built-in ventilation channels'],
+  [/far more engineering accuracy than other foams/g, 'far more accuracy than other foams'],
+  [/Engineered for deep, natural sleep/g, 'Made for deep, natural sleep'],
+  [/your firmness regulation and your natural sleep comfort/g, 'your firmness and your natural sleep comfort'],
+  [/Firmness regulates Support\./g, 'Firmness sets the Support.']
+];
+const rename = (s) => PLAIN.reduce((t, [re, to]) => t.replace(re, to), rename0(s));
 const chap = (id) => D.chapters.find((c) => c.id === id);
 const keep = (id, fn) => { const c = deep(chap(id), rename); if (fn) fn(c); return c; };
 const drop = (c, ...ids) => { c.panels = c.panels.filter((p) => !ids.includes(p.id)); };
@@ -119,7 +132,7 @@ curated['quality/warranty'] = { title: 'Warranty and Durability', third: C.QUALI
 Object.assign(curated, {
   'discover/intro': { title: '{Botanic} Dual Plush – Organic Latex Mattress + Latex Topper', bold: C.HERO_BOLD },
   'discover/custommade': { title: '{1,056} Possibilities. Precision Made Simple.', sub: 'For us, customisation is the definition of luxury.' },
-  'firmness/choose': { kicker: 'Firmness Regulated by Proportions of the Body', kicker2: 'Three approved mixes', title: 'Which [firmness mix] suits your body?', sub: C.FIRM_SUB },
+  'firmness/choose': { kicker: 'Firmness Chosen For Your Body', kicker2: 'Three approved mixes', title: 'Which [firmness mix] suits your body?', sub: C.FIRM_SUB },
   'delivery/yours': D.curated['delivery/yours']
 });
 
@@ -138,7 +151,7 @@ const NEW = Object.assign({}, D, {
   hero: C.HERO, facts: C.FACTS, factsTitle: 'Your Configuration at a Glance', factsNote: 'Mattress and topper are selected together as one system.',
   chapters, curated,
   photo: C.MEDIA['dual-plush-g-covered'].url, photoW: C.MEDIA['dual-plush-g-covered'].w, photoH: C.MEDIA['dual-plush-g-covered'].h,   // Revision 03: the new covered cut-out
-  videos: C.VIDEOS, gallery: C.GALLERY.map(({ src: _s, ...g }) => g),
+  videos: { ...C.VIDEOS, youtube: 'yt:' + C.YOUTUBE_ID }, gallery: C.GALLERY.map(({ src: _s, ...g }) => g),
   ignition: Object.assign({}, D.ignition, C.IGNITION),
   terms: Object.assign({}, D.terms, { model: MODEL, bold: C.TERMS_BOLD, tones: { green: '#C8CA62', sky: '#D9D3A6' } }),
   custom: Object.assign({}, C.CUSTOM, { counts }),

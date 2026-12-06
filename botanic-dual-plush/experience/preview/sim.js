@@ -44,4 +44,18 @@
   var src = mode === 'tv' || mode === 'std' ? P.tv : mode === 'phone' ? P.phone : null;   // Revision 05: the Standard tab loads the television too and opens its standard view, which is where the live selectors, the gallery and the topic bar belong
   d.documentElement.setAttribute('data-sim-mode', mode);
   if (src) { var s = d.createElement('script'); s.src = src; d.body.appendChild(s); }
+  /* PREVIEW ONLY. Safari plays a film only from a host that answers HTTP range requests; the preview's file host may not. So here each film is
+     fetched once and played from memory. The shop's own media host (media.divinedunlop.com) is a normal web server and needs none of this. */
+  function pv(v) {
+    if (v.__pv || !w.fetch || !w.URL) return;
+    var rc = v.getBoundingClientRect(); if (rc.bottom < -w.innerHeight || rc.top > w.innerHeight * 2.5) return;   // only films near the screen
+    var u = v.currentSrc || v.getAttribute('src') || (v.querySelector('source') || {}).src; if (!u || /^(blob|data):/.test(u) || !/\.mp4(\?|#|$)/.test(u)) return; v.__pv = 1;
+    fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+      if (!b) return; var play = !v.paused || v.autoplay, t = v.currentTime || 0; v.removeAttribute('src');
+      [].slice.call(v.querySelectorAll('source')).forEach(function (x) { x.parentNode.removeChild(x); });
+      v.src = URL.createObjectURL(b); try { v.load(); v.currentTime = t; } catch (e) {} if (play) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+    }).catch(function () { v.__pv = 0; });
+  }
+  function pvAll(root) { try { [].slice.call(root.querySelectorAll('video')).forEach(pv); } catch (e) {} }
+  setInterval(function () { pvAll(d); var h = d.getElementById('ddtv-experience'); if (h && h.shadowRoot) pvAll(h.shadowRoot); }, 700);
 })(window, document);
