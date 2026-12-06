@@ -31,7 +31,7 @@ small{color:light-dark(#5e5a44,#bdb89f)}
 @media(max-width:600px){.phone iframe{width:min(390px,calc(100vw - 44px))}.desk iframe{min-height:560px}}
 </style></head><body>
 <header><h1>Botanic Dual Plush <span>Live Preview</span></h1><p>The real Experience TV and phone builds, running on a simulated copy of the shop's product page. Choose freely; nothing is ordered.</p></header>
-<nav class="sw" aria-label="Preview mode"><a href="#tv">Television · desktop and tablet</a><a href="#phone">Phone TV</a><a href="#standard">Standard product page</a></nav>
+<nav class="sw" aria-label="Preview mode"><a href="#standard">Standard Module · loads first</a><a href="#tv">Compact Module · the television</a><a href="#phone">Phone TV</a></nav>
 <section class="stage" id="stage" aria-live="polite"></section>
 <section class="band">
   <div class="card"><h2>Real in this preview</h2><ul>
@@ -54,11 +54,11 @@ small{color:light-dark(#5e5a44,#bdb89f)}
   const MODES = { tv: 'tv', phone: 'phone', standard: 'std' };
   function show() {
     let h = location.hash.slice(1);
-    if (!MODES[h]) h = Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tv';
+    if (!MODES[h]) h = Math.min(screen.width, screen.height) < 600 ? 'phone' : 'standard';
     links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
-    const src = 'shop.html?mode=' + MODES[h] + (h === 'tv' ? '&ignite=1' : h === 'standard' ? '&ignite=0' : '');
+    const src = 'shop.html?mode=' + MODES[h] + (h === 'tv' ? '&view=tv&ignite=1' : h === 'standard' ? '&ignite=0' : '');
     stage.className = 'stage ' + (h === 'phone' ? 'phone' : 'desk');
-    stage.innerHTML = h === 'phone' ? '<div class="frame"><iframe title="Phone preview" src="' + src + '"></iframe></div>' : '<iframe title="' + (h === 'tv' ? 'Television preview' : 'Standard page preview') + '" src="' + src + '"></iframe>';
+    stage.innerHTML = h === 'phone' ? '<div class="frame"><iframe title="Phone preview" src="' + src + '"></iframe></div>' : '<iframe title="' + (h === 'tv' ? 'Compact Module preview' : 'Standard Module preview') + '" src="' + src + '"></iframe>';
   }
   addEventListener('hashchange', show); show();
 }</script>

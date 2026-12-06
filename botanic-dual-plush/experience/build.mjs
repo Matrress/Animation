@@ -156,7 +156,7 @@ if (leftovers.length) { console.error(leftovers.join('\n')); fail(leftovers.leng
 fs.writeFileSync(path.join(ROOT, 'ecwid/tv-content.json'), JSON.stringify({ chapters: NEW.chapters, curated: NEW.curated, covers: NEW.covers, finishes: NEW.finishes, mixes: NEW.mixes, depths: NEW.depths, sizes: NEW.sizes, quality: NEW.quality, zonesDp: NEW.zonesDp, coverFacts: NEW.coverFacts }, null, 1));
 /* ---------- 4. palette: the Dual Plush colours over the same tokens (no new geometry) ---------- */
 const recolour = (s) => { Object.entries(PALETTE).forEach(([a, b]) => { s = s.split(a).join(b).split(a.toLowerCase()).join(b); }); RGBA.forEach(([a, b]) => { s = s.split(a).join(b); }); return s; };
-CSS = recolour(CSS) + '\n' + THEME;
+CSS = recolour(CSS).replace(/border-radius: 999px/g, "border-radius: 8px") + "\n" + THEME;   /* Revision 06: rounded squares, no pills */
 MARKUP = recolour(MARKUP).split('Botanic: the full film').join('Botanic Dual Plush: the film')
   .split('choose your size, depth, firmness and cover').join('choose your size, depth, firmness mix, cover and cover finish')
   .split('aria-label="Botanic Original 100% Organic Latex Mattress, Dunlop Technology"><b>Botanic</b> <i>Original</i> <span>100%</span> <b class="ol">Organic Latex</b> <span>Mattress</span>')

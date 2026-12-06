@@ -27,3 +27,6 @@ html.ddtv-phone .dp-rvs{display:flex;justify-content:center;margin:0 0 10px}
 html.ddtv-phone .dp-rvs .dp-stack{width:200px;height:auto}
 html.ddtv-phone .gx-card[aria-pressed="true"]{box-shadow:0 0 0 3px #CACA4A}
 html.ddtv-phone .dp-comb{margin:0 0 12px}
+
+/* Revision 06: rounded squares, no pills */
+html.ddtv-phone .gx-btn{border-radius:12px;}

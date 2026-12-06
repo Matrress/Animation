@@ -117,9 +117,15 @@
   }
   function mySys(extra) { var m = S.firmness ? mixOf(S.firmness) : null; return Object.assign({ depth: S.depth, mix: m, fabric: S.cover ? SHORT[S.cover.i] : null, finish: S.finish ? S.finish.i : null }, extra || {}); }
   function sysKey() { return [S.depth && S.depth.cm, S.firmness, S.cover && S.cover.i, S.finish && S.finish.i].join('|'); }
-  function finishSvg(i) {   // the two Cover Finish schemes, in the module's palette (A034/A035 carry legacy wording, C5)
-    return sysSvg({ flat: true, depth: S.depth, mix: S.firmness ? mixOf(S.firmness) : null, fabric: S.cover ? SHORT[S.cover.i] : 'Cover', finish: i, fn: false, id: 'f' + i });
+  var FIN_ART = /*FINISH_SVGS*/null;   // the owner's two Cover Finish drawings: index 0 = Separate Covers, 1 = One Shared Cover (vector line art, ink on parchment)
+  function finishSvg(i) {
+    var a = FIN_ART[i === 1 ? 'one' : 'sep'];
+    return '<svg class="fin-art" viewBox="' + a.vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (i === 1 ? 'One shared cover wraps the topper and the mattress together' : 'Two separate covers: one for the topper, one for the mattress') + '"><style>.fin-art .ln{fill:none;stroke:#383626;stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.fin-art .cm{fill:#E2DDBA}.fin-art .ct{fill:#F4F1DC}.fin-art .co{fill:#EDE9CB}</style>' + a.body + '</svg>';
   }
+  function finPair() {   // Revision 06, point 1: the owner's two drawings explain the Cover Finish, in the television and in the standard module
+    return '<div class="finpair">' + D.finishes.map(function (f, i) { return '<figure class="fincmp' + (i === 0 ? ' rec' : '') + '"><div class="fsv">' + finishSvg(i) + '</div><figcaption><small>' + esc(f.tag) + '</small><b>' + esc(f.name) + '</b></figcaption></figure>'; }).join('') + '</div>';   // the drawings carry the names; the text below explains them
+  }
+  function finLead(p) { return S.ch === 'covers' && p.id === 'finish' ? finPair() : ''; }
   function finishPick() {
     var pk = S.pick.finish, fab = S.cover;
     var head = '<div class="fabok">' + CHECK.replace('width="18" height="18"', 'width="14" height="14"') + '<span>Fabric: <b>' + esc(fab.name) + '</b></span><button class="btn s" data-change="cover">Change fabric</button></div>';
@@ -190,11 +196,45 @@
     if (a === 'load') return '<div class="dsheet w23"><div><span class="w23k">Sitting · concentrated load</span>' + sysSvg(Object.assign({}, base, { load: 'sit', lab: false, id: 'ls' })) + '</div><div><span class="w23k">Lying · distributed load</span>' + sysSvg(Object.assign({}, base, { load: 'lie', lab: false, id: 'll' })) + '</div></div>';
     return one({ id: 'dd' }, cap);
   }
+  /* Revision 06, points 3 and 4: a topic with a film (or a photograph) opens with that media ON TOP and a short key text beside it, as a preview of the topic;
+     the big questions stay below as collapse menus (native details, so the film is never redrawn when one opens), then the drawing. */
+  var BRIEF = {
+    'comfort/expect': ['A lighter first touch on a firm, regulated base.', ['The topper adapts to shoulders and hips', 'The mattress keeps the spine level', 'Two neighbouring firmnesses']],
+    'benefits/dual': ['Two neighbouring firmnesses in one regulated system.', ['Only three approved pairs', 'Your body sets the starting point', 'Your preference chooses within the pair']],
+    'benefits/twothree': ['Every layer must do a job: two complementary firmnesses bridge the gap.', ['Precision before layer count', 'A third layer would add no function', 'Our engineering choice, not a rule for every mattress']],
+    'support/dual': ['The softness lives in the topper; the support stays in the mattress.', ['The mattress carries the body', 'The topper gives the lighter feel', 'The mattress is always the firmer of the two']],
+    'support/load': ['Judge the support lying down, not sitting on the edge.', ['Sitting: a small, concentrated load', 'Lying: the weight spreads along the whole body']],
+    'support/dunlop': ['One natural material, two firmnesses, the same elastic response.', ['Both components are natural Dunlop latex', 'The support follows your regulation', 'Guidance for choosing, not a medical promise']],
+    'adaptation/dual': ['A light, enveloping first contact on a regulated base.', ['The topper follows shoulders, hips and waist', 'The mattress limits how far you sink', 'A character of the feel, not a medical claim']],
+    'zones/concept': ['Seven zones, two firmnesses, one coordinated system.', ['Both cores are 7-zone cores', 'The mattress sets the support of each zone', 'The topper refines the contact above it']],
+    'ventilation/dual': ['Open-cell natural latex above and below.', ['Air moves through both layers', 'Separate Covers: the topper lifts off for airing', 'One Shared Cover: the whole piece airs together']],
+    'hygiene/dual': ['The layer you touch can be aired, and its cover washed, on its own.', ['Zip-off covers, washable at 40°C', 'Separate Covers: each layer cared for on its own', 'A cleaner sleep environment, not a treatment']],
+    'quality/dual': ['One standard for both components.', ['The same natural Dunlop latex', 'The same certificates and warranty', '15-year warranty and 50-day trial']],
+    'why/concept': ['Support and softness in one system, regulated from below.', ['A natural Dunlop latex support mattress', 'A separate natural latex comfort topper', 'Two close firmnesses, made for the in-between']],
+    'why/between': ['Why choose between two firmnesses when you can combine both?', ['You sit close to the boundary between two levels', 'The neighbouring level is the natural partner', 'Firmer one supports, softer one comforts']],
+    'why/combined': ['Two firmnesses. Two functions. One sleep system.', ['A stable base keeps the spine aligned', 'An elastic surface relieves pressure', 'Without the deep sinking and heat of memory foam']],
+    'why/confidence': ['Approved combinations give you more room to adapt.', ['Only three approved pairs', 'A wider comfort window, support still regulated', 'No random mixing, no guesswork']],
+    'why/freedom': ['Freedom of choice, within engineering.', ['Your body weight sets the starting point', 'Your preference refines it within the pair', 'At least one firmness follows your regulation']],
+    'why/precision': ['Quality or quantity? For body regulation, precision wins.', ['Exactly two functional components', 'Every layer has a function', 'Nothing added only to lengthen a list']],
+    'why/adapt': ['Two components, two covers, one system.', ['The topper lifts off for airing and care', 'More freedom after you buy', 'Any change is agreed with us first']],
+    'why/compare': ['Two complementary concepts. Neither is ranked above the other.', ['Original: one regulated firmness', 'Dual Plush: support plus a close comfort level', 'The same latex, certificates and warranty']]
+  };
+  function qMenu(items, key, icons) {   // the big questions as collapse menus; the open state lives in S.dq so a redraw does not close them
+    S.dq = S.dq || {};
+    return '<div class="dqs">' + items.map(function (c, i) { var k = key + '/' + i;
+      return '<details class="dq" data-dq="' + esc(k) + '"' + (S.dq[k] ? ' open' : '') + '><summary>' + (icons ? '<span class="wri">' + icons[i % icons.length] + '</span>' : '<span class="wi">' + (i + 1) + '</span>') + '<b>' + esc(c[0]) + '</b></summary><div class="dqa">' + fmt(c[1]) + '</div></details>'; }).join('') + '</div>';
+  }
+  function prevBand(media, key, kick, extra, slogan) {   // media on top-left, the short key text beside it
+    var br = BRIEF[key], li = br ? '<ul class="dpp">' + br[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+    return '<div class="dprev"><div class="dpm">' + media + '</div><div class="dpb"><small class="dpk">' + esc(kick) + '</small><p class="dpl">' + esc(br ? br[0] : (slogan || '')) + '</p>' + li + (extra || '') + '</div></div>';
+  }
   function dpfView(p) {
     var more = p.more ? (/^go:/.test(p.more[1]) ? '<button class="btn s" data-go="' + p.more[1].slice(3) + '">' : '<button class="btn s" data-goto="' + esc(p.more[1]) + '">') + esc(p.more[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '';
-    var fm = p.film ? filmHtml(p.film) : '', art = dpArt(p.art), pic = fm ? null : galPic(p.pic ? [p.pic] : [S.ch + '/' + p.id, S.ch]);   // Revision 04: with a film, the film is the support (no second photograph); never the same picture twice
-    var right = (fm ? fm : '') + ((art || pic) ? '<div class="drow' + (art && pic ? '' : ' solo') + '">' + art + picHtml(pic) + '</div>' : '');
-    return '<div class="dpx' + (fm ? ' hasfilm' : '') + '"><div class="dpt"><ol class="dch">' + p.chain.map(function (c, i) { return '<li><span class="wi">' + (i + 1) + '</span><div><small>' + esc(c[0]) + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol>' + (more ? '<div class="dmore">' + more + '</div>' : '') + '</div><div class="dps">' + right + '</div></div>';
+    var fm = p.film ? filmHtml(p.film) : '', art = dpArt(p.art), pic = fm ? null : galPic(p.pic ? [p.pic] : [S.ch + '/' + p.id, S.ch]);   // with a film, the film is the support (no second photograph); never the same picture twice
+    var media = fm || picHtml(pic) || art, lowArt = media === art ? '' : art;   // no film and no photograph: the drawing takes the place on top
+    var qs = qMenu(p.chain, S.ch + '/' + p.id);
+    var low = lowArt ? '<div class="dlow"><div>' + qs + '</div><div class="dps"><div class="drow solo">' + lowArt + '</div></div></div>' : qs;
+    return '<div class="dpx2' + (fm ? ' hasfilm' : '') + '">' + (media ? prevBand(media, S.ch + '/' + p.id, fm ? 'Watch · in brief' : 'In brief', more ? '<div class="dmore">' + more + '</div>' : '', p.slogan) : '') + low + (media ? '' : (more ? '<div class="dmore">' + more + '</div>' : '')) + '</div>';
   }
   /* WHY DUAL PLUSH?: the landing (the film and the logic of the model), then every part as its own composition */
   var DPWICO = [
@@ -206,8 +246,7 @@
   ];
   function whylandView(p) {
     var go = (p.go || []).map(function (g, i) { return /^go:/.test(g[1]) ? '<button class="btn ' + (i ? 'p' : 's') + '" data-go="' + g[1].slice(3) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '<button class="btn ' + (i ? 'p' : 's') + '" data-goto="' + esc(g[1]) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>'; }).join('');
-    return '<div class="wland"><div class="wlt"><ul class="wrs">' + p.reasons.map(function (r, i) { return '<li><span class="wri">' + DPWICO[i % DPWICO.length] + '</span><div><span class="wrt">' + esc(r[0]) + '</span><p>' + fmt(r[1]) + '</p></div></li>'; }).join('') + '</ul><div class="wgo">' + go + '</div></div>' +
-      '<div class="wlv">' + filmHtml('discover', 'Botanic Dual Plush: the film') + '</div></div>';   // Revision 04: the film alone; the card carries the concept photograph
+    return '<div class="dpx2 hasfilm">' + prevBand(filmHtml('discover', 'Botanic Dual Plush: the film'), 'why/concept', 'Watch · in brief', '<div class="wgo">' + go + '</div>', p.sub) + qMenu(p.reasons, 'why/concept', DPWICO) + '</div>';   // Revision 06: the film on top with the short text beside it; the reasons are collapse menus
   }
   function scaleSvg() {   // the firmness scale as a pencil section: four levels, the two neighbours that Dual Plush combines
     var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '', d = '';
@@ -237,11 +276,13 @@
   function whyView(p) {
     var ch = [['Your need', p.need, 'n'], ['The engineering principle', p.principle, 'p'], ['Our solution', p.solution, 's'], ['What you gain', p.benefit, 'g']];
     var sel = '<div class="wsel"><span><small>Your selection</small>' + esc(p.sel.t) + '</span><button class="btn cgo" data-go="' + p.sel.go + '">' + esc(p.sel.label) + ' <i aria-hidden="true">&rarr;</i></button></div>';
-    var chain = function (cls) { return '<ol class="dch' + (cls || '') + '">' + ch.map(function (c, i) { return '<li><span class="wi">' + (i + 1) + '</span><div><small>' + c[0] + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol>'; };
+    var sel0 = sel;
     if (p.art === 'concept') return '<div class="wcon"><div class="dsheet wdraw">' + conceptSvg() + '<p class="dcap"><b>Concept drawing</b> · a latex topper on a latex mattress, covers opened · not to scale</p></div>' + picHtml(galPic(['why/concept']), 'wcp') + '</div>' +
-      '<div class="wcs">' + chain(' two') + sheet(scaleSvg()) + '</div>' + sel;
-    var pic = galPic(['why/' + p.id]), art = wArt(p.art);
-    return '<div class="dpx"><div class="dpt">' + chain() + '</div><div class="dps"><div class="drow' + (art && pic ? '' : ' solo') + (p.art === 'pairs' || p.art === 'compare' ? ' stack' : '') + '">' + art + picHtml(pic) + '</div></div></div>' + sel;
+      '<div class="wcs">' + qMenu(ch.map(function (c) { return [c[0], c[1]]; }), 'why/' + p.id) + sheet(scaleSvg()) + '</div>' + sel0;
+    var pic = galPic(['why/' + p.id]), art = wArt(p.art), qs = qMenu(ch.map(function (c) { return [c[0], c[1]]; }), 'why/' + p.id);   // Revision 06: photograph (or the drawing) on top with the short text beside it; the four questions are collapse menus
+    var media = picHtml(pic) || art, lowArt = media === art ? '' : art;
+    var low = lowArt ? '<div class="dlow"><div>' + qs + '</div><div class="dps"><div class="drow solo' + (p.art === 'pairs' || p.art === 'compare' ? ' stack' : '') + '">' + lowArt + '</div></div></div>' : qs;
+    return '<div class="dpx2">' + (media ? prevBand(media, 'why/' + p.id, 'In brief', '', p.sub) : '') + low + '</div>' + sel0;
   }
   /* ===== Revision 04: THE STANDARD MODULE asks the television for its drawings and its pickers (light DOM, the shop's description).
      The drawings are the approved ones, drawn by the same code and following the customer's choices; a picker only shows the choice:
@@ -253,6 +294,7 @@
     if (k === 'zonemap') return dpArt('zonemap');
     var svg1 = function (h) { var m = String(h || '').match(/<svg[\s\S]*?<\/svg>/); return m ? m[0] : ''; };   // the drawing of a TV view, without its screen layout
     if (k === 'zonesdp') { var zc = chap('zones'), zp = zc && zc.panels.filter(function (x) { return x.kind === 'zonesdp'; })[0]; return zp ? sheet(svg1(zonesDpView(zp)), '<b>Seven zones in each core:</b> the softer topper above the firmer mattress.') : ''; }
+    if (k === 'finishpair') return finPair();
     if (k === 'coverfit') return sheet(svg1(coverFitView()), '<b>The cover is part of the depth:</b> 1 cm on top, 1 cm underneath.');
     if (k === 'zip') return sheet(svg1(coverCareView()), '<b>Every cover is zip-off</b> and washable at 40°C at most.');
     if (k === 'adjust') return sheet(abSvg(), '<b>One latex core, no springs:</b> it follows the base and returns to shape when flat.');

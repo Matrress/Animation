@@ -44,5 +44,4 @@
   var src = mode === 'tv' || mode === 'std' ? P.tv : mode === 'phone' ? P.phone : null;   // Revision 05: the Standard tab loads the television too and opens its standard view, which is where the live selectors, the gallery and the topic bar belong
   d.documentElement.setAttribute('data-sim-mode', mode);
   if (src) { var s = d.createElement('script'); s.src = src; d.body.appendChild(s); }
-  if (mode === 'std') { var tries = 0, iv = setInterval(function () { var b = d.getElementById('ddtv-to-standard'); if (b) { clearInterval(iv); b.click(); } else if (++tries > 80) clearInterval(iv); }, 120); }
 })(window, document);

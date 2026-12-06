@@ -110,6 +110,7 @@ svg.sys{display:block;overflow:visible;}
 .fincard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:0 0 14px;border-radius:14px;border:1.5px solid #D6D3BF;background:var(--card);color:#2C2A1E;overflow:hidden;}
 .fincard .fsv{display:grid;place-items:center;width:100%;padding:12px 10px 4px;background:linear-gradient(180deg,#EEEDE0,#E4E1CF);}
 .fincard .fsv svg{width:100%;max-width:250px;height:auto;max-height:110px;}
+.fincard .fsv svg.fin-art{max-width:100%;max-height:150px;}
 .fincard .tg,.fincard .nm,.fincard .ds{padding:0 14px;}
 .fincard .tg{margin-top:6px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#6A6530;}
 .fincard.rec .tg{color:var(--sel);}
@@ -380,3 +381,45 @@ svg.sys.iso{display:block;width:100%;height:auto;overflow:visible;}
 .ddx .fdr .mixv.big svg.flat{width:100%;max-width:340px;height:auto;max-height:none;}
 .ddx .drow .w23{grid-template-columns:1fr 1fr;}
 .ddx .dpx.hasfilm .drow{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);}
+
+/* Revision 06, points 3 and 4: the topic opens with its film or photograph on top and a short key text beside it; the big questions are collapse menus below */
+.ddx .dprev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:0 0 12px;}
+.ddx .dpm{min-width:0;display:flex;flex-direction:column;}
+.ddx .dpm>.dpfilm,.ddx .dpm>.dpic,.ddx .dpm>.dsheet{flex:1 1 auto;}
+.ddx .dpm>.dpic{min-height:170px;max-height:250px;background:#F3F0E2;}
+.ddx .dpm>.dpfilm{aspect-ratio:auto;min-height:170px;max-height:250px;}
+.ddx .dpm>.dsheet svg{max-height:210px;}
+.ddx .dpb{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:14px 16px;border-radius:12px;background:#FBF8EC;border:1px solid #D9D2B4;}
+.ddx .dpk{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#6A6530;}
+.ddx .dpl{margin:0;font-size:17.5px;line-height:1.3;font-weight:600;color:#2C2A1E;}
+.ddx .dpp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.ddx .dpp li{position:relative;padding-left:18px;font-size:14px;line-height:1.35;color:#3B3727;}
+.ddx .dpp li::before{content:'';position:absolute;left:1px;top:.42em;width:8px;height:8px;border-radius:2px;background:var(--accent);}
+.ddx .dpb .dmore,.ddx .dpb .wgo{margin-top:4px;}
+.ddx .dqs{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.ddx .dq{border:1px solid #D9D2B4;border-radius:12px;background:#FBF8EC;}
+.ddx .dq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:15px;line-height:1.25;color:#2C2A1E;border-radius:12px;}
+.ddx .dq>summary::-webkit-details-marker{display:none;}
+.ddx .dq>summary b{font-weight:700;}
+.ddx .dq>summary::after{content:'';flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid #3B3727;border-bottom:2px solid #3B3727;transform:rotate(45deg) translateY(-2px);transition:transform .18s ease;}
+.ddx .dq[open]>summary::after{transform:rotate(-135deg) translateY(-2px);}
+.ddx .dq>summary:hover{background:#F3F0DC;}
+.ddx .dq>summary:focus-visible{outline:3px solid var(--lime);outline-offset:1px;}
+.ddx .dq .wi{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;border:1.3px solid #3B3727;color:#2C2A1E;font-size:11.5px;font-weight:700;background:#FBF8EC;}
+.ddx .dq .wri{width:30px;height:30px;}
+.ddx .dq .wri svg{width:20px;height:20px;}
+.ddx .dqa{padding:0 14px 12px 43px;font-size:14.5px;line-height:1.45;color:#2C2A1E;}
+.ddx .dlow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start;}
+.ddx .dpx2 .dlow .dps{position:sticky;top:8px;}
+@media (max-width:1000px){.ddx .dprev,.ddx .dlow{grid-template-columns:1fr}}
+/* Revision 06, point 1: the owner's two Cover Finish drawings, as a pair that explains the choice */
+.ddx .finpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px;}
+.ddx .fincmp{margin:0;display:flex;flex-direction:column;border:1.5px solid #D6D3BF;border-radius:14px;background:var(--card);overflow:hidden;}
+.ddx .fincmp.rec{border-color:#6E8601;}
+.ddx .fincmp .fsv{display:grid;place-items:center;padding:14px 12px 6px;background:linear-gradient(180deg,#EEEDE0,#E4E1CF);}
+.ddx .fincmp .fsv svg{width:100%;height:auto;max-height:150px;}
+.ddx .fincmp figcaption{display:flex;flex-direction:column;gap:3px;padding:10px 14px 14px;}
+.ddx .fincmp small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#6A6530;}
+.ddx .fincmp b{font-size:16px;color:#2C2A1E;}
+.ddx .fincmp span{font-size:13.5px;line-height:1.4;color:#3B3727;}
+@media (max-width:700px){.ddx .finpair{grid-template-columns:1fr}}

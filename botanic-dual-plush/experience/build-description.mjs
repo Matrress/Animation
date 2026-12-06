@@ -149,7 +149,7 @@ const coverFb = `<div class="dd-g dd-n4">${TVC.covers.map((x) => `<div class="dd
 const finFb = `<div class="dd-g dd-n2">${C.FINISHES.map((f) => `<div class="dd-c"><p class="k-n">${esc(f.name)}</p><p class="k-t">${esc(f.tag)}</p><p class="k-d">${esc(f.body)}</p></div>`).join('')}</div>`;
 const coversS = sec('details', 1, 'covers', 'Covers', 'Cover Fabric And Cover Finish', `<p class="dd-lead">${esc(C.COVER_SUB)}</p><h3>1 · The fabric</h3>${pick('cover', coverFb)}` +
   `<div id="bdp-finish" class="bdp-fin"><h3>2 · The cover finish: one cover or two?</h3>${pick('finish', finFb)}<p>${esc(C.FINISH_NOTE)}</p></div>` +
-  V.panels.filter((p) => p.kind !== 'step').map((p) => p.id === 'fit2' ? learn('covers', p).replace('<div class="dd-m__b">', `<div class="dd-m__b">${art('coverfit', 'wide')}`) : learn('covers', p)).join(''));
+  V.panels.filter((p) => p.kind !== 'step').map((p) => p.id === 'fit2' ? learn('covers', p).replace('<div class="dd-m__b">', `<div class="dd-m__b">${art('coverfit', 'wide')}`) : p.id === 'finish' ? learn('covers', p).replace('<div class="dd-m__b">', `<div class="dd-m__b">${art('finishpair', 'wide')}`) : learn('covers', p)).join(''));
 const customS = sec('details', 1, 'custom', 'Custom Made', C.CUSTOM.tag1, `<div class="bdp-row"><div class="bdp-tx"><p class="dd-lead">22 sizes × 2 depths × 3 firmness mixes × 4 cover fabrics × 2 cover finishes = <strong>1,056</strong> configurations.</p><p>${esc(C.CUSTOM.lead)}</p><p><em>${esc(C.CUSTOM.tag2)}</em></p><p>${esc(C.CUSTOM.note)}</p></div><div class="bdp-vis">${pic('discover/custommade')}</div></div>`);
 /* ---- THE TOPICS (Revision 04, point 7: nothing of the television left out) ---- */
 const latexS = [topic('comfort', 2, true, 'Comfort'), topic('benefits', 2, false, 'Benefits'), topic('support', 2, false, 'Support'), topic('adaptation', 2, false, 'Adaptation'),
@@ -158,7 +158,7 @@ const qualityS = topic('quality', 3, false, 'Quality'), deliveryS = topic('deliv
 /* ---- THE BAR: every topic of the television, one tap away, and back to the top where the gallery is ---- */
 const BAR = [['Explore', [['why', 'Why Dual Plush?'], ['discover', 'Discover'], ['comfort', 'Comfort'], ['benefits', 'Benefits'], ['support', 'Support'], ['adaptation', 'Adaptation'], ['zones', '7-Zone'], ['ventilation', 'Ventilation'], ['hygiene', 'Hypoallergenic'], ['quality', 'Quality'], ['delivery', 'Delivery']]],
   ['Select & Buy', [['size', 'Size'], ['depth', 'Depth'], ['firmness', 'Firmness'], ['covers', 'Covers'], ['custom', 'Custom Made']]]];
-const bar = `<nav id="bdp-bar" aria-label="Topics of Botanic Dual Plush">${BAR.map(([k, l], i) => `<div class="bdp-bar__r${i ? ' bdp-buy' : ''}"><span class="bdp-bar__k">${esc(k)}</span>${l.map(([id, n]) => `<a href="#bdp-${id}" data-dd-jump="bdp-${id}">${esc(n)}</a>`).join('')}${i ? '<a class="bdp-up" href="#bdp-top-head" data-dd-top="1">&uarr; Top</a>' : ''}</div>`).join('')}</nav>`;
+const bar = `<nav id="bdp-bar" aria-label="Topics of Botanic Dual Plush">${BAR.map(([k, l], i) => `<div class="bdp-bar__r${i ? ' bdp-buy' : ''}"><span class="bdp-bar__k">${esc(k)}</span>${l.map(([id, n]) => `<a href="#bdp-${id}" data-dd-jump="bdp-${id}">${esc(n)}</a>`).join('')}${i ? '<a class="bdp-cmp" href="#bdp-top-head" data-dd-compact="1">Compact Module</a><a class="bdp-up" href="#bdp-top-head" data-dd-top="1">&uarr; Top</a>' : ''}</div>`).join('')}</nav>`;
 const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${gal('discover').url}" alt="${esc(gal('discover').alt)}" width="${gal('discover').w}" height="${gal('discover').h}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Regulated Support. Personal Comfort.</h3><p>A natural latex topper on a natural latex mattress, made to your confirmed choices: support from below, comfort on top, one system.</p></div></aside>`;
 /* the standard module's own additions to the Botanic stylesheet, in the television's colours (Revision 04, point 10) */
 const EXTRA = `<style>
@@ -167,9 +167,12 @@ const EXTRA = `<style>
 #bdp-top.dd-std #bdp-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 14px;padding:7px 8px;background:var(--tv1);border-radius:12px;box-shadow:0 10px 20px -16px rgba(0,0,0,.6)}
 #bdp-top.dd-std .bdp-bar__r{display:contents}
 #bdp-top.dd-std .bdp-bar__k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)!important;margin:0 1px 0 3px}
-#bdp-top.dd-std #bdp-bar a{font-size:12px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:99px;border:1px solid rgba(247,245,232,.2);color:#F7F5E8!important;text-decoration:none;white-space:nowrap}
+#bdp-top.dd-std #bdp-bar a{font-size:12px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:7px;border:1px solid rgba(247,245,232,.2);color:#F7F5E8!important;text-decoration:none;white-space:nowrap}
 #bdp-top.dd-std #bdp-bar a:hover,#bdp-top.dd-std #bdp-bar a:focus-visible{background:var(--tv2);border-color:var(--lime);outline:none}
 #bdp-top.dd-std #bdp-bar .bdp-buy a{background:var(--tv2);border-color:#7E8027}
+#bdp-top.dd-std #bdp-bar a.bdp-cmp{display:none;margin-left:auto}
+#bdp-top.dd-std.dd-live #bdp-bar a.bdp-cmp{display:inline-block;background:#6E8601;border-color:#6E8601}
+#bdp-top.dd-std.dd-live #bdp-bar a.bdp-cmp+a.bdp-up{margin-left:0}
 #bdp-top.dd-std #bdp-bar a.bdp-up{margin-left:auto;background:var(--lime);border-color:var(--lime);color:#2C2A1E!important}
 #bdp-top.dd-std .dd-t,#bdp-top.dd-std .dd-m,#bdp-top.dd-std .bdp-row{scroll-margin-top:96px}
 #bdp-top.dd-std .dd-hit{outline:3px solid var(--lime);outline-offset:2px}
@@ -182,6 +185,16 @@ const EXTRA = `<style>
 #bdp-top.dd-std .bdp-vis{display:flex;flex-direction:column;gap:10px}
 #bdp-top.dd-std [data-dd-art]:not(.on){display:none}
 #bdp-top.dd-std .bdp-art.wide{margin:10px 0}
+#bdp-top.dd-std .finpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+#bdp-top.dd-std .fincmp{margin:0;display:flex;flex-direction:column;border:1.5px solid #D6D3BF;border-radius:14px;background:#FBF8EC;overflow:hidden}
+#bdp-top.dd-std .fincmp.rec{border-color:#6E8601}
+#bdp-top.dd-std .fincmp .fsv{display:grid;place-items:center;padding:14px 12px 6px;background:linear-gradient(180deg,#EEEDE0,#E4E1CF)}
+#bdp-top.dd-std .fincmp .fsv svg{width:100%;height:auto;max-height:150px}
+#bdp-top.dd-std .fincmp figcaption{display:flex;flex-direction:column;gap:3px;padding:10px 14px 14px}
+#bdp-top.dd-std .fincmp small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#6A6530}
+#bdp-top.dd-std .fincmp b{font-size:16px;color:#2C2A1E}
+#bdp-top.dd-std .fincmp span{font-size:13.5px;line-height:1.4;color:#3B3727}
+@media (max-width:600px){#bdp-top.dd-std .finpair{grid-template-columns:1fr}}
 #bdp-top.dd-std .bdp-ph{margin:0;background:var(--parch);border:1px solid #D9D2B4;border-radius:12px;padding:8px}
 #bdp-top.dd-std .bdp-ph.cut img{background:transparent;border-radius:0}
 #bdp-top.dd-std .bdp-ph figcaption{font-size:12px;text-align:center;margin-top:4px;color:var(--mute)!important}
@@ -190,7 +203,7 @@ const EXTRA = `<style>
 #bdp-top.dd-std .bdp-band{background:var(--tv1);color:#F7F5E8!important;border-radius:12px;padding:12px 14px;font-weight:600}
 #bdp-top.dd-std .bdp-ol{padding-left:1.4em}
 #bdp-top.dd-std .bdp-flow{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;counter-reset:f}
-#bdp-top.dd-std .bdp-flow li{counter-increment:f;background:var(--tv1);color:#F7F5E8!important;border-radius:99px;padding:6px 12px;font-weight:600}
+#bdp-top.dd-std .bdp-flow li{counter-increment:f;background:var(--tv1);color:#F7F5E8!important;border-radius:7px;padding:6px 12px;font-weight:600}
 #bdp-top.dd-std .bdp-flow li::before{content:counter(f) " · ";color:var(--lime)}
 #bdp-top.dd-std .bdp-fin{margin:16px 0 6px;padding:12px 0 0;border-top:1px solid var(--line)}
 #bdp-top.dd-std .dsheet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:12px 14px;border-radius:12px;background:var(--parch);border:1px solid #D9D2B4;box-shadow:inset 0 0 0 4px var(--parch),inset 0 0 0 5px rgba(59,55,39,.16)}
@@ -245,7 +258,7 @@ const EXTRA = `<style>
 #bdp-top.dd-std .pk-c[aria-pressed=true],#bdp-top.dd-std .pk-fam[aria-pressed=true]{background:var(--tv1);border-color:var(--lime);color:#F7F5E8;box-shadow:0 0 0 3px rgba(202,202,74,.45)}
 #bdp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px rgba(202,202,74,.45)}
 #bdp-top.dd-std .pk-fam[aria-pressed=true] small,#bdp-top.dd-std .pk-fam[aria-pressed=true] .pk-mine{color:#E7E4CF!important}
-#bdp-top.dd-std .pk-ok{position:static;align-self:flex-start;margin:0 0 4px;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;background:var(--acc);color:#fff!important;border-radius:99px;padding:2px 8px}
+#bdp-top.dd-std .pk-ok{position:static;align-self:flex-start;margin:0 0 4px;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;background:var(--acc);color:#fff!important;border-radius:7px;padding:2px 8px}
 #bdp-top.dd-std .pk-art{display:block;width:100%;background:var(--parch);border-radius:8px;padding:6px;margin:0 0 4px}
 #bdp-top.dd-std .pk-art svg{display:block;width:100%;height:auto;max-height:120px}
 #bdp-top.dd-std .pk-tex{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;background-size:cover;background-position:center;margin:0 0 4px}
@@ -259,7 +272,7 @@ const EXTRA = `<style>
 #bdp-top.dd-std .dd-lbx__x{display:none}
 #bdp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(28,27,18,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}
 #bdp-top.dd-std .dd-lbx[open]>summary img{width:min(94vw,1500px);height:88vh;object-fit:contain;cursor:zoom-out;border-radius:0;filter:none;padding:0}
-#bdp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv2);border:1.5px solid var(--lime);border-radius:99px;padding:8px 14px}
+#bdp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv2);border:1.5px solid var(--lime);border-radius:7px;padding:8px 14px}
 #bdp-top.dd-std .dd-gal__h{font-size:12px;text-align:center;color:var(--mute)!important;margin:2px 0 0;font-weight:600}
 #bdp-top.dd-std .bdp-sel{margin:12px 0}
 #bdp-top.dd-std .bdp-q{background:linear-gradient(160deg,#383626,#2C2A1E);border-radius:16px 16px 0 0;padding:14px 18px 12px}
