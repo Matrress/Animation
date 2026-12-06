@@ -1,9 +1,9 @@
 {
   "model": "botanic-dual-plush",
-  "version": "7c36f6478c",
-  "tv": "botanic-dual-plush-tv-9b2c8b5b350080b4ba63.js",
-  "bytes": 663962,
-  "sha256": "9b2c8b5b350080b4ba63d0abc0b6ff28d2c4ac3bb61f23579f26ef1f7c79443a",
+  "version": "7a33663436",
+  "tv": "botanic-dual-plush-tv-501c230aff2f90843eb0.js",
+  "bytes": 666520,
+  "sha256": "501c230aff2f90843eb0135830f6d097a2a1c5f40bed72d1011429184b4be086",
   "source": {
     "file": "botanic-tv-2b5c47ed4c007268dca3.js",
     "sha256": "2b5c47ed4c007268dca33bef3e1abc7e872970d549a5a3b46eb48422464c2be0"
@@ -93,9 +93,9 @@
     "ventilation": "https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4",
     "quality": "https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4"
   },
-  "phone": "botanic-dual-plush-phone-4001ec6c88e33ec6d2f0.js",
-  "phoneBytes": 81607,
-  "phoneSha256": "4001ec6c88e33ec6d2f02869a2d6a7e3d7f82630dacc04fde93a1f9bed66b846",
+  "phone": "botanic-dual-plush-phone-c3aaa932da7d9d126aec.js",
+  "phoneBytes": 82996,
+  "phoneSha256": "c3aaa932da7d9d126aece9afb38dd591f9261d2345064a865cd64f09bcda050e",
   "phoneSource": {
     "file": "botanic-phone-891b7570ade806417962.js",
     "sha256": "891b7570ade806417962ba0ca8f334a13ee443e241671cf74c8ad4a1297b9a1c"

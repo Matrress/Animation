@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import * as C from './src/content.mjs';
 import { PALETTE, RGBA } from './src/palette.mjs';
+import { DD_SAVE_SRC } from './src/price-help.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'source/botanic-phone-891b7570ade806417962.js');
@@ -72,7 +73,11 @@ const PATCHES = [
   ['sel now', "['size', 'firmness', 'depth', 'cover'].forEach(function (k) { out[k] = o[k] && o[k].chosen", "['size', 'firmness', 'depth', 'cover', 'finish'].forEach(function (k) { out[k] = o[k] && o[k].chosen"],
   ['missing order', "var miss = DDRules.missing(selNow());", "var miss = DDRules.missing(selNow(), DDRules.ORDER_SHOP);"],
   ['ready text', "'Ready to order: all four choices are made'", "'Ready to order: every choice is made'"],
-  ['host', '/* Botanic Experience: the phone layer\'s host on the Ecwid product page.', '/* Botanic Dual Plush Experience: the phone layer\'s host on the Ecwid product page (inherited unchanged from Botanic).']
+  ['host', '/* Botanic Experience: the phone layer\'s host on the Ecwid product page.', '/* Botanic Dual Plush Experience: the phone layer\'s host on the Ecwid product page (inherited unchanged from Botanic).'],
+  /* Revision 10: a promotion is said in money and per cent, from the shop's own two prices */
+  ['saving helpers', "  function done() { return STEPS.filter", DD_SAVE_SRC + "  function done() { return STEPS.filter"],
+  ['saving value', "dsc = n.discount, contact =", "dsc = n.discount, sv = ddSave(n.price, n.compare), contact ="],
+  ['saving caption', "'Discount included · Price from the shop'", "(sv ? 'You save ' + sv.amount + ' (' + sv.pct + '%) · Discount included' : 'Discount included · Price from the shop')"],
 ];
 PATCHES.forEach(([name, find, repl, n]) => {
   const want = n || 1, got = typeof find === 'string' ? js.split(find).length - 1 : (js.match(new RegExp(find.source, 'g')) || []).length;

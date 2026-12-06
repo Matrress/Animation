@@ -14,14 +14,23 @@
   function sels() { return [].slice.call(d.querySelectorAll('.details-product-option select')); }
   function total() { var t = P.base; sels().forEach(function (s, i) { var c = P.options[i].choices[s.selectedIndex - 1]; if (c) t += c.priceModifier; }); return t; }
   function missing() { return sels().map(function (s, i) { return s.selectedIndex > 0 ? null : P.options[i].name; }).filter(Boolean); }
+  /* PREVIEW ONLY: a store promotion, as Ecwid would show it on the product page (the earlier price struck through, the price after the promotion, a "Save n%" note). Chosen in the preview with ?promo=10 / 15 / 20. */
+  var PROMO = +(new URLSearchParams(w.location.search).get('promo') || 0) || 0;
+  function pay(t) { return PROMO ? Math.round(t * (100 - PROMO)) / 100 : t; }
+  function money2(n) { return Math.abs(n - Math.round(n)) > 0.004 ? '£' + n.toFixed(2).replace(/\B(?=(\d{3})+\.)/g, ' ') : money(n); }
   function refresh() {
-    var t = total(); d.querySelector('.details-product-price__value').textContent = money(t);
+    var t = total(), pr = d.querySelector('.product-details__product-price'), cmp = d.getElementById('sim-compare');
+    d.querySelector('.details-product-price__value').textContent = money2(pay(t));
+    if (PROMO && t > 0) {
+      if (!cmp) { cmp = d.createElement('div'); cmp.id = 'sim-compare'; cmp.innerHTML = '<div class="details-product-price-compare__container"><s class="details-product-price-compare__price"></s></div><div class="product-details__product-price-discount"></div>'; pr.appendChild(cmp); }
+      cmp.querySelector('s').textContent = money(t); cmp.querySelector('.product-details__product-price-discount').textContent = 'Save ' + PROMO + '%';
+    } else if (cmp) cmp.remove();
     sels().forEach(function (s) { var f = s.closest('.form-control'); f.classList.toggle('form-control--empty', s.selectedIndex < 1); f.querySelector('.form-control__text').value = s.selectedIndex > 0 ? s.options[s.selectedIndex].text : ''; });
   }
   function fire(list, arg) { list.slice().forEach(function (f) { try { f(arg); } catch (e) { console.error(e); } }); }
   function toast(m) { var t = d.getElementById('sim-toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 4200); }
   function drawBag() { d.getElementById('sim-count').textContent = bag.length;
-    d.getElementById('sim-lines').innerHTML = bag.length ? bag.map(function (b, i) { return '<li><b>Botanic Dual Plush (test)</b><span>' + b.lines.map(function (l) { return l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join('<br>') + '</span><em>' + money(b.price) + '</em><button type="button" data-rm="' + i + '">Remove</button></li>'; }).join('') : '<li class="none">Your simulated bag is empty.</li>'; }
+    d.getElementById('sim-lines').innerHTML = bag.length ? bag.map(function (b, i) { return '<li><b>Botanic Dual Plush (test)</b><span>' + b.lines.map(function (l) { return l.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }).join('<br>') + '</span><em>' + money2(b.price) + '</em><button type="button" data-rm="' + i + '">Remove</button></li>'; }).join('') : '<li class="none">Your simulated bag is empty.</li>'; }
   w.Ecwid = {
     OnPageLoaded: { add: function (f) { cbs.page.push(f); setTimeout(function () { f({ type: 'PRODUCT', productId: P.productId }); }, 60); } },
     OnProductSelectedOptionsChanged: { add: function (f) { cbs.opt.push(f); } },
@@ -33,7 +42,7 @@
   d.addEventListener('click', function (e) {
     var b = e.target.closest('.sim-bag');
     if (b) { var m = missing(); if (m.length) { toast('Please choose: ' + m.join(', ')); return; }
-      bag.push({ lines: sels().map(function (s, i) { return P.options[i].name + ': ' + s.value; }), price: total() });
+      bag.push({ lines: sels().map(function (s, i) { return P.options[i].name + ': ' + s.value; }), price: pay(total()) });
       drawBag(); fire(cbs.cart, { productsQuantity: bag.length }); toast('Added to the simulated bag. No order is created in the preview.'); return; }
     var rm = e.target.closest('[data-rm]'); if (rm) { bag.splice(+rm.getAttribute('data-rm'), 1); drawBag(); fire(cbs.cart, { productsQuantity: bag.length }); return; }
     if (e.target.closest('#sim-open-bag')) { w.Ecwid.openPage('cart'); return; }

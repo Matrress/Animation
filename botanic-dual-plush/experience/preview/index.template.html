@@ -45,6 +45,7 @@ small{color:light-dark(#5e5a44,#bdb89f)}
 <header><h1>Botanic Dual Plush <span>Live Preview</span></h1><p>The real Experience TV and phone builds, running on a simulated copy of the shop's product page. Choose freely; nothing is ordered.</p></header>
 <nav class="sw" aria-label="Preview mode"><a href="#standard">Standard Module · loads first</a><a href="#tv">Compact Module · the television</a><a href="#phone">Phone view (preview only)</a><a href="#install">Before you install</a></nav>
 <p class="swn" id="swn">These tabs exist only in this preview, so you can look at everything in one place. On the real shop there is no tab and no button: a phone is detected and the phone module opens by itself; computers never show it.</p>
+<p class="swn" id="promo-row"><label for="promo"><b>Preview only:</b> pretend the store runs a promotion</label> <select id="promo"><option value="0">No promotion</option><option value="10">10% off</option><option value="15">15% off</option><option value="20">20% off</option></select></p>
 <section class="stage" id="stage" aria-live="polite"></section>
 <template id="inst"><div class="inst">
 <div class="card"><h2>Nothing is installed by this page</h2>
@@ -97,12 +98,14 @@ small{color:light-dark(#5e5a44,#bdb89f)}
     let h = location.hash.slice(1);
     if (!MODES[h]) h = Math.min(screen.width, screen.height) < 600 ? 'phone' : 'standard';
     links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
+    document.getElementById('promo-row').hidden = h === 'install';
     if (h === 'install') { stage.className = 'stage desk'; stage.innerHTML = document.getElementById('inst').innerHTML; return; }
-    const src = 'shop.html?mode=' + MODES[h] + (h === 'tv' ? '&view=tv&ignite=1' : h === 'standard' ? '&ignite=0' : '');
+    const pm = +document.getElementById('promo').value; const src = 'shop.html?mode=' + MODES[h] + (pm ? '&promo=' + pm : '') + (h === 'tv' ? '&view=tv&ignite=1' : h === 'standard' ? '&ignite=0' : '');
     stage.className = 'stage ' + (h === 'phone' ? 'phone' : 'desk');
     stage.innerHTML = h === 'phone' ? '<div class="frame"><iframe title="Phone preview" src="' + src + '"></iframe></div>' : '<iframe title="' + (h === 'tv' ? 'Compact Module preview' : 'Standard Module preview') + '" src="' + src + '"></iframe>';
   }
   stage.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = document.getElementById(b.dataset.copy).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; }); });
+  document.getElementById('promo').addEventListener('change', show);
   addEventListener('hashchange', show); show();
 }</script>
 </body></html>
