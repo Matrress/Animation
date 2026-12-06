@@ -85,3 +85,10 @@ The Second Galeri set replaces every earlier gallery picture. The originals are 
 - **Films first:** every section that has a film opens with it. Ventilation is a film instead of a drawing; Quality Overview and Origin & Manufacturing each carry a film.
 - **SVG resources:** the owner's "Dual Plush icon .svg" is used as a line icon among the five reasons. `ressources.svg` embeds raster pictures rather than vector icons, so it was not split.
 - **Old pictures:** none of the 775209252 pictures appear in the TV bundle or the description (checked by search in both files). They stay in the store and the library.
+
+## Revision 04
+
+- **Cut-outs cleaned:** the four cut-outs (`adjustable`, `cutaway`, `covered`, `bare-cores`) are regenerated from the untouched originals in Second Galeri with the baked semi-transparent grey halo removed (alpha below 200 set to transparent). They are new copies with new published names (`dual-plush-g-adjustable-047337e0a1ed59183316.webp`, `-cutaway-0d887bdd1fefce271c59`, `-covered-bdb07a614c77a4becdda`, `-bare-cores-52b6a9d43109f67635f0`); the Revision 03 files stay published.
+- **No duplicates on one screen:** the mini-gallery card skips any picture already shown in the information block and takes the next free one; panels with a film carry no second picture; WHY › The Concept shows the film only; Hypoallergenic › Dual shows the hands picture while its card keeps the bare cores.
+- **Standard module:** the header gallery keeps all 12 pictures; below it each picture appears at most once (Comfort: layers; Support: bare cores; Delivery: interior; Custom Made: bedframe; Adjustable Beds: adjustable cut-out; WHY › Adapt: hands). Topics with a film (Benefits, Adaptation, 7-Zone, Ventilation, Quality) open with the film and use drawings, not pictures.
+- **Publishing:** jobs `ddtv-dual-plush-g-<stem>-rev04-20261206` and `ddtv-dual-plush-tv-rev04-20261206` in bridge PR #113; each passes `read_manifest`.

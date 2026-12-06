@@ -152,6 +152,8 @@ const leftovers = [];
   else if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => scan(v, p ? p + '.' + k : k)); })({ chapters: NEW.chapters, curated: NEW.curated, hero: NEW.hero, facts: NEW.facts, why: NEW.why }, '');
 if (leftovers.length) { console.error(leftovers.join('\n')); fail(leftovers.length + ' Original-only facts left in the content'); }
 
+/* Revision 04, point 7: the standard module carries all the television's information; the description builder reads the same chapters */
+fs.writeFileSync(path.join(ROOT, 'ecwid/tv-content.json'), JSON.stringify({ chapters: NEW.chapters, curated: NEW.curated, covers: NEW.covers, finishes: NEW.finishes, mixes: NEW.mixes, depths: NEW.depths, sizes: NEW.sizes, quality: NEW.quality, zonesDp: NEW.zonesDp, coverFacts: NEW.coverFacts }, null, 1));
 /* ---------- 4. palette: the Dual Plush colours over the same tokens (no new geometry) ---------- */
 const recolour = (s) => { Object.entries(PALETTE).forEach(([a, b]) => { s = s.split(a).join(b).split(a.toLowerCase()).join(b); }); RGBA.forEach(([a, b]) => { s = s.split(a).join(b); }); return s; };
 CSS = recolour(CSS) + '\n' + THEME;

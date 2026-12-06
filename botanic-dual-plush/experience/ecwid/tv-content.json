@@ -1,0 +1,2939 @@
+{
+ "chapters": [
+  {
+   "media": null,
+   "id": "why",
+   "label": "WHY DUAL PLUSH?",
+   "sig": true,
+   "head": {
+    "title": "Why Dual Plush?",
+    "sub": "Two firmnesses. One intelligent system."
+   },
+   "panels": [
+    {
+     "id": "concept",
+     "kind": "whyland",
+     "label": "The Concept",
+     "title": "A Latex Topper And A Latex Mattress. One Concept.",
+     "sub": "Combined comfort, regulated from below.",
+     "reasons": [
+      [
+       "Combined comfort",
+       "Support and softness in one system. The mattress carries you, the topper meets you, so you do not trade one for the other."
+      ],
+      [
+       "One concept, two components",
+       "A 100% natural latex topper on a 100% natural latex mattress, made together to your order, so the two always fit and work as one."
+      ],
+      [
+       "More specific, more adaptive",
+       "Because the topper is a separate, softer layer, the surface follows your shoulders and hips more closely than one block can, while the support stays regulated."
+      ],
+      [
+       "Two close firmnesses",
+       "The two levels are neighbours, chosen close to the regulation your body needs. That is why the comfort grows without the support drifting away."
+      ],
+      [
+       "Made for the in-between",
+       "For you if you hesitate between two firmnesses, sit on the edge of two levels, or simply want more comfort on the same support."
+      ]
+     ],
+     "go": [
+      [
+       "See the concept drawn",
+       "why/between"
+      ],
+      [
+       "Start your configuration",
+       "go:0"
+      ]
+     ]
+    },
+    {
+     "id": "between",
+     "kind": "why",
+     "label": "Between Firmnesses",
+     "title": "When You Sit Between Two Firmness Levels",
+     "sub": "Why choose between two when you can combine both?",
+     "art": "concept",
+     "need": "Your body sits close to the boundary between two firmness levels, and both feel almost right.",
+     "principle": "Your body weight and proportions set the regulation. Near a boundary, the neighbouring level is the natural partner, not a compromise.",
+     "solution": "Dual Plush pairs the two neighbouring levels: the firmer one becomes the support mattress, the softer one the comfort topper.",
+     "benefit": "You stop rejecting one of two good answers. You sleep on a regulated combination of both.",
+     "sel": {
+      "t": "Compare the three approved mixes.",
+      "go": 2,
+      "label": "Choose your firmness mix"
+     }
+    },
+    {
+     "id": "combined",
+     "kind": "why",
+     "label": "Combined Comfort",
+     "title": "Structural Support Meets Surface Comfort",
+     "sub": "Two firmnesses. Two functions. One sleep system.",
+     "art": "layers",
+     "need": "You want a body that is carried correctly underneath, and a surface that feels soft and responsive on top.",
+     "principle": "Support and comfort are two different jobs. A stable base keeps the spine aligned; an elastic surface relieves pressure at the contact points.",
+     "solution": "A natural Dunlop latex support mattress for anatomical Support, and a separate natural latex topper for adaptive comfort, engineered as one system.",
+     "benefit": "Support and softness arrive together, without the deep sinking and heat of memory foam.",
+     "sel": {
+      "t": "Your depth decides how much comfort latex sits above the support.",
+      "go": 1,
+      "label": "Choose your depth"
+     }
+    },
+    {
+     "id": "confidence",
+     "kind": "why",
+     "label": "Confidence",
+     "title": "More Confidence. Less Uncertainty.",
+     "sub": "Approved combinations give you more room to adapt.",
+     "art": "pairs",
+     "need": "Online, it is hard to know which single firmness will feel right on the first night.",
+     "principle": "Two neighbouring levels working together cover a wider comfort window than one level alone, while the support stays regulated.",
+     "solution": "Only three approved pairs are offered, each built from levels that sit next to each other. No random mixing, no guesswork.",
+     "benefit": "A narrower, clearer decision with more room to adapt. We do not promise a perfect feel for everyone, and we tell you so.",
+     "sel": {
+      "t": "Start with your size; every other choice follows in order.",
+      "go": 0,
+      "label": "Start your configuration"
+     }
+    },
+    {
+     "id": "freedom",
+     "kind": "why",
+     "label": "Regulated Freedom",
+     "title": "Your Body Defines The Regulation. Your Preference Refines The Comfort.",
+     "sub": "Freedom of choice, within engineering.",
+     "art": "flow",
+     "need": "You want freedom to choose, but you do not want a guess.",
+     "principle": "At least one of the two firmnesses must follow your applicable regulation. The other is the approved neighbouring level.",
+     "solution": "Each mix carries a recommended weight range as its starting point; your proportions and your preference refine it within the approved pairs.",
+     "benefit": "Personal preference becomes a precise engineering regulation, not a replacement for one.",
+     "sel": {
+      "t": "Choose within the three approved pairs.",
+      "go": 2,
+      "label": "Choose your firmness mix"
+     }
+    },
+    {
+     "id": "precision",
+     "kind": "why",
+     "label": "Precision",
+     "title": "Precision Before Layer Count",
+     "sub": "Quality or quantity? For body regulation, precision wins.",
+     "art": "precision",
+     "need": "It is easy to assume that more layers and more firmnesses make a better mattress.",
+     "principle": "Correct regulation depends on how well the components work together, not on how many there are. Every layer must have a function.",
+     "solution": "Dual Plush uses exactly two functional components with two closely related firmnesses, and nothing added only to lengthen a list.",
+     "benefit": "A concentrated, precise system: every centimetre of latex works for your body.",
+     "sel": {
+      "t": "See how the two components are built at each depth.",
+      "go": 1,
+      "label": "Choose your depth"
+     }
+    },
+    {
+     "id": "adapt",
+     "kind": "why",
+     "label": "Adapt Your Comfort",
+     "title": "More Freedom Beyond The First Choice",
+     "sub": "Two components, two covers, one system.",
+     "art": "photo",
+     "need": "Your comfort needs may change over the years.",
+     "principle": "A mattress and a separate topper are two components, not one fused block.",
+     "solution": "With Separate Covers, each component keeps its own cover: the topper lifts off for airing, turning and care, and the two keep their separate functions.",
+     "benefit": "More ventilation, easier handling and more freedom after you buy. Any change of use is agreed with us first, so the regulation stays correct.",
+     "sel": {
+      "t": "Separate Covers is the recommended construction.",
+      "go": 3,
+      "label": "Choose your covers"
+     }
+    },
+    {
+     "id": "compare",
+     "kind": "why",
+     "label": "Botanic or Dual Plush?",
+     "title": "Two Concepts. Find Yours.",
+     "sub": "Two complementary concepts. Neither is ranked above the other.",
+     "art": "compare",
+     "need": "You are deciding between Botanic Original and Botanic Dual Plush.",
+     "principle": "Botanic Original regulates one firmness for your body. Dual Plush regulates the support and adds a closely related comfort level above it.",
+     "solution": "Choose Original if one regulated level suits you. Choose Dual Plush if you sit between two levels or want more surface comfort.",
+     "benefit": "The same natural Dunlop latex, the same certificates and warranty: the difference is the comfort architecture.",
+     "sel": {
+      "t": "Configure your Dual Plush.",
+      "go": 0,
+      "label": "Start your configuration"
+     }
+    }
+   ]
+  },
+  {
+   "id": "discover",
+   "label": "Discover",
+   "head": {
+    "title": "Botanic Dual Plush – Organic Latex Mattress + Latex Topper",
+    "sub": null
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "intro",
+     "kind": "hero",
+     "label": "Botanic Dual Plush",
+     "groups": []
+    },
+    {
+     "id": "pillars",
+     "kind": "pillars",
+     "label": "Two Pillars",
+     "title": "Natural Product. Custom Made.",
+     "groups": []
+    },
+    {
+     "id": "glance",
+     "kind": "facts",
+     "label": "At a glance",
+     "groups": []
+    },
+    {
+     "id": "promise",
+     "kind": "read",
+     "label": "Our promise",
+     "title": "What We Promise, And What We Do Not",
+     "groups": [
+      {
+       "h": "What we promise",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A natural Dunlop latex mattress and topper, made to order to your confirmed size, depth, firmness mix and covers."
+        },
+        {
+         "k": "p",
+         "t": "Clear guidance: your body sets the regulation, your preference refines the comfort."
+        }
+       ]
+      },
+      {
+       "h": "What we do not promise",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "We do not promise universal comfort or a medical outcome. \"Safe Mix\" is the name of a combination, not a medical guarantee."
+        }
+       ]
+      },
+      {
+       "h": "If you are unsure",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Ask us before you order. We would rather help you choose correctly than sell you a guess."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "custommade",
+     "kind": "custom",
+     "label": "Custom Made: 1,056",
+     "title": "Custom Made",
+     "groups": []
+    }
+   ]
+  },
+  {
+   "id": "comfort",
+   "label": "Comfort",
+   "head": {
+    "title": "Dual Plush Comfort: What To Expect",
+    "sub": "Lighter comfort. Greater adaptation. Preserved support."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "expect",
+     "kind": "dpf",
+     "label": "What To Expect",
+     "title": "Lighter Comfort. Greater Adaptation. Preserved Support.",
+     "slogan": "The lower layer supports. The upper layer adapts.",
+     "art": "sys-top",
+     "chain": [
+      [
+       "What will I feel?",
+       "A lighter, more cushioned first contact than a single regulated latex mattress. The comfort topper meets you first and follows your shape; the firmer mattress beneath keeps you level."
+      ],
+      [
+       "What is different?",
+       "Two firmnesses instead of one. The mattress is always the firmer component; the topper above it is the approved neighbouring level, one step softer."
+      ],
+      [
+       "Why is the surface more adaptive?",
+       "The topper is a separate layer of elastic natural latex, softer than the mattress. It gives way locally at the shoulders and hips and spreads the contact over a larger area."
+      ],
+      [
+       "How is the support preserved?",
+       "The support mattress carries the body and holds the spine in line. The topper refines the surface; it never replaces the support."
+      ]
+     ],
+     "more": [
+      "The latex principles behind it",
+      "comfort/latex"
+     ],
+     "groups": []
+    },
+    {
+     "id": "latex",
+     "label": "Latex Comfort In General",
+     "kind": "article",
+     "title": "What Comfort Should You Expect From This Latex Mattress?",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "It is important to know this: this mattress and the latex foam will always keep you on the surface of the mattress. No matter which firmness you use, the overall behaviour of latex foam is focused on one thing – providing the exact balance between Support and Adaptation."
+        },
+        {
+         "k": "p",
+         "t": "It is important to know this: this mattress and the latex foam will always keep you on the surface of the mattress. No matter which firmness you use, the overall behaviour of latex foam is focused on one thing – providing the exact balance between Support and Adaptation."
+        },
+        {
+         "k": "p",
+         "t": "That is why we keep repeating these words: balance between Adaptation and Support. You receive the right dose of Adaptation that makes you feel comfortable, while also receiving the anatomical and orthopaedic Support needed to keep you above the surface without sinking."
+        },
+        {
+         "k": "p",
+         "t": "At the same time, you still feel lightness, comfort and softness. This is the quality of natural latex foam – a natural material used with engineering precision."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "first",
+     "label": "Your First Ten Days",
+     "kind": "read",
+     "title": "Your First Ten Days",
+     "groups": [
+      {
+       "h": "Give it ten days",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Give yourself at least ten days to get used to a new Botanic Dual Plush. It is a different sleeping environment: a different kind of Adaptation, seven anatomical zones and a different response to your body weight."
+        }
+       ]
+      },
+      {
+       "h": "Why it takes time",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Your body needs time to adjust, especially if you have never slept on natural latex. Adaptation is a natural process. Let it happen."
+        }
+       ]
+      },
+      {
+       "h": "How to judge it",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Judge the comfort lying down, with your weight spread over the surface, not sitting on the edge of the bed."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "label": "Keeps You On The Surface",
+     "kind": "read",
+     "title": "Keeps You On The Surface",
+     "groups": [
+      {
+       "h": "On the mattress, not in it",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush keeps you on the surface of the mattress. Your body is carried where it lies, at the right level, instead of sinking into a hollow that closes around you."
+        }
+       ]
+      },
+      {
+       "h": "Nothing is given up for it",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Staying on the surface does not mean lying on something hard. The natural latex still follows the shape of your body: it gives way where the shoulders and hips press, and it fills in under the waist and the small of the back. You keep all the Adaptation and all the comfort."
+        }
+       ]
+      },
+      {
+       "h": "Held up, not wrapped",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Memory foam wraps around the body and lets it sink slowly. Botanic Dual Plush does not enclose you. It gives you a real feeling of being held up, and the comfort you feel comes from that Support itself."
+        }
+       ]
+      },
+      {
+       "h": "Support without heaviness",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "There is no heaviness and no pressure building up underneath you, and no tension pushing back. The Support is adaptive and balanced, and it keeps you on top of the mattress all night."
+        }
+       ]
+      },
+      {
+       "h": "Free to move",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Because you lie on the mattress and not in it, turning over takes little effort, and you are never working your way out of a dip."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "behaviour",
+     "label": "Latex Behaviour",
+     "kind": "read",
+     "title": "Learn More About Support, Adaptation And Latex Behaviour",
+     "groups": [
+      {
+       "h": "The Balance Between Support And Adaptation",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Support is the reliable bearing force that holds the body and keeps it above the mattress surface. Adaptation is the fine tuning regulated according to your body weight and proportions. This is why the firmness regulation system is based on body weight – it ensures that both forces are correctly calibrated for your specific load."
+        }
+       ]
+      },
+      {
+       "h": "The Magic Of Density",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Latex foam has a density almost twice as high as standard polyurethane foam, conventional foam, visco foam or memory foam. Because of this, the body remains above the surface and receives the right dose of structural Support for the skeletal system and spine."
+        }
+       ]
+      },
+      {
+       "h": "The Magic Of Elasticity",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "When you lie down, your weight becomes distributed across the surface. Your body does not sink as it would in memory foam and it does not wrap around you unnecessarily. You stay on the surface – but because of high elasticity you still receive full Adaptation. Your shoulders settle only as much as needed. Your pelvis stays lifted. Your lower back receives the Support it requires."
+        }
+       ]
+      },
+      {
+       "h": "Instant Adaptation",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The adaptive response is instant. There is no waiting to sink down before some memory effect starts. Every position change, every micro-movement during sleep, is absorbed and responded to in real time."
+        }
+       ]
+      },
+      {
+       "h": "A Gift From Nature, Processed With Dunlop Technology",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Nature gave us this exceptional material – the milk of the rubber tree. Dunlop technology turns it into foam and allows us to regulate it through clear anatomical and orthopaedic rules. The result is a material that is simultaneously supportive, adaptive, breathable and bio-based."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "How Density Works",
+     "kind": "density"
+    }
+   ]
+  },
+  {
+   "id": "benefits",
+   "label": "Benefits",
+   "head": {
+    "title": "Dual Plush Benefits",
+    "sub": "Two engineered firmnesses. Less uncertainty. More room to adapt."
+   },
+   "media": "Milk to foam: where latex begins",
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Two Close Firmnesses",
+     "title": "Two Close Firmnesses, Engineered Together",
+     "slogan": "Less uncertainty. More flexibility.",
+     "art": "mixes",
+     "chain": [
+      [
+       "The feature",
+       "Two related firmnesses in one regulated system: a support mattress and a comfort topper one level softer."
+      ],
+      [
+       "Why it matters",
+       "Choosing one firmness online is hard, above all when your body sits near the boundary between two levels."
+      ],
+      [
+       "How it works",
+       "Only three approved pairs are offered, each made of neighbouring levels. Your body sets the starting point; your preference chooses within the pair."
+      ],
+      [
+       "What it means for you",
+       "Less uncertainty on the first night, and more flexibility over the years: with Separate Covers, the two components stay separate in use and care."
+      ]
+     ],
+     "more": [
+      "Choose your firmness mix",
+      "go:2"
+     ],
+     "groups": [],
+     "film": "benefits"
+    },
+    {
+     "id": "twothree",
+     "kind": "dpf",
+     "label": "Why Two, Not Three?",
+     "title": "Why Two Firmnesses, Not Three?",
+     "slogan": "Precision before layer count. Complementary firmness, not unnecessary complexity.",
+     "art": "twothree",
+     "chain": [
+      [
+       "An example",
+       "Your regulation sits close to Firm, and you prefer a slightly softer feel. A Firm support mattress under a Medium comfort topper answers both: the support stays regulated, the surface becomes softer."
+      ],
+      [
+       "Why not add a third?",
+       "A Soft layer on top would not improve that answer. It would move the surface further from your regulation and add a component without a function."
+      ],
+      [
+       "The principle",
+       "Every layer must have a function. Two complementary firmnesses bridge the gap between two levels; a third is only justified when it does a job the other two cannot."
+      ],
+      [
+       "In fairness",
+       "This is our engineering choice for Dual Plush, not a rule for every mattress. Other constructions can be right for other goals."
+      ]
+     ],
+     "more": null,
+     "groups": []
+    },
+    {
+     "id": "origin",
+     "label": "Origin",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Different From Memory Foam",
+       "d": "Does not trap heat, does not create a sinking sensation, responds instantly without warming up or slow recovery."
+      },
+      {
+       "t": "Different From Springs",
+       "d": "No noise, no vibration, no long-term coil fatigue. A continuous, silent and even Support surface across the entire mattress."
+      },
+      {
+       "t": "Instant Adaptation",
+       "d": "No delay. No warming-up period. The latex responds to every position change in real time throughout the night – no lag, no memory effect."
+      }
+     ]
+    },
+    {
+     "id": "proof",
+     "label": "Proven Benefits",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Certified Health Assurance",
+       "d": "OEKO-TEX Standard 100 covers both the latex foam core and the textile materials – confirming the absence of toxins and allergens."
+      },
+      {
+       "t": "Bio-Based Natural Material",
+       "d": "Tapped from the Hevea brasiliensis tree. Renewable, biodegradable, and genuinely environmentally sound – not a marketing claim."
+      },
+      {
+       "t": "Long-Term Durability",
+       "d": "Retains density and elasticity for decades. 15-year warranty. Real-world lifespan of 20–25 years without sagging or softening."
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "label": "Why Latex",
+     "kind": "read",
+     "title": "What Makes Organic Latex Different",
+     "groups": [
+      {
+       "h": "Not Petroleum-Based",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush is not made from petroleum. It is made from the milk of the rubber tree, a plant."
+        },
+        {
+         "k": "p",
+         "t": "Memory foam, HR foam and standard polyurethane foam are made from refined petroleum. Latex is not."
+        },
+        {
+         "k": "p",
+         "t": "Those foams often make you choose: a soft, sinking feel with weak Support, or an even firmness with weak Adaptation. Latex does not ask you to choose."
+        }
+       ]
+      },
+      {
+       "h": "Latex Is Bio-Based",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Natural Dunlop latex is tapped from the rubber tree, a renewable plant. The material is biodegradable and can be traced from the plantation to the finished mattress."
+        },
+        {
+         "k": "p",
+         "t": "In our case the latex milk comes from Indonesia. The rubber tree grows only in the tropics, and Indonesia is where ours grows. This is the one step that happens outside Europe."
+        },
+        {
+         "k": "p",
+         "t": "Everything after that is European production, and the mattresses are made in Germany: cleaning the latex, preparing it, shaping it, making the covers, sewing, quality checks and distribution. It is certified for the European market and European customers, with many certificates, including for baby use."
+        }
+       ]
+      },
+      {
+       "h": "Breathability Advantage",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The open-cell matrix of latex foam, combined with engineered ventilation channels, allows far greater airflow than memory or PU foams. This keeps the sleep surface drier, fresher and less prone to heat build-up. This is a structural advantage, not a surface treatment."
+        }
+       ]
+      },
+      {
+       "h": "Why Latex Costs More",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Making latex foam is a very expensive process. It takes real craft, precision and far more engineering accuracy than other foams."
+        },
+        {
+         "k": "p",
+         "t": "A latex mattress is not just a mattress. It is a system of many functions in balance: anatomical and orthopaedic comfort, seven zones and, just as important, ventilation, which gives you temperature comfort."
+        },
+        {
+         "k": "p",
+         "t": "That is what makes it a top-class mattress with the most premium feel. Making it is far more complex and carries far more responsibility."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "label": "Support",
+   "head": {
+    "title": "Dual Plush Support",
+    "sub": "Lighter feel does not mean less support."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Dual Plush Support",
+     "title": "Lighter Feel Does Not Mean Less Support",
+     "slogan": "The lower layer supports. The upper layer adapts.",
+     "art": "sys-mat",
+     "chain": [
+      [
+       "The feature",
+       "The lower component, the support mattress, does the structural work: it carries the body weight and keeps the spine in its natural line."
+      ],
+      [
+       "Why it matters",
+       "A softer surface is easily read as weaker support. In Dual Plush the two are separated: the softness is in the topper, the support stays in the mattress."
+      ],
+      [
+       "How it works",
+       "The upper component, the comfort topper, gives the lighter adaptive feel. The mattress is always the firmer of the two, so the support follows your regulation, not the surface."
+      ],
+      [
+       "What it means for you",
+       "You can choose a softer surface without giving up the regulated support underneath."
+      ]
+     ],
+     "more": null,
+     "groups": []
+    },
+    {
+     "id": "load",
+     "kind": "dpf",
+     "label": "Sitting And Lying",
+     "title": "Sitting And Lying: Two Different Loads",
+     "slogan": "Judge the support lying down, not sitting on the edge.",
+     "art": "load",
+     "chain": [
+      [
+       "Sitting",
+       "When you sit, your weight rests on a small area. The topper gives way locally and the firmer mattress beneath takes the concentrated load."
+      ],
+      [
+       "Lying",
+       "When you lie down, the same weight spreads along the whole body. The topper follows the shoulders and hips; the mattress keeps the line."
+      ],
+      [
+       "Why it matters",
+       "Dual Plush is made for sleeping. Sitting on it tells you about the surface; lying on it tells you about the support."
+      ]
+     ],
+     "more": null,
+     "groups": []
+    },
+    {
+     "id": "dunlop",
+     "kind": "dpf",
+     "label": "Dunlop Latex",
+     "title": "Why Natural Dunlop Latex Carries The Support",
+     "slogan": "One material, two firmnesses, the same elastic response.",
+     "art": "sys",
+     "chain": [
+      [
+       "Both components",
+       "The support mattress and the comfort topper are both natural Dunlop latex, so they respond in the same elastic way at two different firmnesses."
+      ],
+      [
+       "The support",
+       "The firmness of the support mattress follows your regulation: your body weight and your proportions."
+      ],
+      [
+       "Our limit",
+       "This is guidance for choosing, not a medical promise. If you are unsure, ask us before you order."
+      ]
+     ],
+     "more": [
+      "The latex principles behind it",
+      "support/bearing"
+     ],
+     "groups": []
+    },
+    {
+     "id": "bearing",
+     "label": "Bearing Force",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Body stays above the surface",
+       "d": "High density prevents sinking. The body rests on the surface rather than into it, keeping the spine naturally aligned throughout the night."
+      },
+      {
+       "t": "Skeletal alignment",
+       "d": "Consistent, calibrated bearing force across the entire sleep surface ensures the skeletal system and spine receive stable structural Support."
+      },
+      {
+       "t": "No long-term deformation",
+       "d": "Latex density resists compression and structural breakdown for decades – unlike memory foam or spring systems that lose shape over time."
+      },
+      {
+       "t": "Density without hardness",
+       "d": "High density and surface comfort are not opposites in natural latex. High density keeps you supported while elasticity keeps the surface comfortable and adaptive."
+      }
+     ]
+    },
+    {
+     "id": "feel",
+     "label": "How Support Feels",
+     "kind": "read",
+     "title": "Held Up, Not Pushed Back",
+     "groups": [
+      {
+       "h": "What you feel",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "With the right firmness for your weight, your body stays firmly supported, almost as if you were resting above the surface, without sinking deep."
+        }
+       ]
+      },
+      {
+       "h": "Not like memory foam",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "You do not get the slow, deep sinking that memory foam gives."
+        }
+       ]
+      },
+      {
+       "h": "Not like springs",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "And you do not get the tension or the upward push that a spring construction can give. It is a different feeling altogether."
+        }
+       ]
+      },
+      {
+       "h": "Why",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Natural latex is very dense, almost twice as dense as many of the foams used in mattresses. That density is the base for stable Support that keeps its elasticity and its Adaptation."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "surface",
+     "label": "Keeps You On The Surface",
+     "kind": "read",
+     "title": "Keeps You On The Surface",
+     "groups": [
+      {
+       "h": "On the mattress, not in it",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush keeps you on the surface of the mattress. Your body is carried where it lies, at the right level, instead of sinking into a hollow that closes around you."
+        }
+       ]
+      },
+      {
+       "h": "Nothing is given up for it",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Staying on the surface does not mean lying on something hard. The natural latex still follows the shape of your body: it gives way where the shoulders and hips press, and it fills in under the waist and the small of the back. You keep all the Adaptation and all the comfort."
+        }
+       ]
+      },
+      {
+       "h": "Held up, not wrapped",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Memory foam wraps around the body and lets it sink slowly. Botanic Dual Plush does not enclose you. It gives you a real feeling of being held up, and the comfort you feel comes from that Support itself."
+        }
+       ]
+      },
+      {
+       "h": "Support without heaviness",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "There is no heaviness and no pressure building up underneath you, and no tension pushing back. The Support is adaptive and balanced, and it keeps you on top of the mattress all night."
+        }
+       ]
+      },
+      {
+       "h": "Free to move",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Because you lie on the mattress and not in it, turning over takes little effort, and you are never working your way out of a dip."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "together",
+     "label": "Support + Adaptation",
+     "kind": "read",
+     "title": "Highest Support And Highest Adaptation, Together",
+     "groups": [
+      {
+       "h": "Two strengths, both at the top",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "In a latex mattress, Support and Adaptation are both at the highest values you will find in a mattress. And they do not get in each other’s way."
+        }
+       ]
+      },
+      {
+       "h": "Support comes from density",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Latex is very dense, almost twice as dense as many of the foams used in mattresses. That density carries your weight and gives you strong, stable Support."
+        }
+       ]
+      },
+      {
+       "h": "Adaptation comes from elasticity",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Latex is also the most flexible and the most elastic material in nature. It answers at once, in every position, with no delay: the highest instant Adaptation."
+        }
+       ]
+      },
+      {
+       "h": "They need each other",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Without density, elasticity would only let you sink. Without elasticity, density would only be hard. Together they give you Support and Adaptation at the same time, both at their highest."
+        }
+       ]
+      },
+      {
+       "h": "This is the strength of latex",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "This balance is what makes latex so strong as a sleeping surface. The same point is explained in Support and in Adaptation, because it is one idea."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "density",
+     "label": "How Density Works",
+     "kind": "density"
+    }
+   ]
+  },
+  {
+   "id": "adaptation",
+   "label": "Adaptation",
+   "head": {
+    "title": "Dual Plush Adaptation",
+    "sub": "The lower layer supports. The upper layer adapts."
+   },
+   "media": "Elasticity: the instant response",
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Dual Plush Adaptation",
+     "title": "Cloud Comfort, Regulated From Below",
+     "slogan": "Cloud Comfort is a character of the feel, not a medical claim.",
+     "art": "sys-top",
+     "chain": [
+      [
+       "The feature",
+       "The comfort topper is the adaptive layer: softer than the mattress, it follows the shape of the shoulders, hips and waist."
+      ],
+      [
+       "Why it matters",
+       "Adaptation is what you feel first. A surface that follows you relieves the contact points; one that is too soft lets you sink."
+      ],
+      [
+       "How it works",
+       "The mattress is always firmer than its topper. The topper adapts within the limits the support mattress sets, so the surface can be soft without the body sinking out of line."
+      ],
+      [
+       "What it means for you",
+       "Cloud Comfort: a light, enveloping first contact on a regulated base, in the mix you choose."
+      ]
+     ],
+     "more": [
+      "The latex principles behind it",
+      "adaptation/elasticity"
+     ],
+     "groups": [],
+     "film": "adaptation"
+    },
+    {
+     "id": "elasticity",
+     "label": "Elasticity",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Instant response",
+       "d": "No delay, no warming-up period. The latex responds the moment the body makes contact with the surface."
+      },
+      {
+       "t": "Body load distribution",
+       "d": "Body weight is distributed across the entire sleep surface rather than concentrated in pressure points – reducing stress on joints and soft tissue."
+      },
+      {
+       "t": "Shoulder response",
+       "d": "The shoulders settle only as much as needed to absorb their load correctly. Lateral pressure is released without losing spinal alignment."
+      },
+      {
+       "t": "Pelvis and lumbar response",
+       "d": "The pelvis stays lifted and the lumbar region receives calibrated Support – maintaining spinal neutrality without muscular effort during sleep."
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "label": "Why It Matters",
+     "kind": "read",
+     "title": "Why Adaptation Matters",
+     "groups": [
+      {
+       "h": "More than Support",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Good sleep needs muscles that can relax, less strain on the nervous system and good blood circulation."
+        }
+       ]
+      },
+      {
+       "h": "Pressure gets in the way",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "When one body area takes too much pressure, it interferes with the body’s natural comfort and relaxation."
+        }
+       ]
+      },
+      {
+       "h": "Never second",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Natural latex adapts exceptionally well, and that is not a minor feature. Support and Adaptation work together, and neither is ever allowed to come at the expense of the other."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "together",
+     "label": "Support + Adaptation",
+     "kind": "read",
+     "title": "Highest Support And Highest Adaptation, Together",
+     "groups": [
+      {
+       "h": "Two strengths, both at the top",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "In a latex mattress, Support and Adaptation are both at the highest values you will find in a mattress. And they do not get in each other’s way."
+        }
+       ]
+      },
+      {
+       "h": "Support comes from density",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Latex is very dense, almost twice as dense as many of the foams used in mattresses. That density carries your weight and gives you strong, stable Support."
+        }
+       ]
+      },
+      {
+       "h": "Adaptation comes from elasticity",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Latex is also the most flexible and the most elastic material in nature. It answers at once, in every position, with no delay: the highest instant Adaptation."
+        }
+       ]
+      },
+      {
+       "h": "They need each other",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Without density, elasticity would only let you sink. Without elasticity, density would only be hard. Together they give you Support and Adaptation at the same time, both at their highest."
+        }
+       ]
+      },
+      {
+       "h": "This is the strength of latex",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "This balance is what makes latex so strong as a sleeping surface. The same point is explained in Support and in Adaptation, because it is one idea."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "feel",
+     "label": "How It Feels",
+     "kind": "read",
+     "title": "What anatomical Adaptation actually feels like",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "At first glance, a natural latex mattress may appear soft. But when you lie down, something different happens. Your weight becomes distributed across the surface in a way that is very unlike what happens with memory foam or springs."
+        },
+        {
+         "k": "p",
+         "t": "Your body does not sink. It rests on the surface. Because of the high elasticity, every contour of your body receives a precise adaptive response – but you do not go into the material. You stay above it while the surface moulds to your shape."
+        },
+        {
+         "k": "p",
+         "t": "The shoulders compress only as far as needed. The pelvis stays lifted. The lower back is supported without pressure. The result is a feeling of lightness above the surface – simultaneously supported, comfortable and free from localised pressure."
+        },
+        {
+         "k": "p",
+         "t": "Movement during sleep is absorbed in real time. There is no resistance, no slow recovery, no feeling of being held in place. The latex responds and resets – continuously, throughout the night."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "adjustable",
+     "label": "Adjustable Beds",
+     "kind": "adjust"
+    }
+   ]
+  },
+  {
+   "id": "zones",
+   "label": "7-Zone",
+   "head": {
+    "title": "Dual Plush 7-Zone Concept",
+    "sub": "Two cores. One coordinated 7-zone system."
+   },
+   "media": "Seven zones, head to feet",
+   "panels": [
+    {
+     "id": "concept",
+     "kind": "dpf",
+     "label": "Dual Plush 7-Zone Concept",
+     "title": "Two Cores. One Coordinated 7-Zone System.",
+     "slogan": "Seven zones, two firmnesses, one system.",
+     "art": "zonemap",
+     "chain": [
+      [
+       "The feature",
+       "Both components are 7-zone cores: the support mattress and the comfort topper, each at its own firmness."
+      ],
+      [
+       "Why it matters",
+       "The body is not uniform. The shoulders need room to sink in; the pelvis needs to be held."
+      ],
+      [
+       "How it works",
+       "The two cores work as one coordinated system: the firmer mattress sets the support of each zone, the softer topper refines the contact above it."
+      ],
+      [
+       "What it means for you",
+       "The Stretching Effect: the spine gently lengthened, not bent, with the zoning felt through a softer surface."
+      ]
+     ],
+     "more": null,
+     "groups": [],
+     "film": "zones"
+    },
+    {
+     "id": "dual",
+     "kind": "zonesdp",
+     "label": "Zone By Zone",
+     "title": "Seven Zones, Working Together",
+     "zones": [
+      [
+       "Head & Neck",
+       "Neutral"
+      ],
+      [
+       "Shoulders",
+       "More adaptive"
+      ],
+      [
+       "Lumbar",
+       "Reinforced"
+      ],
+      [
+       "Pelvis",
+       "Firmer"
+      ],
+      [
+       "Thighs & seat",
+       "Reinforced"
+      ],
+      [
+       "Calves",
+       "Softer"
+      ],
+      [
+       "Feet & Ankles",
+       "Neutral"
+      ]
+     ],
+     "lines": [
+      "More adaptive at the shoulders, so they can sink in on your side.",
+      "Firmer at the pelvis, the heaviest part of the body.",
+      "Reinforced at the lower back and the seat, to hold the spine in line.",
+      "Softer at the calves, for relaxed legs and circulation."
+     ],
+     "topper": "Both cores carry the seven zones. The softer zones of the comfort topper work above the firmer zones of the support mattress as one coordinated system, the Stretching Effect: the spine is gently lengthened, not bent."
+    },
+    {
+     "id": "map",
+     "label": "Zone Map",
+     "kind": "zones",
+     "items": [
+      {
+       "n": "Head & Neck"
+      },
+      {
+       "n": "Shoulders",
+       "note": "Softer perforation"
+      },
+      {
+       "n": "Lumbar",
+       "note": "Lower-back bridge"
+      },
+      {
+       "n": "Pelvis",
+       "note": "Reinforced zone"
+      },
+      {
+       "n": "Thighs",
+       "note": "Load transfer"
+      },
+      {
+       "n": "Calves",
+       "note": "Venous comfort"
+      },
+      {
+       "n": "Feet & Ankles",
+       "note": "Soft landing"
+      }
+     ]
+    },
+    {
+     "id": "how",
+     "label": "How 7 Zones Work",
+     "kind": "read",
+     "title": "How The 7 Zones Work",
+     "groups": [
+      {
+       "h": "One latex, one firmness",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The Botanic Dual Plush core is one piece of natural latex. It has exactly the same structure and exactly the same firmness from your head to your feet. The zones are not made of different materials, and they are not different firmnesses."
+        }
+       ]
+      },
+      {
+       "h": "The perforation does the work",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "What changes from zone to zone is the perforation, the pattern of holes in the latex. A different perforation gives a different level of Support in each area of the body."
+        }
+       ]
+      },
+      {
+       "h": "More Support, or more softness",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A less open perforation leaves more latex under the body and raises the Support in that area. A more open perforation leaves less latex and makes that area softer. The firmness never changes; the perforation raises the Support or relaxes it."
+        }
+       ]
+      },
+      {
+       "h": "Spine and pelvis",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Your spine is supported along its length, with a gentle stretching effect. Your pelvis is held up, so it does not sink below the rest of your body."
+        }
+       ]
+      },
+      {
+       "h": "Shoulders and back",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Your shoulders have their own Adaptation zone, so they can settle in. Your back and lower back are supported and you feel the Support, but with lightness, not with pressure and not with weight."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ventilation",
+   "label": "Ventilation",
+   "head": {
+    "title": "Dual Plush Ventilation",
+    "sub": "Two breathable components, each in its own cover."
+   },
+   "media": "Airflow through the channels",
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Dual Plush Airflow",
+     "title": "Two Breathable Components",
+     "slogan": "Open-cell latex above and below.",
+     "art": "none",
+     "chain": [
+      [
+       "The feature",
+       "Both the support mattress and the comfort topper are made of open-cell natural latex, the breathable structure described below."
+      ],
+      [
+       "Why it matters",
+       "A dry, comfortable sleep climate depends on air moving through the latex, not being trapped in it."
+      ],
+      [
+       "How it works",
+       "With Separate Covers, each component has its own breathable cover, and the topper lifts off for airing."
+      ],
+      [
+       "What it means for you",
+       "Two breathable layers that are easy to air. With One Shared Cover the latex is the same; airing then means the whole piece."
+      ]
+     ],
+     "more": null,
+     "groups": [],
+     "film": "ventilation"
+    },
+    {
+     "id": "airflow",
+     "label": "Airflow",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Warm in winter – cool in summer",
+       "d": "Passive temperature regulation through continuous airflow in the open-cell foam structure throughout the night."
+      },
+      {
+       "t": "No heat retention",
+       "d": "Unlike memory foam, natural latex does not trap body heat at the sleep surface. Heat dissipates naturally through the open-cell matrix."
+      },
+      {
+       "t": "No moisture or mould",
+       "d": "Continuous airflow keeps the microclimate dry – removing the conditions that allow mould, bacteria and mites to develop over time."
+      },
+      {
+       "t": "4–5× better than memory foam",
+       "d": "A structural difference in material design – not a surface treatment or a marketing claim. Measurable and consistent throughout the product lifespan."
+      }
+     ]
+    },
+    {
+     "id": "sleep",
+     "label": "Why It Matters",
+     "kind": "read",
+     "title": "Why ventilation matters for sleep quality",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Before sleep begins, the brain initiates a reduction in core body temperature of approximately 1–1.5°C. If this cooling process is disrupted by a warm or moisture-retaining sleep surface, the onset of sleep is delayed and sleep quality is reduced."
+        },
+        {
+         "k": "p",
+         "t": "The breathable structure of a natural latex mattress supports this natural cooling process by keeping the sleep surface drier and more thermally stable – not by generating cold, but by preventing heat build-up at the surface."
+        }
+       ]
+      },
+      {
+       "h": "A Note On Claims",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A mattress is not a climate control system. It reflects the temperature of the room it is in. What ventilation genuinely achieves is the prevention of trapped heat and moisture at the sleep surface – a real and measurable improvement in sleep microclimate quality."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hygiene",
+   "label": "Hypoallergenic",
+   "head": {
+    "title": "Dual Plush Hygiene",
+    "sub": "Two components you can air, cover and care for separately."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Dual Plush Care",
+     "title": "The Layer You Touch, Cared For On Its Own",
+     "slogan": "A cleaner sleep environment, not a medical treatment.",
+     "art": "sys-sep",
+     "chain": [
+      [
+       "The feature",
+       "Natural latex in both components, with zip-off covers washable at 40°C."
+      ],
+      [
+       "Why it matters",
+       "A dry, ventilated sleep surface is the basis of a cleaner sleep environment."
+      ],
+      [
+       "How it works",
+       "With Separate Covers, the topper and the mattress each have their own cover, so the layer nearest to you can be aired, and its cover washed, on its own."
+      ],
+      [
+       "What it means for you",
+       "Simpler care for the layer you touch every night."
+      ]
+     ],
+     "more": null,
+     "groups": [],
+     "pic": "why/adapt"
+    },
+    {
+     "id": "what",
+     "label": "What We Claim",
+     "kind": "read",
+     "title": "A Hypoallergenic Sleeping Environment",
+     "groups": [
+      {
+       "h": "What this means",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A Botanic Dual Plush is built to be as hypoallergenic as a mattress can be: natural latex, an open and breathable structure, and a cover that you can wash."
+        }
+       ]
+      },
+      {
+       "h": "What it is not",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush is not a medical device. We do not diagnose, treat or prevent any condition, and a mattress does not replace medical advice. If you live with an allergy or with asthma, your doctor decides what is right for you."
+        }
+       ]
+      },
+      {
+       "h": "What it is",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "It is an environment. Natural latex, the highest level of ventilation and a washable cover leave very little room for dust, damp and dust mites. That makes it the most durable model of a hypoallergenic bed that we can build."
+        }
+       ]
+      },
+      {
+       "h": "What you get from it",
+       "blocks": [
+        {
+         "k": "li",
+         "t": "A hypoallergenic sleeping environment"
+        },
+        {
+         "k": "li",
+         "t": "Ventilation that keeps the air moving"
+        },
+        {
+         "k": "li",
+         "t": "An environment where dust mites find little to live in"
+        },
+        {
+         "k": "li",
+         "t": "Temperature comfort through the night"
+        },
+        {
+         "k": "li",
+         "t": "A low-dust bed that is easier on people with allergies and asthma"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "why",
+     "label": "Why It Works",
+     "kind": "read",
+     "title": "Why Are Our Products Hypoallergenic?",
+     "groups": [
+      {
+       "h": "Natural protection against mites and mould",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Natural latex foam has natural antibacterial properties. It does not hold on to moisture or dust, and it does not give microorganisms, bacteria and mould a place to grow."
+        }
+       ]
+      },
+      {
+       "h": "Excellent ventilation",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The open cellular structure of the material keeps the air moving all the time. That stops heat and damp from building up under you."
+        }
+       ]
+      },
+      {
+       "h": "A good choice with allergies and asthma",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "There is no place for house dust mites to settle, so a natural latex mattress is a sensible choice for people with respiratory allergies or sensitive skin."
+        }
+       ]
+      },
+      {
+       "h": "What mites look for",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Dust mites like closed, warm and damp places where the air hardly moves. A mattress that traps heat and moisture is exactly that."
+        }
+       ]
+      },
+      {
+       "h": "What they find in Botanic Dual Plush",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A Botanic Dual Plush is open. Breathing channels run through the latex core and the air keeps moving, so the closed, damp corners that mites like are not there."
+        }
+       ]
+      },
+      {
+       "h": "Their favourite place is gone",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "We take away the environment they like best, and so we isolate them from it in the most constant way: every night, with nothing for you to do."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "env",
+     "label": "Hygiene And Allergies",
+     "kind": "read",
+     "title": "Hygiene, Allergies And Asthma",
+     "groups": [
+      {
+       "h": "Clean by nature",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A sleeping environment made of natural latex is, in itself, the cleanest environment for sleep that you can have. It starts with a simple fact: it is one natural product."
+        }
+       ]
+      },
+      {
+       "h": "The highest ventilation",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush has the highest level of ventilation, and that is strategic. It gives you temperature comfort, and it also means that the mattress itself breathes and airs out."
+        }
+       ]
+      },
+      {
+       "h": "A mattress that breathes",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A mattress that breathes and airs out gives a strong resistance to dust mites, and it helps to keep them and bacteria down."
+        }
+       ]
+      },
+      {
+       "h": "A cover that washes",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The cover comes off with its zip and washes at 40 °C, so the part you touch every night can be made fresh again."
+        }
+       ]
+      },
+      {
+       "h": "Dust",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Natural latex does not hold on to dust the way fibres and loose fillings can, so there is less in your bed to disturb at night."
+        }
+       ]
+      },
+      {
+       "h": "Dust mites",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Mites need a closed, warm and damp place. An open, ventilated structure gives them little to settle in."
+        }
+       ]
+      },
+      {
+       "h": "Damp and mould",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Moisture that cannot build up cannot feed mould. The ventilation channels carry damp away."
+        }
+       ]
+      },
+      {
+       "h": "Temperature",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A bed that airs out stays cooler and drier, and a drier, cooler bed is a more comfortable place to sleep."
+        }
+       ]
+      },
+      {
+       "h": "People with allergies and asthma",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Botanic Dual Plush gives you a sleeping environment that is easier on people with allergies and asthma. It is an environment, not a treatment, and it does not replace the advice of your doctor."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "clean",
+     "label": "Cleaner Sleep",
+     "kind": "points",
+     "items": [
+      {
+       "t": "Naturally antibacterial",
+       "d": "The open-cell structure and continuous airflow inhibit bacterial growth by keeping the sleep surface dry and well-ventilated."
+      },
+      {
+       "t": "Significant mite reduction",
+       "d": "A latex mattress harbours significantly fewer mites than spring or PU alternatives – driven by airflow and dryness, not chemical treatment."
+      },
+      {
+       "t": "Anti-dust airflow",
+       "d": "Ventilation channels move dust out of the sleep surface rather than allowing it to settle – directly beneficial for asthma-sensitive environments."
+      },
+      {
+       "t": "Asthma-supportive environment",
+       "d": "A drier, cleaner and better ventilated sleep surface – consistent with the environment that respiratory health professionals often recommend."
+      }
+     ]
+    },
+    {
+     "id": "wash",
+     "label": "Zip And Washing",
+     "kind": "covercare"
+    },
+    {
+     "id": "picture",
+     "label": "Realistic Picture",
+     "kind": "read",
+     "title": "Understanding the health benefits of a natural latex mattress",
+     "groups": [
+      {
+       "h": "A Realistic Picture",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "No mattress completely eliminates mites or bacteria. The meaningful comparison is relative: spring and PU mattresses can harbour approximately 1.5 million dust mites after three years of use. A natural latex mattress – maintained under normal conditions – typically harbours around 0.5 million. This is a significant reduction, driven by the structural advantage of airflow and a drier microclimate."
+        }
+       ]
+      },
+      {
+       "h": "The Logic",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Ventilation → drier microclimate → fewer mites and bacteria → less airborne dust → a cleaner sleep environment. This is not a health claim – it is the structural consequence of how natural latex foam is made and how it breathes."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "label": "Quality",
+   "head": {
+    "title": "Quality, Proven Three Ways",
+    "sub": "A long warranty, independent certificates and a transparent European origin: the standards of every Botanic mattress."
+   },
+   "media": "Durability under pressure",
+   "panels": [
+    {
+     "id": "dual",
+     "kind": "dpf",
+     "label": "Dual Plush Quality",
+     "title": "Two Components, One Standard",
+     "slogan": "The same latex, certificates and warranty in both components.",
+     "art": "certs",
+     "chain": [
+      [
+       "The feature",
+       "The support mattress and the comfort topper are made to the same standard: natural Dunlop latex, the same certificates, the same European production."
+      ],
+      [
+       "Why it matters",
+       "A sleep system is only as good as its weakest component."
+      ],
+      [
+       "How it works",
+       "Both components are made to order from your confirmed choices, under the same independent control."
+      ],
+      [
+       "What it means for you",
+       "The 15-year warranty and the 50-day trial cover your Dual Plush system; the expected lifespan of 20–25 years is described separately from the warranty."
+      ]
+     ],
+     "more": [
+      "Warranty & Durability",
+      "quality/warranty"
+     ],
+     "groups": [],
+     "film": "quality"
+    },
+    {
+     "id": "overview",
+     "kind": "quality",
+     "label": "Overview",
+     "title": "Quality, Proven Three Ways",
+     "sub": "A long warranty, independent certificates and a transparent European origin: the standards of every Botanic mattress.",
+     "groups": []
+    },
+    {
+     "id": "warranty",
+     "kind": "numerals",
+     "label": "Warranty & Durability",
+     "items": [
+      {
+       "k": "Structural Warranty",
+       "v": "15",
+       "u": "Year Warranty",
+       "b": "The warranty covers the latex structure of the mattress and the topper for 15 years."
+      },
+      {
+       "k": "Sleep Trial",
+       "v": "50",
+       "u": "Day Trial",
+       "b": "Fifty days to get to know your system at home."
+      }
+     ]
+    },
+    {
+     "id": "conditions",
+     "label": "Warranty conditions",
+     "kind": "read",
+     "title": "Warranty details",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The warranty covers structural indentations deeper than 2 cm. Smaller surface impressions are normal signs of the material conforming to body load and are not covered as defects."
+        },
+        {
+         "k": "p",
+         "t": "Rotate the mattress three times in the first six months of use for even stabilisation of the latex foam. Natural latex does not sag or soften the way memory foam or spring systems do. Its structural integrity is maintained by the density and elasticity of the material itself."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "bodies",
+     "label": "Certificates & Standards",
+     "kind": "certs",
+     "items": [
+      {
+       "m": "OEKO-TEX® Standard 100",
+       "s": "Foam Core and Textile",
+       "d": "Covers both the natural latex foam core and the textile cover materials. Confirms the absence of harmful substances across the complete product. Recognised European safety reference. Safe for all ages including babies."
+      },
+      {
+       "m": "ECO-Institut",
+       "s": "German Laboratory",
+       "d": "Independent German testing laboratory. Validates low VOC emissions and material purity with objective, third-party measurement and reporting."
+      },
+      {
+       "m": "Hohenstein",
+       "s": "Independent Control",
+       "d": "Independent supply chain certifier and quality control partner. Provides third-party oversight of production standards and material quality across the production chain."
+      },
+      {
+       "m": "Siemens Monitoring",
+       "s": "Process Control",
+       "d": "Production stages monitored from foam processing to cutting, zone perforation, quality inspection and final packaging. End-to-end traceability is built into every stage of the manufacturing process."
+      },
+      {
+       "m": "ISO 9001 · 14001 · OHSAS",
+       "s": "Quality · Environment · Safety",
+       "d": "International management standards for quality control, environmental responsibility and occupational health and safety – maintained across the production facility and process."
+      },
+      {
+       "m": "Eurogarant",
+       "s": "One general control",
+       "d": "Eurogarant guarantees the European origin, the European production, the European processes and the European guarantees of the mattress.",
+       "pts": [
+        "European origin",
+        "European production",
+        "European processes",
+        "European guarantees"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "origin",
+     "kind": "points",
+     "label": "Origin & Manufacturing",
+     "title": "Natural Latex, Made In Europe",
+     "items": [
+      {
+       "t": "Natural latex milk",
+       "d": "Harvested from the rubber tree and processed with the Dunlop method into an open-cell, elastic foam."
+      },
+      {
+       "t": "European production",
+       "d": "Produced in Europe under German oversight, in three certified plants."
+      },
+      {
+       "t": "Monitored end to end",
+       "d": "Siemens process monitoring from foam processing to cutting, zone perforation, inspection and packaging."
+      },
+      {
+       "t": "Guaranteed origin",
+       "d": "Eurogarant confirms the European origin, production, processes and guarantees."
+      }
+     ],
+     "video": "benefits"
+    },
+    {
+     "id": "covers",
+     "label": "Covers and warranty",
+     "kind": "coverwarranty"
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "label": "Delivery",
+   "head": {
+    "title": "Made To Order Latex Mattress – Prepared to Your Specification",
+    "sub": "Every Botanic Dual Plush is prepared to order on the basis of your confirmed configuration. Size, depth, firmness mix and covers are confirmed before production begins. This is not generic warehouse stock."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "made",
+     "label": "Made To Order",
+     "kind": "read",
+     "title": "Production and delivery note",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Because each mattress is built individually to your confirmed configuration – including size, depth, firmness mix and covers – production timing and delivery coordination begin after your order is confirmed. This ensures that what you receive is built specifically for you, not taken from a generic inventory."
+        },
+        {
+         "k": "p",
+         "t": "We will confirm the expected production and delivery timeline directly following order placement. Delivery is coordinated in line with the completed build."
+        }
+       ]
+      },
+      {
+       "h": "Prepared to your specification",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Every Botanic Dual Plush is prepared to order on the basis of your confirmed configuration. Size, depth, firmness mix and covers are confirmed before production begins. This is not generic warehouse stock."
+        }
+       ]
+      },
+      {
+       "h": "Engineered for deep, natural sleep",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "prep",
+     "label": "What To Expect",
+     "kind": "prep"
+    },
+    {
+     "id": "journey",
+     "label": "Delivery Journey",
+     "kind": "journey"
+    },
+    {
+     "id": "install",
+     "label": "Installation",
+     "kind": "read",
+     "title": "Installation",
+     "groups": [
+      {
+       "h": "Prepare the home",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Make the flat safe before the delivery. Move the bedside tables and anything fragile or valuable that stands near the route. Clear the floor, the hallway and the bedroom door, so the way from the door to the bed is free and safe. The whole set-up takes about 15 to 20 minutes of care and some organisation. Then comes the rest, and the pleasure of your new natural mattress."
+        }
+       ]
+      },
+      {
+       "h": "Plan the route",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Stairs, landings and tight corners need the most room and the most care. Measure the doors, the stairs and the corners before the day. Carry the mattress slowly, turning it at each corner, and never rush a turn."
+        }
+       ]
+      },
+      {
+       "h": "How to remove the packaging easily",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Do not unpack in the hallway. Carry the mattress in its bag to the prepared bed, lay it down, then open the bag and take the mattress out there. Keep the bag: it is strong and zipped, and it is good for storage, for moving house, or for transport later."
+        }
+       ]
+      },
+      {
+       "h": "Two people, always",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "For a king, a double or anything larger, plan two people. Help each other at every step: lift together, turn together, and speak before each move. Never handle it alone, and never leave anyone alone with it. This is a heavy product."
+        }
+       ]
+      },
+      {
+       "h": "The correct position on the bed",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Look for the small label on the lower short edge, the side that gives the width. It names the material and shows which end goes to the feet. Decide where the head goes before you unpack, and check the label once it is on the bed."
+        }
+       ]
+      },
+      {
+       "h": "Turn it every month, for the first six months",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Turn the mattress about once a month during the first six months, and then regularly. Turning keeps the surface even over the years, and it is what helps a well-made mattress keep its shape for a long time."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "yours",
+     "label": "Your Botanic Dual Plush",
+     "kind": "step",
+     "step": "review"
+    }
+   ]
+  },
+  {
+   "id": "firmness",
+   "label": "Firmness",
+   "head": {
+    "title": "Choose Your Dual Plush Firmness Mix",
+    "sub": "Three approved mixes, each a support mattress with a comfort topper. Your body sets the starting point; your preference refines it."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "choose",
+     "kind": "step",
+     "step": "firmness",
+     "groups": []
+    },
+    {
+     "id": "mixlogic",
+     "kind": "read",
+     "label": "How the mix works",
+     "title": "Weight First, Proportions Second, Preference Third",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Each mix starts from body weight: Light Mix is recommended under 60 kg, Safe Mix from 60 to 95 kg, Power Mix from 95 kg. These are recommended ranges, not limits."
+        },
+        {
+         "k": "p",
+         "t": "Your proportions and sleeping style come second, your comfort preference third. Close to a boundary, either neighbouring mix can be right: tell us, and we confirm it with you."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "related",
+     "kind": "read",
+     "label": "Two related firmnesses",
+     "title": "Why Two Closely Related Firmnesses Work",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The support mattress follows your regulation; the comfort topper is the neighbouring, softer level. Together they behave as one combined comfort: the base keeps the spine aligned, the surface relieves pressure."
+        },
+        {
+         "k": "p",
+         "t": "A level far from your support requirement would add no function, which is why only neighbouring levels are paired."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "regulation",
+     "kind": "read",
+     "label": "Firmness is regulation",
+     "title": "Firmness Is Not Hardness. It Is Body Regulation.",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Support gives the body a stable bearing base. Adaptation gives pressure relief and body response. Real comfort needs both."
+        },
+        {
+         "k": "p",
+         "t": "Too soft for your weight, and the body deforms the structure. Too firm, and pressure builds at the shoulders, hips and joints. A topper refines comfort; it never repairs a base that is too soft."
+        }
+       ]
+      },
+      {
+       "h": "Not sure which mix?",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Our specialists confirm the applicable regulation with you before production."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "height",
+   "label": "Depth",
+   "head": {
+    "title": "Choose Your Dual Plush Depth",
+    "sub": "Two depths of the same regulated system: 18 + 5 cm, or 20 + 8 cm for a deeper comfort profile."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "sizes",
+     "kind": "step",
+     "step": "size",
+     "groups": []
+    },
+    {
+     "id": "heights",
+     "kind": "step",
+     "step": "depth",
+     "groups": []
+    },
+    {
+     "id": "why",
+     "kind": "read",
+     "label": "Why depth matters",
+     "title": "How Depth Changes The Comfort Experience",
+     "groups": [
+      {
+       "h": "23 cm · Balanced Plush",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "An 18 cm support mattress with a 5 cm comfort topper: a balanced profile, close to the body, with a clear sense of support."
+        }
+       ]
+      },
+      {
+       "h": "28 cm · Deep Plush Comfort",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "A 20 cm support mattress with an 8 cm comfort topper: more natural latex above and below, for a deeper, more enveloping comfort."
+        }
+       ]
+      },
+      {
+       "h": "Both depths",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The same regulated system and the same firmness mixes. Your covers are part of the stated depth."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "covers",
+   "label": "Covers",
+   "head": {
+    "title": "Premium Latex Mattress Cover Options",
+    "sub": "Two steps: first the fabric, then the Cover Finish. Every cover is zip-off and washable at 40°C."
+   },
+   "media": null,
+   "panels": [
+    {
+     "id": "choose",
+     "label": "Select Your Cover",
+     "kind": "step",
+     "step": "cover"
+    },
+    {
+     "id": "care",
+     "label": "Zip And Washing",
+     "kind": "covercare"
+    },
+    {
+     "id": "warranty",
+     "label": "Covers And Warranty",
+     "kind": "coverwarranty"
+    },
+    {
+     "id": "system",
+     "label": "Cover System",
+     "kind": "read",
+     "title": "Why the cover is part of the sleep system, not an accessory",
+     "groups": [
+      {
+       "h": "Fire Safety Without Chemicals",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Wool and graphite fibres woven into the cover materials serve as natural fire barriers, meeting UK and EU hospitality fire safety standards without aggressive chemical finishes. Fire safety is built into the material structure itself."
+        }
+       ]
+      },
+      {
+       "h": "Zip-Off Design",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "All covers are zip-off for easy removal and washing. This allows you to maintain hygiene consistently over the lifetime of the mattress. Choose your microclimate: maximum airflow with cotton, balanced thermal regulation with wool, antibacterial surface with Aloe Vera, or refined protection with Cashmere and Silver Ions."
+        }
+       ]
+      },
+      {
+       "h": "Cover Customisation",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The cover is the final layer of your sleep configuration. We offer four material options so you can tailor the mattress to your health needs, climate and comfort preference."
+        },
+        {
+         "k": "row",
+         "a": "Washing",
+         "b": "40°C – zip-off on all covers"
+        },
+        {
+         "k": "row",
+         "a": "Inner wadding",
+         "b": "Cotton wadding, included in all covers"
+        },
+        {
+         "k": "row",
+         "a": "Fire compliance",
+         "b": "UK and EU hospitality standards – natural fibre construction"
+        }
+       ]
+      },
+      {
+       "h": "The four covers",
+       "blocks": [
+        {
+         "k": "row",
+         "a": "100% Organic Cotton",
+         "b": "Best natural ventilation."
+        },
+        {
+         "k": "row",
+         "a": "Cotton & Wool",
+         "b": "Double-sided cover · Best insulation."
+        },
+        {
+         "k": "row",
+         "a": "Aloe Vera + Cotton",
+         "b": "More elasticity."
+        },
+        {
+         "k": "row",
+         "a": "Cashmere + Silver Ions",
+         "b": "Elasticity + softness."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "finish",
+     "kind": "read",
+     "label": "One cover or two?",
+     "title": "One Cover Or Two?",
+     "groups": [
+      {
+       "h": "Separate Covers — recommended",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "The mattress and the topper each have their own cover. The topper sits on the mattress, held with elastic straps. Each component breathes on its own and lifts off for airing and care."
+        }
+       ]
+      },
+      {
+       "h": "One Shared Cover — alternative",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Both components sit inside one cover, for a single, uniform piece. Both keep their two firmnesses."
+        }
+       ]
+      },
+      {
+       "h": "Price and changes",
+       "blocks": [
+        {
+         "k": "p",
+         "t": "Both finishes are the same price in the shop. Changing the finish keeps your size, depth, firmness mix and fabric."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fit2",
+     "kind": "read",
+     "label": "Covers and depth",
+     "title": "How The Covers Fit The System",
+     "groups": [
+      {
+       "h": null,
+       "blocks": [
+        {
+         "k": "p",
+         "t": "As in Botanic, the cover is part of the stated depth: a 23 cm or 28 cm Dual Plush is measured with its covers. Neither the fabric nor the Cover Finish changes the total depth."
+        },
+        {
+         "k": "p",
+         "t": "Every cover is zip-off and washable at 40°C, with cotton wadding inside."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "curated": {
+  "comfort/behaviour": {
+   "title": "Support Is the {Foundation} for Real Adaptation",
+   "first": {
+    "h": "The Balance Between Support And Adaptation",
+    "html": [
+     "A high-quality mattress works through a <b>sequence</b>: first it provides <b>Support</b>, and on this stable base the body can achieve <b>proper Adaptation</b>.",
+     "<b>Without Support, there is no good Adaptation.</b> Support keeps the body in the right position, prevents excessive sinking and gives the latex the controlled condition it needs to adjust precisely to your shape.",
+     "Support is <b>more than just firmness.</b> It is the structural stability of the mattress: the way it carries, guides and balances your body for a wide range of comfort benefits."
+    ],
+    "foot": "<b>Support is the foundation of stability:</b> it maintains body positioning, enables precise Adaptation and helps preserve natural skeletal alignment."
+   },
+   "pages": [
+    [
+     "Support comes first",
+     3
+    ],
+    [
+     "Elasticity and instant Adaptation",
+     3
+    ]
+   ]
+  },
+  "covers/system": {
+   "title": "The Cover Is Part of the Sleep System",
+   "sub": "More than an accessory."
+  },
+  "support/together": {
+   "labels": [
+    "The usual compromise",
+    "Density carries the body",
+    "They amplify each other"
+   ],
+   "quote": "Support and Adaptation are both part of our system. This is what distinguishes latex mattresses from others, because one cannot exist without the other."
+  },
+  "adaptation/feel": {
+   "labels": [
+    "At first glance",
+    "Your body does not sink",
+    "The shoulders compress only as far as needed",
+    "Movement is absorbed in real time"
+   ],
+   "foot": "Natural Dunlop latex follows your body’s contours without enveloping you like memory foam or creating a sinking sensation. It responds instantly, with no adjustment delay."
+  },
+  "ventilation/airflow": {
+   "flow": [
+    "Open-cell latex",
+    "Ventilation channels",
+    "Continuous airflow",
+    "Drier microclimate",
+    "Temperature comfort"
+   ],
+   "close": "Temperature comfort is one of the key factors for healthy, full and restorative sleep."
+  },
+  "ventilation/sleep": {
+   "labels": [
+    "Overview",
+    "A Note On Claims"
+   ],
+   "note": {
+    "k": "Temperature comfort",
+    "t": "Temperature comfort is one of the key factors for deep, restorative sleep."
+   }
+  },
+  "density": {
+   "title": "How Density Works",
+   "sub": "The logic behind Support and comfort in natural Dunlop latex.",
+   "cards": [
+    [
+     "Density",
+     "The material foundation",
+     "A well-structured latex foam creates a stronger and more stable base."
+    ],
+    [
+     "Stable Structure",
+     "Better structural integrity",
+     "The material holds its shape and performance more consistently under repeated pressure."
+    ],
+    [
+     "Consistent Firmness",
+     "Support works more reliably",
+     "Firmness stays more controlled and predictable when the structure is stable."
+    ],
+    [
+     "Adaptive Comfort",
+     "Elasticity can respond better",
+     "Natural latex can contour and recover more effectively when supported by a stable internal structure."
+    ]
+   ],
+   "band": "Density is the foundation. Firmness regulates Support. Elasticity delivers Adaptation.",
+   "note": "Density does not replace firmness or elasticity. It helps them perform more consistently over time."
+  },
+  "adaptation/adjustable": {
+   "title": "Suitable For Adjustable Beds",
+   "sub": "Botanic Dual Plush is a mattress for every bed, and it is suitable for adjustable beds as well. One continuous natural latex core, without springs, follows the positions of an adjustable base and returns to its full shape when the base is flat.",
+   "positions": [
+    "Flat",
+    "Reading",
+    "Relax",
+    "Legs Up",
+    "Zero Gravity"
+   ],
+   "points": [
+    [
+     "Suitable for adjustable beds",
+     "Botanic Dual Plush can also be used on adjustable bed bases. It is not made only for them."
+    ],
+    [
+     "Follows the base",
+     "The single latex core bends with the head and leg sections, without folds or gaps."
+    ],
+    [
+     "The zones stay with you",
+     "The seven zones keep their place under the body as the base moves."
+    ],
+    [
+     "Back to shape",
+     "When the base is flat again, the latex returns to its full shape."
+    ]
+   ]
+  },
+  "delivery/made": {
+   "title": "Botanic Dual Plush - Production & Delivery - 20 days",
+   "sub": "Every Botanic Dual Plush is prepared to order on the basis of your confirmed configuration.",
+   "prepared": [
+    "Prepared to your specification",
+    "Every Botanic Dual Plush is prepared to order on the basis of your confirmed configuration. Size, depth, firmness mix and covers are confirmed before production begins. This is not generic warehouse stock."
+   ],
+   "engineered": [
+    "Engineered for deep, natural sleep",
+    "A custom-made organic latex mattress built around your body, your firmness regulation and your natural sleep comfort."
+   ],
+   "made": "Individually made to your specification",
+   "custom": "Your Botanic Dual Plush is custom made to your confirmed configuration, including size, depth, firmness mix and covers."
+  },
+  "delivery/yours": {
+   "flow": [
+    "Add to your bag",
+    "Go to Checkout",
+    "Place your Order"
+   ]
+  },
+  "benefits/why": {
+   "pages": [
+    [
+     "What it is made from",
+     2
+    ],
+    [
+     "What it does, and what it costs",
+     2
+    ]
+   ]
+  },
+  "delivery/install": {
+   "pages": [
+    [
+     "Before and during delivery",
+     3
+    ],
+    [
+     "In the room, and over time",
+     3
+    ]
+   ]
+  },
+  "hygiene/env": {
+   "pages": [
+    [
+     "Hygiene",
+     4
+    ],
+    [
+     "Allergies And Asthma",
+     5
+    ]
+   ]
+  },
+  "comfort/latex": {
+   "labels": [
+    "Keep you on the surface",
+    "Why we repeat these words",
+    "When sitting, Adaptation is deeper"
+   ],
+   "first": {
+    "h": "It is important to know this",
+    "html": [
+     "When you lie on the mattress, the latex comfort system is designed to <b>keep you on the surface</b> rather than let you sink deeply.",
+     "This creates the correct balance between Support and Adaptation.",
+     "When you sit and concentrate your body weight in one smaller area, you get much deeper Adaptation and compression than when lying down.",
+     "Latex can still feel light and adaptive while keeping the body supported."
+    ]
+   }
+  },
+  "quality/conditions": {
+   "labels": [
+    "Structural indentations (2 cm)",
+    "Rotate three times in the first six months"
+   ]
+  },
+  "quality/warranty": {
+   "title": "Warranty and Durability",
+   "third": {
+    "k": "Expected lifespan",
+    "v": "20–25 years",
+    "b": "Lifespan is not the warranty: it is how long natural latex typically keeps its density and elasticity in use."
+   }
+  },
+  "discover/intro": {
+   "title": "{Botanic} Dual Plush – Organic Latex Mattress + Latex Topper",
+   "bold": [
+    "natural Dunlop latex support mattress",
+    "separate natural latex comfort topper",
+    "one regulated sleep system",
+    "body weight and proportions"
+   ]
+  },
+  "discover/custommade": {
+   "title": "{1,056} Possibilities. Precision Made Simple.",
+   "sub": "For us, customisation is the definition of luxury."
+  },
+  "firmness/choose": {
+   "kicker": "Firmness Regulated by Proportions of the Body",
+   "kicker2": "Three approved mixes",
+   "title": "Which [firmness mix] suits your body?",
+   "sub": "Three approved mixes, each a support mattress with a comfort topper. Your body sets the starting point; your preference refines it."
+  }
+ },
+ "covers": [
+  {
+   "key": "cotton",
+   "name": "Organic Cotton",
+   "tag": "Maximum Breathability",
+   "body": "The purest airflow option. Organic cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+   "img": "https://media.divinedunlop.com/covers/natural-cotton-cover-texture.webp",
+   "mod": 0,
+   "full": "100% Organic Cotton",
+   "line": "Best natural ventilation."
+  },
+  {
+   "key": "wool",
+   "name": "Double-Sided Cotton / Wool",
+   "tag": "Summer and Winter Versatility",
+   "body": "Cotton side for summer – maximum airflow. Wool side for winter – the best natural thermal regulator available. Wool also functions as a natural fire barrier, meeting UK and EU hospitality standards without chemical flame retardants.",
+   "img": "https://media.divinedunlop.com/covers/cotton-wool-cover-texture.webp",
+   "mod": 0,
+   "full": "Cotton & Wool",
+   "line": "Double-sided cover · Best insulation."
+  },
+  {
+   "key": "aloe",
+   "name": "Aloe Vera Blend",
+   "tag": "Elastic, Antibacterial and Plush",
+   "body": "Elastic and plush to the touch. Naturally antibacterial. Particularly suited for hotel environments and asthma-sensitive sleepers. The Aloe Vera treatment is integrated into the fibre structure – not a surface coating.",
+   "img": "https://media.divinedunlop.com/covers/aloe-vera-cotton-viscose-cover-texture.webp",
+   "mod": 0,
+   "full": "Aloe Vera + Cotton",
+   "line": "More elasticity."
+  },
+  {
+   "key": "cashmere",
+   "name": "Cashmere + Silver Ions",
+   "tag": "Nano-Silver, Anti-static and Refined",
+   "body": "Nano-silver ions provide antibacterial and anti-static protection. Cashmere adds a refined, soft handfeel at the contact layer. The highest material quality option for those who prioritise surface feel and hygiene protection simultaneously.",
+   "img": "https://media.divinedunlop.com/covers/cashmere-silver-ions-cover-texture.webp",
+   "mod": 77,
+   "full": "Cashmere + Silver Ions",
+   "line": "Elasticity + softness."
+  }
+ ],
+ "finishes": [
+  {
+   "i": 0,
+   "key": "separate",
+   "name": "Separate Covers",
+   "short": "Separate Covers",
+   "tag": "Recommended construction",
+   "mod": 0,
+   "img": "",
+   "body": "The mattress and the topper each have their own cover. The topper sits on the mattress and is held in place with elastic straps. Each component stays breathable and easy to handle, and the two keep their separate functions."
+  },
+  {
+   "i": 1,
+   "key": "shared",
+   "name": "One Shared Cover",
+   "short": "One Shared Cover",
+   "tag": "Alternative preference",
+   "mod": 0,
+   "img": "",
+   "body": "The mattress and the topper are placed together inside one cover. You see and handle one unified piece. Choose it if you prefer a single, uniform finish."
+  }
+ ],
+ "mixes": [
+  {
+   "i": 0,
+   "key": "Medium + Soft",
+   "mix": "Light Mix",
+   "mattress": "Medium",
+   "topper": "Soft",
+   "mod": 0,
+   "native": "medium-soft",
+   "range": "Recommended under 60 kg",
+   "rangeSt": "under 9.4 st",
+   "desc": "A Medium support mattress under a Soft comfort topper: the most adaptive surface of the three, for lighter bodies."
+  },
+  {
+   "i": 1,
+   "key": "Firm + Medium",
+   "mix": "Safe Mix",
+   "mattress": "Firm",
+   "topper": "Medium",
+   "mod": 0,
+   "native": "firm-medium",
+   "range": "Recommended 60–95 kg",
+   "rangeSt": "9.4–15 st",
+   "desc": "A Firm support mattress under a Medium comfort topper: stable bearing with a controlled, adaptive surface."
+  },
+  {
+   "i": 2,
+   "key": "Extra Firm + Firm",
+   "mix": "Power Mix",
+   "mattress": "Extra Firm",
+   "topper": "Firm",
+   "mod": 88,
+   "native": "xfirm-firm",
+   "range": "Recommended 95 kg and over",
+   "rangeSt": "15 st and over",
+   "desc": "An Extra Firm support mattress under a Firm comfort topper: the strongest load-bearing base with a firm, responsive surface."
+  }
+ ],
+ "depths": [
+  {
+   "cm": "23",
+   "inch": "cm · 9.1 in",
+   "name": "Balanced Plush Depth",
+   "desc": "18 cm support mattress + 5 cm comfort topper. A balanced profile with a clear sense of support.",
+   "mat": 18,
+   "top": 5,
+   "mod": 0,
+   "native": "H -23 cm. - 18 cm Latex Mattress + 5 cm. Latex Topper Balanced Plush Depth"
+  },
+  {
+   "cm": "28",
+   "inch": "cm · 11.0 in",
+   "name": "Deep Plush Comfort",
+   "desc": "20 cm support mattress + 8 cm comfort topper. More natural latex above and below, for a deeper comfort.",
+   "mat": 20,
+   "top": 8,
+   "mod": 200,
+   "native": "H -28 cm - 20 cm. Latex mattress + 8 cm. Latex topper Deep Plush Comfort"
+  }
+ ],
+ "sizes": [
+  {
+   "label": "Small Single 75x190 cm.- 30” x 75”",
+   "dims": [
+    75,
+    190
+   ],
+   "mod": 800,
+   "name": "Small Single"
+  },
+  {
+   "label": "Small Special Single 75x200 cm.",
+   "dims": [
+    75,
+    200
+   ],
+   "mod": 803,
+   "name": "Small Special Single"
+  },
+  {
+   "label": "Euro Special Single 80x200 cm.",
+   "dims": [
+    80,
+    200
+   ],
+   "mod": 804,
+   "name": "Euro Special Single"
+  },
+  {
+   "label": "Single: 90 x 190 cm (36 x 75 inches)",
+   "dims": [
+    90,
+    190
+   ],
+   "mod": 877,
+   "name": "Single"
+  },
+  {
+   "label": "Special Single 90x200 cm.",
+   "dims": [
+    90,
+    200
+   ],
+   "mod": 888,
+   "name": "Special Single"
+  },
+  {
+   "label": "Large Single 100x200 cm.",
+   "dims": [
+    100,
+    200
+   ],
+   "mod": 999,
+   "name": "Large Single"
+  },
+  {
+   "label": "Small Double: 120 x 190 cm (48 x 75 inches)",
+   "dims": [
+    120,
+    190
+   ],
+   "mod": 1137,
+   "name": "Small Double"
+  },
+  {
+   "label": "Special Small Double 120x200 cm.",
+   "dims": [
+    120,
+    200
+   ],
+   "mod": 1148,
+   "name": "Special Small Double"
+  },
+  {
+   "label": "UK Double: 135 x 190 cm (54 x 75 inches)",
+   "dims": [
+    135,
+    190
+   ],
+   "mod": 1277,
+   "name": "UK Double"
+  },
+  {
+   "label": "Compact Double – 140×190 cm",
+   "dims": [
+    140,
+    190
+   ],
+   "mod": 1333,
+   "name": "Compact Double"
+  },
+  {
+   "label": "Euro Double 140x200 cm.",
+   "dims": [
+    140,
+    200
+   ],
+   "mod": 1355,
+   "name": "Euro Double"
+  },
+  {
+   "label": "UK King 150x200 cm. (60 x 78 inches)",
+   "dims": [
+    150,
+    200
+   ],
+   "mod": 1388,
+   "name": "UK King"
+  },
+  {
+   "label": "King Long – 150×210 cm",
+   "dims": [
+    150,
+    210
+   ],
+   "mod": 1444,
+   "name": "King Long"
+  },
+  {
+   "label": "Euro King 160x200 cm. 63.0” x 78.7”",
+   "dims": [
+    160,
+    200
+   ],
+   "mod": 1455,
+   "name": "Euro King"
+  },
+  {
+   "label": "Euro King Long – 160×210 cm",
+   "dims": [
+    160,
+    210
+   ],
+   "mod": 1555,
+   "name": "Euro King Long"
+  },
+  {
+   "label": "Euro King XL – 160×220 cm",
+   "dims": [
+    160,
+    220
+   ],
+   "mod": 1593,
+   "name": "Euro King XL"
+  },
+  {
+   "label": "Super King 180x200 cm.   70.9” x 78.7”",
+   "dims": [
+    180,
+    200
+   ],
+   "mod": 1599,
+   "name": "Super King"
+  },
+  {
+   "label": "Super King Long – 180×210 cm",
+   "dims": [
+    180,
+    210
+   ],
+   "mod": 1639,
+   "name": "Super King Long"
+  },
+  {
+   "label": "Super King XL – 180×220 cm",
+   "dims": [
+    180,
+    220
+   ],
+   "mod": 1777,
+   "name": "Super King XL"
+  },
+  {
+   "label": "Emperor 200x200 cm.  78.7” x 78.7”",
+   "dims": [
+    200,
+    200
+   ],
+   "mod": 1788,
+   "name": "Emperor"
+  },
+  {
+   "label": "Emperor Long – 200×210 cm",
+   "dims": [
+    200,
+    210
+   ],
+   "mod": 1888,
+   "name": "Emperor Long"
+  },
+  {
+   "label": "Emperor XL – 200×220 cm",
+   "dims": [
+    200,
+    220
+   ],
+   "mod": 1939,
+   "name": "Emperor XL"
+  }
+ ],
+ "quality": {
+  "id": "quality",
+  "label": "Quality",
+  "head": {
+   "title": "Quality, Proven Three Ways",
+   "sub": "A long warranty, independent certificates and a transparent European origin: the standards of every Botanic mattress."
+  },
+  "overview": [
+   {
+    "k": "Warranty & Durability",
+    "go": "quality/warranty",
+    "nums": [
+     [
+      "15",
+      "Year warranty"
+     ],
+     [
+      "50",
+      "Day trial"
+     ],
+     [
+      "20–25",
+      "Years lifespan"
+     ]
+    ]
+   },
+   {
+    "k": "Certificates & Standards",
+    "go": "quality/bodies",
+    "logos": true,
+    "line": "OEKO-TEX® Standard 100 · ECO-Institut · Hohenstein · ISO 9001 / 14001 · Siemens monitoring · Eurogarant"
+   },
+   {
+    "k": "Origin & Manufacturing",
+    "go": "quality/origin",
+    "line": "Natural latex milk, European production in three plants, monitored from foam to final packaging."
+   }
+  ],
+  "warranty": [
+   {
+    "k": "Structural Warranty",
+    "v": "15",
+    "u": "Year Warranty",
+    "b": "The warranty covers the latex structure of the mattress and the topper for 15 years."
+   },
+   {
+    "k": "Sleep Trial",
+    "v": "50",
+    "u": "Day Trial",
+    "b": "Fifty days to get to know your system at home."
+   }
+  ],
+  "lifespan": {
+   "k": "Expected lifespan",
+   "v": "20–25 years",
+   "b": "Lifespan is not the warranty: it is how long natural latex typically keeps its density and elasticity in use."
+  },
+  "origin": [
+   {
+    "t": "Natural latex milk",
+    "d": "Harvested from the rubber tree and processed with the Dunlop method into an open-cell, elastic foam."
+   },
+   {
+    "t": "European production",
+    "d": "Produced in Europe under German oversight, in three certified plants."
+   },
+   {
+    "t": "Monitored end to end",
+    "d": "Siemens process monitoring from foam processing to cutting, zone perforation, inspection and packaging."
+   },
+   {
+    "t": "Guaranteed origin",
+    "d": "Eurogarant confirms the European origin, production, processes and guarantees."
+   }
+  ]
+ },
+ "zonesDp": {
+  "id": "dual",
+  "kind": "zonesdp",
+  "label": "Zone By Zone",
+  "title": "Seven Zones, Working Together",
+  "zones": [
+   [
+    "Head & Neck",
+    "Neutral"
+   ],
+   [
+    "Shoulders",
+    "More adaptive"
+   ],
+   [
+    "Lumbar",
+    "Reinforced"
+   ],
+   [
+    "Pelvis",
+    "Firmer"
+   ],
+   [
+    "Thighs & seat",
+    "Reinforced"
+   ],
+   [
+    "Calves",
+    "Softer"
+   ],
+   [
+    "Feet & Ankles",
+    "Neutral"
+   ]
+  ],
+  "lines": [
+   "More adaptive at the shoulders, so they can sink in on your side.",
+   "Firmer at the pelvis, the heaviest part of the body.",
+   "Reinforced at the lower back and the seat, to hold the spine in line.",
+   "Softer at the calves, for relaxed legs and circulation."
+  ],
+  "topper": "Both cores carry the seven zones. The softer zones of the comfort topper work above the firmer zones of the support mattress as one coordinated system, the Stretching Effect: the spine is gently lengthened, not bent."
+ },
+ "coverFacts": {
+  "height": "Zip-off · washable at 40°C"
+ }
+}

@@ -192,7 +192,7 @@
   }
   function dpfView(p) {
     var more = p.more ? (/^go:/.test(p.more[1]) ? '<button class="btn s" data-go="' + p.more[1].slice(3) + '">' : '<button class="btn s" data-goto="' + esc(p.more[1]) + '">') + esc(p.more[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '';
-    var pic = galPic([S.ch + '/' + p.id, S.ch]), art = dpArt(p.art), fm = p.film ? filmHtml(p.film) : '';
+    var fm = p.film ? filmHtml(p.film) : '', art = dpArt(p.art), pic = fm ? null : galPic(p.pic ? [p.pic] : [S.ch + '/' + p.id, S.ch]);   // Revision 04: with a film, the film is the support (no second photograph); never the same picture twice
     var right = (fm ? fm : '') + ((art || pic) ? '<div class="drow' + (art && pic ? '' : ' solo') + '">' + art + picHtml(pic) + '</div>' : '');
     return '<div class="dpx' + (fm ? ' hasfilm' : '') + '"><div class="dpt"><ol class="dch">' + p.chain.map(function (c, i) { return '<li><span class="wi">' + (i + 1) + '</span><div><small>' + esc(c[0]) + '</small><p>' + fmt(c[1]) + '</p></div></li>'; }).join('') + '</ol>' + (more ? '<div class="dmore">' + more + '</div>' : '') + '</div><div class="dps">' + right + '</div></div>';
   }
@@ -207,7 +207,7 @@
   function whylandView(p) {
     var go = (p.go || []).map(function (g, i) { return /^go:/.test(g[1]) ? '<button class="btn ' + (i ? 'p' : 's') + '" data-go="' + g[1].slice(3) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>' : '<button class="btn ' + (i ? 'p' : 's') + '" data-goto="' + esc(g[1]) + '">' + esc(g[0]) + ' <i aria-hidden="true">&rarr;</i></button>'; }).join('');
     return '<div class="wland"><div class="wlt"><ul class="wrs">' + p.reasons.map(function (r, i) { return '<li><span class="wri">' + DPWICO[i % DPWICO.length] + '</span><div><span class="wrt">' + esc(r[0]) + '</span><p>' + fmt(r[1]) + '</p></div></li>'; }).join('') + '</ul><div class="wgo">' + go + '</div></div>' +
-      '<div class="wlv">' + filmHtml('discover', 'Botanic Dual Plush: the film') + picHtml(galPic(['why/concept']), 'wlp') + '</div></div>';
+      '<div class="wlv">' + filmHtml('discover', 'Botanic Dual Plush: the film') + '</div></div>';   // Revision 04: the film alone; the card carries the concept photograph
   }
   function scaleSvg() {   // the firmness scale as a pencil section: four levels, the two neighbours that Dual Plush combines
     var L = ['Soft', 'Medium', 'Firm', 'Extra Firm'], s = '', d = '';
@@ -242,4 +242,46 @@
       '<div class="wcs">' + chain(' two') + sheet(scaleSvg()) + '</div>' + sel;
     var pic = galPic(['why/' + p.id]), art = wArt(p.art);
     return '<div class="dpx"><div class="dpt">' + chain() + '</div><div class="dps"><div class="drow' + (art && pic ? '' : ' solo') + (p.art === 'pairs' || p.art === 'compare' ? ' stack' : '') + '">' + art + picHtml(pic) + '</div></div></div>' + sel;
+  }
+  /* ===== Revision 04: THE STANDARD MODULE asks the television for its drawings and its pickers (light DOM, the shop's description).
+     The drawings are the approved ones, drawn by the same code and following the customer's choices; a picker only shows the choice:
+     a tap is handed to the host, which sets the shop's own dropdown, so Ecwid's selection, price and Add to Bag stay the one truth. ===== */
+  function stdArt(k) {
+    var a = String(k).split(':');
+    if (k === 'concept') return sheet(conceptSvg(), '<b>Concept drawing</b> · a latex topper on a latex mattress, covers opened · not to scale');
+    if (k === 'scale') return sheet(scaleSvg());
+    if (k === 'zonemap') return dpArt('zonemap');
+    var svg1 = function (h) { var m = String(h || '').match(/<svg[\s\S]*?<\/svg>/); return m ? m[0] : ''; };   // the drawing of a TV view, without its screen layout
+    if (k === 'zonesdp') { var zc = chap('zones'), zp = zc && zc.panels.filter(function (x) { return x.kind === 'zonesdp'; })[0]; return zp ? sheet(svg1(zonesDpView(zp)), '<b>Seven zones in each core:</b> the softer topper above the firmer mattress.') : ''; }
+    if (k === 'coverfit') return sheet(svg1(coverFitView()), '<b>The cover is part of the depth:</b> 1 cm on top, 1 cm underneath.');
+    if (k === 'zip') return sheet(svg1(coverCareView()), '<b>Every cover is zip-off</b> and washable at 40°C at most.');
+    if (k === 'adjust') return sheet(abSvg(), '<b>One latex core, no springs:</b> it follows the base and returns to shape when flat.');
+    if (a[0] === 'w') return wArt(a[1]);
+    if (a[0] === 'dp') return dpArt(a[1]);
+    if (k === 'mine') { var own = !!(S.depth || S.firmness); return sheet(sysSvg(Object.assign(own ? mySys({}) : { mix: mixOf('Firm + Medium'), concept: true, dim: false }, { fs: 30, id: 'smine' })), own ? '<b>Your system,</b> drawn from your choices so far.' : '<b>Example:</b> Safe Mix, a Firm mattress under a Medium topper. Your choices redraw it.'); }
+    return '';
+  }
+  function stdPick(r, ui) {
+    var ok = CHECK.replace('width="18" height="18"', 'width="14" height="14"'), sel = function (on) { return on ? '<em class="pk-ok">' + ok + 'Selected</em>' : ''; };
+    var btn = function (role, key, on, cls, inner, st) { return '<button type="button" class="pk-c ' + cls + '" data-pk="' + role + '" data-k="' + esc(key) + '" aria-pressed="' + on + '"' + (st ? ' style="' + st + '"' : '') + '>' + sel(on) + inner + '</button>'; };
+    if (r === 'size') {
+      var cur = S.size, fam = (ui && ui.fam) ? SGRP.filter(function (x) { return x.id === ui.fam; })[0] : (cur ? sgOf(cur) : null);
+      var h = '<div class="pk-fams" role="group" aria-label="Size families">' + SGRP.map(function (g) { var n = sgSizes(g).length, on = fam === g;
+        return '<button type="button" class="pk-fam" data-pk="fam" data-k="' + g.id + '" aria-pressed="' + on + '" style="--g:' + g.c + '"><b>' + esc(g.name.replace(/^All | Sizes$/g, '')) + '</b><small>' + n + (n === 1 ? ' size' : ' sizes') + '</small>' + (cur && sgOf(cur) === g ? '<em class="pk-mine">' + ok + esc(cur.name) + '</em>' : '') + '</button>'; }).join('') + '</div>';
+      h += fam ? '<div class="pk-sizes" role="group" aria-label="' + esc(fam.name) + '">' + sgSizes(fam).map(function (s) { var k = s.dims.join('x'), on = !!cur && cur.dims.join('x') === k;
+        return btn('size', k, on, 'pk-sz', '<b>' + esc(s.name) + '</b><span>' + s.dims[0] + ' × ' + s.dims[1] + ' cm</span><small>' + inch(s.dims[0]) + ' × ' + inch(s.dims[1]) + ' in</small>', '--g:' + fam.c); }).join('') + '</div>'
+        : '<p class="pk-hint">Choose a size family to see its sizes.</p>';
+      return h + '<p class="pk-now">' + (cur ? 'Your size: <b>' + esc(cur.name) + '</b>, ' + cur.dims[0] + ' × ' + cur.dims[1] + ' cm.' : 'No size chosen yet.') + ' The same choice as the shop\'s SIZE selector beside this text.</p>';
+    }
+    if (r === 'depth') return '<div class="pk-row pk-n2">' + D.depths.map(function (d, i) { var on = !!S.depth && String(S.depth.cm) === String(d.cm);
+      return btn('depth', String(d.cm), on, 'pk-dp', '<span class="pk-art">' + sysSvg({ depth: d, mix: S.firmness ? mixOf(S.firmness) : null, fs: 30, id: 'sd' + i }) + '</span><b>' + d.cm + ' cm</b><span>' + esc(d.name) + '</span><small>' + esc(d.desc) + '</small>'); }).join('') + '</div>';
+    if (r === 'firmness') return '<div class="pk-row pk-n3">' + D.mixes.map(function (m) { var on = S.firmness === m.key;
+      return btn('firmness', m.key, on, 'pk-mx', '<span class="pk-art">' + sysSvg({ flat: true, depth: S.depth, mix: m, name: true, W: 190, kk: 3.6, ffs: 17, id: 'sm' + m.i }) + '</span><b>' + esc(m.mix) + '</b><span>Mattress ' + esc(m.mattress) + ' · Topper ' + esc(m.topper) + '</span><small>' + esc(m.range) + ' · ' + esc(m.rangeSt) + '</small>'); }).join('') + '</div><p class="pk-now">' + esc(D.rangeNote) + '</p>';
+    if (r === 'cover') { var c = S.cover;
+      return '<div class="pk-row pk-n4">' + D.covers.map(function (x, i) { var on = !!c && c.i === i;
+        return btn('cover', String(i), on, 'pk-cv', '<span class="pk-tex" style="background-image:url(' + esc(x.img) + ')" role="img" aria-label="' + esc(x.name) + '"></span><b>' + esc(x.name) + '</b><span>' + esc(x.tag) + '</span>'); }).join('') + '</div>' +
+        (c ? '<div class="pk-info"><b>' + esc(c.name) + '</b> · ' + esc(c.tag) + '<ul>' + coverBullets(c) + '</ul></div>' : '<p class="pk-now">Tap a fabric to see what it gives you. The same choice as the shop\'s COVERS selector.</p>'); }
+    if (r === 'finish') return '<div class="pk-row pk-n2">' + D.finishes.map(function (f, i) { var on = !!S.finish && S.finish.i === i;
+      return btn('finish', String(i), on, 'pk-fn', '<span class="pk-art">' + finishSvg(i) + '</span><b>' + esc(f.name) + '</b><span>' + esc(f.tag) + '</span><small>' + esc(f.body) + '</small>'); }).join('') + '</div>';
+    return '';
   }

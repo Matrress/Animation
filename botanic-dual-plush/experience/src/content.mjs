@@ -279,7 +279,7 @@ export const FIRM_SUB = 'Three approved mixes, each a support mattress with a co
 /* ---------- Revision 02, task 15: DUAL PLUSH FIRST. GENERAL TECHNOLOGY SECOND. ----------
    Every Explore topic opens with what is specific to Dual Plush (feature → why it matters → how it works → what it means),
    then the inherited Botanic latex principles follow unchanged. Nothing here adds a medical claim, a number or a new engineering value. */
-const F = (id, label, title, slogan, art, chain, more) => ({ id, kind: 'dpf', label, title, slogan, art, chain, more: more || null, groups: [] });
+const F = (id, label, title, slogan, art, chain, more) => { const opt = more && !Array.isArray(more) ? more : {}; return Object.assign({ id, kind: 'dpf', label, title, slogan, art, chain, more: Array.isArray(more) ? more : null, groups: [] }, opt); };   // Revision 04: an options object may carry pic (the info photograph)
 export const SLOGAN_SA = 'The lower layer supports. The upper layer adapts.';
 export const DP_FIRST = {
   comfort: {
@@ -364,7 +364,7 @@ export const DP_FIRST = {
       ['Why it matters', 'A dry, ventilated sleep surface is the basis of a cleaner sleep environment.'],
       ['How it works', 'With Separate Covers, the topper and the mattress each have their own cover, so the layer nearest to you can be aired, and its cover washed, on its own.'],
       ['What it means for you', 'Simpler care for the layer you touch every night.']
-    ])]
+    ], { pic: 'why/adapt' })]   // Revision 04: the info block shows lifting the topper; the card keeps the two bare cores (never the same picture twice)
   },
   quality: {
     panels: [F('dual', 'Dual Plush Quality', 'Two Components, One Standard', 'The same latex, certificates and warranty in both components.', 'certs', [

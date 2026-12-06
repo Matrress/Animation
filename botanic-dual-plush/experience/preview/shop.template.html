@@ -28,8 +28,11 @@ h1.product-details__product-title{font-size:26px;line-height:1.2;margin:0 0 10px
 .sim-panel li button,.sim-panel .row button{font:inherit;border:1px solid #c9c5b0;background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;justify-self:start}
 .sim-panel .row{display:flex;gap:8px;flex-wrap:wrap}.sim-panel #sim-checkout{background:#A7A93B;border-color:#A7A93B;font-weight:700}
 @media(max-width:760px){.product-details{grid-template-columns:minmax(0,1fr)}}
-/* the stand-in grid is not Ecwid's: with the shop's gallery hidden (as on Botanic), the options sit above the description instead of a sticky column over it */
-.product-details:has(.dd-std){grid-template-columns:minmax(0,1fr)}.product-details:has(.dd-std) .product-details__sidebar{position:static!important;max-width:560px}
+/* Revision 04: the stand-in mimics Ecwid's real product layout on the Botanic page (measured on the live Botanic Original): the description
+   on the left, the shop's selector on the right in a sticky column (Botanic's own rule), the shop's gallery hidden (Botanic's own rule) */
+@media(min-width:900px){.product-details:has(.dd-std){grid-template-columns:minmax(0,1fr) 373px;align-items:start;gap:0 0}
+.product-details:has(.dd-std) .product-details__description{grid-column:1;grid-row:1;padding-right:0}
+.product-details:has(.dd-std) .product-details__sidebar{grid-column:2;grid-row:1;padding-left:22px}}
 </style></head>
 <body>
 <div class="sim-bar" role="note"><span><b>Live preview</b> · simulated Ecwid page · real television and phone builds</span><span>No real bag, checkout or order</span></div>
