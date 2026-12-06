@@ -14,6 +14,8 @@
 - **Наследен бъг:** стандартният изглед вече не скача нагоре при всяко прерисуване.
 - **Публикуване:** 5 DDTV job-а в bridge PR #113 (без merge). Live Preview е обновен. Описанието е staged и проверено, но preview-то пак отказва "Product changed since approval". Не е заобиколено; нужен е нов отпечатък.
 
+**Допълнение (Revision 05):** галерията в стандартния модул се отваря (script-free lightbox + TV lightbox), табът Standard на превюто вече върви с TV слоя, при клик върху dropdown списъкът се отваря и селекцията излиза на екран, а селекциите са в графичния език на TV (Cosmic Selection). Подробности: `docs/REGISTER-REV04.md`, секция Revision 05.
+
 ## Revision 03 – Engineering Drawings, New Gallery, Botanic Structure (5 декември 2026 г.)
 
 **Builds:**

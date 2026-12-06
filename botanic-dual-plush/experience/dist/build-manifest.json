@@ -1,9 +1,9 @@
 {
   "model": "botanic-dual-plush",
-  "version": "ebafacc0b7",
-  "tv": "botanic-dual-plush-tv-dd8b5c56456e9c429ef1.js",
-  "bytes": 634992,
-  "sha256": "dd8b5c56456e9c429ef154c016b329e2f2e0382c2f073bb08c37577b29d9b4f4",
+  "version": "494fbc0094",
+  "tv": "botanic-dual-plush-tv-8e846611a585fa6978f1.js",
+  "bytes": 635045,
+  "sha256": "8e846611a585fa6978f164933cb77ed9b146856bda80bc313dacd51d594766e4",
   "source": {
     "file": "botanic-tv-2b5c47ed4c007268dca3.js",
     "sha256": "2b5c47ed4c007268dca33bef3e1abc7e872970d549a5a3b46eb48422464c2be0"

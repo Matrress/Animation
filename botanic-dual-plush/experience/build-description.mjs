@@ -43,7 +43,7 @@ const landing = C.WHY.panels.find((x) => x.id === 'concept');
 const whyParts = C.WHY.panels.filter((x) => x.kind === 'why');
 
 const header = `<header class="dd-hd" id="bdp-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">${esc(C.HERO.eyebrow)}</p><h2 class="dd-title"><span class="dd-title__b">${BO}</span> <em>Dual Plush</em> Latex Mattress + Topper</h2><p class="dd-intro">${b(C.HERO.intro, C.HERO_BOLD)}</p><p class="dd-rule">${esc(landing.reasons[4][1])} <a href="#bdp-why">Why Dual Plush?</a></p></div>` +
-  `<figure class="dd-ph dd-gal" aria-roledescription="carousel" aria-label="Pictures of Botanic Dual Plush" data-label="Botanic Dual Plush"><div class="dd-gal__v">${C.GALLERY.map((g) => `<div class="dd-gal__s${g.cut ? ' dd-cut' : ''}"><img src="${g.url}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" draggable="false"></div>`).join('')}</div><div class="dd-gal__d" aria-hidden="true">${C.GALLERY.map((g, i) => `<span class="dd-gal__dot${i ? '' : ' on'}"></span>`).join('')}</div></figure>` +
+  `<figure class="dd-ph dd-gal" aria-roledescription="carousel" aria-label="Pictures of Botanic Dual Plush" data-label="Botanic Dual Plush"><div class="dd-gal__v">${C.GALLERY.map((g) => `<div class="dd-gal__s${g.cut ? ' dd-cut' : ''}"><details class="dd-lbx"><summary aria-label="Enlarge: ${esc(g.alt)}"><img src="${g.url}" alt="${esc(g.alt)}" width="${g.w}" height="${g.h}" loading="lazy" decoding="async" draggable="false"><span class="dd-lbx__x" aria-hidden="true">Close &times;</span></summary></details></div>`).join('')}</div><div class="dd-gal__d" aria-hidden="true">${C.GALLERY.map((g, i) => `<span class="dd-gal__dot${i ? '' : ' on'}"></span>`).join('')}</div><figcaption class="dd-gal__h">${C.GALLERY.length} pictures · tap a picture to enlarge it, swipe to browse</figcaption></figure>` +
   `<ul class="dd-key dd-n6">${C.FEATURES.filter((f) => !/50-Day/.test(f)).slice(0, 6).map((f) => `<li>${esc(f)}</li>`).join('')}</ul><p class="dd-how">Choose your size, depth, firmness mix, cover and cover finish in the selector. Every Dual Plush is made to your confirmed choices.</p>` +
   `<h3 class="dd-glance__t">Your Configuration at a Glance</h3><dl class="dd-glance dd-n6">${C.FACTS.slice(0, 6).map((f) => `<div class="dd-dk"><dt>${esc(f.l)}</dt><dd>${esc(f.v || f.pills.join(' · '))}</dd></div>`).join('')}</dl>` +
   `<figure class="dd-v dd-film"><div class="dd-v__f"><video controls playsinline preload="none" aria-label="Botanic Dual Plush: the film"><source src="${C.VIDEOS.discoverFull}" type="video/mp4"></video></div><figcaption>${BO} Dual Plush: the film</figcaption></figure></header>`;
@@ -128,18 +128,21 @@ const D0 = chap('discover');
 const discoverS = sec('details', 2, 'discover', 'Discover', D0.head ? D0.head.title || 'Natural Product. Custom Made.' : 'Natural Product. Custom Made.',
   D0.panels.filter((p) => ['pillars', 'read'].includes(p.kind)).map((p) => `<h3 id="${pid('discover', p.id)}">${tx(p.title || p.label)}</h3>` + panelBody('discover', p)).join(''));
 /* ---- CHOOSE YOUR SYSTEM: the same five choices as the selector beside the text, as pictures; a choice here sets the selector ---- */
-const pick = (role, fallback) => `<div class="bdp-pk" data-dd-pick="${role}">${fallback}</div>`;
+const STAR = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>';
+const QS = { size: ['How big is your bed?', 'Choose your size. Every size is shown in centimetres and in inches.', 'Size'], depth: ['How thick should it be?', C.DEPTH_SUB, 'Depth'], firmness: ['How firm should it be for your body?', C.FIRM_SUB, 'Firmness'], cover: ['Which cover do you prefer?', 'Tap a cover to see what it does for you.', 'Covers'], finish: ['One cover or two?', 'The cover finish: each part in its own cover, or one shared cover.', 'Cover Finish'] };
+/* the selection system of the television (Cosmic Selection): the question on a dark banner, the choices on the olive panel; the same cards, the same colours */
+const pick = (role, fallback) => `<div class="bdp-sel"><div class="bdp-q dd-dk"><p class="bdp-q__k">${STAR}Your ${esc(QS[role][2])} · choose here, or in the shop's menu beside this text</p><h3>${esc(QS[role][0])}</h3><p>${esc(QS[role][1])}</p></div><div class="bdp-cosmos"><p class="bdp-cosmos__h"><span>${STAR}Cosmic Selection</span><em>Same choice as the menu on the right</em></p><div class="bdp-pk" data-dd-pick="${role}">${fallback}</div></div></div>`;
 const FAMS = [['Single', (s) => s.dims[0] < 120], ['Double', (s) => s.dims[0] >= 120 && s.dims[0] < 150], ['King', (s) => s.dims[0] >= 150 && s.dims[0] < 180], ['Super King and larger', (s) => s.dims[0] >= 180]];
 const sizeFb = `<div class="dd-g dd-n2">${FAMS.map(([n, f]) => [n, TVC.sizes.filter(f)]).filter(([, l]) => l.length).map(([n, l]) => `<div class="dd-c"><p class="k-n">${esc(n)}</p><p class="k-d">${l.map((s) => `${esc(s.name)} · ${s.dims[0]} × ${s.dims[1]} cm`).join('<br>')}</p></div>`).join('')}</div>`;
 const sizeS = sec('details', 1, 'size', 'Size', 'Choose Your Size: 22 Sizes, Made To Order',
-  `<p class="dd-lead">Choose a size family, then your size. It sets the shop's SIZE selector beside this text, ready for your bag.</p>${pick('size', sizeFb)}<p>Sizes outside the list are made on request: contact us.</p>`);
+  `${pick('size', sizeFb)}<p>Sizes outside the list are made on request: contact us.</p>`);
 const H = chap('height');
 const depthFb = `<div class="dd-g dd-n2">${C.DEPTHS.map((d) => `<div class="dd-c"><p class="k-cm">${d.cm} cm</p><p class="k-in">${(d.cm / 2.54).toFixed(1)} inches</p><p class="k-n">${d.mat} cm mattress + ${d.top} cm topper</p></div>`).join('')}</div>`;
-const depthS = sec('details', 1, 'depth', 'Depth', 'Choose Your Dual Plush Depth', `<p class="dd-lead">${esc(C.DEPTH_SUB)}</p>${pick('depth', depthFb)}` +
+const depthS = sec('details', 1, 'depth', 'Depth', 'Choose Your Dual Plush Depth', `${pick('depth', depthFb)}` +
   H.panels.filter((p) => p.kind !== 'step').map((p) => learn('height', p)).join(''));
 const F = chap('firmness'), FC = CUR('firmness/choose');
 const firmFb = `<div class="dd-g dd-n3">${C.MIXES.map((m) => `<div class="dd-c"><p class="k-name">${esc(m.mix)}</p><p class="k-kg">${esc(m.range.replace(/^Recommended /, ''))}</p><p class="k-st">${esc(m.rangeSt)}</p><p class="k-desc">Mattress ${esc(m.mattress)} + Topper ${esc(m.topper)}. ${bo(m.desc)}</p></div>`).join('')}</div><p class="k-notice">${esc(C.RANGE_NOTE)}</p>`;
-const firm = sec('section', 1, 'firmness', 'Firmness Mix', FC.kicker || 'Choose Your Dual Plush Firmness Mix', `<p class="dd-lead">${tx(FC.title || '')} ${esc(C.FIRM_SUB)}</p>${pick('firmness', firmFb)}` +
+const firm = sec('section', 1, 'firmness', 'Firmness Mix', FC.kicker || 'Choose Your Dual Plush Firmness Mix', `${pick('firmness', firmFb)}` +
   F.panels.filter((p) => p.kind !== 'step').map((p) => learn('firmness', p)).join(''));
 const V = chap('covers');
 const coverFb = `<div class="dd-g dd-n4">${TVC.covers.map((x) => `<div class="dd-c"><p class="k-n">${esc(x.name)}</p><p class="k-st">${esc(x.tag)}</p><p class="k-d">${esc(x.line || '')}</p></div>`).join('')}</div>`;
@@ -249,6 +252,47 @@ const EXTRA = `<style>
 #bdp-top.dd-std .pk-hint,#bdp-top.dd-std .pk-now{margin:10px 0 0;font-size:14px}
 #bdp-top.dd-std .pk-info{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--latte)}
 #bdp-top.dd-std .pk-info ul{margin:6px 0 0}
+
+#bdp-top.dd-std .dd-gal__s>.dd-lbx{width:100%;height:100%}
+#bdp-top.dd-std .dd-lbx>summary{list-style:none;cursor:zoom-in;display:block;width:100%;height:100%;position:relative}
+#bdp-top.dd-std .dd-lbx>summary::-webkit-details-marker{display:none}
+#bdp-top.dd-std .dd-lbx__x{display:none}
+#bdp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(28,27,18,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}
+#bdp-top.dd-std .dd-lbx[open]>summary img{width:min(94vw,1500px);height:88vh;object-fit:contain;cursor:zoom-out;border-radius:0;filter:none;padding:0}
+#bdp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv2);border:1.5px solid var(--lime);border-radius:99px;padding:8px 14px}
+#bdp-top.dd-std .dd-gal__h{font-size:12px;text-align:center;color:var(--mute)!important;margin:2px 0 0;font-weight:600}
+#bdp-top.dd-std .bdp-sel{margin:12px 0}
+#bdp-top.dd-std .bdp-q{background:linear-gradient(160deg,#383626,#2C2A1E);border-radius:16px 16px 0 0;padding:14px 18px 12px}
+#bdp-top.dd-std .bdp-q__k{display:flex;align-items:center;gap:7px;margin:0 0 4px;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)!important}
+#bdp-top.dd-std .bdp-q h3{margin:0 0 4px;font-size:22px;font-weight:300;color:#FBFBED!important}
+#bdp-top.dd-std .bdp-q p:last-child{margin:0;font-size:14px;color:rgba(251,251,237,.85)!important}
+#bdp-top.dd-std .bdp-cosmos{background:#908C62;border-radius:0 0 18px 18px;padding:14px 16px 16px;color:#FBFBED}
+#bdp-top.dd-std .bdp-cosmos__h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#FBFBED!important}
+#bdp-top.dd-std .bdp-cosmos__h span{display:inline-flex;align-items:center;gap:7px;color:#FBFBED!important}
+#bdp-top.dd-std .bdp-cosmos__h em{font-style:normal;letter-spacing:.1em;font-weight:600;font-size:10.5px;color:rgba(251,251,237,.85)!important}
+#bdp-top.dd-std .bdp-cosmos .bdp-pk{margin:0}
+#bdp-top.dd-std .bdp-cosmos .bdp-pk>p,#bdp-top.dd-std .bdp-cosmos .pk-now,#bdp-top.dd-std .bdp-cosmos .pk-hint{color:#FBFBED!important}
+#bdp-top.dd-std .bdp-cosmos .pk-now b{color:var(--lime)!important}
+#bdp-top.dd-std .bdp-cosmos .dd-c{background:linear-gradient(165deg,#4B4732,#3E3B29);color:#FFFEF7}
+#bdp-top.dd-std .bdp-cosmos .dd-c p,#bdp-top.dd-std .bdp-cosmos .dd-c span{color:#FFFEF7!important}
+#bdp-top.dd-std .bdp-cosmos .pk-c,#bdp-top.dd-std .bdp-cosmos .pk-fam{background:linear-gradient(165deg,#4B4732,#3E3B29);border:1px solid #5C5943;color:#FFFEF7;box-shadow:0 12px 22px -18px rgba(20,19,12,.8)}
+#bdp-top.dd-std .bdp-cosmos .pk-fam{box-shadow:inset 5px 0 0 var(--g),0 12px 22px -18px rgba(20,19,12,.8)}
+#bdp-top.dd-std .bdp-cosmos .pk-c b,#bdp-top.dd-std .bdp-cosmos .pk-fam b{color:#FFFEF7!important}
+#bdp-top.dd-std .bdp-cosmos .pk-c span:not(.pk-art):not(.pk-tex),#bdp-top.dd-std .bdp-cosmos .pk-c small,#bdp-top.dd-std .bdp-cosmos .pk-fam small{color:rgba(246,245,236,.82)!important}
+#bdp-top.dd-std .bdp-cosmos .pk-sz b{font-size:20px;font-weight:300}
+#bdp-top.dd-std .bdp-cosmos .pk-sz span:not(.pk-art){font-size:17px;font-weight:600}
+#bdp-top.dd-std .bdp-cosmos .pk-c:hover,#bdp-top.dd-std .bdp-cosmos .pk-fam:hover{background:linear-gradient(165deg,#57523A,#47432F);border-color:#8E8A66}
+#bdp-top.dd-std .bdp-cosmos .pk-c[aria-pressed=true],#bdp-top.dd-std .bdp-cosmos .pk-fam[aria-pressed=true]{background:#383626;border:1.5px solid var(--lime);box-shadow:0 0 0 3px rgba(202,202,74,.55),0 14px 26px -18px rgba(20,19,12,.9)}
+#bdp-top.dd-std .bdp-cosmos .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px rgba(202,202,74,.55)}
+#bdp-top.dd-std .bdp-cosmos .pk-mx{background:#FCFAF8;color:#2C2A1E}
+#bdp-top.dd-std .bdp-cosmos .pk-mx b,#bdp-top.dd-std .bdp-cosmos .pk-mx span:not(.pk-art):not(.pk-tex){color:#2C2A1E!important}
+#bdp-top.dd-std .bdp-cosmos .pk-c.pk-mx small{color:#5E5A44!important}
+#bdp-top.dd-std .bdp-cosmos .pk-mx[aria-pressed=true]{background:#FCFAF8;color:#2C2A1E}
+#bdp-top.dd-std .bdp-cosmos .pk-info{background:rgba(251,251,237,.92)}
+#bdp-top.dd-std .bdp-cosmos .pk-info,#bdp-top.dd-std .bdp-cosmos .pk-info li,#bdp-top.dd-std .bdp-cosmos .pk-info b{color:#2C2A1E!important}
+#bdp-top.dd-std .bdp-cosmos .pk-art{background:#FBF8EC}
+#bdp-top.dd-std .bdp-cosmos .pk-art svg text{fill:#2C2A1E}
+#bdp-top.dd-std .bdp-cosmos .k-notice{color:#FBFBED!important}
 </style>`;
 const html = `${css}${EXTRA}<div id="bdp-top" class="dd-std">${header}${bar}` +
   `<p class="dd-grp">Why Dual Plush</p>${why}${discoverS}` +

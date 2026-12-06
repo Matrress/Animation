@@ -56,7 +56,7 @@ small{color:light-dark(#5e5a44,#bdb89f)}
     let h = location.hash.slice(1);
     if (!MODES[h]) h = Math.min(screen.width, screen.height) < 600 ? 'phone' : 'tv';
     links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
-    const src = 'shop.html?mode=' + MODES[h] + (h === 'tv' ? '&ignite=1' : '');
+    const src = 'shop.html?mode=' + MODES[h] + (h === 'tv' ? '&ignite=1' : h === 'standard' ? '&ignite=0' : '');
     stage.className = 'stage ' + (h === 'phone' ? 'phone' : 'desk');
     stage.innerHTML = h === 'phone' ? '<div class="frame"><iframe title="Phone preview" src="' + src + '"></iframe></div>' : '<iframe title="' + (h === 'tv' ? 'Television preview' : 'Standard page preview') + '" src="' + src + '"></iframe>';
   }

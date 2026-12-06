@@ -139,6 +139,9 @@ export const HOST_PATCHES = [
   /* inherited flaw (Botanic): every redraw in the standard view (a dropdown changed, the price arrived) scrolled the page back to the top box;
      now only the step into the standard view scrolls there */
   ['std no jump', "  function classic() {\n    if (!host) return;", "  function classic() {\n    if (!host) return; var wasStd = doc.documentElement.classList.contains('ddtv-classic');"],
+  /* Revision 05: the gallery slides carry their own script-free lightbox (details/summary) for visitors without the television; when the television is on the page
+     it opens its richer one (arrows, keys, swipe), so the summary must not also toggle its details */
+  ['std gallery summary', "var s = e.target.closest ? e.target.closest('.dd-gal__s') : null; if (!s) return; var i = 0;", "var s = e.target.closest ? e.target.closest('.dd-gal__s') : null; if (!s) return; if (e.target.closest('summary')) e.preventDefault(); var i = 0;"],
   ['std no jump 2', "    try { global.scrollTo && global.scrollTo(0, Math.max(0, (doc.getElementById('ddtv-backbox')", "    if (!wasStd) try { global.scrollTo && global.scrollTo(0, Math.max(0, (doc.getElementById('ddtv-backbox')"]
 ];
 
