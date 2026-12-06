@@ -131,6 +131,24 @@
 
 **Тестове (Rev08):** `std4`, `std4b`, `g4`, `tvdedupe`, `lptest`, `pill`, `rev07`, `hero8` (микровидеото не се отваря; 0 бутона за голям екран), `guide8` (водена селекция от firmness → cover → size → depth), `contrast` ×4 — без грешки.
 
-**Публикуване Rev08:** Live Preview версия `1796570028-0936`. DDTV job `ddtv-dual-plush-tv-rev08-20261206` (TV `botanic-dual-plush-tv-410ef60c41aaf5666622.js`, 658 802 B, `read_manifest` ✔; job-ът rev07 за TV е заменен, защото не е публикуван); телефонният job `…-phone-rev07-20261206` е без промяна (`…-4001ec6c88e33ec6d2f0.js`). Описание: upload `9693e49272a349a7d3fae7a3cadcd6c3`, sha `74051be566effd94e7915a208812e271ed8d57df95c1cc54fcb9dfac2102469b` (147 862 B, 147 652 знака): качено и проверено, **НЕ е приложено** (прилагането иска отделно одобрение и нов fingerprint).
+**Публикуване Rev08:** Live Preview версия `1796570028-0936`. DDTV job `ddtv-dual-plush-tv-rev08-20261206` (TV `botanic-dual-plush-tv-9b2c8b5b350080b4ba63.js`, 658 802 B, `read_manifest` ✔; job-ът rev07 за TV е заменен, защото не е публикуван); телефонният job `…-phone-rev07-20261206` е без промяна (`…-4001ec6c88e33ec6d2f0.js`). Описание: upload `9693e49272a349a7d3fae7a3cadcd6c3`, sha `74051be566effd94e7915a208812e271ed8d57df95c1cc54fcb9dfac2102469b` (147 862 B, 147 652 знака): качено и проверено, **НЕ е приложено** (прилагането иска отделно одобрение и нов fingerprint).
 
 **Какво не е доказано оттук:** вграденият YouTube плейър; поведението в Safari и на реалния media host; автоматичното отваряне на телефонния модул на истински телефон (в превюто е симулирано с рамка 390 × 844). Основният продукт 775209252 и Botanic Original не са пипани; не е правен merge на PR #113 или PR #10.
+
+## Revision 09: „Your order is ready" (нова заявка след Rev08)
+
+**Искане:** когато клиентът е направил всичките 5 избора (size, depth, firmness, covers, cover finish), бутонът Add to Bag да се променя (зелен, готов), а под него да има кратко съобщение „Your order", че поръчката е готова за Checkout и Place Your Order.
+
+**Решение (стандартен модул, `stdOrder` в STD_HOST):**
+- Собственият Add to Bag на магазина става **зелен** (#3E6B1F) с **бял** контур, „✓" пред текста и еднократно светване (изключено при `prefers-reduced-motion`). Контраст бяло/зелено ≈ 6,6 : 1.
+- Под бутона: бяла карта със зелена рамка – „**Your order is ready**" + „All five choices are made. Press **Add to Bag**, then go on to Checkout and Place Your Order." + лента от 4 стъпки (Choices ✓ · Add to Bag · Checkout · Place order).
+- Преди готовност (след първия избор) – тих ред „Still to choose: …". При връщане на избор на „Please choose" всичко се връща.
+- Готовността се чете от самите опции на магазина (всички `.details-product-option`), не от четири фиксирани роли; нищо не се натиска автоматично и не се създава поръчка.
+- Водената селекция вече е от **5** стъпки (добавен cover finish): „Next: … · n of 5 chosen"; едва при 5/5 води към картата и Add to Bag.
+- „Cosmic Selection" → „Your choice" и в статичния текст на описанието.
+
+**Тестове:** `order9` (старт → 1 → 4/5 → 5/5 → изчистване на един избор), `guide8` (5 стъпки), `std4`, `g4`, `lptest`, `rev07`, одит на контраста (std hover/static, tv hover) – без грешки. Снимка: `docs/screenshots/rev09-your-order-ready.jpg`.
+
+**Публикуване:** Live Preview `1796571614-06fc`; DDTV job `ddtv-dual-plush-tv-rev08-20261206` е обновен до TV `botanic-dual-plush-tv-9b2c8b5b350080b4ba63.js` (663 962 B, `read_manifest` ✔; не е публикуван, затова е презаписан същият job); описание: upload `8d5c0beed7e2663ea0aecebffbfa71f5`, sha `407cf1599cc1ec56984522d11a99dddddebf41b29052a299f5c1bc37137a3589` (147 837 B, 147 627 знака) – качено и проверено, **НЕ е приложено**.
+
+**Не е доказано:** точната DOM структура на Add to Bag в живия Ecwid (картата се слага след `.details-product-purchase__add-to-bag`, иначе след самия бутон); поведение след реално натискане на Add to Bag (картата остава „ready", докато изборите са пълни). В Компактния модул (телевизорът) бутонът му вече има свое състояние „Ready".

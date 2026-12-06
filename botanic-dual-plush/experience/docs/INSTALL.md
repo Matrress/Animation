@@ -60,5 +60,5 @@ Remove the `<div id="ddtv-pointer" …>` line: the page is the normal Ecwid page
 Open the Live Preview and choose **Before you install**. It shows what goes live and where, a check list (done / waits for you / not proven here), both pointer lines with a *Copy this code* button, the order of installation and the way back. **It installs nothing.**
 
 - The phone module is never chosen by a button: on a phone the shop loads the phone file by itself; on a computer it never appears. (The preview's "Phone view" tab exists only to look at it.)
-- Files for Revision 08: TV `dist/botanic-dual-plush-tv-410ef60c41aaf5666622.js` (job `ddtv-dual-plush-tv-rev08-20261206`), phone `dist/botanic-dual-plush-phone-4001ec6c88e33ec6d2f0.js` (job `ddtv-dual-plush-phone-rev07-20261206`, unchanged).
+- Files for Revision 08: TV `dist/botanic-dual-plush-tv-9b2c8b5b350080b4ba63.js` (job `ddtv-dual-plush-tv-rev08-20261206`), phone `dist/botanic-dual-plush-phone-4001ec6c88e33ec6d2f0.js` (job `ddtv-dual-plush-phone-rev07-20261206`, unchanged).
 - Pointer lines are regenerated at every build in `ecwid/install-pointer.test-881185369.html` and `ecwid/install-pointer.MAIN-775209252.test-channel.html`.
