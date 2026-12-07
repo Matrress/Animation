@@ -73,12 +73,12 @@ const PH = (m) => m + '-phone-0123456789abcdef0123.js';
 { const all = await visit({ query: '?ddtv=test', id: DP, ptr: { model: 'botanic-dual-plush', channel: 'test', id: DP, tv: TV('botanic-dual-plush') } });
   ok(all.errs.length === 0, 'M8 no page error in the loader path', all.errs.join(' | ')); }
 // M9: the REAL pointers, copied from each model's built description (the names are the ones built, not invented).
-{ const r = await visit({ id: BOT, ptr: { model: 'botanic', channel: 'test', id: BOT, tv: 'botanic-tv-52645c89affc2d33dea9.js', phone: 'botanic-phone-cd8c94a488659b020a61.js' } });
-  ok(r.topHidden && r.hits.includes('botanic-tv-52645c89affc2d33dea9.js'), 'M9a the real Botanic pointer: its television file is requested and the page is held', JSON.stringify(r)); }
-{ const r = await visit({ query: '?ddtv=test', id: DP, ptr: { model: 'botanic-dual-plush', channel: 'test', id: DP, tv: 'botanic-dual-plush-tv-501c230aff2f90843eb0.js', phone: '' } });
-  ok(r.topHidden && r.hits.includes('botanic-dual-plush-tv-501c230aff2f90843eb0.js'), 'M9b the real Dual Plush pointer (test product, ?ddtv=test): its television file is requested and the page is held', JSON.stringify(r)); }
-{ const r = await visit({ query: '?ddtv=test', id: BJ, ptr: { model: 'baby', channel: 'test', id: BJ, tv: 'baby-tv-91f8b7388865a7b4c586.js', phone: 'baby-phone-e7447256aff9a73de9db.js' } });
-  ok(r.topHidden && r.hits.includes('baby-tv-91f8b7388865a7b4c586.js'), 'M9c the real Baby & Junior pointer (test product, ?ddtv=test): its television file is requested and the page is held', JSON.stringify(r)); }
+{ const r = await visit({ id: BOT, ptr: { model: 'botanic', channel: 'test', id: BOT, tv: 'botanic-tv-52645c89affc2d33dea9-52645c89affc2d33dea9.js', phone: 'botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js' } });
+  ok(r.topHidden && r.hits.includes('botanic-tv-52645c89affc2d33dea9-52645c89affc2d33dea9.js'), 'M9a the real Botanic pointer: its television file is requested and the page is held', JSON.stringify(r)); }
+{ const r = await visit({ query: '?ddtv=test', id: DP, ptr: { model: 'botanic-dual-plush', channel: 'test', id: DP, tv: 'botanic-dual-plush-tv-501c230aff2f90843eb0-501c230aff2f90843eb0.js', phone: '' } });
+  ok(r.topHidden && r.hits.includes('botanic-dual-plush-tv-501c230aff2f90843eb0-501c230aff2f90843eb0.js'), 'M9b the real Dual Plush pointer (test product, ?ddtv=test): its television file is requested and the page is held', JSON.stringify(r)); }
+{ const r = await visit({ query: '?ddtv=test', id: BJ, ptr: { model: 'baby', channel: 'test', id: BJ, tv: 'baby-tv-91f8b7388865a7b4c586-91f8b7388865a7b4c586.js', phone: 'baby-phone-e7447256aff9a73de9db-e7447256aff9a73de9db.js' } });
+  ok(r.topHidden && r.hits.includes('baby-tv-91f8b7388865a7b4c586-91f8b7388865a7b4c586.js'), 'M9c the real Baby & Junior pointer (test product, ?ddtv=test): its television file is requested and the page is held', JSON.stringify(r)); }
 
 await b.close();
 console.log(fails ? `\n${fails} model check(s) FAILED` : '\nAll three-model loader checks passed (offline: stubbed shop page and media host)');
