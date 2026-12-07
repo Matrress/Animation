@@ -77,7 +77,14 @@
 #bp-top.dd-std .sc-r label{font-size:14px;font-weight:700;color:var(--ink)}
 #bp-top.dd-std .sc-v b{font-size:20px;color:var(--ink)}
 #bp-top.dd-std .sc-v i{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
-#bp-top.dd-std .sc input[type=range]{display:block;width:100%;margin:8px 0 2px;height:28px;accent-color:#6E8601;cursor:pointer}
+#bp-top.dd-std .sc input[type=range]{display:block;width:100%;margin:8px 0 2px;height:36px;accent-color:#6E8601;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+/* owner, 7 Dec: the slider's handle is green and stands out (a green disc with a white ring and a dark outline), the filled part of the track is green */
+#bp-top.dd-std .sc input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#6E8601 var(--fill,50%),#D9D5C2 var(--fill,50%))}
+#bp-top.dd-std .sc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#6E8601;border:4px solid #FEFEF6;box-shadow:0 0 0 2px #4B5C01,0 3px 8px rgba(30,40,0,.4)}
+#bp-top.dd-std .sc input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#D9D5C2}
+#bp-top.dd-std .sc input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:#6E8601}
+#bp-top.dd-std .sc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#6E8601;border:4px solid #FEFEF6;box-shadow:0 0 0 2px #4B5C01,0 3px 8px rgba(30,40,0,.4)}
+#bp-top.dd-std .sc input[type=range]:focus-visible{outline:3px solid #9EC41A;outline-offset:4px}
 #bp-top.dd-std .sc-n{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
 #bp-top.dd-std .sc-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 #bp-top.dd-std .sc-t label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tv1)}
@@ -99,3 +106,12 @@
 /* owner, 7 Dec: the closed block that holds everything else about firmness */
 #bp-top.dd-std .dd-learn{margin:14px 0 4px}
 #bp-top.dd-std .dd-learn>.dd-m__b>.dd-m{margin:12px 0}
+
+/* owner, 7 Dec: the firmness cards state their approved weights; the depth cards show the owner's slab icon */
+#bp-top.dd-std .pk-fm .pk-kg{display:block;margin-top:6px;font:700 1.12rem/1.2 var(--f)}
+#bp-top.dd-std .pk-fm small{display:block;margin-top:2px}
+#bp-top.dd-std .pk-dp .pk-art svg{max-height:104px}
+/* owner, 7 Dec: a confirmed choice winks once on its card, then the page moves on */
+@keyframes ddFlash{0%{box-shadow:0 0 0 0 rgba(158,196,26,.95);transform:scale(1)}35%{transform:scale(1.05)}100%{box-shadow:0 0 0 20px rgba(158,196,26,0);transform:scale(1)}}
+#bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:ddFlash .9s ease-out 1;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:none;outline:4px solid #9EC41A;outline-offset:2px}}

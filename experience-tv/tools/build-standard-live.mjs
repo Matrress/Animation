@@ -69,6 +69,16 @@ addSlot('bp-firmness', 'firmness', 'Choose your firmness in the FIRMNESS selecto
   if (i < 0 || sEnd < 0 || b < 0 || lead < 0 || lead > sEnd) fail('no firmness text to collapse');
   const bodyEnd = h.lastIndexOf('</div>', sEnd); if (bodyEnd < lead) fail('firmness body end not found');
   h = h.slice(0, lead) + '<details class="dd-m dd-learn" id="bp-firmness-more"><summary>Learn more about firmness</summary><div class="dd-m__b">' + h.slice(lead, bodyEnd) + '</div></details>' + h.slice(bodyEnd); }
+// Owner, 7 Dec: nothing is shown twice. The pickers already show the three depths and the four covers (with their pictures); the cards below them repeat the same titles and pictures.
+// So the repeated cards go into one closed "Learn more" block each (every word is kept), and the second set of cover photographs is not drawn again.
+{ const wrap = (sec, from, toMarker, id, label) => {
+    const i = h.indexOf('id="' + sec + '"'), sEnd = h.indexOf('</section>', i), e0 = h.indexOf('</summary>', i);
+    const st = h.indexOf(from, i); if (i < 0 || st < 0 || st > (sEnd < 0 ? 1e9 : h.length)) fail('no ' + id + ' block to collapse');
+    const en = h.indexOf(toMarker, st); if (en < 0) fail('no end of the ' + id + ' block');
+    h = h.slice(0, st) + '<details class="dd-m dd-learn" id="' + id + '"><summary>' + label + '</summary><div class="dd-m__b">' + h.slice(st, en) + '</div></details>' + h.slice(en); };
+  wrap('bp-height', '<div class="dd-g dd-n3">', '<details class="dd-m"><summary>Why height affects', 'bp-depth-more', 'Learn more about the depths');
+  wrap('bp-covers', '<div class="dd-g dd-cov dd-n4">', '<details class="dd-m"><summary>Why the cover is part', 'bp-covers-more', 'Learn more about the covers');
+  h = h.replace(/(<figure class="dd-cv">)<img [^>]*>/g, '$1'); }
 addSlot('bp-height', 'depth', 'Choose your depth in the DEPTH selector beside this text.');
 addSlot('bp-covers', 'cover', 'Choose your cover in the COVERS selector beside this text.');
 

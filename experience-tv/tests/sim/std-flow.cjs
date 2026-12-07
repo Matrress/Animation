@@ -15,6 +15,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   await p.click('[data-pk="fam"][data-k="king"]'); await p.waitForTimeout(300);
   await p.click('.pk-sz >> nth=0'); await p.waitForTimeout(500);
   ok(/150|King/i.test(await sel(0) || ''), 'a size picker sets the shop\'s SIZE: ' + await sel(0));
+  await p.waitForTimeout(1600);
   ok(await p.evaluate(() => /Next: .*· 1 of 4 chosen/.test(document.querySelector('.dd-next')?.getAttribute('data-dd-step') || '')), 'guided step: "Next: … · 1 of 4 chosen"');
   await p.click('[data-pk="firmness"][data-k="Medium"]'); await p.waitForTimeout(500);
   ok(/MEDIUM/.test(await sel(2) || ''), 'firmness picker sets FIRMNESS: ' + await sel(2));

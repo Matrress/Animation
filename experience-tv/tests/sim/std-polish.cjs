@@ -19,9 +19,9 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   ok(f.more && f.closed && f.summary, 'P1 Firmness: one closed "Learn more about firmness" collapse exists');
   ok(f.calc && f.pick, 'P1 the calculator and the firmness picker stay visible at the top');
   ok(f.inside >= 4, 'P1 the firmness cards (kg ranges) are inside the collapse (' + f.inside + ')');
-  // P2: on the open page (collapse closed) no kg range is visible anywhere in the Firmness section
-  const dup = await p.evaluate(() => { const s = document.getElementById('bp-firmness'); const seen = []; s.querySelectorAll('*').forEach((e) => { if (e.children.length) return; if (e.closest('#bp-firmness-more:not([open])') && !e.closest('summary')) return; const t = e.textContent; if (/\d+\s*[–-]\s*\d+\s*kg|\d+\+\s*kg/.test(t) && e.getBoundingClientRect().height > 0) seen.push(t.trim().slice(0, 60)); }); return seen; });
-  ok(dup.length === 0, 'P2 no kg range is printed on the open Firmness page' + (dup.length ? ': ' + dup.join(' | ') : ''));
+  // P2: each approved range is shown exactly ONCE on the open page (in the picker cards); the closed block holds the other copies
+  const dup = await p.evaluate(() => { const s = document.getElementById('bp-firmness'); const seen = {}; s.querySelectorAll('*').forEach((e) => { if (e.children.length) return; if (e.closest('#bp-firmness-more:not([open])') && !e.closest('summary')) return; const t = e.textContent; if (e.getBoundingClientRect().height === 0) return; const m = t.match(/(\d+\s*[\u2013-]\s*\d+\s*kg|\d+\+\s*kg)/g); if (m) m.forEach((x) => { x = x.replace(/\s+/g, ' '); seen[x] = (seen[x] || 0) + 1; }); }); return seen; });
+  ok(Object.keys(dup).length === 3 && Object.values(dup).every((n) => n === 1), 'P2 each approved range of the three choosable levels (Soft, Medium, Firm) is written once on the open page (Extra Firm is the specialist link): ' + JSON.stringify(dup));
   // P3: pick a size family, a size, firmness, depth, cover and measure every pressed card
   await p.click('[data-pk="fam"][data-k="king"]'); await p.waitForTimeout(300); await p.click('.pk-sz >> nth=0'); await p.waitForTimeout(400);
   await p.click('[data-pk="firmness"][data-k="Medium"]'); await p.waitForTimeout(400); await p.click('[data-pk="depth"][data-k="24"]'); await p.waitForTimeout(400); await p.click('[data-pk="cover"][data-k="2"]'); await p.waitForTimeout(700);
@@ -53,9 +53,26 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   await p.reload(); await p.waitForTimeout(2600);
   await p.evaluate(() => scrollTo(0, 0));
   await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[0]; s.selectedIndex = 4; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); });
-  await p.waitForTimeout(2200);
+  await p.waitForTimeout(3200);
   const nx = await p.evaluate(() => { const e = document.getElementById('bp-firmness'); const r = e.getBoundingClientRect(); return { top: Math.round(r.top), step: e.getAttribute('data-dd-step'), open: e.open !== false }; });
   ok(/Next: Choose your firmness · 1 of 4/.test(nx.step || '') && nx.top >= 0 && nx.top < 450, 'P6 after the size, the page leads to Firmness: it is marked "' + nx.step + '" and sits at ' + nx.top + ' px from the top');
+  // P8: the calculator's handle is green (it stands out), the track is filled green up to it
+  const th = await p.evaluate(() => { let thumb = '', n = 0; for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText && /sc input\[type="?range"?\]::-webkit-slider-thumb/.test(r.selectorText)) { thumb = r.cssText; n++; } } const r = document.getElementById('scw'); return { thumb, n, fill: r.style.getPropertyValue('--fill') }; });
+  ok(th.n > 0 && /rgb\(110,\s*134,\s*1\)|#6E8601/i.test(th.thumb) && /%$/.test(th.fill), 'P8 slider handle is green (' + th.thumb + ') and the green fill follows it (' + th.fill + ')');
+  // P9: the depth icons are really drawn and differ in thickness 20 < 24 < 26 (true proportion)
+  const dp = await p.evaluate(() => [...document.querySelectorAll('[data-pk="depth"] .pk-art svg')].map((s) => { const r = s.getBoundingClientRect(); const faces = [...s.querySelectorAll('path')].filter((x) => x.getAttribute('fill') && x.getAttribute('fill') !== 'none'); const bb = faces.map((x) => x.getBBox()); const h = Math.max(...bb.map((b) => b.y + b.height)) - Math.min(...bb.map((b) => b.y)); return { w: Math.round(r.width), h, circle: !!s.querySelector('circle') }; }));
+  ok(dp.length === 3 && dp.every((d) => d.w > 100 && d.circle) && dp[0].h < dp[1].h && dp[1].h < dp[2].h, 'P9 depth icons: three visible slabs with a circle on the corner, thickness grows 20 < 24 < 26 (' + dp.map((d) => d.h.toFixed(1)).join(' < ') + ')');
+  // P10: no repetition: the second set of cover photographs is gone and the repeated depth/cover cards sit in closed "Learn more" blocks
+  const rep = await p.evaluate(() => ({ dupImgs: document.querySelectorAll('#bp-covers figure.dd-cv img').length, dm: !!document.getElementById('bp-depth-more') && !document.getElementById('bp-depth-more').open, cm: !!document.getElementById('bp-covers-more') && !document.getElementById('bp-covers-more').open, vis: [...document.querySelectorAll('#bp-covers p,#bp-covers figcaption,#bp-height p')].filter((e) => !e.closest('details:not([open])') && /Best natural ventilation|Balanced Comfort Full|Full support and adaptation/.test(e.textContent) && e.getBoundingClientRect().height > 0).length }));
+  ok(rep.dupImgs === 0 && rep.dm && rep.cm && rep.vis === 0, 'P10 covers: no second set of photographs; depth and covers repeats are in closed Learn-more blocks (' + JSON.stringify(rep) + ')');
+  // P11: confirmation first, then the next step: a size chosen in the shop's dropdown makes the chosen card wink, and the page has not moved on yet
+  await p.reload(); await p.waitForTimeout(2600); await p.evaluate(() => scrollTo(0, 0));
+  await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[0]; s.selectedIndex = 4; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); });
+  await p.waitForTimeout(600);
+  const early = await p.evaluate(() => ({ flash: !!document.querySelector('#bp-top .dd-flash'), step: document.getElementById('bp-firmness')?.getAttribute('data-dd-step') || '' }));
+  await p.waitForTimeout(2600);
+  const late = await p.evaluate(() => document.getElementById('bp-firmness')?.getAttribute('data-dd-step') || '');
+  ok(early.flash && early.step === '' && /Next: Choose your firmness/.test(late), 'P11 the chosen card winks first (' + early.flash + '), the next step is not announced yet, and follows after the confirmation (' + late + ')');
   ok(errs.length === 0, 'no JS errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
   await b.close(); console.log('\n' + pass + ' passed, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
 })();

@@ -452,25 +452,41 @@
   var STD_ORDER = ['size', 'firmness', 'depth', 'cover'];
   var STD_ASK = { size: 'Choose your size', depth: 'Choose your depth', firmness: 'Choose your firmness', cover: 'Choose your cover' };
   function stdClearNext() { var o = doc.querySelectorAll('.dd-next'); for (var i = 0; i < o.length; i++) { o[i].classList.remove('dd-next'); o[i].removeAttribute('data-dd-step'); } }
+  /* Owner, 7 Dec: selecting is a PROCESS first, automation second. While the customer chooses (focus on the shop's dropdown, or a card of the module), the module shows the place of that
+     choice; when the choice is confirmed the chosen card winks once (a confirmation); only after that does the page move on to the next choice. */
+  function stdRoleOf(sel) {
+    var o = sel && sel.closest ? sel.closest('.details-product-option') : null; if (!o) return null;
+    var t = txt(o.querySelector('.details-product-option__title, .product-details-module__title, legend, label.form-control__label'));
+    for (var r in ROLE) if (ROLE[r].test(t)) return r; return null;
+  }
+  function stdFlash(role) {
+    var c = role ? doc.querySelector('#bp-top [data-pk="' + role + '"][aria-pressed="true"]') : null; if (!c) return null;
+    c.classList.remove('dd-flash'); void c.offsetWidth; c.classList.add('dd-flash'); clearTimeout(c.__fl); c.__fl = setTimeout(function () { c.classList.remove('dd-flash'); }, 1500); return c;
+  }
   function stdAdvance(e) {
     if (!doc.documentElement.classList.contains('ddtv-classic') || !stdTop()) return;
     var o = e && e.target && e.target.closest ? e.target.closest('.details-product-option') : null; if (!o) return;
-    clearTimeout(stdAdvance.t);
-    stdAdvance.t = setTimeout(function () {      // after the television has caught up with the shop's choice
-      var shop = readShop(), done = 0, next = null, r;
-      for (var i = 0; i < STD_ORDER.length; i++) { r = STD_ORDER[i]; if (shop[r]) done++; else if (!next) next = r; }
-      stdClearNext(); try { stdOrder(); } catch (x) { /* extra */ }
-      if (next) {
-        var el = doc.getElementById(STD_SEC[next]); if (!el) return;
-        el.classList.add('dd-next'); el.setAttribute('data-dd-step', 'Next: ' + STD_ASK[next] + ' · ' + done + ' of ' + STD_ORDER.length + ' chosen');
-        stdOpen(el); stdScrollTo(el); stdHit(el);
-        // Owner, 7 Dec: on a tablet the native picker closes after the choice and the page may be put back where it was; once the picker has gone, make sure the next topic is really in view
-        try { if (e.target && e.target.blur) e.target.blur(); } catch (x) { /* extra */ }
-        clearTimeout(stdAdvance.r); stdAdvance.r = setTimeout(function () { var rc = el.getBoundingClientRect(), vh = global.innerHeight || 800; if (rc.top < stdOff() - 6 || rc.top > vh * 0.45) stdScrollTo(el); }, 650);
-      } else {
-        var bag = doc.getElementById('ddtv-order') || doc.querySelector('.details-product-purchase__add-to-bag') || doc.querySelector('.details-product-purchase');
-        if (bag) { try { bag.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { bag.scrollIntoView(); } stdHit(bag); }
-      }
+    var role = stdRoleOf(e.target);
+    clearTimeout(stdAdvance.t); clearTimeout(stdAdvance.n); clearTimeout(stdAdvance.r);
+    stdAdvance.t = setTimeout(function () {      // after the television has caught up with the shop's choice: first the confirmation, here, at the place of the choice
+      var c = stdFlash(role), sec = role ? doc.getElementById(STD_SEC[role]) : null;
+      if (c && sec) { stdOpen(sec); var rc = c.getBoundingClientRect(), vh = global.innerHeight || 800; if (rc.top < stdOff() || rc.bottom > vh - 10) stdScrollTo(sec); }
+      stdAdvance.n = setTimeout(function () {    // then, once the customer has seen it, the next step
+        var shop = readShop(), done = 0, next = null, r;
+        for (var i = 0; i < STD_ORDER.length; i++) { r = STD_ORDER[i]; if (shop[r]) done++; else if (!next) next = r; }
+        stdClearNext(); try { stdOrder(); } catch (x) { /* extra */ }
+        if (next) {
+          var el = doc.getElementById(STD_SEC[next]); if (!el) return;
+          el.classList.add('dd-next'); el.setAttribute('data-dd-step', 'Next: ' + STD_ASK[next] + ' · ' + done + ' of ' + STD_ORDER.length + ' chosen');
+          stdOpen(el); stdScrollTo(el); stdHit(el);
+          // on a tablet the native picker closes after the choice and the page may be put back where it was; once the picker has gone, make sure the next topic is really in view
+          try { if (e.target && e.target.blur) e.target.blur(); } catch (x) { /* extra */ }
+          stdAdvance.r = setTimeout(function () { var rc2 = el.getBoundingClientRect(), vh2 = global.innerHeight || 800; if (rc2.top < stdOff() - 6 || rc2.top > vh2 * 0.45) stdScrollTo(el); }, 650);
+        } else {
+          var bag = doc.getElementById('ddtv-order') || doc.querySelector('.details-product-purchase__add-to-bag') || doc.querySelector('.details-product-purchase');
+          if (bag) { try { bag.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { bag.scrollIntoView(); } stdHit(bag); }
+        }
+      }, 1100);
     }, 260);
   }
 
@@ -522,7 +538,7 @@
   function stdLive(force) {
     try { stdOrder(); } catch (e) { /* the order card is an extra */ }
     var top = stdTop(); if (!top || !A || !A.art || !A.pick) return;
-    if (!top.__ddw) { top.__ddw = 1; top.addEventListener('click', stdClick); doc.addEventListener('change', stdAdvance, true); }
+    if (!top.__ddw) { top.__ddw = 1; top.addEventListener('click', stdClick); doc.addEventListener('change', stdAdvance, true); doc.addEventListener('wheel', stdStop, { passive: true }); doc.addEventListener('touchmove', stdStop, { passive: true }); }
     top.classList.add('dd-live');
     stdTidySizes();
     var sig = JSON.stringify(readShop()) + '|' + stdFam;
@@ -546,7 +562,8 @@
   function stdScrollTo(el) { if (!el) return; var y = el.getBoundingClientRect().top + (global.pageYOffset || 0) - stdOff(); try { global.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { global.scrollTo(0, Math.max(0, y)); } }
   function stdOpen(el) { for (var e = el; e && e !== doc.body; e = e.parentNode) if (e.tagName === 'DETAILS') e.open = true;
     if (el && el.classList && el.classList.contains('bp-tw')) { var dd = el.querySelector(':scope > details'); if (dd) dd.open = true; } }   // Revision 07: a preview card (film or photograph) sits outside its section; opening the card's id opens the section below it
-  function stdJump(id) { var el = doc.getElementById(id); if (!el) return; stdOpen(el); stdScrollTo(el); stdHit(el); }
+  function stdStop() { clearTimeout(stdAdvance.n); clearTimeout(stdAdvance.r); }   // the customer is steering: a pending step forward must not take the page back
+  function stdJump(id) { var el = doc.getElementById(id); if (!el) return; stdStop(); stdOpen(el); stdScrollTo(el); stdHit(el); }
   function stdHit(el) { el.classList.add('dd-hit'); clearTimeout(el.__hit); el.__hit = setTimeout(function () { el.classList.remove('dd-hit'); }, 1700); }
   function stdClick(e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-pk],[data-dd-jump],[data-dd-top],[data-dd-compact],[data-dd-yt]') : null; if (!t) return;
