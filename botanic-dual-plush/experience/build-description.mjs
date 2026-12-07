@@ -352,9 +352,9 @@ const EXTRA = `<style>
 #bdp-top.dd-std .dd-lbx>summary{list-style:none;cursor:zoom-in;display:block;width:100%;height:100%;position:relative}
 #bdp-top.dd-std .dd-lbx>summary::-webkit-details-marker{display:none}
 #bdp-top.dd-std .dd-lbx__x{display:none}
-#bdp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(28,27,18,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}
-#bdp-top.dd-std .dd-lbx[open]>summary img{width:min(94vw,1500px);height:88vh;object-fit:contain;cursor:zoom-out;border-radius:0;filter:none;padding:0}
-#bdp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv2);border:1.5px solid var(--lime);border-radius:7px;padding:8px 14px}
+.product-details__description #bdp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(28,27,18,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}
+.product-details__description #bdp-top.dd-std .dd-lbx[open]>summary img{width:min(94vw,1500px);height:88vh;object-fit:contain;cursor:zoom-out;border-radius:0;filter:none;padding:0}
+.product-details__description #bdp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv2);border:1.5px solid var(--lime);border-radius:7px;padding:8px 14px}
 #bdp-top.dd-std .dd-gal__h{font-size:12px;text-align:center;color:var(--mute)!important;margin:2px 0 0;font-weight:600}
 #bdp-top.dd-std .bdp-sel{margin:12px 0}
 #bdp-top.dd-std .bdp-q{background:linear-gradient(160deg,#383626,#2C2A1E);border-radius:16px 16px 0 0;padding:14px 18px 12px}
