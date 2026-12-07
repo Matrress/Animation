@@ -120,7 +120,8 @@
   var FIN_ART = /*FINISH_SVGS*/null;   // the owner's two Cover Finish drawings: index 0 = Separate Covers, 1 = One Shared Cover (vector line art, ink on parchment)
   function finishSvg(i) {
     var a = FIN_ART[i === 1 ? 'one' : 'sep'];
-    return '<svg class="fin-art" viewBox="' + a.vb + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (i === 1 ? 'One shared cover wraps the topper and the mattress together' : 'Two separate covers: one for the topper, one for the mattress') + '"><style>.fin-art .ln{fill:none;stroke:#383626;stroke-width:2.4px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}.fin-art .cm{fill:#E2DDBA}.fin-art .ct{fill:#F4F1DC}.fin-art .co{fill:#EDE9CB}</style>' + a.body + '</svg>';
+    /* Revision 14: the drawing is plain paths with their ink and fill written on each path (no style block, no class rules, no nested transforms, no vector-effect), so every browser, Safari included, draws it the same */
+    return '<svg class="fin-art" viewBox="' + a.vb + '" width="' + a.w + '" height="' + a.h + '" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + (i === 1 ? 'One shared cover wraps the topper and the mattress together' : 'Two separate covers: one for the topper, one for the mattress') + '">' + a.body + '</svg>';
   }
   function finPair() {   // Revision 06, point 1: the owner's two drawings explain the Cover Finish, in the television and in the standard module
     return '<div class="finpair">' + D.finishes.map(function (f, i) { return '<figure class="fincmp' + (i === 0 ? ' rec' : '') + '"><div class="fsv">' + finishSvg(i) + '</div><figcaption><small>' + esc(f.tag) + '</small><b>' + esc(f.name) + '</b></figcaption></figure>'; }).join('') + '</div>';   // the drawings carry the names; the text below explains them
