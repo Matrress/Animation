@@ -138,8 +138,9 @@
 #bp-top.dd-std .pk-c,#bp-top.dd-std .pk-fam{background:#384442!important;border:1.5px solid #556662!important;color:#FFFFFF!important}
 #bp-top.dd-std .pk-c b,#bp-top.dd-std .pk-c strong,#bp-top.dd-std .pk-c span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c small,#bp-top.dd-std .pk-c em:not(.pk-ok),#bp-top.dd-std .pk-fam b,#bp-top.dd-std .pk-fam .pk-mine,#bp-top.dd-std a.pk-c b{color:#FFFFFF!important;opacity:1!important}
 #bp-top.dd-std .pk-c:hover,#bp-top.dd-std .pk-fam:hover{background:#46544F!important}
-#bp-top.dd-std .pk-c[aria-pressed=true],#bp-top.dd-std .pk-fam[aria-pressed=true]{background:#587000!important;border-color:#C5E04A!important;box-shadow:0 0 0 3px rgba(169,194,58,.55)!important}
-#bp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px rgba(169,194,58,.55)!important}
+/* chosen = the same dark card with a bright green outline (owner, 7 Dec round 5): the card stays dark, the outline shows the choice */
+#bp-top.dd-std .pk-c[aria-pressed=true],#bp-top.dd-std .pk-fam[aria-pressed=true]{background:#384442!important;border:2.5px solid #A9C23A!important;box-shadow:0 0 0 3px #A9C23A!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px #A9C23A!important}
 #bp-top.dd-std .pk-fam{box-shadow:inset 5px 0 0 var(--g)}
 /* the number of sizes: a clear badge, not green */
 #bp-top.dd-std .pk-fam small,#bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#52625E!important;border:1.5px solid rgba(255,255,255,.6);color:#FFFFFF!important}

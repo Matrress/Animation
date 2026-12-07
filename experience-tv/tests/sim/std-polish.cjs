@@ -91,7 +91,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   // P15: the number of sizes is a prominent badge (>= 16 px, filled, rectangular not a pill) and the family names are larger
   const fm = await p.evaluate(() => { const f = document.querySelector('#bp-size .pk-fam'), sm = f.querySelector('small'), b = f.querySelector('b'), cs = getComputedStyle(sm), r = sm.getBoundingClientRect(); return { badge: parseFloat(cs.fontSize), name: parseFloat(getComputedStyle(b).fontSize), bg: cs.backgroundColor, rad: parseFloat(cs.borderRadius), h: r.height, weight: +cs.fontWeight, label: parseFloat(getComputedStyle(document.querySelector('#bp-size .pk-sz b')).fontSize) }; });
   ok(fm.badge >= 16 && fm.name >= 19 && fm.label >= 17 && fm.bg !== 'rgba(0, 0, 0, 0)' && fm.rad < fm.h / 2 - 1 && fm.weight >= 700, 'P15 size count is a prominent rectangular badge and the labels are larger ' + JSON.stringify(fm));
-  // P16 (owner, 7 Dec round 4): every selecting card is dark with white words; the chosen one is green; the four firmness levels have four different dark colours; the size count is not green
+  // P16 (owner, 7 Dec round 5): every selecting card is dark with white words; the chosen one stays dark with a green outline; the four firmness levels have four different dark colours; the size count is not green
   await p.reload(); await p.waitForTimeout(2600); await p.evaluate(() => scrollTo(0, 0));
   await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[0]; s.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }); await p.waitForTimeout(1500);
   await p.click('[data-pk="fam"][data-k="king"]'); await p.waitForTimeout(300); await p.click('.pk-sz >> nth=0'); await p.waitForTimeout(500);
@@ -101,7 +101,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
     const cards = [...document.querySelectorAll('#bp-top .pk-c, #bp-top .pk-fam')].filter((c) => c.getBoundingClientRect().width > 40);
     const bad = [], fm = {}; let n = 0, on = 0;
     cards.forEach((c) => { n++; const bg = getComputedStyle(c).backgroundColor, pressed = c.getAttribute('aria-pressed') === 'true'; if (pressed) on++;
-      const m = rgb(bg); if (pressed) { if (!(m[1] > m[0] + 15 && m[1] > m[2] + 60)) bad.push('chosen not green ' + bg); } else if (lum(bg) > 0.2) bad.push('not dark ' + bg + ' ' + c.className);
+      const m = rgb(bg); if (pressed) { const bc = getComputedStyle(c).borderTopColor, g = rgb(bc); if (lum(bg) > 0.2) bad.push('chosen not dark ' + bg); if (!(g[1] > g[2] + 60 && g[0] > g[2] + 60)) bad.push('chosen outline not green ' + bc); } else if (lum(bg) > 0.2) bad.push('not dark ' + bg + ' ' + c.className);
       c.querySelectorAll('b,strong,span,small,em').forEach((e) => { if (e.children.length || !e.textContent.trim() || e.getBoundingClientRect().height === 0) return; let back = bg; const own = getComputedStyle(e).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(own)) back = own; const col = getComputedStyle(e).color, r = cr(col, back); if (r < 4.5) bad.push('low ' + r.toFixed(2) + ' ' + e.textContent.trim().slice(0, 18)); if (back === bg && !/^rgb\(255, 255, 255\)$/.test(col)) bad.push('not white ' + col + ' ' + e.textContent.trim().slice(0, 18)); });
       if (c.classList.contains('pk-fm')) fm[(c.querySelector('b') || {}).textContent] = bg; });
     const colours = Object.values(fm), uniq = new Set(colours).size;
@@ -109,7 +109,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
     const badge = getComputedStyle(document.querySelector('#bp-size .pk-fam small')).backgroundColor, bm = rgb(badge);
     return { n, on, bad: bad.slice(0, 6), fm, uniq, adj, badgeGreen: bm[1] > bm[0] + 30 && bm[1] > bm[2] + 30 };
   });
-  ok(dk.n >= 15 && dk.on >= 2 && dk.bad.length === 0, 'P16 ' + dk.n + ' selecting cards: dark with white words, chosen ones green' + (dk.bad.length ? ' - ' + JSON.stringify(dk.bad) : ''));
+  ok(dk.n >= 15 && dk.on >= 2 && dk.bad.length === 0, 'P16 ' + dk.n + ' selecting cards: dark with white words, chosen ones dark with a green outline' + (dk.bad.length ? ' - ' + JSON.stringify(dk.bad) : ''));
   ok(dk.uniq >= 3 && dk.adj, 'P16 firmness levels have their own colours ' + JSON.stringify(dk.fm));
   ok(!dk.badgeGreen, 'P16 the size count badge is not green');
   ok(errs.length === 0, 'no JS errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
