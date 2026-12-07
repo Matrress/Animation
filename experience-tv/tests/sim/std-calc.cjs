@@ -71,6 +71,8 @@ const ROOT = path.join(__dirname, '..', '..'); let pass = 0, bad = 0; const ok =
   ok(bar.explore.join('|') === 'Discover|Comfort|Benefits|Support|Adaptation|7-Zone|Ventilation|Hypoallergenic|Certifications|Warranty|Delivery', 'Explore: the television\'s topics in its order', bar.explore.join('|'));
   ok(bar.buy.join('|') === 'Size|Firmness|Depth|Covers', 'Select & Buy: Size, Firmness, Depth, Covers', bar.buy.join('|'));
   ok(bar.targets, 'every bar link leads to something that exists on the page');
+  const heads = await p.evaluate(() => ['bp-height', 'bp-hygiene'].map((id) => (document.querySelector('#' + id + ' .dd-t__h') || {}).textContent));
+  ok(heads[0] === 'Depth' && heads[1] === 'Hypoallergenic', 'the headings follow the bar (owner, 7 Dec): Depth and Hypoallergenic', heads.join(' | '));
   ok(!errs.length, 'no JS errors', errs.slice(0, 2).join(' | '));
   await b.close(); console.log('\n' + pass + ' passed, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
 })();

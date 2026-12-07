@@ -24,7 +24,11 @@ const css = readFileSync(join(root, 'tools', 'standard-live.css'), 'utf8');
 const fail = (m) => { console.error('BUILD STOPPED: ' + m); process.exit(1); };
 const once = (s, a, b) => { const n = s.split(a).length - 1; if (n !== 1) fail('expected once: ' + a.slice(0, 80) + ' (found ' + n + ')'); return s.split(a).join(b); };
 
-let h = src;
+// OWNER (7 Dec, approved): the two section headings follow the bar's own names. Only the headings change; the sub-titles and every sentence stay.
+//   Height -> Depth (the shop's selector is called DEPTH), Hygiene -> Hypoallergenic (the television's name for the topic).
+const RENAMES = [['<h2 class="dd-t__h">Height</h2>', '<h2 class="dd-t__h">Depth</h2>'], ['<h2 class="dd-t__h">Hygiene</h2>', '<h2 class="dd-t__h">Hypoallergenic</h2>']];
+for (const [a, b] of RENAMES) if (src.split(a).length !== 2) fail('expected one heading: ' + a);
+let h = src; for (const [a, b] of RENAMES) h = h.split(a).join(b);
 // 1. the layer's CSS, inside the description's own style block
 h = once(h, '</style>', css + '</style>');
 // 2. the topic bar, right after the header (the header closes before the first section)
@@ -103,7 +107,7 @@ h = once(h, '</style>', LBX + '</style>');
 // 5. nothing approved was lost: every word of the source is still in the result, in the same order
 const words = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&uarr;|&darr;|&rarr;|&middot;|&ldquo;|&rdquo;|&#9654;/g, ' ').split(/\s+/).filter(Boolean);
 // the five topic captions were moved up into their cards: they are checked in place (in the card, whole), and the rest of the page in its original order
-const srcRest = src.replace(/<figure class="dd-v"><div class="dd-v__f"><video[^>]*><source src="[^"]+" type="video\/mp4"><\/video><\/div><figcaption>[\s\S]*?<\/figcaption><\/figure>/g, ' ');
+const srcRest = (() => { let t = src; for (const [a, b] of RENAMES) t = t.split(a).join(b); return t; })().replace(/<figure class="dd-v"><div class="dd-v__f"><video[^>]*><source src="[^"]+" type="video\/mp4"><\/video><\/div><figcaption>[\s\S]*?<\/figcaption><\/figure>/g, ' ');
 const a = words(srcRest), b = words(h); let j = 0, lost = 0;
 for (const [m1, t1, s1] of moved) { const wanted = words('<b>' + m1 + '</b> ' + t1 + ' ' + s1).join(' '); if (!words(h).join(' ').includes(wanted)) fail('caption not found whole in its film card: ' + t1); }
 for (const w of a) { while (j < b.length && b[j] !== w) j++; if (j >= b.length) { lost++; break; } j++; }
