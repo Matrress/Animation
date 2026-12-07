@@ -1,6 +1,6 @@
 # Botanic Original: the Dual Plush working functions (install kit, owner checklist, rollback)
 
-Status (6 Dec 2026): **built and tested locally. Nothing is published, merged or applied.** Test product **876405767** only.
+Status (6 Dec 2026, after the owner's answers): **built and tested locally. Nothing is published, merged or applied.** Test product **876405767** only.
 The live product 831592302, product 775209252, the shared site loader, the Dual Plush files, bridge PR #113 and Animation PR #10 are not touched.
 Plan and gap table: `BOTANIC-DUAL-PLUSH-PARITY-PLAN.md`.
 
@@ -15,6 +15,8 @@ Plan and gap table: `BOTANIC-DUAL-PLUSH-PARITY-PLAN.md`.
 | Promotions: struck earlier price, new price, "You save £X (n%)" in the Standard card, the Compact price panel and the phone dock. Read only from Ecwid's own two prices; no second price system | host (`ddSave`), template, `docs/mobile/premium/src/graphite.js` |
 | Sticky topic bar (Explore / Select & Buy / Top / Compact Module); opening a dropdown opens and shows its topic | `tools/build-standard-live.mjs`, `tools/standard-live.css`, host (`stdFocus`, `stdJump`) |
 | Standard gallery: script-free lightbox without the television, the television's own lightbox with it | `tools/build-standard-live.mjs`, host |
+| Films (owner, 6 Dec): the top preview and each topic film only **play** in their frame (never open, no controls, no big-screen button); each film topic has a card directly above its section; the **full film is on YouTube**, loaded only when asked for (privacy-enhanced player, plain link always shown); Standard and Compact Module | `tools/botanic-film.mjs` (the id, one place), `tools/build-standard-live.mjs`, template, host (`loopScan`) |
+| Phone main button: a rounded square (12 px), no longer a pill | `docs/mobile/premium/src/graphite.css` |
 
 Botanic laws kept: four native options (SIZE 23, Depth 3, Firmness by body weight 4, Covers 4; 1,104 free combinations); Extra Firm stays the **specialist link** (Orthopaedic Coconut Core), never a native pick in the pickers; the firmness picker shows **no second set of numbers** (the ranges are the shop's own, in its FIRMNESS selector); every approved sentence of the Standard description is unchanged (checked word for word, in order, by the build).
 
@@ -25,8 +27,8 @@ Botanic laws kept: four native options (SIZE 23, Depth 3, Firmness by body weigh
 | File | What |
 |---|---|
 | `ddtv/botanic-tv-<20 hex>.js`, `ddtv/botanic-phone-<20 hex>.js` | new content-named bundles (the old ones stay on the host untouched) |
-| `description-with-pointer.html` | the live Standard Module description, the pointer line first (under 100 000 characters) |
-| `pointer.html`, `MANIFEST.md`, `pictures.txt` | the pointer, sizes and hashes, the 25 media addresses (all 25 answer 200 on the media host today) |
+| `description-with-pointer.html` | the live Standard Module description, the pointer line first (under 100 000 characters; the five topic films and the YouTube card are inside it) |
+| `pointer.html`, `MANIFEST.md`, `pictures.txt` | the pointer, sizes and hashes, the 24 media addresses (all 24 answer 200 on the media host today; the old full-film file is no longer used) |
 
 The two bundles are **not yet on the media host** (they return 404 until the DDTV publisher has run). The pointer must not be applied before that.
 
@@ -47,6 +49,10 @@ Product 876405767 is in the live loader's LIVE list, so after step 2 every visit
 5. Press **Add to Bag**, open the cart: the price is the new price and the four options are in the line. **Stop here. Do not press Place order.** Clear the cart.
 6. Switch off JavaScript or open with `?ddtv=off`: the description is still complete, the gallery still enlarges by tapping and closes by a second tap.
 7. iPad (portrait and landscape) and iPhone: the same, and the phone module opens only on the phone.
+8. **Films, Standard Module:** at the top a short preview plays by itself (no controls; a tap does nothing) and a dark card says "Watch the full Botanic film". Before you tap it, nothing from YouTube is loaded. A tap opens the film in place with "Open the film on YouTube" under it; check it is the Botanic Original film (the id is `j-cXNcRgJ-A`; tell me if it is the wrong film, the id is one line in `tools/botanic-film.mjs`).
+9. **Films, topics:** Benefits, Adaptation, 7-Zone, Ventilation, Certifications each show a card with the film (looping, silent) and the topic's own caption, **directly above** the closed section; "Open the ... section below" opens it. The topic bar brings the card and the open section into view.
+10. **Films, Compact Module:** the Discover panel has the looping preview (a tap does nothing) and the green button "Watch the full film on YouTube"; Escape or the cross closes it.
+11. Phone: the green "Next" / Add to Bag button is a rounded square.
 
 ## Rollback
 
@@ -60,6 +66,8 @@ Not proven from here: Ecwid's real promotion markup (no promotion is active; the
 
 ## Open items for the owner
 
-- **Firmness numbers differ** between the television's built-in ranges (up to 48 / 49 to 87 / 88 to 114 kg) and the shop's own option texts (up to 47 / 48 to 85 / 85 to 110 / over 120 kg). This is older than this work; the pickers show no numbers so they cannot add a third set. Which set is the law?
-- The phone module's main button (`gx-btn`) is a pill; the Standard and Compact modules have none. Make it a rounded square as in Dual Plush? (Visual law, your decision.)
-- Not taken over: the film-on-top layout and the YouTube full-film player (needs Botanic's film id; Botanic keeps its own approved video panels); the analytics layer (off by default in Dual Plush; adding inert code without a decision would only add weight).
+Answered on 6 Dec: Botanic keeps its own values (the firmness question is closed); the phone button is a rounded square (done); the Standard and Compact Modules show a preview and the YouTube film (done), the other films in the new way (done in the Standard Module).
+
+- **Confirm the YouTube film:** `j-cXNcRgJ-A` ("BOTANIC - Original Dunlop 100% Organic Latex mattress", 1:09, your channel). Chosen from the public channel list; the embedded player could not be tried from here.
+- **Television reading layout:** the Dual Plush layout (film, "in brief" text, questions in collapse menus) is **not** applied to the television's reading screens (they are fitted to the glass without scrolling, R68). In the Standard Module it is applied. Say if you want the television rebuilt that way as well (it touches all 64 panels).
+- Not taken over: the analytics layer (off by default in Dual Plush; adding inert code without a decision would only add weight).

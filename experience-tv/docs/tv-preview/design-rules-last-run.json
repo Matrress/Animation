@@ -270,8 +270,8 @@
   },
   {
    "pass": true,
-   "rule": "R47 Discover offers the whole film (not the loop) full screen with controls; nothing is loaded before it is asked for; Escape, the close button and a tap on the loop work",
-   "detail": "{\"fv0\":{\"btn\":true,\"src0\":null,\"hid\":true,\"key\":true},\"fv1\":{\"hid\":false,\"src\":\"https://media.divinedunlop.com/videos/botanic-natural-latex-mattress-premium-presentation-full.mp4\",\"ctl\":true},\"fv2\":{\"hid\":true,\"src\":null},\"fv3\":true,\"fv4\":true}"
+   "rule": "R47 Discover: a short preview that only plays and never opens; the full film is on YouTube, loaded only when asked for (privacy-enhanced player, plain link beside it); Escape and the close button end it and remove the player",
+   "detail": "{\"fv0\":{\"btn\":true,\"label\":\"Watch the full film on YouTube\",\"loops\":true,\"frames\":0,\"hid\":true,\"key\":true,\"noMp4\":true},\"fvT\":true,\"fv1\":{\"hid\":false,\"src\":\"https://www.youtube-nocookie.com/embed/j-cXNcRgJ-A?autoplay=1&rel=0&playsinline=1\",\"link\":\"https://www.youtube.com/watch?v=j-cXNcRgJ-A\",\"mp4\":null},\"fv2\":{\"hid\":true,\"frames\":0},\"fv3\":true,\"fv4\":{\"hid\":true,\"frames\":0}}"
   },
   {
    "pass": true,
@@ -565,8 +565,8 @@
   },
   {
    "pass": true,
-   "rule": "R47 Discover offers the whole film (not the loop) full screen with controls; nothing is loaded before it is asked for; Escape, the close button and a tap on the loop work",
-   "detail": "{\"fv0\":{\"btn\":true,\"src0\":null,\"hid\":true,\"key\":true},\"fv1\":{\"hid\":false,\"src\":\"https://media.divinedunlop.com/videos/botanic-natural-latex-mattress-premium-presentation-full.mp4\",\"ctl\":true},\"fv2\":{\"hid\":true,\"src\":null},\"fv3\":true,\"fv4\":true}"
+   "rule": "R47 Discover: a short preview that only plays and never opens; the full film is on YouTube, loaded only when asked for (privacy-enhanced player, plain link beside it); Escape and the close button end it and remove the player",
+   "detail": "{\"fv0\":{\"btn\":true,\"label\":\"Watch the full film on YouTube\",\"loops\":true,\"frames\":0,\"hid\":true,\"key\":true,\"noMp4\":true},\"fvT\":true,\"fv1\":{\"hid\":false,\"src\":\"https://www.youtube-nocookie.com/embed/j-cXNcRgJ-A?autoplay=1&rel=0&playsinline=1\",\"link\":\"https://www.youtube.com/watch?v=j-cXNcRgJ-A\",\"mp4\":null},\"fv2\":{\"hid\":true,\"frames\":0},\"fv3\":true,\"fv4\":{\"hid\":true,\"frames\":0}}"
   },
   {
    "pass": true,
@@ -641,7 +641,7 @@
   {
    "pass": true,
    "rule": "R2 the topic rail is light (cream); \"Your selection\" is its own olive column (#646155)",
-   "detail": "{\"rail\":\"rgb(253, 253, 243)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
+   "detail": "{\"rail\":\"rgb(254, 254, 245)\",\"mine\":\"rgb(100, 97, 85)\",\"stage\":\"#FBFBED\"}"
   },
   {
    "pass": true,
@@ -900,8 +900,8 @@
   },
   {
    "pass": true,
-   "rule": "R47 Discover offers the whole film (not the loop) full screen with controls; nothing is loaded before it is asked for; Escape, the close button and a tap on the loop work",
-   "detail": "{\"fv0\":{\"btn\":true,\"src0\":null,\"hid\":true,\"key\":true},\"fv1\":{\"hid\":false,\"src\":\"https://media.divinedunlop.com/videos/botanic-natural-latex-mattress-premium-presentation-full.mp4\",\"ctl\":true},\"fv2\":{\"hid\":true,\"src\":null},\"fv3\":true,\"fv4\":true}"
+   "rule": "R47 Discover: a short preview that only plays and never opens; the full film is on YouTube, loaded only when asked for (privacy-enhanced player, plain link beside it); Escape and the close button end it and remove the player",
+   "detail": "{\"fv0\":{\"btn\":true,\"label\":\"Watch the full film on YouTube\",\"loops\":true,\"frames\":0,\"hid\":true,\"key\":true,\"noMp4\":true},\"fvT\":true,\"fv1\":{\"hid\":false,\"src\":\"https://www.youtube-nocookie.com/embed/j-cXNcRgJ-A?autoplay=1&rel=0&playsinline=1\",\"link\":\"https://www.youtube.com/watch?v=j-cXNcRgJ-A\",\"mp4\":null},\"fv2\":{\"hid\":true,\"frames\":0},\"fv3\":true,\"fv4\":{\"hid\":true,\"frames\":0}}"
   },
   {
    "pass": true,
@@ -986,7 +986,7 @@
   {
    "pass": true,
    "rule": "R55 one screen of the height of the glass in all eleven topics: the middle clips nothing, Your selection is one fixed card of one height, the menus are the same, the tree of the topic stands inside the screen",
-   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"exact\":true,\"treeIn\":true,\"er\":0,\"mineH\":\"588,588,588,588,588,588,588,588,588,588,588\",\"over\":\"0,0,0,0,0,0,0,0,0,0,0\",\"clip\":\"1,0,0,0,0,0,0,0,0,0,0\"}"
+   "detail": "{\"sameMine\":true,\"sameChrome\":true,\"exact\":true,\"treeIn\":true,\"er\":0,\"mineH\":\"588,588,588,588,588,588,588,588,588,588,588\",\"over\":\"0,0,0,0,0,0,0,0,0,0,0\",\"clip\":\"0,0,0,0,0,0,0,0,0,0,0\"}"
   },
   {
    "pass": true,
@@ -995,8 +995,8 @@
   },
   {
    "pass": true,
-   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.58 %)",
-   "detail": "2.58 %"
+   "rule": "R57 green is at most 10 % of the screen (worst of the screens tried: 2.48 %)",
+   "detail": "2.48 %"
   },
   {
    "pass": true,
@@ -1065,7 +1065,7 @@
   },
   {
    "pass": true,
-   "rule": "R71 the key words of the model (products/botanic.terms.json) are bold wherever they are written, once per block, and the Next: buttons bold their destination (58 key words bold on 8 parts)",
+   "rule": "R71 the key words of the model (products/botanic.terms.json) are bold wherever they are written, once per block, and the Next: buttons bold their destination (57 key words bold on 8 parts)",
    "detail": ""
   },
   {

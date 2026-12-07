@@ -1425,12 +1425,16 @@ body { background: #F5F4E5; }
 /* the full film */
 .hero .fpan .fullbtn { align-self: stretch; margin: 2px 8px 8px; height: 54px; font-size: 19px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #6E8601 !important; color: #FFFFFF !important; border: 2px solid #F6F8EA !important; box-shadow: 0 0 0 2px #3F4440 !important; }
 .hero .fpan .fullbtn svg { color: #FFFFFF; } .hero .fpan .fullbtn:hover { background: #5D7200 !important; }
-.hero .fpan .vid { cursor: pointer; }
+.hero .fpan .vid { cursor: default; }   /* the preview only plays; it never opens */
 .vmodal { position: fixed; inset: 0; z-index: 90; background: #000; display: grid; place-items: center; }
 .vmodal[hidden] { display: none; }
 .vmodal video { width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; object-fit: contain; background: #000; }
 .vmodal .vclose { position: absolute; top: 14px; right: 18px; z-index: 2; width: 52px; height: 52px; border-radius: 14px; border: 2px solid #F6F8EA; background: #434239; color: #FBFBED; font-size: 34px; line-height: 1; cursor: pointer; }
 .vmodal:fullscreen video { width: 100%; height: 100%; }
+.vmodal .ytbox { position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; background: #000; }
+.vmodal .ytbox iframe { flex: none; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 84px); border: 0; background: #000; }
+.vmodal:fullscreen .ytbox { bottom: 0; } .vmodal:fullscreen .ytbox iframe { flex: 1; aspect-ratio: auto; max-height: none; }
+.vmodal .ytl { flex: none; display: block; padding: 12px 16px; text-align: center; background: #1c1b14; color: #F3F1E0; font: 600 15px/1.2 system-ui, sans-serif; text-decoration: underline; }
 body.vopen { overflow: hidden; }
 
 /* ===== ROUND XXVII (owner, 20 Nov): the card stays coffee; the mattress is drawn in vanilla and changes only its contour; the brand block is a tone of the column; the Explore parts and Installation ===== */
@@ -2679,9 +2683,9 @@ var D = /*__DATA__*/;
     return '<div class="abw">' + list + '<div class="abc"><span class="abtag">' + LEAFS + 'Suitable for adjustable beds</span><div class="abv">' + abSvg() + '</div></div></div>' + pts;
   }
   function heroView() {
-    var H = D.hero, B = CUR('discover/intro').bold || [], bold = function (t) { var h = esc(t); B.forEach(function (w) { h = h.replace(esc(w), '<b>' + esc(w) + '</b>'); }); return h; };
+    var YT = D.videos && D.videos.youtube, H = D.hero, B = CUR('discover/intro').bold || [], bold = function (t) { var h = esc(t); B.forEach(function (w) { h = h.replace(esc(w), '<b>' + esc(w) + '</b>'); }); return h; };
     return '<div class="hero"><div><div class="rc"><h2>' + esc(H.headline) + '</h2><p>' + bold(H.intro) + '</p><p>' + esc(H.note) + '</p></div></div>' +
-      '<div>' + filmPanel('Comfortable natural environment', 'Watch the whole film, full screen, with sound.', film(D.videos && D.videos.discover), '<button class="btn p fullbtn" type="button" data-playfull="discoverFull"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the full video</button>', 'Presentation video') + '</div></div>' +
+      '<div>' + filmPanel('Comfortable natural environment', YT ? 'A short preview here. The full film opens from YouTube only when you ask for it.' : 'A short preview of the film.', film(D.videos && D.videos.discover), YT ? '<button class="btn p fullbtn" type="button" data-playfull="youtube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Watch the full film on YouTube</button>' : '', 'Presentation video') + '</div></div>' +
       '<div class="fts f3">' + D.features.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('') + '</div>';
   }
   function factsView() {
@@ -2833,11 +2837,20 @@ var D = /*__DATA__*/;
   }
   function draw() { draw0(); boldTerms(); refit(); }
   (function () { var m = document.querySelector('.monitor'), t = null; if (m && m.addEventListener) m.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') { clearTimeout(t); t = setTimeout(refit, 80); } }, true); })();
-  /* THE FULL FILM: the loop in the panel is the short version; the whole presentation opens full screen, with controls and sound.
-     The file is the shop's own full presentation; nothing is loaded until the customer asks for it. */
+  /* THE FULL FILM: the loop in the panel is only a short preview: it plays in its frame and never opens. The whole film is on YouTube (D.videos.youtube = 'yt:<id>');
+     nothing is loaded until the customer asks for it, it opens in the privacy-enhanced player, and a plain link to YouTube is always shown with it.
+     (A model with its own full file, D.videos.<key> = 'https://...mp4', still opens it full screen.) */
   function playFull(key) {
     var u = D.videos && D.videos[key], m = $('#vmodal'), v = $('#vfull'); if (!u || !m || !v) return;
-    v.src = u; m.hidden = false; document.body.classList.add('vopen');
+    if (/^yt:/.test(u)) {
+      var yid = u.slice(3), yb = m.querySelector('.ytbox'); if (yb) yb.remove();
+      yb = document.createElement('div'); yb.className = 'ytbox';
+      yb.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0&playsinline=1" title="Botanic: the full film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="ytl" href="https://www.youtube.com/watch?v=' + yid + '" target="_blank" rel="noopener">Open the film on YouTube</a>';
+      v.hidden = true; m.appendChild(yb); m.hidden = false; document.body.classList.add('vopen');
+      var yrf = m.requestFullscreen || m.webkitRequestFullscreen; if (yrf) { try { var yr = yrf.call(m); if (yr && yr.catch) yr.catch(function () {}); } catch (yx) {} }
+      var yc = m.querySelector('.vclose'); if (yc) yc.focus(); return;
+    }
+    v.hidden = false; v.src = u; m.hidden = false; document.body.classList.add('vopen');
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
     var rf = m.requestFullscreen || m.webkitRequestFullscreen;
     if (rf) { try { var r = rf.call(m); if (r && r.catch) r.catch(function () {}); } catch (x) {} } else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (y) {} }   // iPhone Safari: the film's own full screen
@@ -2845,12 +2858,13 @@ var D = /*__DATA__*/;
   }
   function closeFull() {
     var m = $('#vmodal'), v = $('#vfull'); if (!m || m.hidden) return;
+    var yb = m.querySelector('.ytbox'); if (yb) yb.remove(); v.hidden = false;
     v.pause(); v.removeAttribute('src'); try { v.load(); } catch (x) {} m.hidden = true; document.body.classList.remove('vopen');
     if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (y) {} } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) { try { document.webkitExitFullscreen(); } catch (z) {} }
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeFull(); });
   document.addEventListener('click', function (e) {
-    var pf = e.target.closest('[data-playfull], .hero .fpan .vid'); if (pf) { playFull(pf.dataset.playfull || 'discoverFull'); return; }
+    var pf = e.target.closest('[data-playfull]'); if (pf) { playFull(pf.dataset.playfull || 'youtube'); return; }
     if (e.target.closest('#vmodal .vclose')) { closeFull(); return; }
     if (e.target.closest('[data-contents]')) { S.all = !S.all; draw(); toStage(); return; }
     if (e.target.closest('[data-goto]') && S.all) { S.all = false; }

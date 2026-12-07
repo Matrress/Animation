@@ -9,6 +9,6 @@ const audit = () => { const out = [], seen = new Set(); const scan = (root) => r
   for (const [name, q, vp, mob] of [['Standard Module', 'mode=std', { width: 1366, height: 900 }, false], ['Compact Module', 'mode=tv&view=tv', { width: 1366, height: 845 }, false], ['phone', 'mode=phone', { width: 390, height: 844 }, true]]) {
     const p = await (await b.newContext({ viewport: vp, isMobile: mob, hasTouch: mob })).newPage(); await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
     await p.goto('file://' + ROOT + '/dist/sim/shop.html?' + q); await p.waitForTimeout(2600); if (mob) { await p.click('#cfg-cta button').catch(() => {}); await p.waitForTimeout(900); }
-    const o = await p.evaluate(audit); n++; if (o.length && mob) console.log('WARN ' + name + ' (Botanic phone main button is a pill; the owner decides whether it follows the rounded-square law): ' + o.slice(0, 4).join(' | ')); else if (o.length) { bad++; console.log('FAIL ' + name + ': ' + o.slice(0, 8).join(' | ')); } else console.log('PASS ' + name + ': no pill-shaped action'); await p.close(); }
+    const o = await p.evaluate(audit); n++; if (o.length) { bad++; console.log('FAIL ' + name + ': ' + o.slice(0, 8).join(' | ')); } else console.log('PASS ' + name + ': no pill-shaped action'); await p.close(); }
   await b.close(); process.exit(bad ? 1 : 0);
 })();

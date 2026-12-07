@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { YOUTUBE_ID, YOUTUBE_URL, LOOP_URL, POSTER_URL } from './botanic-film.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => ((process.argv.find((x) => x.startsWith('--' + k + '=')) || '').split('=').slice(1).join('=')) || '';
@@ -30,7 +31,9 @@ h = once(h, '</style>', css + '</style>');
 const EXPLORE = [['bp-comfort', 'Comfort'], ['bp-benefits', 'Benefits'], ['bp-support', 'Support'], ['bp-adaptation', 'Adaptation'], ['bp-zones', '7-Zone'], ['bp-ventilation', 'Ventilation'], ['bp-hygiene', 'Hygiene'], ['bp-certs', 'Certifications'], ['bp-warranty', 'Warranty'], ['bp-delivery', 'Delivery']];
 const BUY = [['bp-size', 'Size'], ['bp-firmness', 'Firmness'], ['bp-height', 'Height'], ['bp-covers', 'Covers']];
 for (const [id] of [...EXPLORE, ...BUY]) if (id !== 'bp-size' && !h.includes('id="' + id + '"')) fail('the description has no section ' + id);
-const link = ([id, t]) => '<a href="#' + id + '" data-dd-jump="' + id + '">' + t + '</a>';
+const FILM_TOPICS = [['bp-benefits', 'Benefits'], ['bp-adaptation', 'Adaptation'], ['bp-zones', '7-Zone'], ['bp-ventilation', 'Ventilation'], ['bp-certs', 'Certifications']];   // the five topics that have a short film
+const jumpId = (id) => FILM_TOPICS.some((f) => f[0] === id) ? id + '-w' : id;   // a topic with a film card is reached at its card (the section follows directly below)
+const link = ([id, t]) => '<a href="#' + jumpId(id) + '" data-dd-jump="' + jumpId(id) + '">' + t + '</a>';
 const bar = '<nav id="bp-bar" aria-label="Topics"><div class="bp-bar__r"><span class="bp-bar__k">Explore</span>' + EXPLORE.map(link).join('') + '</div>' +
   '<div class="bp-bar__r bp-buy"><span class="bp-bar__k">Select &amp; Buy</span>' + BUY.map(link).join('') + '</div>' +
   '<a class="bp-cmp" href="#bp-top" data-dd-compact>Compact Module</a><a class="bp-up" href="#bp-top-head" data-dd-top>&uarr; Top</a></nav>';
@@ -50,6 +53,33 @@ addSlot('bp-firmness', 'firmness', 'Choose your firmness in the FIRMNESS selecto
 addSlot('bp-height', 'depth', 'Choose your depth in the DEPTH selector beside this text.');
 addSlot('bp-covers', 'cover', 'Choose your cover in the COVERS selector beside this text.');
 
+// 4a. FILMS (owner, 6 Dec): the system of Dual Plush, with Botanic's own films and words.
+//     - each of the five topics with a short film gets a preview card ABOVE its section: the film only plays (a loop, no controls, never opens), the topic's own approved
+//       caption beside it, and a button that opens the section directly below; the section itself keeps its id, so every link and test still finds it;
+//     - the top of the page shows the short preview (it only plays) and a card for the full film on YouTube: nothing is loaded from YouTube until it is asked for, and the
+//       plain YouTube link is always there, also without scripts.
+//     The sentences are the approved ones, moved and not rewritten; the build checks it.
+const moved = [];
+for (const [id, label] of FILM_TOPICS) {
+  const tagRe = new RegExp('<details class="[^"]*" id="' + id + '">'); const tm = tagRe.exec(h); if (!tm) fail('no closed section ' + id + ' for its film card');
+  const start = tm.index; let depth = 0, end = -1; const dre = /<(\/?)details\b[^>]*>/g; dre.lastIndex = start;
+  for (let t; (t = dre.exec(h));) { depth += t[1] ? -1 : 1; if (depth === 0) { end = dre.lastIndex; break; } }
+  if (end < 0) fail('section ' + id + ' does not close');
+  let sec = h.slice(start, end);
+  const fm = /<figure class="dd-v"><div class="dd-v__f"><video[^>]*><source src="([^"]+)" type="video\/mp4"><\/video><\/div><figcaption><span class="k-mode">([^<]*)<\/span> <strong>([^<]*)<\/strong> <span>([^<]*)<\/span><\/figcaption><\/figure>/.exec(sec);
+  if (!fm) fail('no film figure found in ' + id);
+  sec = sec.replace(fm[0], ''); moved.push([fm[2], fm[3], fm[4]]);
+  const card = '<div class="bp-pv"><div class="bp-pv__m"><figure class="dd-v bp-film"><div class="dd-v__f"><video class="dd-loop" muted loop playsinline preload="none" data-src="' + fm[1] + '" aria-hidden="true"></video></div></figure></div>' +
+    '<div class="bp-pv__b"><small class="bp-pv__k">' + label + ' &middot; Film</small><p class="bp-pv__l"><span class="k-mode">' + fm[2] + '</span> <strong>' + fm[3] + '</strong></p><p class="bp-pv__t">' + fm[4] + '</p>' +
+    '<a class="bp-go" href="#' + id + '" data-dd-jump="' + id + '">Open the &ldquo;' + label + '&rdquo; section below <span aria-hidden="true">&darr;</span></a></div></div>';
+  h = h.slice(0, start) + '<div class="bp-tw" id="' + id + '-w">' + card + sec + '</div>' + h.slice(end);
+}
+// the top: the short preview that only plays, and the full film on YouTube (on request)
+const heroRe = /<figure class="dd-v dd-film"><div class="dd-v__f"><video[^>]*><source src="[^"]+" type="video\/mp4"><\/video><\/div><figcaption>([\s\S]*?)<\/figcaption><\/figure>/;
+const hm = heroRe.exec(h); if (!hm) fail('the top film was not found');
+const yt = YOUTUBE_ID ? '<a class="bp-yt" href="' + YOUTUBE_URL + '" target="_blank" rel="noopener" data-dd-yt="' + YOUTUBE_ID + '"><span class="bp-yt__p" aria-hidden="true">&#9654;</span><span class="bp-yt__t"><small>The full film &middot; YouTube</small><strong>Watch the full Botanic film</strong><em>It opens only when you tap it. Nothing is loaded from YouTube before that.</em></span></a>' : '';
+h = h.replace(hm[0], '<div class="bp-hf"><figure class="dd-v dd-film bp-hv"><div class="dd-v__f"><video class="dd-loop" muted loop playsinline preload="none" poster="' + POSTER_URL + '" data-src="' + LOOP_URL + '" aria-hidden="true"></video></div><figcaption>' + hm[1] + '</figcaption></figure>' + yt + '</div>');
+
 // 4b. the gallery slides carry their own script-free lightbox (details/summary): a visitor without the television still enlarges a picture and closes it
 //     with a second tap. When the television is on the page it handles the click itself (its richer lightbox) and the summary does not open.
 let nSlides = 0;
@@ -62,8 +92,11 @@ const LBX = '#bp-top.dd-std .dd-gal__s>.dd-lbx{width:100%;height:100%}#bp-top.dd
   '#bp-top.dd-std .dd-lbx[open]>summary .dd-lbx__x{display:block;position:absolute;top:16px;right:16px;font:700 14px var(--f);color:#FBFBED!important;background:var(--tv1);border:1.5px solid var(--lime);border-radius:8px;padding:8px 14px}';
 h = once(h, '</style>', LBX + '</style>');
 // 5. nothing approved was lost: every word of the source is still in the result, in the same order
-const words = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&uarr;/g, ' ').split(/\s+/).filter(Boolean);
-const a = words(src), b = words(h); let j = 0, lost = 0;
+const words = (s) => s.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&uarr;|&darr;|&rarr;|&middot;|&ldquo;|&rdquo;|&#9654;/g, ' ').split(/\s+/).filter(Boolean);
+// the five topic captions were moved up into their cards: they are checked in place (in the card, whole), and the rest of the page in its original order
+const srcRest = src.replace(/<figure class="dd-v"><div class="dd-v__f"><video[^>]*><source src="[^"]+" type="video\/mp4"><\/video><\/div><figcaption>[\s\S]*?<\/figcaption><\/figure>/g, ' ');
+const a = words(srcRest), b = words(h); let j = 0, lost = 0;
+for (const [m1, t1, s1] of moved) { const wanted = words('<b>' + m1 + '</b> ' + t1 + ' ' + s1).join(' '); if (!words(h).join(' ').includes(wanted)) fail('caption not found whole in its film card: ' + t1); }
 for (const w of a) { while (j < b.length && b[j] !== w) j++; if (j >= b.length) { lost++; break; } j++; }
 if (lost) fail('approved text no longer found in order in the result');
 const added = b.length - a.length;

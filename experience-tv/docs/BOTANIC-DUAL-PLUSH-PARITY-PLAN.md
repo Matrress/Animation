@@ -45,7 +45,7 @@ Each phase ends with a commit on `claude/funny-johnson-b4mod7`, offline tests an
 ## Decisions with a default (the owner can overrule)
 
 - **A. Analytics layer**: ported but OFF, no network, enabled only by an explicit config and consent. Default: port, off.
-- **B. Botanic full film on YouTube**: needs the film id from the owner. Default: keep today's films, build the on-request player, leave the id empty (feature hidden).
+- **B. Botanic full film on YouTube**: built (6 Dec). The id (`j-cXNcRgJ-A`, the owner's channel) is one line in `tools/botanic-film.mjs`; empty = hidden. To be confirmed by the owner.
 - **C. Cut-out job in PR #113**: not Botanic; stays with the Dual Plush session.
 
 ## What stays unproven from here

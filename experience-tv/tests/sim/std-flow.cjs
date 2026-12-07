@@ -34,7 +34,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[2]; s.selectedIndex = 3; s.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(700);
   ok(await p.evaluate(() => document.querySelector('[data-pk="firmness"][data-k="Firm"]')?.getAttribute('aria-pressed') === 'true'), 'the shop\'s dropdown moves the picker (two-way)');
   // topic bar, switch to the compact module and back
-  await p.click('#bp-bar [data-dd-jump="bp-hygiene"]'); await p.waitForTimeout(800);
+  await p.click('#bp-bar [data-dd-jump="bp-hygiene"]'); await p.waitForFunction(() => { const y = scrollY; clearTimeout(window.__st); if (window.__sy === y) return (window.__n = (window.__n || 0) + 1) > 3; window.__sy = y; window.__n = 0; return false; }, null, { polling: 120, timeout: 6000 }).catch(() => {});   // the page is long now: wait until the smooth scroll has stopped
   ok(await p.evaluate(() => document.getElementById('bp-hygiene').getBoundingClientRect().top < 120 && document.getElementById('bp-hygiene').open), 'the topic bar brings Hygiene into view, open, under the bar');
   ok(await p.evaluate(() => getComputedStyle(document.querySelector('#bp-bar .bp-cmp')).display !== 'none'), 'the bar offers the Compact Module');
   await p.click('#bp-bar [data-dd-compact]'); await p.waitForTimeout(1500);

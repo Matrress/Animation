@@ -299,7 +299,7 @@
   var onResize = function () { clearTimeout(onResize.t); onResize.t = setTimeout(bleed, 60); };
 
   /* ---------- mount and unmount (Ecwid swaps product pages without reloading) ---------- */
-  function schedule() { if (pending) return; pending = setTimeout(function () { pending = null; pull(); ensureFold(); galScan(); stdLive(); bleed(); }, 80); }
+  function schedule() { if (pending) return; pending = setTimeout(function () { pending = null; pull(); ensureFold(); galScan(); loopScan(); stdLive(); bleed(); }, 80); }
   function mount(pid) {
     if (host && doc.body.contains(host)) return host;
     if (isPhone() && !global.__ddtvForceTv) return null;
@@ -327,7 +327,7 @@
     doc.addEventListener('change', onNativeChange, true); doc.addEventListener('focusin', stdFocus, true); doc.addEventListener('pointerdown', stdFocus, true);
     poll = setInterval(function () { if (!doc.hidden) { keep(); pull(); } }, 1500);
     lastPid = pid;
-    galScan();
+    galScan(); loopScan();
     keep();
     return host;
   }
@@ -335,7 +335,7 @@
   function keep() {
     var cl = doc.documentElement.classList; if (!host || !A) return;
     if (!doc.getElementById('ddtv-page-css')) pageStyle();
-    galScan();
+    galScan(); loopScan();
     if (A.S && A.S.view === 'tv' && !cl.contains('ddtv-classic')) {
       if (!cl.contains('ddtv-on')) cl.add('ddtv-on');
       if (!inForce()) { adopt(); fallback = true; }
@@ -559,6 +559,22 @@
     }
   }
   function galScan() { var g = doc.querySelectorAll('.dd-gal:not([data-ddg])'); for (var i = 0; i < g.length; i++) { try { galWire(g[i]); } catch (e) { g[i].setAttribute('data-ddg', 'x'); } } }
+  /* Films of the Standard Module (owner, 6 Dec): the short film of a topic and the preview at the top only play, in their own frame, while they are on screen.
+     They never open: no controls, no big-screen button. Nothing is downloaded until the frame comes near the screen; with "reduce motion" on, the first picture is shown and nothing moves. */
+  var loopIO = null, calmMotion = false; try { calmMotion = !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  function loopPlay(v, on) {
+    try {
+      if (on) { if (!v.getAttribute('src') && v.getAttribute('data-src')) v.setAttribute('src', v.getAttribute('data-src') + (calmMotion ? '#t=0.4' : ''));
+        if (!calmMotion) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+      else if (v.getAttribute('src')) v.pause();
+    } catch (e) {}
+  }
+  function loopScan() {
+    var vs = doc.querySelectorAll('video.dd-loop:not([data-ddl])'); if (!vs.length) return;
+    for (var i = 0; i < vs.length; i++) { var v = vs[i]; v.setAttribute('data-ddl', '1'); v.muted = true;
+      if (global.IntersectionObserver) { if (!loopIO) loopIO = new global.IntersectionObserver(function (es) { for (var j = 0; j < es.length; j++) loopPlay(es[j].target, es[j].isIntersecting); }, { rootMargin: '160px 0px' }); loopIO.observe(v); }
+      else loopPlay(v, true); }
+  }
 
   /* ?ddtv=debug (kept for the tab, ?ddtv=nodebug ends it): a small read-out in the corner with what the page is doing, for a screenshot from a device that cannot be inspected */
   (function debugPanel() {
