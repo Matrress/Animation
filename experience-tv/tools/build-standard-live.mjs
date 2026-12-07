@@ -63,6 +63,12 @@ addSlot('bp-firmness', 'firmness', 'Choose your firmness in the FIRMNESS selecto
 // the firmness calculator of the television, at the very top of Firmness (above the picker): empty here, the television builds it once (and it stays empty, and hidden, without the television)
 { const i = h.indexOf('id="bp-firmness"'), j = h.indexOf('<div class="dd-t__b">', i) + '<div class="dd-t__b">'.length;
   h = h.slice(0, j) + '<div class="dd-calc bp-calc" id="bp-calc" data-dd-calc="firmness"></div>' + h.slice(j); }
+// owner, 7 Dec: with the calculator and the picker at the top, Firmness states no level or range a second time on the open page. Everything else the section says (the two
+// opening texts, the four level cards with their ranges, the decision cards, "how it works", "who is it for") stands in ONE closed block under them. The words are the same, moved.
+{ const i = h.indexOf('id="bp-firmness"'), sEnd = h.indexOf('</section>', i), b = h.indexOf('<div class="dd-t__b">', i), lead = h.indexOf('<p class="dd-lead">', b);
+  if (i < 0 || sEnd < 0 || b < 0 || lead < 0 || lead > sEnd) fail('no firmness text to collapse');
+  const bodyEnd = h.lastIndexOf('</div>', sEnd); if (bodyEnd < lead) fail('firmness body end not found');
+  h = h.slice(0, lead) + '<details class="dd-m dd-learn" id="bp-firmness-more"><summary>Learn more about firmness</summary><div class="dd-m__b">' + h.slice(lead, bodyEnd) + '</div></details>' + h.slice(bodyEnd); }
 addSlot('bp-height', 'depth', 'Choose your depth in the DEPTH selector beside this text.');
 addSlot('bp-covers', 'cover', 'Choose your cover in the COVERS selector beside this text.');
 

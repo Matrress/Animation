@@ -1,0 +1,55 @@
+// Owner's 7 Dec defects on the Botanic Standard Module (local simulated page; nothing leaves this machine).
+//   P1 the firmness section keeps the calculator and the picker open; everything else is in one closed collapse
+//   P2 no firmness level or kg range is printed twice on the open page (ranges live only in the closed block)
+//   P3 a chosen card is readable: every word of a pressed card has >= 4.5:1 against the card, even when the shop's own style sheet colours <b> dark
+//   P4 the tax line is gone; the price says "in total"
+// usage: NODE_PATH=$(npm root -g) node tests/sim/std-polish.cjs
+const { chromium } = require('playwright'); const path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS ' + m); } else { bad++; console.log('FAIL ' + m); } };
+(async () => {
+  const b = await chromium.launch({ args: ['--no-sandbox'] }), p = await (await b.newContext({ viewport: { width: 1180, height: 820 } })).newPage();
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.route(/^https?:\/\/(?!localhost)/, (r) => r.abort());
+  await p.goto('file://' + ROOT + '/dist/sim/shop.html?mode=std&promo=20'); await p.waitForTimeout(2600);
+  // P1
+  const f = await p.evaluate(() => { const s = document.getElementById('bp-firmness'), m = document.getElementById('bp-firmness-more'); const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden'; };
+    return { more: !!m, closed: m && !m.open, calc: vis(document.getElementById('bp-calc')), pick: vis(s.querySelector('[data-dd-pick="firmness"]')), summary: m && /learn more/i.test(m.querySelector('summary').textContent), inside: m && m.querySelectorAll('.k-kg').length };
+  });
+  ok(f.more && f.closed && f.summary, 'P1 Firmness: one closed "Learn more about firmness" collapse exists');
+  ok(f.calc && f.pick, 'P1 the calculator and the firmness picker stay visible at the top');
+  ok(f.inside >= 4, 'P1 the firmness cards (kg ranges) are inside the collapse (' + f.inside + ')');
+  // P2: on the open page (collapse closed) no kg range is visible anywhere in the Firmness section
+  const dup = await p.evaluate(() => { const s = document.getElementById('bp-firmness'); const seen = []; s.querySelectorAll('*').forEach((e) => { if (e.children.length) return; if (e.closest('#bp-firmness-more:not([open])') && !e.closest('summary')) return; const t = e.textContent; if (/\d+\s*[–-]\s*\d+\s*kg|\d+\+\s*kg/.test(t) && e.getBoundingClientRect().height > 0) seen.push(t.trim().slice(0, 60)); }); return seen; });
+  ok(dup.length === 0, 'P2 no kg range is printed on the open Firmness page' + (dup.length ? ': ' + dup.join(' | ') : ''));
+  // P3: pick a size family, a size, firmness, depth, cover and measure every pressed card
+  await p.click('[data-pk="fam"][data-k="king"]'); await p.waitForTimeout(300); await p.click('.pk-sz >> nth=0'); await p.waitForTimeout(400);
+  await p.click('[data-pk="firmness"][data-k="Medium"]'); await p.waitForTimeout(400); await p.click('[data-pk="depth"][data-k="24"]'); await p.waitForTimeout(400); await p.click('[data-pk="cover"][data-k="2"]'); await p.waitForTimeout(700);
+  const worst = await p.evaluate(() => {
+    const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number); const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(m[0]) + .7152 * f(m[1]) + .0722 * f(m[2]); };
+    const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    const out = []; document.querySelectorAll('#bp-top .pk-c[aria-pressed="true"], #bp-top .pk-fam[aria-pressed="true"]').forEach((card) => {
+      const bg = getComputedStyle(card).backgroundColor;
+      card.querySelectorAll('b,strong,span,small,em,i').forEach((e) => { if (e.matches('.pk-ok,.pk-for') || !e.textContent.trim() || e.children.length) return; if (e.getBoundingClientRect().height === 0) return; out.push({ t: e.textContent.trim().slice(0, 30), r: +cr(getComputedStyle(e).color, bg).toFixed(2) }); });
+    }); return { n: document.querySelectorAll('#bp-top [aria-pressed="true"]').length, out };
+  });
+  ok(worst.out.length >= 4, 'P3 measured ' + worst.out.length + ' words on ' + worst.n + ' pressed cards');
+  const low = worst.out.filter((x) => x.r < 4.5);
+  ok(low.length === 0, 'P3 every word of a pressed card has >= 4.5:1' + (low.length ? ' - low: ' + JSON.stringify(low.slice(0, 5)) : ' (lowest ' + Math.min(...worst.out.map((x) => x.r)) + ')'));
+  // P4
+  const pr = await p.evaluate(() => { const t = document.querySelector('.product-details__product-price-taxes'); const v = document.querySelector('.details-product-price__value'); return { taxShown: !!t && t.getBoundingClientRect().height > 0, after: getComputedStyle(v, '::after').content, text: document.querySelector('.product-details__product-price-row')?.innerText || '' }; });
+  ok(!pr.taxShown && !/tax/i.test(pr.text), 'P4 no tax line is shown');
+  ok(/in total/.test(pr.after), 'P4 the price says "in total" (' + pr.after + ')');
+  // P5: the size list shows the size alone (no "(+£...)" that reads as a fee); the option's value is untouched
+  const sz = await p.evaluate(() => { const sel = [...document.querySelectorAll('.details-product-option select')][0]; const o = [...sel.options].filter((x) => x.selectedIndex !== 0); const t = o.map((x) => x.textContent); return { fee: t.filter((x) => /\(\s*[+-]\s*£/.test(x)).length, n: t.length, raw: o.filter((x) => x.hasAttribute('data-dd-raw')).length, sample: t[2] }; });
+  ok(sz.n > 5 && sz.fee === 0 && sz.raw > 5, 'P5 the size list shows no "(+£...)" fee (' + sz.sample + '); the original label is kept in data-dd-raw (' + sz.raw + ')');
+  // P6: choosing a size in the shop's own dropdown leads straight to the next topic (Firmness), which is brought into view and open
+  await p.reload(); await p.waitForTimeout(2600);
+  await p.evaluate(() => scrollTo(0, 0));
+  await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[0]; s.selectedIndex = 4; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); });
+  await p.waitForTimeout(2200);
+  const nx = await p.evaluate(() => { const e = document.getElementById('bp-firmness'); const r = e.getBoundingClientRect(); return { top: Math.round(r.top), step: e.getAttribute('data-dd-step'), open: e.open !== false }; });
+  ok(/Next: Choose your firmness · 1 of 4/.test(nx.step || '') && nx.top >= 0 && nx.top < 450, 'P6 after the size, the page leads to Firmness: it is marked "' + nx.step + '" and sits at ' + nx.top + ' px from the top');
+  ok(errs.length === 0, 'no JS errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
+  await b.close(); console.log('\n' + pass + ' passed, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
+})();

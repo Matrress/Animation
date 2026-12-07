@@ -91,3 +91,11 @@
 /* "For you": the level the calculator found, marked on its card in the picker below */
 #bp-top.dd-std .pk-for{display:inline-block;align-self:flex-start;margin:0 0 4px;padding:2px 8px;border-radius:7px;border:1px solid #4D5F00;background:#E9EFC6;color:#3B4A00!important;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
 #bp-top.dd-std .pk-c.pk-rec:not([aria-pressed=true]){border-color:#4D5F00;box-shadow:0 0 0 3px rgba(110,134,1,.25)}
+/* owner, 7 Dec: a chosen card is always readable. Whatever the shop's own style sheet sets on b, strong, span or small, the words of a pressed card take the card's light colour (the name of a size, a family, a firmness, a depth, a cover). */
+#bp-top.dd-std .pk-c[aria-pressed=true] b,#bp-top.dd-std .pk-c[aria-pressed=true] strong,#bp-top.dd-std .pk-c[aria-pressed=true] span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c[aria-pressed=true] small,#bp-top.dd-std .pk-fam[aria-pressed=true] b,#bp-top.dd-std .pk-fam[aria-pressed=true] strong{color:#F7F5E8!important;opacity:1}
+/* owner, 7 Dec: no tax line, ever. The price says "in total"; the shop's own old price, "Save n%" and new price stay. */
+.product-details:has(#bp-top.dd-std) .product-details__product-price-taxes{display:none!important}
+.product-details:has(#bp-top.dd-std) .details-product-price__value::after{content:" in total";font-size:.5em;font-weight:500;letter-spacing:.02em;color:#4B4732;white-space:nowrap}
+/* owner, 7 Dec: the closed block that holds everything else about firmness */
+#bp-top.dd-std .dd-learn{margin:14px 0 4px}
+#bp-top.dd-std .dd-learn>.dd-m__b>.dd-m{margin:12px 0}

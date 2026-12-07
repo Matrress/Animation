@@ -464,6 +464,9 @@
         var el = doc.getElementById(STD_SEC[next]); if (!el) return;
         el.classList.add('dd-next'); el.setAttribute('data-dd-step', 'Next: ' + STD_ASK[next] + ' · ' + done + ' of ' + STD_ORDER.length + ' chosen');
         stdOpen(el); stdScrollTo(el); stdHit(el);
+        // Owner, 7 Dec: on a tablet the native picker closes after the choice and the page may be put back where it was; once the picker has gone, make sure the next topic is really in view
+        try { if (e.target && e.target.blur) e.target.blur(); } catch (x) { /* extra */ }
+        clearTimeout(stdAdvance.r); stdAdvance.r = setTimeout(function () { var rc = el.getBoundingClientRect(), vh = global.innerHeight || 800; if (rc.top < stdOff() - 6 || rc.top > vh * 0.45) stdScrollTo(el); }, 650);
       } else {
         var bag = doc.getElementById('ddtv-order') || doc.querySelector('.details-product-purchase__add-to-bag') || doc.querySelector('.details-product-purchase');
         if (bag) { try { bag.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { bag.scrollIntoView(); } stdHit(bag); }
@@ -508,11 +511,20 @@
     if (old.__h !== h) { old.__h = h; old.innerHTML = h; }
   }
   function stdTop() { return doc.getElementById('bp-top'); }
+  /* Owner, 7 Dec: the shop prices each size as a whole, so its list shows every size as "(+£797)", which reads as a fee. In the Standard Module the list shows the size alone;
+     the real price is in the price line above and in the order card. Display only: the option's value, and the shop's own price, are not touched. */
+  var STD_FEE = /\s*\(\s*[+\-\u2212]\s*£\s*[\d.,\s\u00a0]+\)\s*$/;
+  function stdTidySizes() {
+    var sel = selectFor('size'); if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) { var o = sel.options[i], t = o.textContent || '';
+      if (STD_FEE.test(t)) { if (!o.hasAttribute('data-dd-raw')) o.setAttribute('data-dd-raw', t); o.textContent = t.replace(STD_FEE, ''); } }
+  }
   function stdLive(force) {
     try { stdOrder(); } catch (e) { /* the order card is an extra */ }
     var top = stdTop(); if (!top || !A || !A.art || !A.pick) return;
     if (!top.__ddw) { top.__ddw = 1; top.addEventListener('click', stdClick); doc.addEventListener('change', stdAdvance, true); }
     top.classList.add('dd-live');
+    stdTidySizes();
     var sig = JSON.stringify(readShop()) + '|' + stdFam;
     if (!force && sig === stdSig && top.__ddd) return; stdSig = sig; top.__ddd = 1;
     var a = top.querySelectorAll('[data-dd-art]'), i, h;
