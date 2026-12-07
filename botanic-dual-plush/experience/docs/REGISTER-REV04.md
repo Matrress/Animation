@@ -236,3 +236,11 @@
 **Граница:** процесът „потвърди, после мърдай" е в Стандартния модул (там е воденето от Rev08). Компактният модул пази собственото си поведение. Нищо не е приложено в Екуид и нищо не е публикувано; TV файлът има нов хеш, затова при инсталиране трябва нова задача за публикуване и нов PR на моста.
 
 **Тест:** `rev13.cjs` (камера, заглавие, допир до SIZE, примигване, ход след ~1,1 s, отмяна със скрол и със клик на тема, ход без намеса).
+
+## Revision 14 (7 Dec 2026): Safari drawings and the five-step guide
+
+- **Cover finish drawings (iPad Safari showed empty frames).** The two owner drawings are now baked as plain paths in `src/finish.svgs.json`: every transform is applied to the path data, ink and fill are written on each path, and the run-time `<style>` block, the class rules and `vector-effect` are gone. The SVG carries `width`/`height` and `preserveAspectRatio`. Not verified in real Safari (no WebKit in this build environment): it removes every feature known to differ between engines.
+- **The selection never stalls.** Cause found in the code: the pending move to the next choice was cancelled by any `scroll` event, and iPad Safari sends scroll events by itself (a dropdown closing, the page settling). Now only deliberate acts cancel it (finger drag, wheel, navigation key, a new press after 0.6 s).
+- **"Your selection" strip** (above the shop's first dropdown): five steps (Size, Depth, Firmness, Cover, Finish) with ticks, the current step ringed, and one button "Next: Choose your …" that goes to the next missing choice. It works from any starting choice and disappears when all five are made (the order card takes over).
+- Tested with real touch taps on an iPad-size touch screen (start from size) and with clicks starting from finish, firmness, cover and depth: all five made, Add to Bag ready, no page errors.
+- Publishing: bridge PR #120 (TV file `botanic-dual-plush-tv-d02450976cf49e5921b8.js`), only on the owner's word. After it is live the test product's pointer changes only in `data-ddtv-tv`.
