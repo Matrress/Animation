@@ -69,3 +69,13 @@ Open the Live Preview and choose **Before you install**. It shows what goes live
 - Files for Revision 10: TV `dist/botanic-dual-plush-tv-501c230aff2f90843eb0.js` (job `ddtv-dual-plush-tv-rev08-20261206`, refreshed), phone `dist/botanic-dual-plush-phone-c3aaa932da7d9d126aec.js` (new job `ddtv-dual-plush-phone-rev08-20261206`; the unpublished `-phone-rev07-` job was removed).
 - Pointer lines changed with the new hashes; they are in `ecwid/install-pointer.test-881185369.html` and `ecwid/install-pointer.MAIN-775209252.test-channel.html`. Nothing is applied to any product.
 - Test on the live test page before any main-product work: create a promotion in Ecwid, choose five options, check the saving line in each module, press Add to Bag, look at the cart, and stop before Place order.
+
+## Revision 11: the order that avoids the empty gallery (mandatory)
+
+1. Publish the files first: bridge PR #113 (needs the owner's go and a technical check). It carries the two bundles, the main film and the pictures.
+2. Run `node test/preflight.mjs` in `botanic-dual-plush/experience`. It must print **READY**. If it prints NOT READY, stop: a description applied now shows empty frames and films that do not play.
+3. Only then stage, preview and apply the description (`ecwid/description.html`, the pointer is its last line). Apply needs a fresh fingerprint and separate approval.
+4. Open the test page with `?ddtv=test`: gallery shows its pictures, films play, five options, price, Add to Bag.
+5. Rollback: remove the `<div id="ddtv-pointer" …>` line, or re-apply the backup.
+
+The TV file now hides any picture or film that cannot be loaded and keeps the gallery honest (count, dots, hidden when empty). This is a safety net, not a replacement for steps 1–2.
