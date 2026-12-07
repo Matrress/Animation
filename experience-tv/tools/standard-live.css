@@ -132,3 +132,31 @@
 #bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#CACA4A;color:#1F2A00!important}
 #bp-top.dd-std .pk-sz b{font-size:18px}
 #bp-top.dd-std .pk-sz span{font-size:15px}
+
+/* ===== owner, 7 Dec (round 4): ONE RULE FOR EVERY SELECTING CARD (size families, sizes, depth, firmness, covers):
+   always dark with white words; chosen = green. The four firmness levels each have their own dark brown, all with white words. ===== */
+#bp-top.dd-std .pk-c,#bp-top.dd-std .pk-fam{background:#384442!important;border:1.5px solid #556662!important;color:#FFFFFF!important}
+#bp-top.dd-std .pk-c b,#bp-top.dd-std .pk-c strong,#bp-top.dd-std .pk-c span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c small,#bp-top.dd-std .pk-c em:not(.pk-ok),#bp-top.dd-std .pk-fam b,#bp-top.dd-std .pk-fam .pk-mine,#bp-top.dd-std a.pk-c b{color:#FFFFFF!important;opacity:1!important}
+#bp-top.dd-std .pk-c:hover,#bp-top.dd-std .pk-fam:hover{background:#46544F!important}
+#bp-top.dd-std .pk-c[aria-pressed=true],#bp-top.dd-std .pk-fam[aria-pressed=true]{background:#587000!important;border-color:#C5E04A!important;box-shadow:0 0 0 3px rgba(169,194,58,.55)!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px rgba(169,194,58,.55)!important}
+#bp-top.dd-std .pk-fam{box-shadow:inset 5px 0 0 var(--g)}
+/* the number of sizes: a clear badge, not green */
+#bp-top.dd-std .pk-fam small,#bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#52625E!important;border:1.5px solid rgba(255,255,255,.6);color:#FFFFFF!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#3F5200!important}
+/* a chosen card keeps white words (the older chosen-card rule used cream) */
+#bp-top.dd-std .pk-c[aria-pressed] b,#bp-top.dd-std .pk-c[aria-pressed] strong,#bp-top.dd-std .pk-c[aria-pressed] span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c[aria-pressed] small,#bp-top.dd-std .pk-fam[aria-pressed] b,#bp-top.dd-std .pk-fam[aria-pressed] strong,#bp-top.dd-std .pk-fam[aria-pressed] .pk-mine{color:#FFFFFF!important}
+/* the "Selected" and "For you" tags stay readable on the dark and on the green card */
+#bp-top.dd-std .pk-c .pk-ok,#bp-top.dd-std .pk-c[aria-pressed=true] .pk-ok{background:#FFFFFF!important;color:#2F3D00!important}
+#bp-top.dd-std .pk-c .pk-ok svg{color:#2F3D00!important;stroke:#2F3D00!important}
+#bp-top.dd-std .pk-c .pk-for{background:#FFFFFF!important;color:#2F3D00!important;border-color:#FFFFFF!important}
+/* the four firmness levels: own colours, dark browns from lighter to deeper, white words */
+#bp-top.dd-std .pk-fm[data-k="Soft"]:not([aria-pressed=true]){background:#7F6B4D!important}
+#bp-top.dd-std .pk-fm[data-k="Medium"]:not([aria-pressed=true]){background:#66543B!important}
+#bp-top.dd-std .pk-fm[data-k="Firm"]:not([aria-pressed=true]){background:#4E402D!important}
+#bp-top.dd-std a.pk-fm.pk-xf{background:#352B20!important}
+#bp-top.dd-std .pk-fm[data-k="Soft"]:not([aria-pressed=true]):hover{background:#8C7757!important}
+#bp-top.dd-std .pk-fm[data-k="Medium"]:not([aria-pressed=true]):hover{background:#73604A!important}
+#bp-top.dd-std .pk-fm[data-k="Firm"]:not([aria-pressed=true]):hover{background:#5C4C37!important}
+#bp-top.dd-std a.pk-fm.pk-xf:hover{background:#443728!important}
+#bp-top.dd-std a.pk-c,#bp-top.dd-std a.pk-c:hover{color:#FFFFFF!important}
