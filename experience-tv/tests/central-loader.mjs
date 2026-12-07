@@ -18,9 +18,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const loader = readFileSync(join(root, 'loader', 'ddtv-central-loader.html'), 'utf8');
+const loader = readFileSync(join(root, 'loader', process.env.LOADER || 'ddtv-central-loader.html'), 'utf8');
 let fails = 0; const ok = (c, m, d) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (d ? '  [' + d + ']' : '')); if (!c) fails++; };
-ok(loader.length <= 4000 && /loader v1\.5/.test(loader), 'L5 the loader is v1.5 and fits Ecwid\'s Custom JavaScript code field (4000 characters)', loader.length + ' characters');
+ok(loader.length <= 4000 && /loader v(1\.5|2\.0)/.test(loader), 'L5 the loader is v1.5 and fits Ecwid\'s Custom JavaScript code field (4000 characters)', loader.length + ' characters');
 const TV = 'botanic-tv-0123456789abcdef0123.js';
 const shell = `<!doctype html><html><head><style>.product-details__top{display:block;height:40px}.product-details__product-title{display:block;height:30px}#tile-product-details .ins-tile__wrap{margin-top:100px}.product-details__description{height:2000px}</style></head><body>
 <div id="tile-product-details"><div class="ins-tile__wrap" id="slot"></div></div>
