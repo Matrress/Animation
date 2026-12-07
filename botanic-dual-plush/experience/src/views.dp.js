@@ -311,7 +311,7 @@
     if (r === 'size') {
       var cur = S.size, fam = (ui && ui.fam) ? SGRP.filter(function (x) { return x.id === ui.fam; })[0] : (cur ? sgOf(cur) : null);
       var h = '<div class="pk-fams" role="group" aria-label="Size families">' + SGRP.map(function (g) { var n = sgSizes(g).length, on = fam === g;
-        return '<button type="button" class="pk-fam" data-pk="fam" data-k="' + g.id + '" aria-pressed="' + on + '" style="--g:' + g.c + '"><b>' + esc(g.name.replace(/^All | Sizes$/g, '')) + '</b><small>' + n + (n === 1 ? ' size' : ' sizes') + '</small>' + (cur && sgOf(cur) === g ? '<em class="pk-mine">' + ok + esc(cur.name) + '</em>' : '') + '</button>'; }).join('') + '</div>';
+        return '<button type="button" class="pk-fam" data-pk="fam" data-k="' + g.id + '" aria-pressed="' + on + '" style="--g:' + g.c + '"><b>' + esc(g.name.replace(/^All | Sizes$/g, '')) + '</b><small><strong>' + n + '</strong> ' + (n === 1 ? 'size' : 'sizes') + '</small>' + (cur && sgOf(cur) === g ? '<em class="pk-mine">' + ok + esc(cur.name) + '</em>' : '') + '</button>'; }).join('') + '</div>';
       h += fam ? '<div class="pk-sizes" role="group" aria-label="' + esc(fam.name) + '">' + sgSizes(fam).map(function (s) { var k = s.dims.join('x'), on = !!cur && cur.dims.join('x') === k;
         return btn('size', k, on, 'pk-sz', '<b>' + esc(s.name) + '</b><span>' + s.dims[0] + ' × ' + s.dims[1] + ' cm</span><small>' + inch(s.dims[0]) + ' × ' + inch(s.dims[1]) + ' in</small>', '--g:' + fam.c); }).join('') + '</div>'
         : '<p class="pk-hint">Choose a size family to see its sizes.</p>';
@@ -326,6 +326,6 @@
         return btn('cover', String(i), on, 'pk-cv', '<span class="pk-tex" style="background-image:url(' + esc(x.img) + ')" role="img" aria-label="' + esc(x.name) + '"></span><b>' + esc(x.name) + '</b><span>' + esc(x.tag) + '</span>'); }).join('') + '</div>' +
         (c ? '<div class="pk-info"><b>' + esc(c.name) + '</b> · ' + esc(c.tag) + '<ul>' + coverBullets(c) + '</ul></div>' : '<p class="pk-now">Tap a fabric to see what it gives you. The same choice as the shop\'s COVERS selector.</p>'); }
     if (r === 'finish') return '<div class="pk-row pk-n2">' + D.finishes.map(function (f, i) { var on = !!S.finish && S.finish.i === i;
-      return btn('finish', String(i), on, 'pk-fn', '<span class="pk-art">' + finishSvg(i) + '</span><b>' + esc(f.name) + '</b><span>' + esc(f.tag) + '</span><small>' + esc(f.body) + '</small>'); }).join('') + '</div>';
+      return btn('finish', String(i), on, 'pk-fn', '<span class="pk-art">' + finishSvg(i) + '</span><b>' + esc(f.name) + '</b><span class="pk-tag' + (i === 0 ? ' rec' : '') + '">' + esc(f.tag) + '</span><small>' + esc(f.body) + '</small>'); }).join('') + '</div>';
     return '';
   }
