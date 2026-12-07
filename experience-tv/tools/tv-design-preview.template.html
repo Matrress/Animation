@@ -2473,7 +2473,7 @@ var D = /*__DATA__*/;
     var ok = CHECK.replace('width="18" height="18"', 'width="14" height="14"'), sel = function (on) { return on ? '<em class="pk-ok">' + ok + 'Selected</em>' : ''; };
     var btn = function (role, key, on, cls, inner, st) { return '<button type="button" class="pk-c ' + cls + '" data-pk="' + role + '" data-k="' + esc(key) + '" aria-pressed="' + on + '"' + (st ? ' style="' + st + '"' : '') + '>' + sel(on) + inner + '</button>'; };
     if (r === 'size') {
-      var cur = S.size, fam = (ui && ui.fam) ? SGRP.filter(function (x) { return x.id === ui.fam; })[0] : (cur ? sgOf(cur) : null);
+      var cur = S.size, fam = (ui && ui.fam) ? SGRP.filter(function (x) { return x.id === ui.fam; })[0] : (cur ? sgOf(cur) : SGRP[0]);   // owner, 7 Dec: touching SIZE opens the whole story at once, so the first family is already open
       var h = '<div class="pk-fams" role="group" aria-label="Size families">' + SGRP.map(function (g) { var n = sgSizes(g).length, on = fam === g;
         return '<button type="button" class="pk-fam" data-pk="fam" data-k="' + g.id + '" aria-pressed="' + on + '" style="--g:' + g.c + '"><b>' + esc(g.name.replace(/^All | Sizes$/g, '')) + '</b><small>' + n + (n === 1 ? ' size' : ' sizes') + '</small></button>'; }).join('') + '</div>';
       h += fam ? '<div class="pk-sizes" role="group" aria-label="' + esc(fam.name) + '">' + sgSizes(fam).map(function (s) { var k = s.dims.join('x'), on = !!cur && cur.dims.join('x') === k;

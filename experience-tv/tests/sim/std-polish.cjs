@@ -3,6 +3,7 @@
 //   P2 no firmness level or kg range is printed twice on the open page (ranges live only in the closed block)
 //   P3 a chosen card is readable: every word of a pressed card has >= 4.5:1 against the card, even when the shop's own style sheet colours <b> dark
 //   P4 the tax line is gone; the price says "in total"
+//   P12-P15 title "custom made", gallery "See pictures", SIZE touch opens the sizes, prominent size counts
 // usage: NODE_PATH=$(npm root -g) node tests/sim/std-polish.cjs
 const { chromium } = require('playwright'); const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
@@ -30,7 +31,7 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
     const cr = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
     const out = []; document.querySelectorAll('#bp-top .pk-c[aria-pressed="true"], #bp-top .pk-fam[aria-pressed="true"]').forEach((card) => {
       const bg = getComputedStyle(card).backgroundColor;
-      card.querySelectorAll('b,strong,span,small,em,i').forEach((e) => { if (e.matches('.pk-ok,.pk-for') || !e.textContent.trim() || e.children.length) return; if (e.getBoundingClientRect().height === 0) return; out.push({ t: e.textContent.trim().slice(0, 30), r: +cr(getComputedStyle(e).color, bg).toFixed(2) }); });
+      card.querySelectorAll('b,strong,span,small,em,i').forEach((e) => { if (e.matches('.pk-ok,.pk-for') || !e.textContent.trim() || e.children.length) return; if (e.getBoundingClientRect().height === 0) return; let back = bg; const own = getComputedStyle(e).backgroundColor; if (own && !/rgba\(0, 0, 0, 0\)|transparent/.test(own)) back = own; /* a word on its own filled badge is measured against that badge */ out.push({ t: e.textContent.trim().slice(0, 30), r: +cr(getComputedStyle(e).color, back).toFixed(2) }); });
     }); return { n: document.querySelectorAll('#bp-top [aria-pressed="true"]').length, out };
   });
   ok(worst.out.length >= 4, 'P3 measured ' + worst.out.length + ' words on ' + worst.n + ' pressed cards');
@@ -73,6 +74,23 @@ let pass = 0, bad = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS
   await p.waitForTimeout(2600);
   const late = await p.evaluate(() => document.getElementById('bp-firmness')?.getAttribute('data-dd-step') || '');
   ok(early.flash && early.step === '' && /Next: Choose your firmness/.test(late), 'P11 the chosen card winks first (' + early.flash + '), the next step is not announced yet, and follows after the confirmation (' + late + ')');
+  // P12 (owner, 7 Dec round 3): the title keeps "Botanic" and carries thin green "custom made" beside it; "Organic Latex Mattress" stays below
+  await p.reload(); await p.waitForTimeout(2600); await p.evaluate(() => scrollTo(0, 0));
+  const ti = await p.evaluate(() => { const cm = document.querySelector('#bp-top .dd-title__cm'), bo = document.querySelector('#bp-top .dd-title__b .dd-bo'), em = document.querySelector('#bp-top .dd-title em'); if (!cm || !bo || !em) return null; const a = cm.getBoundingClientRect(), b = bo.getBoundingClientRect(), c = em.getBoundingClientRect(), cs = getComputedStyle(cm); const col = cs.color.match(/[\d.]+/g).map(Number);
+    return { text: cm.textContent.trim(), w: +cs.fontWeight, green: col[1] > col[0] + 40 && col[1] > col[2] + 40, beside: a.left >= b.right - 2 && Math.abs((a.top + a.bottom) / 2 - (b.top + b.bottom) / 2) < b.height, below: c.top >= Math.max(a.bottom, b.bottom) - 2, shown: a.width > 20 && a.height > 8, col: cs.color }; });
+  ok(ti && ti.text === 'custom made' && ti.w <= 300 && ti.green && ti.beside && ti.below && ti.shown, 'P12 title: thin green "custom made" beside Botanic, "Organic Latex Mattress" below ' + JSON.stringify(ti));
+  // P13: the first gallery picture says it is a gallery (camera + "See pictures"); it is only a label (clicks go through) and appears once
+  const gh = await p.evaluate(() => { const hs = [...document.querySelectorAll('#bp-top .dd-gal__hint')]; const h = hs[0]; if (!h) return { n: 0 }; const slide = h.closest('.dd-gal__s'), first = document.querySelector('#bp-top .dd-gal__s'); const r = h.getBoundingClientRect(), sr = slide.getBoundingClientRect(); return { n: hs.length, text: h.textContent.trim(), cam: !!h.querySelector('svg'), first: slide === first, inside: r.left >= sr.left && r.right <= sr.right && r.top >= sr.top && r.bottom <= sr.bottom, pe: getComputedStyle(h).pointerEvents, shown: r.width > 60 && r.height > 20 }; });
+  ok(gh.n === 1 && gh.text === 'See pictures' && gh.cam && gh.first && gh.inside && gh.pe === 'none' && gh.shown, 'P13 gallery: "See pictures" with a camera sits inside the first picture ' + JSON.stringify(gh));
+  // P14: touching SIZE brings the size section into view, open, with the sizes already shown (no extra tap on a family first)
+  await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+  await p.evaluate(() => { const s = document.querySelectorAll('.details-product-option select')[0]; s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); s.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); });
+  await p.waitForTimeout(1800);
+  const so = await p.evaluate(() => { const e = document.getElementById('bp-size'), r = e.getBoundingClientRect(), cards = [...e.querySelectorAll('.pk-sz')].filter((c) => { const q = c.getBoundingClientRect(); return q.width > 40 && q.height > 20 && q.top < innerHeight && q.bottom > 0; }); return { open: e.open !== false, top: Math.round(r.top), vh: innerHeight, cards: cards.length, fams: e.querySelectorAll('.pk-fam').length }; });
+  ok(so.open && so.top < so.vh * 0.5 && so.cards >= 2 && so.fams === 6, 'P14 touching SIZE opens the size section in view with the sizes already listed ' + JSON.stringify(so));
+  // P15: the number of sizes is a prominent badge (>= 16 px, filled, rectangular not a pill) and the family names are larger
+  const fm = await p.evaluate(() => { const f = document.querySelector('#bp-size .pk-fam'), sm = f.querySelector('small'), b = f.querySelector('b'), cs = getComputedStyle(sm), r = sm.getBoundingClientRect(); return { badge: parseFloat(cs.fontSize), name: parseFloat(getComputedStyle(b).fontSize), bg: cs.backgroundColor, rad: parseFloat(cs.borderRadius), h: r.height, weight: +cs.fontWeight, label: parseFloat(getComputedStyle(document.querySelector('#bp-size .pk-sz b')).fontSize) }; });
+  ok(fm.badge >= 16 && fm.name >= 19 && fm.label >= 17 && fm.bg !== 'rgba(0, 0, 0, 0)' && fm.rad < fm.h / 2 - 1 && fm.weight >= 700, 'P15 size count is a prominent rectangular badge and the labels are larger ' + JSON.stringify(fm));
   ok(errs.length === 0, 'no JS errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ') : ''));
   await b.close(); console.log('\n' + pass + ' passed, ' + bad + ' failed'); process.exit(bad ? 1 : 0);
 })();

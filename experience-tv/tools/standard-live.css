@@ -115,3 +115,20 @@
 @keyframes ddFlash{0%{box-shadow:0 0 0 0 rgba(158,196,26,.95);transform:scale(1)}35%{transform:scale(1.05)}100%{box-shadow:0 0 0 20px rgba(158,196,26,0);transform:scale(1)}}
 #bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:ddFlash .9s ease-out 1;position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){#bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:none;outline:4px solid #9EC41A;outline-offset:2px}}
+
+/* ===== owner, 7 Dec (round 3) ===== */
+/* title: "Botanic" with thin green "custom made" beside it; "Organic Latex Mattress" stays below */
+#bp-top.dd-std .dd-dk .dd-title__b{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+#bp-top.dd-std .dd-dk .dd-title__b .dd-title__cm,#bp-top.dd-std .dd-dk .dd-title__b span.dd-title__cm{font-weight:200;font-size:.62em;letter-spacing:.06em;color:#9BD14B!important;line-height:1.1}
+/* gallery: the first picture says it is a gallery */
+#bp-top.dd-std .dd-gal__hint{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:10px;background:rgba(24,29,27,.82);color:#FBFBED!important;pointer-events:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+#bp-top.dd-std .dd-gal__hint b{font:700 15px/1 var(--f);color:#FBFBED!important;letter-spacing:.01em}
+#bp-top.dd-std .dd-gal__hint svg{flex:none;color:#C9E27A}
+.product-details__description #bp-top.dd-std .dd-lbx[open] .dd-gal__hint{display:none}
+/* size: family names larger; the number of sizes is a clear badge */
+#bp-top.dd-std .pk-fam{gap:6px;padding:14px 14px 14px 18px}
+#bp-top.dd-std .pk-fam b{font-size:20px;line-height:1.15;font-weight:700}
+#bp-top.dd-std .pk-fam small{display:inline-block;font-size:16px!important;font-weight:800;line-height:1;padding:6px 10px;border-radius:8px;background:#E2EBB8;color:#2E3A00!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#CACA4A;color:#1F2A00!important}
+#bp-top.dd-std .pk-sz b{font-size:18px}
+#bp-top.dd-std .pk-sz span{font-size:15px}

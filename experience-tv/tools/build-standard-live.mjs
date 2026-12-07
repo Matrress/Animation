@@ -115,6 +115,14 @@ let nSlides = 0;
 h = h.replace(/<div class="dd-gal__s([^"]*)">(<img [^>]*?alt="([^"]*)"[^>]*>)<\/div>/g, (m, cls, img, alt) => { nSlides++;
   return '<div class="dd-gal__s' + cls + '"><details class="dd-lbx"><summary aria-label="Enlarge: ' + alt + '">' + img + '<span class="dd-lbx__x" aria-hidden="true">Close &times;</span></summary></details></div>'; });
 if (!nSlides) fail('no gallery slides found to give a script-free lightbox');
+// Owner, 7 Dec (round 3): the first picture of the gallery says that it is a gallery (camera + "See pictures"); the badge is only a label, the click goes through to the picture
+{ let first = true;
+  h = h.replace(/(<div class="dd-gal__s[^"]*"><details class="dd-lbx"><summary [^>]*>)(<img [^>]*>)/g, (m, a, img) => { if (!first) return m; first = false;
+    return a + img + '<span class="dd-gal__hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg><b>See pictures</b></span>'; });
+  if (first) fail('the first gallery picture was not found for the "See pictures" label'); }
+// Owner, 7 Dec (round 3): "custom made" beside the Botanic name, thin and green; "Organic Latex Mattress" stays below
+{ const t0 = '<span class="dd-title__b"><span class="dd-bo">Botanic</span></span>'; if (!h.includes(t0)) fail('the title was not found'); 
+  h = h.replace(t0, '<span class="dd-title__b"><span class="dd-bo">Botanic</span><span class="dd-title__cm">custom made</span></span>'); }
 // Owner, 7 Dec: the full-screen enlargement exists ONLY on the shop's live product page (inside .product-details__description). In Ecwid's product editor the same markup shows the pictures open; there it must stay plain pictures, never an overlay.
 const LBX = '#bp-top.dd-std .dd-gal__s>.dd-lbx{width:100%;height:100%}#bp-top.dd-std .dd-lbx>summary{list-style:none;cursor:zoom-in;display:block;width:100%;height:100%;position:relative}#bp-top.dd-std .dd-lbx>summary::-webkit-details-marker{display:none}#bp-top.dd-std .dd-lbx__x{display:none}' +
   '.product-details__description #bp-top.dd-std .dd-lbx[open]>summary{position:fixed;inset:0;z-index:2147483000;background:rgba(24,29,27,.96);cursor:zoom-out;display:flex;align-items:center;justify-content:center;width:auto;height:auto}' +
