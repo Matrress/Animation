@@ -1,0 +1,162 @@
+/* Standard Module live layer (picker cards, topic bar, guided step, order card hooks). Working method taken over from Dual Plush; the palette is Botanic's own. */
+#bp-top.dd-std{--f:Chillax,"Helvetica Neue",Arial,sans-serif;--tv1:#384442;--tv2:#46544F;--lime:#A9C23A;--acc:#6E8601;--card:#FEFEF6;--parch:#FBFBED}
+#bp-top.dd-std #bp-bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:12px 0 14px;padding:7px 8px;background:var(--tv1);border-radius:12px;box-shadow:0 10px 20px -16px rgba(0,0,0,.6)}
+#bp-top.dd-std .bp-bar__r{display:contents}
+#bp-top.dd-std .bp-bar__k{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)!important;margin:0 1px 0 3px}
+#bp-top.dd-std #bp-bar a{font-size:12px;font-weight:600;line-height:1.2;padding:4px 8px;border-radius:7px;border:1px solid rgba(247,245,232,.2);color:#F7F5E8!important;text-decoration:none;white-space:nowrap}
+#bp-top.dd-std #bp-bar a:hover,#bp-top.dd-std #bp-bar a:focus-visible{background:var(--tv2);border-color:var(--lime);outline:none}
+#bp-top.dd-std #bp-bar .bp-buy a{background:var(--tv2);border-color:#7E8027}
+#bp-top.dd-std #bp-bar a.bp-cmp{display:none;margin-left:auto}
+#bp-top.dd-std.dd-live #bp-bar a.bp-cmp{display:inline-block;background:#4D5F00;border-color:#A9C23A}
+#bp-top.dd-std.dd-live #bp-bar a.bp-cmp+a.bp-up{margin-left:0}
+#bp-top.dd-std #bp-bar a.bp-up{margin-left:auto;background:var(--lime);border-color:var(--lime);color:#2C2A1E!important}
+#bp-top.dd-std .dd-t,#bp-top.dd-std .dd-m,#bp-top.dd-std .bp-row{scroll-margin-top:96px}
+#bp-top.dd-std .dd-hit{outline:3px solid var(--lime);outline-offset:2px}
+#bp-top.dd-std .dd-next::before{content:attr(data-dd-step);display:inline-block;margin:0 0 8px;padding:6px 12px;border-radius:8px;background:#3A3932;color:#F7F5E8;font-weight:700;font-size:13px;letter-spacing:.02em;border:1.5px solid var(--lime)}
+#bp-top.dd-std .pk-fams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#bp-top.dd-std .pk-fam{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font:inherit;cursor:pointer;padding:10px 12px 10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);box-shadow:inset 5px 0 0 var(--g)}
+#bp-top.dd-std .pk-fam b{font-size:15px}
+#bp-top.dd-std .pk-fam small{font-size:12px;color:var(--mute)!important}
+#bp-top.dd-std .pk-mine{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;color:var(--tv2)!important}
+#bp-top.dd-std .pk-sizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+#bp-top.dd-std .pk-row{display:grid;gap:10px}
+#bp-top.dd-std .pk-n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#bp-top.dd-std .pk-n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bp-top.dd-std .pk-n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container dd (max-width:620px){#bp-top.dd-std .pk-n3,#bp-top.dd-std .pk-n4,#bp-top.dd-std .pk-fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bp-top.dd-std .pk-c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+#bp-top.dd-std .pk-c:hover,#bp-top.dd-std .pk-fam:hover{transform:translateY(-1px);box-shadow:0 8px 18px -14px rgba(44,42,30,.6)}
+#bp-top.dd-std .pk-fam:hover{box-shadow:inset 5px 0 0 var(--g),0 8px 18px -14px rgba(44,42,30,.6)}
+#bp-top.dd-std .pk-c:focus-visible,#bp-top.dd-std .pk-fam:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+#bp-top.dd-std .pk-c b{font-size:15px}
+#bp-top.dd-std .pk-c span{font-size:13px}
+#bp-top.dd-std .pk-c small{font-size:12px;opacity:.85}
+#bp-top.dd-std .pk-c[aria-pressed=true],#bp-top.dd-std .pk-fam[aria-pressed=true]{background:var(--tv1);border-color:var(--lime);color:#F7F5E8;box-shadow:0 0 0 3px rgba(202,202,74,.45)}
+#bp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 3px rgba(202,202,74,.45)}
+#bp-top.dd-std .pk-fam[aria-pressed=true] small,#bp-top.dd-std .pk-fam[aria-pressed=true] .pk-mine{color:#E7E4CF!important}
+#bp-top.dd-std .pk-ok{position:static;align-self:flex-start;margin:0 0 4px;display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:700;background:var(--acc);color:#fff!important;border-radius:7px;padding:2px 8px}
+#bp-top.dd-std .pk-art{display:block;width:100%;background:var(--parch);border-radius:8px;padding:6px;margin:0 0 4px}
+#bp-top.dd-std .pk-art svg{display:block;width:100%;height:auto;max-height:120px}
+#bp-top.dd-std .pk-tex{display:block;width:100%;aspect-ratio:4/3;border-radius:8px;background-size:cover;background-position:center;margin:0 0 4px}
+#bp-top.dd-std .pk-hint,#bp-top.dd-std .pk-now{margin:10px 0 0;font-size:14px}
+#bp-top.dd-std .pk-info{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--latte)}
+#bp-top.dd-std .pk-info ul{margin:6px 0 0}
+#bp-top.dd-std a.pk-c{text-decoration:none;color:var(--ink)!important}#bp-top.dd-std a.pk-c b{color:var(--ink)!important}#bp-top.dd-std a.pk-c:hover{text-decoration:none}
+
+/* Films (owner, 6 Dec): a preview card above each topic that has a short film; the full film on YouTube only on request */
+#bp-top.dd-std .bp-tw{margin:12px 0;border-radius:12px;scroll-margin-top:96px}
+#bp-top.dd-std .bp-tw>.dd-t{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+#bp-top.dd-std .bp-pv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;padding:12px;border:1px solid #D9D2B4;border-bottom:0;border-radius:12px 12px 0 0;background:var(--parch)}
+#bp-top.dd-std .bp-pv__m .bp-film{margin:0}
+#bp-top.dd-std .bp-pv__m video{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+#bp-top.dd-std .bp-pv__k{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#F7F5E8!important;background:var(--tv1);border-radius:7px;padding:4px 9px}
+#bp-top.dd-std .bp-pv__l{margin:8px 0 2px;font-size:16px;line-height:1.35}
+#bp-top.dd-std .bp-pv__t{margin:0 0 8px;font-size:14px;line-height:1.4}
+#bp-top.dd-std a.bp-go{display:inline-block;margin-top:2px;font-weight:600;color:var(--tv1)!important;text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+#bp-top.dd-std a.bp-go:hover,#bp-top.dd-std a.bp-go:focus-visible{text-decoration-thickness:2px;outline:none}
+@media (max-width:640px){#bp-top.dd-std .bp-pv{grid-template-columns:1fr}}
+#bp-top.dd-std .bp-hf{display:grid;gap:10px;margin:4px 0 0}
+#bp-top.dd-std .bp-hf .dd-film{margin:0}
+#bp-top.dd-std .bp-yt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--tv1);color:#F7F5E8!important;text-decoration:none;border:1.5px solid transparent}
+#bp-top.dd-std .bp-yt:hover,#bp-top.dd-std .bp-yt:focus-visible{border-color:var(--lime);outline:none}
+#bp-top.dd-std .bp-yt__p{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--lime);color:#2C2A1E;font-size:20px}
+#bp-top.dd-std .bp-yt__t{display:flex;flex-direction:column;gap:2px;min-width:0}
+#bp-top.dd-std .bp-yt small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--lime)!important}
+#bp-top.dd-std .bp-yt strong{font-size:17px;color:#F7F5E8!important}
+#bp-top.dd-std .bp-yt em{font-style:normal;font-size:12.5px;color:#D9D5B8!important}
+#bp-top.dd-std .bp-ytp{border-radius:12px;overflow:hidden;background:#000}
+#bp-top.dd-std .bp-ytp iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#bp-top.dd-std .bp-ytp a{display:block;padding:10px 14px;text-align:center;background:var(--tv1);color:#F7F5E8!important;font-weight:600}
+/* Round LXIV: the firmness calculator at the top of Firmness (the television's own calculator; it guides, the cards below choose) */
+#bp-top.dd-std .bp-calc:empty{display:none}
+#bp-top.dd-std .sc{margin:0 0 16px;padding:14px 16px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--parch)}
+#bp-top.dd-std .sc-k{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4D5F00!important}
+#bp-top.dd-std .sc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@container dd (max-width:620px){#bp-top.dd-std .sc-g{grid-template-columns:minmax(0,1fr)}}
+#bp-top.dd-std .sc-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#bp-top.dd-std .sc-r label{font-size:14px;font-weight:700;color:var(--ink)}
+#bp-top.dd-std .sc-v b{font-size:20px;color:var(--ink)}
+#bp-top.dd-std .sc-v i{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
+#bp-top.dd-std .sc input[type=range]{display:block;width:100%;margin:8px 0 2px;height:36px;accent-color:#6E8601;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+/* owner, 7 Dec: the slider's handle is green and stands out (a green disc with a white ring and a dark outline), the filled part of the track is green */
+#bp-top.dd-std .sc input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#6E8601 var(--fill,50%),#D9D5C2 var(--fill,50%))}
+#bp-top.dd-std .sc input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#6E8601;border:4px solid #FEFEF6;box-shadow:0 0 0 2px #4B5C01,0 3px 8px rgba(30,40,0,.4)}
+#bp-top.dd-std .sc input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#D9D5C2}
+#bp-top.dd-std .sc input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:#6E8601}
+#bp-top.dd-std .sc input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#6E8601;border:4px solid #FEFEF6;box-shadow:0 0 0 2px #4B5C01,0 3px 8px rgba(30,40,0,.4)}
+#bp-top.dd-std .sc input[type=range]:focus-visible{outline:3px solid #9EC41A;outline-offset:4px}
+#bp-top.dd-std .sc-n{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+#bp-top.dd-std .sc-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#bp-top.dd-std .sc-t label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tv1)}
+#bp-top.dd-std .sc-t input{width:62px;height:44px;box-sizing:border-box;border:1.5px solid #8C8878;border-radius:10px;background:var(--card);font:600 17px var(--f);color:var(--ink);text-align:center;padding:0 6px;-moz-appearance:textfield;appearance:textfield}
+#bp-top.dd-std .sc-t input::placeholder{color:#6B6858;font-weight:500;font-size:13px;text-transform:none;letter-spacing:0}
+#bp-top.dd-std .sc-t input::-webkit-outer-spin-button,#bp-top.dd-std .sc-t input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#bp-top.dd-std .sc-t input:focus-visible{outline:3px solid var(--lime);outline-offset:1px;border-color:#4D5F00}
+#bp-top.dd-std .sc-e{font-weight:700;color:var(--tv1)}
+#bp-top.dd-std .sc-guide{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink)}
+#bp-top.dd-std .sc-guide b{color:#4D5F00}
+/* "For you": the level the calculator found, marked on its card in the picker below */
+#bp-top.dd-std .pk-for{display:inline-block;align-self:flex-start;margin:0 0 4px;padding:2px 8px;border-radius:7px;border:1px solid #4D5F00;background:#E9EFC6;color:#3B4A00!important;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#bp-top.dd-std .pk-c.pk-rec:not([aria-pressed=true]){border-color:#4D5F00;box-shadow:0 0 0 3px rgba(110,134,1,.25)}
+/* owner, 7 Dec: a chosen card is always readable. Whatever the shop's own style sheet sets on b, strong, span or small, the words of a pressed card take the card's light colour (the name of a size, a family, a firmness, a depth, a cover). */
+#bp-top.dd-std .pk-c[aria-pressed=true] b,#bp-top.dd-std .pk-c[aria-pressed=true] strong,#bp-top.dd-std .pk-c[aria-pressed=true] span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c[aria-pressed=true] small,#bp-top.dd-std .pk-fam[aria-pressed=true] b,#bp-top.dd-std .pk-fam[aria-pressed=true] strong{color:#F7F5E8!important;opacity:1}
+/* owner, 7 Dec: no tax line, ever. The price says "in total"; the shop's own old price, "Save n%" and new price stay. */
+.product-details:has(#bp-top.dd-std) .product-details__product-price-taxes{display:none!important}
+.product-details:has(#bp-top.dd-std) .details-product-price__value::after{content:" in total";font-size:.5em;font-weight:500;letter-spacing:.02em;color:#4B4732;white-space:nowrap}
+/* owner, 7 Dec: the closed block that holds everything else about firmness */
+#bp-top.dd-std .dd-learn{margin:14px 0 4px}
+#bp-top.dd-std .dd-learn>.dd-m__b>.dd-m{margin:12px 0}
+
+/* owner, 7 Dec: the firmness cards state their approved weights; the depth cards show the owner's slab icon */
+#bp-top.dd-std .pk-fm .pk-kg{display:block;margin-top:6px;font:700 1.12rem/1.2 var(--f)}
+#bp-top.dd-std .pk-fm small{display:block;margin-top:2px}
+#bp-top.dd-std .pk-dp .pk-art svg{max-height:104px}
+/* owner, 7 Dec: a confirmed choice winks once on its card, then the page moves on */
+@keyframes ddFlash{0%{box-shadow:0 0 0 0 rgba(158,196,26,.95);transform:scale(1)}35%{transform:scale(1.05)}100%{box-shadow:0 0 0 20px rgba(158,196,26,0);transform:scale(1)}}
+#bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:ddFlash .9s ease-out 1;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){#bp-top.dd-std .pk-c.dd-flash,#bp-top.dd-std .pk-fam.dd-flash{animation:none;outline:4px solid #9EC41A;outline-offset:2px}}
+
+/* ===== owner, 7 Dec (round 3) ===== */
+/* title: "Botanic" with thin green "custom made" beside it; "Organic Latex Mattress" stays below */
+#bp-top.dd-std .dd-dk .dd-title__b{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+#bp-top.dd-std .dd-dk .dd-title__b .dd-title__cm,#bp-top.dd-std .dd-dk .dd-title__b span.dd-title__cm{font-weight:200;font-size:.62em;letter-spacing:.06em;color:#9BD14B!important;line-height:1.1}
+/* gallery: the first picture says it is a gallery */
+#bp-top.dd-std .dd-gal__hint{position:absolute;left:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 13px 8px 10px;border-radius:10px;background:rgba(24,29,27,.82);color:#FBFBED!important;pointer-events:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+#bp-top.dd-std .dd-gal__hint b{font:700 15px/1 var(--f);color:#FBFBED!important;letter-spacing:.01em}
+#bp-top.dd-std .dd-gal__hint svg{flex:none;color:#C9E27A}
+.product-details__description #bp-top.dd-std .dd-lbx[open] .dd-gal__hint{display:none}
+/* size: family names larger; the number of sizes is a clear badge */
+#bp-top.dd-std .pk-fam{gap:6px;padding:14px 14px 14px 18px}
+#bp-top.dd-std .pk-fam b{font-size:20px;line-height:1.15;font-weight:700}
+#bp-top.dd-std .pk-fam small{display:inline-block;font-size:16px!important;font-weight:800;line-height:1;padding:6px 10px;border-radius:8px;background:#E2EBB8;color:#2E3A00!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true] small{background:#CACA4A;color:#1F2A00!important}
+#bp-top.dd-std .pk-sz b{font-size:18px}
+#bp-top.dd-std .pk-sz span{font-size:15px}
+
+/* ===== owner, 7 Dec (round 4): ONE RULE FOR EVERY SELECTING CARD (size families, sizes, depth, firmness, covers):
+   always dark with white words; chosen = green. The four firmness levels each have their own dark brown, all with white words. ===== */
+#bp-top.dd-std .pk-c,#bp-top.dd-std .pk-fam{background:#384442!important;border:1.5px solid #556662!important;color:#FFFFFF!important}
+#bp-top.dd-std .pk-c b,#bp-top.dd-std .pk-c strong,#bp-top.dd-std .pk-c span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c small,#bp-top.dd-std .pk-c em:not(.pk-ok),#bp-top.dd-std .pk-fam b,#bp-top.dd-std .pk-fam .pk-mine,#bp-top.dd-std a.pk-c b{color:#FFFFFF!important;opacity:1!important}
+#bp-top.dd-std .pk-c:hover,#bp-top.dd-std .pk-fam:hover{background:#46544F!important}
+/* chosen = the same dark card with a bright green outline (owner, 7 Dec round 5): the card stays dark, the outline shows the choice */
+#bp-top.dd-std .pk-c[aria-pressed=true],#bp-top.dd-std .pk-fam[aria-pressed=true]{background:#384442!important;border:3px solid #6E8601!important;box-shadow:0 0 0 2px #6E8601!important}
+#bp-top.dd-std .pk-fam[aria-pressed=true]{box-shadow:inset 5px 0 0 var(--g),0 0 0 2px #6E8601!important}
+#bp-top.dd-std .pk-fam{box-shadow:inset 5px 0 0 var(--g)}
+/* the number of sizes: plain light text on the dark button, one colour, no inner box (owner, 7 Dec round 6) */
+#bp-top.dd-std .pk-fam small,#bp-top.dd-std .pk-fam[aria-pressed=true] small{display:block;background:none!important;border:0!important;padding:0!important;border-radius:0;font-size:16px!important;font-weight:700!important;line-height:1.2;color:#FFFFFF!important}
+/* a chosen card keeps white words (the older chosen-card rule used cream) */
+#bp-top.dd-std .pk-c[aria-pressed] b,#bp-top.dd-std .pk-c[aria-pressed] strong,#bp-top.dd-std .pk-c[aria-pressed] span:not(.pk-ok):not(.pk-for),#bp-top.dd-std .pk-c[aria-pressed] small,#bp-top.dd-std .pk-fam[aria-pressed] b,#bp-top.dd-std .pk-fam[aria-pressed] strong,#bp-top.dd-std .pk-fam[aria-pressed] .pk-mine{color:#FFFFFF!important}
+/* the "Selected" and "For you" tags stay readable on the dark and on the green card */
+#bp-top.dd-std .pk-c .pk-ok,#bp-top.dd-std .pk-c[aria-pressed=true] .pk-ok{background:#FFFFFF!important;color:#2F3D00!important}
+#bp-top.dd-std .pk-c .pk-ok svg{color:#2F3D00!important;stroke:#2F3D00!important}
+#bp-top.dd-std .pk-c .pk-for{background:#FFFFFF!important;color:#2F3D00!important;border-color:#FFFFFF!important}
+/* the four firmness levels: own colours, dark browns from lighter to deeper, white words */
+#bp-top.dd-std .pk-fm[data-k="Soft"]:not([aria-pressed=true]){background:#7F6B4D!important}
+#bp-top.dd-std .pk-fm[data-k="Medium"]:not([aria-pressed=true]){background:#66543B!important}
+#bp-top.dd-std .pk-fm[data-k="Firm"]:not([aria-pressed=true]){background:#4E402D!important}
+#bp-top.dd-std a.pk-fm.pk-xf{background:#352B20!important}
+#bp-top.dd-std .pk-fm[data-k="Soft"]:not([aria-pressed=true]):hover{background:#8C7757!important}
+#bp-top.dd-std .pk-fm[data-k="Medium"]:not([aria-pressed=true]):hover{background:#73604A!important}
+#bp-top.dd-std .pk-fm[data-k="Firm"]:not([aria-pressed=true]):hover{background:#5C4C37!important}
+#bp-top.dd-std a.pk-fm.pk-xf:hover{background:#443728!important}
+#bp-top.dd-std a.pk-c,#bp-top.dd-std a.pk-c:hover{color:#FFFFFF!important}

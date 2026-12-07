@@ -1,0 +1,100 @@
+{
+  "note": "One entry per model. ref = the branch the bridge works from (it only READS it: every run happens in its own throw-away worktree). root = the model's folder inside that branch. build = commands, in order. tests.quick = fast offline checks; tests.full adds the slow ones. artifacts = what is handed back as the 'new version' (globs, relative to root). previews = pictures taken from the built local preview (network cut). A model is added by one more entry here.",
+  "models": [
+    {
+      "id": "botanic",
+      "name": "Botanic Original",
+      "version": "1.0.0",
+      "ref": "claude/funny-johnson-b4mod7",
+      "root": "experience-tv",
+      "testProduct": 876405767,
+      "build": [
+        "export NODE_PATH=$(npm root -g); node tools/build-standard-module.mjs",
+        "export NODE_PATH=$(npm root -g); node tools/build-phone.mjs --out=dist/experience-next",
+        "export NODE_PATH=$(npm root -g); node tools/build-tv-design-preview.mjs",
+        "export NODE_PATH=$(npm root -g); node tools/build-experience.mjs --out=dist/experience-next",
+        "export NODE_PATH=$(npm root -g); node tools/build-standard-live.mjs",
+        "export NODE_PATH=$(npm root -g); node tools/build-parity-kit.mjs",
+        "export NODE_PATH=$(npm root -g); node tests/sim/build-sim.mjs"
+      ],
+      "tests": {
+        "quick": [
+          "export NODE_PATH=$(npm root -g); node tests/sim/pill.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/std-flow.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/std-films.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/std-calc.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/std-gallery.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/phone-promo.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/tv-dedupe.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/contrast.cjs"
+        ],
+        "full": [
+          "export NODE_PATH=$(npm root -g); node tests/design-rules.mjs"
+        ]
+      },
+      "artifacts": [
+        "dist/parity-kit/**",
+        "dist/standard-next/botanic-standard-live.html"
+      ],
+      "previews": [
+        { "name": "standard-desktop", "file": "dist/sim/shop.html", "query": "?mode=std", "viewport": [1366, 900], "wait": 2400, "scroll": "#bp-top-head" },
+        { "name": "compact-tv", "file": "dist/sim/shop.html", "query": "?mode=tv&view=tv", "viewport": [1366, 845], "wait": 3200 },
+        { "name": "phone", "file": "dist/sim/shop.html", "query": "?mode=phone", "viewport": [390, 844], "mobile": true, "wait": 2600 }
+      ],
+      "timeoutMs": 900000
+    },
+    {
+      "id": "dual-plush",
+      "name": "Botanic Dual Plush",
+      "version": "1.0.0",
+      "ref": "origin/claude/pensive-ride-h1lzpr",
+      "root": "botanic-dual-plush/experience",
+      "testProduct": 881185369,
+      "build": [
+        "node build.mjs",
+        "node build-phone.mjs",
+        "node build-description.mjs",
+        "node preview/build-preview.mjs preview-out"
+      ],
+      "tests": {
+        "quick": [],
+        "full": [],
+        "note": "its own browser tests (test/*.cjs) read the real test page and need the network: run them from the Dual Plush session"
+      },
+      "artifacts": [
+        "dist/**",
+        "ecwid/description.html",
+        "ecwid/install-pointer.*.html"
+      ],
+      "previews": [
+        { "name": "preview-desktop", "file": "preview-out/index.html", "query": "", "viewport": [1366, 900], "wait": 3000 },
+        { "name": "preview-phone", "file": "preview-out/index.html", "query": "", "viewport": [390, 844], "mobile": true, "wait": 3000 }
+      ],
+      "timeoutMs": 600000
+    },
+    {
+      "id": "baby-junior",
+      "name": "Dunlop Baby & Junior",
+      "version": "1.20.0",
+      "ref": "origin/claude/great-hamilton-f8vfe4",
+      "root": "divine-baby-junior",
+      "build": [
+        "python3 build.py"
+      ],
+      "tests": {
+        "quick": [],
+        "full": [],
+        "note": "tests/dbs-test.js needs the preview and playwright; the live ones read the public page"
+      },
+      "artifacts": [
+        "ecwid/description-*.html",
+        "preview/prototype.html"
+      ],
+      "previews": [
+        { "name": "prototype-desktop", "file": "preview/prototype.html", "query": "", "viewport": [1366, 900], "wait": 2500 },
+        { "name": "prototype-phone", "file": "preview/prototype.html", "query": "", "viewport": [390, 844], "mobile": true, "wait": 2500 }
+      ],
+      "timeoutMs": 300000
+    }
+  ]
+}

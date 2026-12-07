@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "model": "botanic",
+  "note": "THE KEY-WORD SCHEME of a model (Round LIX, 4 Dec 2026). The television reads this file and does the rest: every word listed under 'bold' is set in bold, once per paragraph, card, heading or button, wherever it stands on the screen. The texts themselves are never changed, only wrapped. A new model (Dual Plush, baby ...) gets its own <model>.terms.json: copy this file, change the words. The standard product view (the shop's own description) is never touched.",
+  "bold": [
+    "Organic Latex", "Natural Latex",
+    "Support", "Adaptation",
+    "healthy environment", "pressure relief", "ventilation", "airflow",
+    "Firmness regulation", "engineering selection", "body weight",
+    "natural", "organic"
+  ],
+  "skip": [".chbar", ".tbr", ".mine", ".rail", "#std", "#vmodal"],
+  "buttons": {
+    "boldAfter": ["Next:", "Previous:"],
+    "phrases": ["full video"]
+  },
+  "titleAccents": {
+    "ventilation/": { "words": ["Breathable", "Comfort"], "tone": "sky" },
+    "zones/": { "words": ["7-Zone"], "tone": "green" }
+  },
+  "tones": { "green": "#B2CC2E", "sky": "#86D6E6" }
+}
