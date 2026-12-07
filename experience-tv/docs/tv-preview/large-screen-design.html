@@ -2536,10 +2536,11 @@ var D = {"product":{"name":"Botanic Original 100% Organic Latex Mattress","intro
     if (r === 'depth') return '<div class="pk-row pk-n3">' + D.depths.map(function (d, i) { var on = !!S.depth && String(S.depth.cm) === String(d.cm);
       return btn('depth', String(d.cm), on, 'pk-dp', '<span class="pk-art">' + depthSvg(+d.cm, i) + '</span><b>' + d.cm + ' cm</b><span>' + esc(d.name) + '</span><small>' + esc(d.inch.replace(/^cm · /, '')) + (d.mod ? ' · +£' + d.mod : '') + '</small>'); }).join('') + '</div>' +
       '<p class="pk-now">' + (S.depth ? 'Your depth: <b>' + S.depth.cm + ' cm</b>, ' + esc(S.depth.name) + '.' : 'No depth chosen yet.') + ' The same choice as the shop\'s DEPTH selector.</p>';
-    if (r === 'firmness') { var cards = ['Soft', 'Medium', 'Firm', 'Extra Firm'];   // the ranges are written in the shop's own FIRMNESS selector beside the text; the picker never states a second set of numbers
-      return '<div class="pk-row pk-n4">' + cards.map(function (c) { var on = S.firmness === c;
-        if (c === 'Extra Firm') return '<a class="pk-c pk-fm pk-xf" href="' + esc(D.specialist.url) + '" target="_blank" rel="noopener"><b>Extra Firm</b><small>Specialist model: Orthopaedic Coconut Core. Opens its product page.</small></a>';
-        return btn('firmness', c, on, 'pk-fm', '<b>' + c + '</b>'); }).join('') + '</div>' +
+    if (r === 'firmness') { var cards = ['Soft', 'Medium', 'Firm', 'Extra Firm'], fy = scRec();   // the ranges are written in the shop's own FIRMNESS selector beside the text; the picker never states a second set of numbers
+      var fyTag = '<span class="pk-for">For you</span>';   // the calculator above marks the level that suits the body that was entered
+      return '<div class="pk-row pk-n4">' + cards.map(function (c) { var on = S.firmness === c, isFy = fy === c;
+        if (c === 'Extra Firm') return '<a class="pk-c pk-fm pk-xf' + (isFy ? ' pk-rec' : '') + '" href="' + esc(D.specialist.url) + '" target="_blank" rel="noopener">' + (isFy ? fyTag : '') + '<b>Extra Firm</b><small>Specialist model: Orthopaedic Coconut Core. Opens its product page.</small></a>';
+        var b = btn('firmness', c, on, 'pk-fm' + (isFy ? ' pk-rec' : ''), (isFy ? fyTag : '') + '<b>' + c + '</b>'); return b; }).join('') + '</div>' +
         '<p class="pk-now">' + (S.firmness ? 'Your firmness: <b>' + esc(S.firmness) + '</b>.' : 'Firmness follows your body weight. No firmness chosen yet.') + ' The same choice as the shop\'s FIRMNESS selector.</p>'; }
     if (r === 'cover') { var c = S.cover;
       return '<div class="pk-row pk-n4">' + D.covers.map(function (x, i) { var on = !!c && c.i === i;
@@ -2547,8 +2548,74 @@ var D = {"product":{"name":"Botanic Original 100% Organic Latex Mattress","intro
         (c ? '<div class="pk-info"><b>' + esc(c.name) + '</b> · ' + esc(c.tag) + '<ul>' + coverBullets(c) + '</ul></div>' : '<p class="pk-now">Tap a fabric to see what it gives you. The same choice as the shop\'s COVERS selector.</p>'); }
     return '';
   }
+  /* ===== The firmness calculator in the Standard Module (owner, 7 Dec: "the calculator of the television, in the Standard Module, in Firmness, at the very top").
+     The same rule (DDFirmnessCore, the published Divine Firmness Navigator), the same measures (kg or stones and pounds, cm or inches, typed or slid) and the same
+     body: S.weight and S.height are shared with the television, so what is entered in one is found in the other. It only GUIDES: it says which level suits the body and
+     marks that card "For you" in the picker below; it never sets the shop's FIRMNESS dropdown, the customer taps a card as before. It is built once (typing must never be
+     interrupted by a redraw) and then updated in place. Its ids start with "sc" so that they never meet the television's own fields. ===== */
+  var SC = { root: null };
+  var FKN = { 'SOFT': 'Soft', 'MEDIUM': 'Medium', 'FIRM': 'Firm', 'EXTRA FIRM': 'Extra Firm' };
+  function scRec() { if (typeof DDFirmnessCore === 'undefined' || S.weight == null || S.height == null) return null; var r = DDFirmnessCore.recommend(S.weight, S.height); return r ? FKN[r.display] || null : null; }
+  function scq(id) { return SC.root ? SC.root.querySelector('#' + id) : null; }
+  function scGuide() {
+    if (S.weight == null || S.height == null) return 'Set your weight and height for guidance, or choose directly below. Body proportions refine the result near a boundary.';
+    var rec = DDFirmnessCore.recommend(S.weight, S.height);
+    return 'Guidance for your body: <b>' + FKN[rec.display] + '</b>.' + (rec.second ? ' ' + esc(D.firmness.decision2) : ' Body proportions refine the result near a boundary.');
+  }
+  function scHtml() {
+    var lim = DDFirmnessCore.limits, w = S.weight, h = S.height;
+    var fld = function (id, lab, attrs, val) { return '<label>' + lab + '<input id="' + id + '" type="number" ' + attrs + ' placeholder="' + lab + '" value="' + val + '"></label>'; };
+    return '<div class="sc"><p class="sc-k">Firmness calculator</p><div class="sc-g">' +
+      '<div class="sc-s"><div class="sc-r"><label for="scw">Body weight</label><span class="sc-v"><b id="scwv">' + (w == null ? '–' : w + ' kg') + '</b><i id="scwi">' + (w == null ? '' : wImp(w)) + '</i></span></div>' +
+      '<input id="scw" type="range" min="' + lim.weight[0] + '" max="' + WMAX + '" value="' + (w == null ? 70 : Math.min(w, WMAX)) + '"><div class="sc-n"><span>' + lim.weight[0] + ' kg · ' + wImp(lim.weight[0]) + '</span><span>' + WMAX + ' kg · ' + wImp(WMAX) + '</span></div>' +
+      '<div class="sc-t" role="group" aria-label="Type your weight">' + fld('sckg', 'kg', 'inputmode="decimal" min="' + lim.weight[0] + '" max="' + WMAX + '" step="1"', w == null ? '' : w) + '<span class="sc-e">=</span>' + fld('scst', 'st', 'inputmode="numeric" min="0" max="29" step="1"', w == null ? '' : stLb(w)[0]) + fld('sclb', 'lb', 'inputmode="decimal" min="0" max="13" step="1"', w == null ? '' : stLb(w)[1]) + '</div></div>' +
+      '<div class="sc-s"><div class="sc-r"><label for="sch">Height</label><span class="sc-v"><b id="schv">' + (h == null ? '–' : h + ' cm') + '</b><i id="schi">' + (h == null ? '' : hImp(h)) + '</i></span></div>' +
+      '<input id="sch" type="range" min="' + lim.height[0] + '" max="' + lim.height[1] + '" value="' + (h == null ? 170 : h) + '"><div class="sc-n"><span>' + lim.height[0] + ' cm · ' + hImp(lim.height[0]) + '</span><span>' + lim.height[1] + ' cm · ' + hImp(lim.height[1]) + '</span></div>' +
+      '<div class="sc-t" role="group" aria-label="Type your height">' + fld('sccm', 'cm', 'inputmode="decimal" min="' + lim.height[0] + '" max="' + lim.height[1] + '" step="1"', h == null ? '' : h) + '<span class="sc-e">=</span>' + fld('scin', 'in', 'inputmode="decimal" min="' + Math.round(lim.height[0] / C_IN) + '" max="' + Math.round(lim.height[1] / C_IN) + '" step="0.5"', h == null ? '' : inchTxt(h)) + '</div></div>' +
+      '</div><p class="sc-guide" id="scg" aria-live="polite">' + scGuide() + '</p></div>';
+  }
+  function scTyped(id) {   // what a typed field means in whole kg or cm, or null while it is empty, incomplete or out of range
+    var L = DDFirmnessCore.limits, num = function (x) { var e = scq(x), v = e ? parseFloat(String(e.value).replace(',', '.')) : NaN; return isNaN(v) ? null : v; }, v;
+    if (id === 'sckg') v = num('sckg'); else if (id === 'scst' || id === 'sclb') v = num('scst') == null && num('sclb') == null ? null : ((num('scst') || 0) * 14 + (num('sclb') || 0)) / K_LB;
+    else if (id === 'sccm') v = num('sccm'); else v = num('scin') == null ? null : num('scin') * C_IN;
+    if (v == null) return null; v = Math.round(v);
+    var wt = id === 'sckg' || id === 'scst' || id === 'sclb', lo = wt ? L.weight[0] : L.height[0], hi = wt ? WMAX : L.height[1];
+    return v < lo || v > hi ? null : v;
+  }
+  function scSync(skip) {   // write S.weight and S.height into every field except the one being typed in
+    if (!SC.root || !scq('scw')) return;
+    var w = S.weight, h = S.height, pair = (skip === 'scst' || skip === 'sclb') ? ['scst', 'sclb'] : [skip], set = function (id, v) { var e = scq(id); if (e && pair.indexOf(id) < 0 && document.activeElement !== e) e.value = v; };
+    scq('scwv').textContent = w == null ? '–' : w + ' kg'; scq('scwi').textContent = w == null ? '' : wImp(w);
+    scq('schv').textContent = h == null ? '–' : h + ' cm'; scq('schi').textContent = h == null ? '' : hImp(h);
+    if (w != null) { set('scw', Math.min(w, WMAX)); set('sckg', w); var a = stLb(w); set('scst', a[0]); set('sclb', a[1]); }
+    if (h != null) { set('sch', h); set('sccm', h); set('scin', inchTxt(h)); }
+  }
+  function scResult() {   // the guidance line, and "For you" on the card of the picker that suits the body
+    var g = scq('scg'); if (g) g.innerHTML = scGuide();
+    var top = SC.root && SC.root.closest ? SC.root.closest('#bp-top') : null, fy = scRec(); if (!top) return;
+    var cs = top.querySelectorAll('#bp-firmness .pk-fm');
+    for (var i = 0; i < cs.length; i++) { var c = cs[i], nm = (c.querySelector('b') || {}).textContent, is = !!fy && fy === nm, tg = c.querySelector('.pk-for');
+      c.classList.toggle('pk-rec', is); if (is && !tg) c.insertAdjacentHTML('afterbegin', '<span class="pk-for">For you</span>'); if (!is && tg) tg.parentNode.removeChild(tg); }
+  }
+  function scWire(el) {
+    SC.root = el;
+    el.addEventListener('input', function (e) {
+      var id = e.target && e.target.id; if (!/^(scw|sch|sckg|scst|sclb|sccm|scin)$/.test(id)) return;
+      if (id === 'scw') S.weight = +e.target.value; else if (id === 'sch') S.height = +e.target.value;
+      else { var tv = scTyped(id); if (tv == null) return; if (id === 'sckg' || id === 'scst' || id === 'sclb') S.weight = tv; else S.height = tv; }   // a value that is not complete or not in range waits until it is
+      scSync(id); scResult();
+    });
+    el.addEventListener('change', function (e) { var id = e.target && e.target.id; if (/^(sckg|scst|sclb|sccm|scin)$/.test(id)) { if (scTyped(id) == null) scSync(''); else scSync(id); } });   // an empty or out-of-range field goes back to the last good value
+  }
+  function stdCalc(mode, el) {   // the host asks for the markup once, wires it once, and then only asks it to follow the shared body
+    if (typeof DDFirmnessCore === 'undefined') return '';
+    if (mode === 'html') return scHtml();
+    if (mode === 'wire') { scWire(el); return ''; }
+    if (mode === 'sync') { scSync(''); scResult(); }
+    return '';
+  }
   function reviewView() {
-    var rows = [['Size', S.size ? S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm' : null, S.size ? inch(S.size.dims[0]) + ' × ' + inch(S.size.dims[1]) + ' in · ' + S.size.name : '', 0], ['Firmness', S.firmness, '', 1], ['Depth', S.depth ? S.depth.cm + ' cm' : null, S.depth ? S.depth.inch.replace(/^cm · /, '') + ' · ' + S.depth.name : '', 2], ['Cover', S.cover ? S.cover.name : null, S.cover ? S.cover.tag : '', 3]];
+    var rows = [['Size',S.size ? S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm' : null, S.size ? inch(S.size.dims[0]) + ' × ' + inch(S.size.dims[1]) + ' in · ' + S.size.name : '', 0], ['Firmness', S.firmness, '', 1], ['Depth', S.depth ? S.depth.cm + ' cm' : null, S.depth ? S.depth.inch.replace(/^cm · /, '') + ' · ' + S.depth.name : '', 2], ['Cover', S.cover ? S.cover.name : null, S.cover ? S.cover.tag : '', 3]];
     var h = (inBag() ? '<div class="added">' + LEAF.replace('class="leaf"', 'class="leaf" style="margin:0;width:24px;height:17px"') + '<span><b>Added to your bag.</b> Go to Checkout when you are ready.</span></div>' : '');
     h += '<div class="rv">' + rows.map(function (r) { return '<div class="ri"><span class="k">' + r[0] + '</span><span class="v">' + (r[1] ? esc(r[1]) + (r[2] ? '<i>' + esc(r[2]) + '</i>' : '') : '<i>Not chosen yet</i>') + '</span><button class="btn s" data-go="' + r[3] + '">' + (r[1] ? 'Change' : 'Choose') + '</button></div>'; }).join('') + '</div>';
     var sh = shop(); if (sh) h += '<div class="prbox"><span class="tag2" style="display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:4px">Your price</span>' + priceParts(sh) + '</div>';
@@ -2990,6 +3057,7 @@ var D = {"product":{"name":"Botanic Original 100% Organic Latex Mattress","intro
     else return;
     var B = DDFirmnessCore, rec = (S.weight != null && S.height != null) ? B.recommend(S.weight, S.height) : null;
     syncBody(id);
+    if (SC.root) { scSync(''); scResult(); }   // the Standard Module's calculator shares the same body: it follows
     // update in place (the slider must not be re-created while it is being dragged)
     var fk = function (d) { return { 'SOFT': 'Soft', 'MEDIUM': 'Medium', 'FIRM': 'Firm', 'EXTRA FIRM': 'Extra Firm' }[d]; };
     if (rec && !S.firmPick) { var pk = fk(rec.display); document.querySelectorAll('.fcard[data-firm]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.firm === pk)); }); var cb = document.querySelector('[data-fconfirm]'); if (cb && pk !== 'Extra Firm') { cb.dataset.fconfirm = pk; cb.disabled = false; cb.classList.add('ready'); cb.setAttribute('aria-label', 'Confirm firmness: ' + pk); var fs = document.querySelector('.fconf'); if (fs) { fs.classList.add('on'); fs.firstChild.innerHTML = 'Your firmness: <b>' + pk + '</b>'; } } }

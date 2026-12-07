@@ -28,8 +28,14 @@ let h = src;
 // 1. the layer's CSS, inside the description's own style block
 h = once(h, '</style>', css + '</style>');
 // 2. the topic bar, right after the header (the header closes before the first section)
-const EXPLORE = [['bp-comfort', 'Comfort'], ['bp-benefits', 'Benefits'], ['bp-support', 'Support'], ['bp-adaptation', 'Adaptation'], ['bp-zones', '7-Zone'], ['bp-ventilation', 'Ventilation'], ['bp-hygiene', 'Hygiene'], ['bp-certs', 'Certifications'], ['bp-warranty', 'Warranty'], ['bp-delivery', 'Delivery']];
-const BUY = [['bp-size', 'Size'], ['bp-firmness', 'Firmness'], ['bp-height', 'Height'], ['bp-covers', 'Covers']];
+// THE BAR (owner, 7 Dec: "a bar as in Dual Plush, adapted to the topics Botanic stands for"): the topics are the television's own, in its own order and with its own names
+// (Discover, Comfort, Benefits, Support, Adaptation, 7-Zone, Ventilation, Hypoallergenic, Certifications, Warranty, Delivery; then Select & Buy: Size, Firmness, Depth, Covers).
+// The names are labels of the bar only; the headings of the approved description are not touched. "Discover" is the at-a-glance block under the pictures, "Hypoallergenic" is
+// the Hygiene section (its approved sub-title is "Hypoallergenic Latex Mattress ..."), "Depth" is the Height section (the shop's own selector is called DEPTH).
+const EXPLORE = [['bp-glance', 'Discover'], ['bp-comfort', 'Comfort'], ['bp-benefits', 'Benefits'], ['bp-support', 'Support'], ['bp-adaptation', 'Adaptation'], ['bp-zones', '7-Zone'], ['bp-ventilation', 'Ventilation'], ['bp-hygiene', 'Hypoallergenic'], ['bp-certs', 'Certifications'], ['bp-warranty', 'Warranty'], ['bp-delivery', 'Delivery']];
+const BUY = [['bp-size', 'Size'], ['bp-firmness', 'Firmness'], ['bp-height', 'Depth'], ['bp-covers', 'Covers']];
+// the at-a-glance block of the header is where Discover leads (an id only; no word changes)
+h = once(h, '<h3 class="dd-glance__t">', '<h3 class="dd-glance__t" id="bp-glance">');
 for (const [id] of [...EXPLORE, ...BUY]) if (id !== 'bp-size' && !h.includes('id="' + id + '"')) fail('the description has no section ' + id);
 const FILM_TOPICS = [['bp-benefits', 'Benefits'], ['bp-adaptation', 'Adaptation'], ['bp-zones', '7-Zone'], ['bp-ventilation', 'Ventilation'], ['bp-certs', 'Certifications']];   // the five topics that have a short film
 const jumpId = (id) => FILM_TOPICS.some((f) => f[0] === id) ? id + '-w' : id;   // a topic with a film card is reached at its card (the section follows directly below)
@@ -50,6 +56,9 @@ function addSlot(id, role, label) {
   const k = j + '<div class="dd-t__b">'.length; h = h.slice(0, k) + slot(role, label) + h.slice(k);
 }
 addSlot('bp-firmness', 'firmness', 'Choose your firmness in the FIRMNESS selector beside this text.');
+// the firmness calculator of the television, at the very top of Firmness (above the picker): empty here, the television builds it once (and it stays empty, and hidden, without the television)
+{ const i = h.indexOf('id="bp-firmness"'), j = h.indexOf('<div class="dd-t__b">', i) + '<div class="dd-t__b">'.length;
+  h = h.slice(0, j) + '<div class="dd-calc bp-calc" id="bp-calc" data-dd-calc="firmness"></div>' + h.slice(j); }
 addSlot('bp-height', 'depth', 'Choose your depth in the DEPTH selector beside this text.');
 addSlot('bp-covers', 'cover', 'Choose your cover in the COVERS selector beside this text.');
 

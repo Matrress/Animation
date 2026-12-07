@@ -67,3 +67,27 @@
 #bp-top.dd-std .bp-ytp{border-radius:12px;overflow:hidden;background:#000}
 #bp-top.dd-std .bp-ytp iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 #bp-top.dd-std .bp-ytp a{display:block;padding:10px 14px;text-align:center;background:var(--tv1);color:#F7F5E8!important;font-weight:600}
+/* Round LXIV: the firmness calculator at the top of Firmness (the television's own calculator; it guides, the cards below choose) */
+#bp-top.dd-std .bp-calc:empty{display:none}
+#bp-top.dd-std .sc{margin:0 0 16px;padding:14px 16px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--parch)}
+#bp-top.dd-std .sc-k{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4D5F00!important}
+#bp-top.dd-std .sc-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@container dd (max-width:620px){#bp-top.dd-std .sc-g{grid-template-columns:minmax(0,1fr)}}
+#bp-top.dd-std .sc-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#bp-top.dd-std .sc-r label{font-size:14px;font-weight:700;color:var(--ink)}
+#bp-top.dd-std .sc-v b{font-size:20px;color:var(--ink)}
+#bp-top.dd-std .sc-v i{font-style:normal;font-size:13px;color:var(--mute);margin-left:6px}
+#bp-top.dd-std .sc input[type=range]{display:block;width:100%;margin:8px 0 2px;height:28px;accent-color:#6E8601;cursor:pointer}
+#bp-top.dd-std .sc-n{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute)}
+#bp-top.dd-std .sc-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#bp-top.dd-std .sc-t label{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tv1)}
+#bp-top.dd-std .sc-t input{width:62px;height:44px;box-sizing:border-box;border:1.5px solid #8C8878;border-radius:10px;background:var(--card);font:600 17px var(--f);color:var(--ink);text-align:center;padding:0 6px;-moz-appearance:textfield;appearance:textfield}
+#bp-top.dd-std .sc-t input::placeholder{color:#6B6858;font-weight:500;font-size:13px;text-transform:none;letter-spacing:0}
+#bp-top.dd-std .sc-t input::-webkit-outer-spin-button,#bp-top.dd-std .sc-t input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#bp-top.dd-std .sc-t input:focus-visible{outline:3px solid var(--lime);outline-offset:1px;border-color:#4D5F00}
+#bp-top.dd-std .sc-e{font-weight:700;color:var(--tv1)}
+#bp-top.dd-std .sc-guide{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-size:15px;line-height:1.45;color:var(--ink)}
+#bp-top.dd-std .sc-guide b{color:#4D5F00}
+/* "For you": the level the calculator found, marked on its card in the picker below */
+#bp-top.dd-std .pk-for{display:inline-block;align-self:flex-start;margin:0 0 4px;padding:2px 8px;border-radius:7px;border:1px solid #4D5F00;background:#E9EFC6;color:#3B4A00!important;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+#bp-top.dd-std .pk-c.pk-rec:not([aria-pressed=true]){border-color:#4D5F00;box-shadow:0 0 0 3px rgba(110,134,1,.25)}

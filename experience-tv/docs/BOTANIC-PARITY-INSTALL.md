@@ -53,6 +53,8 @@ Product 876405767 is in the live loader's LIVE list, so after step 2 every visit
 9. **Films, topics:** Benefits, Adaptation, 7-Zone, Ventilation, Certifications each show a card with the film (looping, silent) and the topic's own caption, **directly above** the closed section; "Open the ... section below" opens it. The topic bar brings the card and the open section into view.
 10. **Films, Compact Module:** the Discover panel has the looping preview (a tap does nothing) and the green button "Watch the full film on YouTube"; Escape or the cross closes it.
 11. Phone: the green "Next" / Add to Bag button is a rounded square.
+12. **Firmness calculator (Standard Module):** at the very top of the Firmness section there is the calculator of the Compact Module: body weight (slider, or kg / st / lb typed) and height (slider, or cm / in typed). With both entered it says "Guidance for your body: ..." and marks that card "For you" in the picker below. It does not choose by itself: tap the card. Extra Firm stays the specialist link. What you enter is the same in the Compact Module. Try 40 kg / 160 cm (Soft), 70 kg / 172 cm (Medium), 95 kg / 170 cm (Firm), 130 kg / 185 cm (Extra Firm).
+13. **Topic bar:** Explore = Discover, Comfort, Benefits, Support, Adaptation, 7-Zone, Ventilation, Hypoallergenic, Certifications, Warranty, Delivery; Select & Buy = Size, Firmness, Depth, Covers; then Compact Module and Top. Every link must lead to its section.
 
 ## Rollback
 

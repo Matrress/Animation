@@ -132,7 +132,7 @@ body = replaceExact(body, "if (S.view === 'tv') ignite();", "if (S.view === 'tv'
 // the television tells the host where its state is, before the first picture
 const tail = body.lastIndexOf('  draw();');
 must(tail > 0, 'the first draw');
-body = body.slice(0, tail) + '  H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick });   // the Standard Module asks for its drawings and pickers\n' + body.slice(tail);
+body = body.slice(0, tail) + '  H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick, calc: stdCalc });   // the Standard Module asks for its drawings and pickers\n' + body.slice(tail);
 // the Standard Module is what a visitor sees first; the Compact Module (the television) is the visitor's option; ?view=tv opens the compact one
 body = replaceExact(body, "var S = { promo: 10, view: 'tv',", "var S = { promo: 10, view: 'std',");
 body = replaceExact(body, "if (/view=std/.test(location.search)) S.view = 'std';", "if (/view=std/.test(location.search)) S.view = 'std'; if (/view=tv/.test(location.search)) S.view = 'tv';");

@@ -519,6 +519,11 @@
     for (i = 0; i < a.length; i++) { try { h = A.art(a[i].getAttribute('data-dd-art')); } catch (e) { h = ''; } if (h) { a[i].innerHTML = h; a[i].classList.add('on'); } }
     var p = top.querySelectorAll('[data-dd-pick]');
     for (i = 0; i < p.length; i++) { try { h = A.pick(p[i].getAttribute('data-dd-pick'), { fam: stdFam }); } catch (e) { h = ''; } if (h) { p[i].innerHTML = h; p[i].classList.add('on'); } }
+    // the firmness calculator (Round LXIV): built and wired ONCE, so that typing and sliding are never interrupted by a redraw; afterwards it only follows the shared body
+    var c = top.querySelectorAll('[data-dd-calc]');
+    for (i = 0; i < c.length; i++) { try { if (!A.calc) break;
+      if (!c[i].__ddc) { h = A.calc('html'); if (!h) continue; c[i].innerHTML = h; c[i].classList.add('on'); c[i].__ddc = 1; A.calc('wire', c[i]); }
+      A.calc('sync', c[i]); } catch (e) { /* the calculator is an extra: the pickers below keep working without it */ } }
   }
   function setNative(r, k) {
     var sel = selectFor(r); if (!sel) return false;

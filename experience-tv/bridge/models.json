@@ -22,6 +22,7 @@
           "export NODE_PATH=$(npm root -g); node tests/sim/pill.cjs",
           "export NODE_PATH=$(npm root -g); node tests/sim/std-flow.cjs",
           "export NODE_PATH=$(npm root -g); node tests/sim/std-films.cjs",
+          "export NODE_PATH=$(npm root -g); node tests/sim/std-calc.cjs",
           "export NODE_PATH=$(npm root -g); node tests/sim/std-gallery.cjs",
           "export NODE_PATH=$(npm root -g); node tests/sim/phone-promo.cjs",
           "export NODE_PATH=$(npm root -g); node tests/sim/tv-dedupe.cjs",
