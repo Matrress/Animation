@@ -41,6 +41,8 @@ for (const n of new Set(((tv + ph).match(/(?:base \+ '|__BASE__)[a-z0-9-]+-[0-9a
 }
 fs.writeFileSync(path.join(OUT, 'tv.js'), tv); fs.writeFileSync(path.join(OUT, 'phone.js'), ph);
 fs.copyFileSync(path.join(HERE, 'sim.js'), path.join(OUT, 'sim.js'));
+const assistFile = fs.readdirSync(path.join(ROOT, 'dist')).find((f) => /^botanic-dual-plush-assist-[0-9a-f]{20}\.js$/.test(f));   // Revision 15: the selector add-on, as the pointer would load it
+if (assistFile) fs.copyFileSync(path.join(ROOT, 'dist', assistFile), path.join(OUT, 'assist.js'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const money = (n) => { const s = String(n); return '£' + (s.length > 3 ? s.slice(0, -3) + ' ' + s.slice(-3) : s); };
 const opts = NATIVE.options.map((o) => `<div class="product-details-module details-product-option details-product-option--${o.name.replace(/\s+/g, '-')} details-product-option--select"><div class="product-details-module__title ec-header-h6 details-product-option__title">${esc(o.name)}</div><div class="product-details-module__content"><div class="form-control form-control--flexible form-control--empty form-control--select"><input class="form-control__text" readonly type="text" tabindex="-1" name="${esc(o.name)}" aria-label="${esc(o.name)}"><select aria-label="${esc(o.name)}" class="form-control__select"><option selected>Please choose</option>${o.choices.map((c) => `<option value="${esc(c.text)}">${esc(c.text)}${c.priceModifier ? ' (+' + money(c.priceModifier) + ')' : ''}</option>`).join('')}</select></div></div></div>`).join('\n');
