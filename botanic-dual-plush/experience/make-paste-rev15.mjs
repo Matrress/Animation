@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const M = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist/assist-manifest.json'), 'utf8'));
+const TV = fs.readdirSync(path.join(ROOT, 'dist')).find((f) => /^botanic-dual-plush-tv-[0-9a-f]{20}\.js$/.test(f));   // the current television file (the size-tree change made a new one)
 const asset = (prefix) => M.files.find((f) => f.startsWith(prefix + '-assist-')) || (() => { throw new Error('no assist file for ' + prefix); })();
 const JOBS = [
   ['ecwid/PASTE-775209252-REV14-LIVE.html', 'ecwid/PASTE-775209252-REV15-LIVE.html', 'botanic-dual-plush'],
@@ -18,7 +19,7 @@ for (const [from, to, model] of JOBS) {
   const re = /(<div id="ddtv-pointer"[^>]*?)data-ddtv-tv="([^"]+)" data-ddtv-phone="([^"]+)"/;
   const m = re.exec(h); if (!m) throw new Error('pointer not found in ' + from);
   const strip = (s) => s.split(' ').filter((n) => !/-assist-[0-9a-f]{20}\.js$/.test(n)).join(' ');   // idempotent: a rerun replaces the old assist name
-  h = h.replace(re, (_, pre, tv, ph) => `${pre}data-ddtv-tv="${strip(tv)} ${a}" data-ddtv-phone="${strip(ph)} ${a}"`);
+  h = h.replace(re, (_, pre, tv, ph) => `${pre}data-ddtv-tv="${(model === 'botanic' ? strip(tv) : strip(tv).replace(/botanic-dual-plush-tv-[0-9a-f]{20}\.js/, TV))} ${a}" data-ddtv-phone="${strip(ph)} ${a}"`);
   if ((h.match(/id="ddtv-pointer"/g) || []).length !== 1) throw new Error('exactly one pointer expected in ' + to);
   fs.writeFileSync(path.join(ROOT, to), h);
   console.log(to + ' (' + Buffer.byteLength(h) + ' bytes) -> ' + a);
