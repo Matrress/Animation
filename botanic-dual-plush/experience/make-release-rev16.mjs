@@ -51,7 +51,7 @@ const orTest = asTest(orLive, 831592302, 876405767, 'Original test');
 for (const [h, w] of [[dpLive, 'dp live'], [dpTest, 'dp test']]) check(h, dpLiveBase, w);
 for (const [h, w] of [[orLive, 'or live'], [orTest, 'or test']]) check(h, orLiveBase, w);
 
-/* loader v2.6: v2.5 as installed, with the Original test product allowed on the test channel */
+/* loader v2.6 (canonical copy: ecwid/CUSTOM-JS-FIELD-PASTE-v2.6-BOTH-LIVE.html): v2.5 as installed, with the Original test product allowed on the test channel */
 const L25 = read('ecwid/CUSTOM-JS-FIELD-PASTE-v2.5-BOTH-LIVE.html');
 const A = "'botanic':{p:'botanic-',l:[831592302],t:[]}";
 if (L25.split(A).length !== 2) fail('loader v2.5: model line not found once');
