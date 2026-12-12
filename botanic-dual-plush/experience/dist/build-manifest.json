@@ -1,0 +1,103 @@
+{
+  "model": "botanic-dual-plush",
+  "version": "8565896453",
+  "tv": "botanic-dual-plush-tv-536fedbc7c2bc4ebaf00.js",
+  "bytes": 678397,
+  "sha256": "536fedbc7c2bc4ebaf00307e9618a004c69885949ad3971eea446fef5b3734f8",
+  "source": {
+    "file": "botanic-tv-2b5c47ed4c007268dca3.js",
+    "sha256": "2b5c47ed4c007268dca33bef3e1abc7e872970d549a5a3b46eb48422464c2be0"
+  },
+  "native": {
+    "product": 881185369,
+    "snapshot_sha256": "85670843a839c299373a5a46048f77814ffd77dbdeaa87cfd499599998259d8c"
+  },
+  "configurations": {
+    "counts": {
+      "sizes": 22,
+      "depths": 2,
+      "mixes": 3,
+      "covers": 4,
+      "finishes": 2
+    },
+    "total": 1056
+  },
+  "gallery": [
+    {
+      "key": "why/concept",
+      "asset": "dual-plush-g-cutaway",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-cutaway-0d887bdd1fefce271c59.webp"
+    },
+    {
+      "key": "why/combined",
+      "asset": "dual-plush-g-layers",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-layers-0c18cb702f9c9e1937d0.webp"
+    },
+    {
+      "key": "why/confidence",
+      "asset": "dual-plush-g-bare-cores",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-bare-cores-52b6a9d43109f67635f0.webp"
+    },
+    {
+      "key": "why/adapt",
+      "asset": "dual-plush-g-hands",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-hands-4f51a066a9a92b9515ea.webp"
+    },
+    {
+      "key": "discover",
+      "asset": "dual-plush-g-lake",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-lake-ea8185e3dc9528bc7c7f.webp"
+    },
+    {
+      "key": "discover/custommade",
+      "asset": "dual-plush-g-bedframe",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-bedframe-fe2006119f421fb8e6d5.webp"
+    },
+    {
+      "key": "benefits",
+      "asset": "dual-plush-g-latex-sheet",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-latex-sheet-036aa303f09d8b3e42f6.webp"
+    },
+    {
+      "key": "adaptation",
+      "asset": "dual-plush-g-latex-roll",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-latex-roll-cc8f46117294ba9eb4fe.webp"
+    },
+    {
+      "key": "adaptation/adjustable",
+      "asset": "dual-plush-g-adjustable",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-adjustable-047337e0a1ed59183316.webp"
+    },
+    {
+      "key": "zones",
+      "asset": "dual-plush-g-zones",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-zones-be4d84e6f9949c184edf.webp"
+    },
+    {
+      "key": "ventilation",
+      "asset": "dual-plush-g-cores",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-cores-a66805cd425719d538d1.webp"
+    },
+    {
+      "key": "delivery",
+      "asset": "dual-plush-g-interior",
+      "url": "https://media.divinedunlop.com/ddtv/dual-plush-g-interior-ee02f60fa57275d801fa.webp"
+    }
+  ],
+  "videos": {
+    "discover": "https://media.divinedunlop.com/ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4",
+    "discoverFull": "https://media.divinedunlop.com/ddtv/dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4",
+    "benefits": "https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4",
+    "adaptation": "https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4",
+    "zones": "https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4",
+    "ventilation": "https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4",
+    "quality": "https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4"
+  },
+  "phone": "botanic-dual-plush-phone-c3aaa932da7d9d126aec.js",
+  "phoneBytes": 82996,
+  "phoneSha256": "c3aaa932da7d9d126aece9afb38dd591f9261d2345064a865cd64f09bcda050e",
+  "phoneSource": {
+    "file": "botanic-phone-891b7570ade806417962.js",
+    "sha256": "891b7570ade806417962ba0ca8f334a13ee443e241671cf74c8ad4a1297b9a1c"
+  }
+}

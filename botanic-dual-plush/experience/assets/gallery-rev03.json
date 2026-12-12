@@ -1,0 +1,136 @@
+{
+ "dual-plush-g-zones": {
+  "file": "dual-plush-g-zones.webp",
+  "w": 1536,
+  "h": 1024,
+  "cut": false,
+  "bytes": 74560,
+  "sha256": "be4d84e6f9949c184edfa01b112a1e552d8808aeade00c44e5bfc364643d1ec1",
+  "published": "dual-plush-g-zones-be4d84e6f9949c184edf.webp",
+  "source": "7 zones latex mattress dual plush .webp"
+ },
+ "dual-plush-g-adjustable": {
+  "file": "dual-plush-g-adjustable.webp",
+  "w": 1600,
+  "h": 941,
+  "cut": true,
+  "bytes": 110928,
+  "sha256": "047337e0a1ed591833163632a49d5136c990430acaa74d71b798bdd6886a8b6c",
+  "published": "dual-plush-g-adjustable-047337e0a1ed59183316.webp",
+  "source": "Best adaptation and flexibility .png",
+  "note": "Revision 04: baked shadow removed (alpha < 200)"
+ },
+ "dual-plush-g-cores": {
+  "file": "dual-plush-g-cores.webp",
+  "w": 1600,
+  "h": 905,
+  "cut": false,
+  "bytes": 77678,
+  "sha256": "a66805cd425719d538d139295a2fd8845845a5c5ec5161686733317e8e006974",
+  "published": "dual-plush-g-cores-a66805cd425719d538d1.webp",
+  "source": "Best latex mattress plus best latex topper .webp"
+ },
+ "dual-plush-g-hands": {
+  "file": "dual-plush-g-hands.webp",
+  "w": 1600,
+  "h": 1199,
+  "cut": false,
+  "bytes": 49902,
+  "sha256": "4f51a066a9a92b9515eae55a9f69dd3b43487b3aff8357615e9c9542d20d21f2",
+  "published": "dual-plush-g-hands-4f51a066a9a92b9515ea.webp",
+  "source": "DP latex mattress .webp"
+ },
+ "dual-plush-g-interior": {
+  "file": "dual-plush-g-interior.webp",
+  "w": 1443,
+  "h": 465,
+  "cut": false,
+  "bytes": 72070,
+  "sha256": "ee02f60fa57275d801fa6d91ee95d370c78b948b81cdfb794e59311cc2908c2c",
+  "published": "dual-plush-g-interior-ee02f60fa57275d801fa.webp",
+  "source": "Dual plush in interior latex mattress .webp"
+ },
+ "dual-plush-g-cutaway": {
+  "file": "dual-plush-g-cutaway.webp",
+  "w": 1600,
+  "h": 636,
+  "cut": true,
+  "bytes": 63360,
+  "sha256": "0d887bdd1fefce271c5914506710288919f4f13eb742ac7c5ca699af08445066",
+  "published": "dual-plush-g-cutaway-0d887bdd1fefce271c59.webp",
+  "source": "FRONT GENERAL PICTURE DUAL PLUSH .png",
+  "note": "Revision 04: baked shadow removed (alpha < 200)"
+ },
+ "dual-plush-g-layers": {
+  "file": "dual-plush-g-layers.webp",
+  "w": 1600,
+  "h": 1199,
+  "cut": false,
+  "bytes": 70152,
+  "sha256": "0c18cb702f9c9e1937d0b818c0222a9d476c6a8c7748d6e2eb4878704d21042e",
+  "published": "dual-plush-g-layers-0c18cb702f9c9e1937d0.webp",
+  "source": "Front picture .webp"
+ },
+ "dual-plush-g-lake": {
+  "file": "dual-plush-g-lake.webp",
+  "w": 1600,
+  "h": 1200,
+  "cut": false,
+  "bytes": 112436,
+  "sha256": "ea8185e3dc9528bc7c7f30145b52f0ebef4f97f8c371d04822033e1e8470a511",
+  "published": "dual-plush-g-lake-ea8185e3dc9528bc7c7f.webp",
+  "source": "IMG_6543.WEBP"
+ },
+ "dual-plush-g-latex-sheet": {
+  "file": "dual-plush-g-latex-sheet.webp",
+  "w": 1600,
+  "h": 1199,
+  "cut": false,
+  "bytes": 51580,
+  "sha256": "036aa303f09d8b3e42f6f24bbba554c27813125b49697f456ec91fe368d9ba95",
+  "published": "dual-plush-g-latex-sheet-036aa303f09d8b3e42f6.webp",
+  "source": "Latex mattress + latex topper .webp"
+ },
+ "dual-plush-g-bedframe": {
+  "file": "dual-plush-g-bedframe.webp",
+  "w": 1600,
+  "h": 1199,
+  "cut": false,
+  "bytes": 65310,
+  "sha256": "fe2006119f421fb8e6d5474f9601ed30d18b13b1d2a750dc43d96f5f55d787b2",
+  "published": "dual-plush-g-bedframe-fe2006119f421fb8e6d5.webp",
+  "source": "Latex mattress + latex topper in design .webp"
+ },
+ "dual-plush-g-latex-roll": {
+  "file": "dual-plush-g-latex-roll.webp",
+  "w": 1600,
+  "h": 1199,
+  "cut": false,
+  "bytes": 54764,
+  "sha256": "cc8f46117294ba9eb4fe92b665aac92db20546127fe62198133cb6da03483576",
+  "published": "dual-plush-g-latex-roll-cc8f46117294ba9eb4fe.webp",
+  "source": "Latex topper with latex mattress dual plush .webp"
+ },
+ "dual-plush-g-covered": {
+  "file": "dual-plush-g-covered.webp",
+  "w": 1600,
+  "h": 553,
+  "cut": true,
+  "bytes": 80892,
+  "sha256": "bdb07a614c77a4becddad008810e8a1839780bdc2ef9bec960a93de54e550fa0",
+  "published": "dual-plush-g-covered-bdb07a614c77a4becdda.webp",
+  "source": "Main Pictures with Cover .png",
+  "note": "Revision 04: baked shadow removed (alpha < 200)"
+ },
+ "dual-plush-g-bare-cores": {
+  "file": "dual-plush-g-bare-cores.webp",
+  "w": 1600,
+  "h": 570,
+  "cut": true,
+  "bytes": 125102,
+  "sha256": "52b6a9d43109f67635f07d6c980b47c1c48f3b9265729462b9d002bd176af7c6",
+  "published": "dual-plush-g-bare-cores-52b6a9d43109f67635f0.webp",
+  "source": "Mattress plus Topper from 100% organic latex rubber foam.png",
+  "note": "Revision 04: baked shadow removed (alpha < 200)"
+ }
+}

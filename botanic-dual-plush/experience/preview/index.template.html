@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual Plush Live Preview</title>
+<style>
+/* VOICE: a calm showroom test bench, factual labels.
+   IDEA: the shop's own product page under glass, with a switch for the three ways a customer meets it.
+   PICTURE: the working page itself, framed as desktop or phone.
+   COLOUR and TYPE: the Dual Plush mockup hierarchy (ground #D7D5C4, header #383626, panel #666145, accent #A7A93B), system sans.
+   LAYOUT: slim header, three-way switch, the live frame, then what is real and what is simulated. */
+:root{color-scheme:light dark;--bg:light-dark(#D7D5C4,#1f1e16);--ink:light-dark(#22211a,#EFEDE2);--hd:#383626;--pn:#666145;--ac:#A7A93B;--card:light-dark(#FCFAF8,#2c2a20);--line:light-dark(#c3bfaa,#4b4732)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--hd);color:#EFEDE2;padding:18px max(4vw,16px)}
+h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1;text-wrap:balance}h1 span{color:var(--ac)}
+header p{margin:6px 0 0;font-size:14px;color:#d9d6c4;max-width:70ch}
+.sw{display:flex;gap:8px;flex-wrap:wrap;padding:14px max(4vw,16px);background:var(--pn)}
+.sw a{color:#EFEDE2;text-decoration:none;border:1px solid #8E8364;border-radius:10px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.sw a[aria-current=page]{background:var(--ac);border-color:var(--ac);color:#23210F}
+.sw a:focus-visible{outline:3px solid #CACA4A;outline-offset:2px}
+.stage{padding:18px max(2vw,10px);display:flex;justify-content:center}
+.stage iframe{border:0;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(30,28,16,.25);display:block}
+.desk iframe{width:100%;max-width:1480px;height:calc(100vh - 150px);min-height:640px}
+.phone .frame{background:#151410;padding:12px;border-radius:44px;box-shadow:0 14px 36px rgba(20,18,10,.35)}
+.phone iframe{width:390px;height:844px;border-radius:32px}
+.band{padding:8px max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:18px;margin:0 0 8px}.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.real{color:#4f6b1f;font-weight:700}.sim{color:#8a5a12;font-weight:700}
+:root[data-theme=dark] .real{color:#c9d87a}:root[data-theme=dark] .sim{color:#e2b36a}
+small{color:light-dark(#5e5a44,#bdb89f)}
+@media(max-width:600px){.phone iframe{width:min(390px,calc(100vw - 44px))}.desk iframe{min-height:560px}}
+.swn{max-width:760px;margin:6px auto 0;padding:0 16px;text-align:center;font-size:13px;line-height:1.5;color:var(--ink)}
+
+.inst{width:100%;max-width:1100px;display:grid;gap:14px}
+.inst h2{margin:0 0 6px;font-size:20px}.inst p{margin:6px 0}
+.inst ol{margin:6px 0 0;padding-left:20px}.inst li{margin:5px 0}
+.inst .ok{color:#4f6b1f;font-weight:700}.inst .wait{color:#8a5a12;font-weight:700}
+:root[data-theme=dark] .inst .ok{color:#c9d87a}:root[data-theme=dark] .inst .wait{color:#e2b36a}
+.code{position:relative;margin:8px 0 4px}
+.code pre{margin:0;padding:12px 14px;border-radius:10px;background:#23210F;color:#F1EFD9;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+.code button{margin-top:8px;min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid #383626;background:var(--card);color:var(--ink);font:600 14px system-ui;cursor:pointer}
+.code button:hover,.code button:focus-visible{background:#383626;color:#F1EFD9;outline:none}
+.inst table{border-collapse:collapse;width:100%;font-size:14px}.inst th,.inst td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+</style></head><body>
+<header><h1>Botanic Dual Plush <span>Live Preview</span></h1><p>The real Experience TV and phone builds, running on a simulated copy of the shop's product page. Choose freely; nothing is ordered.</p></header>
+<nav class="sw" aria-label="Preview mode"><a href="#standard">Standard Module · loads first</a><a href="#tv">Compact Module · the television</a><a href="#phone">Phone view (preview only)</a><a href="#install">Before you install</a></nav>
+<p class="swn" id="swn">These tabs exist only in this preview, so you can look at everything in one place. On the real shop there is no tab and no button: a phone is detected and the phone module opens by itself; computers never show it.</p>
+<p class="swn" id="promo-row"><label for="promo"><b>Preview only:</b> pretend the store runs a promotion</label> <select id="promo"><option value="0">No promotion</option><option value="10">10% off</option><option value="15">15% off</option><option value="20">20% off</option></select></p>
+<section class="stage" id="stage" aria-live="polite"></section>
+<template id="inst"><div class="inst">
+<div class="card"><h2>Nothing is installed by this page</h2>
+<p>This is the last look before installation. <b>No product has been changed.</b> The test product 881185369 holds only what you have already seen here; the commercial Dual Plush 775209252 and Botanic Original are untouched.</p></div>
+<div class="card"><h2>What goes live, and where it lives</h2>
+<table><tr><th>Part</th><th>Where it goes</th><th>How it goes</th></tr>
+<tr><td>Compact Module (the television) <code>{{TV}}</code></td><td>The media host, as one file</td><td>The DDTV publisher job (a bridge pull request, not merged without your word)</td></tr>
+<tr><td>Phone module <code>{{PHONE}}</code></td><td>The media host, as one file</td><td>The same job. The shop opens it by itself on a phone; there is no button</td></tr>
+<tr><td>Standard Module (the description)</td><td>The product's description in the shop</td><td>Staged and checked; applied only after your approval with a fresh fingerprint</td></tr>
+<tr><td>One small line (the pointer)</td><td>The end of the description</td><td>Already inside the description. It tells the shop which two files to load</td></tr></table></div>
+<div class="card"><h2>Check before you press install</h2><ol>
+<li><span class="ok">Done</span> · Standard, Compact and Phone views looked at in this preview.</li>
+<li><span class="ok">Done</span> · Read-only compatibility check: the commercial Dual Plush has the same five options as the test product (Size 23, Depth 2, Firmness 3, Covers 4, Cover Finish 2).</li>
+<li><span class="ok">Done</span> · The shop's own Add to Bag stays the only way to order; the pickers only set the shop's dropdowns.</li>
+<li><span class="wait">Waits for you</span> · Merge of the publisher pull request (bridge PR #113).</li>
+<li><span class="wait">Waits for you</span> · Applying the staged description to the test product, then (separately) to the commercial product.</li>
+<li><span class="wait">Not proven here</span> · Safari and the real media host with the phone file. Look at both on a real phone after publishing.</li></ol></div>
+<div class="card"><h2>The pointer line (the installation code)</h2>
+<p>For the <b>test product 881185369</b> (already at the end of its staged description):</p>
+<div class="code"><pre id="p1">{{PTR_TEST}}</pre><button type="button" data-copy="p1">Copy this code</button></div>
+<p>For the <b>commercial Dual Plush 775209252</b>, test channel only; use it when you approve the move, never before:</p>
+<div class="code"><pre id="p2">{{PTR_MAIN}}</pre><button type="button" data-copy="p2">Copy this code</button></div></div>
+<div class="card"><h2>Order of installation, and the way back</h2><ol>
+<li>Merge the publisher pull request, so the two files reach the media host.</li>
+<li>Apply the staged description to the test product. Look at it on a computer and a phone.</li>
+<li>Only then, on your word, put the pointer line on the commercial product's description.</li>
+<li><b>The way back:</b> delete the pointer line. The shop shows its ordinary page again at once.</li></ol></div>
+</div></template>
+
+<section class="band">
+  <div class="card"><h2>Real in this preview</h2><ul>
+    <li><span class="real">Real</span> TV build <code>{{TV}}</code></li>
+    <li><span class="real">Real</span> phone build <code>{{PHONE}}</code></li>
+    <li><span class="real">Real</span> the description the shop will show (traditional page)</li>
+    <li><span class="real">Real</span> option texts and price modifiers, from the shop snapshot</li></ul></div>
+  <div class="card"><h2>Simulated</h2><ul>
+    <li><span class="sim">Simulated</span> the Ecwid page around the TV: dropdowns, price and Add to Bag behave like Ecwid's but run in this page</li>
+    <li><span class="sim">Simulated</span> the bag and checkout: no order, no payment, nothing sent to the shop</li>
+    <li><span class="sim">Simulated</span> phone detection: the phone tab frames a 390 × 844 screen. The real shop does this by itself, so no phone button is ever shown there</li></ul></div>
+  <div class="card"><h2>Preview limits</h2><ul>
+    <li>Chillax is not loaded here (the preview may not reach the font host), so a system font stands in. The shop loads Chillax.</li>
+    <li>Pictures and films are copies of the hosted files, served from the preview. The main Dual Plush film is the faststart copy (same frames, index first). The full film A002 exists only on YouTube and is not embedded.</li>
+    <li>Analytics stays off: events are kept in memory only, as without consent in the shop.</li></ul>
+    <p><small>Built {{DATE}} from branch claude/pensive-ride-h1lzpr. Test product 881185369; the commercial product is not touched.</small></p></div>
+</section>
+<script>{
+  const stage = document.getElementById('stage'), links = [...document.querySelectorAll('.sw a')];
+  const MODES = { tv: 'tv', phone: 'phone', standard: 'std', install: 'install' };
+  function show() {
+    let h = location.hash.slice(1);
+    if (!MODES[h]) h = Math.min(screen.width, screen.height) < 600 ? 'phone' : 'standard';
+    links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
+    document.getElementById('promo-row').hidden = h === 'install';
+    if (h === 'install') { stage.className = 'stage desk'; stage.innerHTML = document.getElementById('inst').innerHTML; return; }
+    const pm = +document.getElementById('promo').value; const src = 'shop.html?mode=' + MODES[h] + (pm ? '&promo=' + pm : '') + (h === 'tv' ? '&view=tv&ignite=1' : h === 'standard' ? '&ignite=0' : '');
+    stage.className = 'stage ' + (h === 'phone' ? 'phone' : 'desk');
+    stage.innerHTML = h === 'phone' ? '<div class="frame"><iframe title="Phone preview" src="' + src + '"></iframe></div>' : '<iframe title="' + (h === 'tv' ? 'Compact Module preview' : 'Standard Module preview') + '" src="' + src + '"></iframe>';
+  }
+  stage.addEventListener('click', (e) => { const b = e.target.closest('[data-copy]'); if (!b) return; const t = document.getElementById(b.dataset.copy).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.copy)); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; }); });
+  document.getElementById('promo').addEventListener('change', show);
+  addEventListener('hashchange', show); show();
+}</script>
+</body></html>
