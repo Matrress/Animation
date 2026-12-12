@@ -1,0 +1,42 @@
+{
+  "revision": 16,
+  "dualPlushTv": "botanic-dual-plush-tv-4ecf5fc7721f94a63c80.js",
+  "originalTv": "botanic-tv-fa7ee39c35f2c5eaee86.js",
+  "files": [
+    {
+      "file": "site-loader/CUSTOM-JS-FIELD-PASTE-v2.6.html",
+      "bytes": 4436,
+      "sha256": "9e5e68fd1e1068c7584a5aadab8645aa74587de41633ab54f59548460e54b5a7"
+    },
+    {
+      "file": "botanic-dual-plush/1-TEST-881185369-product-description.html",
+      "bytes": 151892,
+      "sha256": "1892b1c55b8211cd2b95541c0eb2481889958f60b784c074cf8b236ca07ab148"
+    },
+    {
+      "file": "botanic-dual-plush/2-LIVE-775209252-product-description.html",
+      "bytes": 151892,
+      "sha256": "bcb85a755f38234dfb30a35b2797e34d1f7a0a587a231c555be4b57a2b82b4b1"
+    },
+    {
+      "file": "botanic-dual-plush/code/botanic-dual-plush-tv-4ecf5fc7721f94a63c80.js",
+      "bytes": 683647,
+      "sha256": "4ecf5fc7721f94a63c804b5527bfe4af31faa028e569aa8eaeb411a943ee60de"
+    },
+    {
+      "file": "botanic-original/1-TEST-876405767-product-description.html",
+      "bytes": 99721,
+      "sha256": "8e468facbcd6a5a512e614692725b5ec734b3ddb0dc5d3484225aa8fe73dbd29"
+    },
+    {
+      "file": "botanic-original/2-LIVE-831592302-product-description.html",
+      "bytes": 99721,
+      "sha256": "c28857936b63bf7edf7c84a07de87c24cef4738445a40eb898f3511ec431493e"
+    },
+    {
+      "file": "botanic-original/code/botanic-tv-fa7ee39c35f2c5eaee86.js",
+      "bytes": 590799,
+      "sha256": "fa7ee39c35f2c5eaee86b408def76c1480d79bcd605f41f9ec5d5cde30ef71a9"
+    }
+  ]
+}

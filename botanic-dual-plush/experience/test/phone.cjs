@@ -6,7 +6,7 @@ const OUT = process.argv[2] || '/tmp/claude-0/s/286197479323/scratchpad/pw';
   const { browser, page, errors } = await open({ ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
     userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' } });
   page.on('pageerror', e => console.log('STACK', (e.stack || '').split('\n').slice(0, 3).join(' | ')));
-  await page.goto('https://divinedunlop.com/products/botanic-dual-plush-tv-test?ddtv=test', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.goto((process.env.DDTV_URL || 'https://divinedunlop.com/products/botanic-dual-plush-tv-test?ddtv=test'), { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.waitForSelector('#cfg-cta button', { timeout: 60000 });
   await page.waitForTimeout(1500);
   await page.screenshot({ path: OUT + '/ph-0-page.png' });

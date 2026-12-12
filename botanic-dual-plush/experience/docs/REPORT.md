@@ -1,5 +1,18 @@
 # Botanic Dual Plush Experience TV: отчет
 
+## Revision 16 – What to Expect, 7-Zone под Support, калъфи като кубове (12 декември 2026 г.)
+
+Важи и за двата модела (Dual Plush и Botanic Original), от един общ преобразувател `src/rev16.mjs`.
+
+- **What to Expect** заема мястото на 7-Zone в реда Explore: двете части за комфорта (първият допир, първите десет дни) и филмът за еластичността на латекса.
+- **7-Zone** е подточка на Support: цветен бутон в Support; на екрана 7-Zone има "Part of Support" и "Back to Support", а Support свети в Explore.
+- **Калъфите:** четирите варианта като големи изометрични кубове с шевове според плата, обърнат ъгъл "Wool side", цип и кръг с близък план на истинския плат.
+- **Original** се строи от живия файл (`build-original.mjs`, проверка на SHA), без да се пипа живият файл.
+- **Издание:** `release/rev16/` по папки (Dual Plush, Original, зареждащ код v2.6), всяко описание е текстът на магазина с променен само реда-указател. Генератор: `make-release-rev16.mjs`.
+- **Медия:** bridge PR #122 (чернова, без merge): `botanic-dual-plush-tv-4ecf5fc7721f94a63c80.js`, `botanic-tv-fa7ee39c35f2c5eaee86.js`.
+- **Проверки (Chromium):** Dual Plush – целият избор в 5 стъпки на живата страница с локалния нов файл, цена и синхрон с dropdown-ите на Ecwid съвпадат; калъфите – 4 куба. Original – Support/7-Zone/What to Expect/калъфи на живата страница с локалния файл. Не е проверено: Safari, Firefox, истински телефони и таблети.
+- **Тестовите продукти** 881185369 и 876405767 са изключени в Ecwid; не са включвани.
+
 ## Revision 04 – No Duplicates, Botanic Standard Module, Live Selectors (6 декември 2026 г.)
 
 Пълният регистър с доказателствата е в `docs/REGISTER-REV04.md`.

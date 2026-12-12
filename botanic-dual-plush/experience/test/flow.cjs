@@ -6,8 +6,9 @@ const native = (page) => page.evaluate(() => {
   o.__price = (r.querySelector('.details-product-price__value') || {}).textContent; return o; });
 (async () => {
   const { browser, page, errors } = await open({ ctx: { viewport: { width: W, height: H } } });
-  await page.goto('https://divinedunlop.com/products/botanic-dual-plush-tv-test?ddtv=test&ignite=0', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.goto((process.env.DDTV_URL || 'https://divinedunlop.com/products/botanic-dual-plush-tv-test?ddtv=test&ignite=0'), { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.waitForSelector('#ddtv-experience', { timeout: 60000, state: 'attached' }); await page.waitForTimeout(5000);
+  { const cm = page.getByText('Open the Compact Module').first(); if (await cm.isVisible().catch(() => false)) { await cm.click(); await page.waitForTimeout(3000); } }
   await page.evaluate(() => document.querySelectorAll('[class*="cookie"],[class*="consent"]').forEach(e => e.remove()));
   const c = async (sel, wait) => { await page.locator(sel).first().click(); await page.waitForTimeout(wait || 700); };
   const pickConfirm = async (sel) => { await c(sel, 650); await c(sel, 1300); };

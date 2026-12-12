@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import * as C from './src/content.mjs';
 import { TV_PATCHES, HOST_PATCHES, TEXT_SWEEP } from './src/patches.tv.mjs';
 import { PALETTE, RGBA, TOPIC_COLOURS } from './src/palette.mjs';
+import { applyRev16 } from './src/rev16.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'source/botanic-tv-2b5c47ed4c007268dca3.js');
@@ -203,6 +204,9 @@ const KG_OK = ['60 kg', '95 kg', '60–95 kg'];   // C1: the three recommended r
 const kg = (js.match(/\b\d{2,3}(?:[–-]\d{2,3})? ?kg\b/g) || []).filter((k) => !KG_OK.includes(k));
 const orig = ['Up to 47 kg', 'Balanced Comfort\'', 'Premium Deep Comfort', 'Deep Comfort (+£156)'].filter((t) => js.includes(t));
 if (kg.length || orig.length) fail('Original specifications left in the bundle: ' + kg.concat(orig).join(', '));
+
+/* Revision 16 (owner, 12 Dec): What to Expect in the Explore row, 7-Zone inside Support, the four fabric blocks (src/rev16.mjs, shared with Botanic Original) */
+try { js = applyRev16(js, MODEL); } catch (e) { fail(e.message); }
 
 /* ---------- 6. name, version, write ---------- */
 const hash = crypto.createHash('sha256').update(js).digest('hex');

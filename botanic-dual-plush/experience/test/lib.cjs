@@ -8,8 +8,9 @@ async function open(opts = {}) {
   const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 900 } }, opts.ctx || {}));
   const tv = tvFile(), ph = phoneFile() || '';
   await ctx.route(/media\.divinedunlop\.com\/ddtv\/botanic-dual-plush-(tv|phone)-[0-9a-f]{20}\.js/, r => {
-    const f = r.request().url().split('/').pop().split('?')[0];
-    r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(path.join(DIST, f), 'utf8') });
+    const f = r.request().url().split('/').pop().split('?')[0];   // the page may still point at an older hash: the local build of the same kind answers
+    const local = fs.existsSync(path.join(DIST, f)) ? f : (/-tv-/.test(f) ? tvFile() : phoneFile());
+    r.fulfill({ status: 200, contentType: 'application/javascript', body: fs.readFileSync(path.join(DIST, local), 'utf8') });
   });
   /* new adapted resources not yet published on the media host are served from assets/ (same names the publisher will give them) */
   const ASSETS = path.join(__dirname, '..', 'assets');
@@ -18,7 +19,7 @@ async function open(opts = {}) {
     const fp = path.join(ASSETS, f); if (!fs.existsSync(fp)) return r.continue();
     r.fulfill({ status: 200, contentType: /mp4$/.test(f) ? 'video/mp4' : 'image/webp', body: fs.readFileSync(fp) });
   });
-  if (!opts.livePointer) await ctx.addInitScript(({ tv, ph }) => {
+  if (!opts.livePointer && !process.env.DDTV_URL) await ctx.addInitScript(({ tv, ph }) => {
     const add = () => { const n = document.querySelector('.ecwid-productBrowser-ProductPage-881185369 .product-details__description, .ecwid-productBrowser-ProductPage-881185369 .product-details-module__content');
       if (n && !document.getElementById('ddtv-pointer')) { const d = document.createElement('div'); d.id = 'ddtv-pointer'; d.hidden = true;
         Object.entries({ 'data-ddtv-v': '1', 'data-ddtv-model': 'botanic-dual-plush', 'data-ddtv-channel': 'test', 'data-ddtv-product': '881185369', 'data-ddtv-tv': tv, 'data-ddtv-phone': ph }).forEach(([k, v]) => d.setAttribute(k, v)); n.appendChild(d); } };

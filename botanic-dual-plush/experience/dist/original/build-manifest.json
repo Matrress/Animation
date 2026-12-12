@@ -1,0 +1,17 @@
+{
+  "model": "botanic",
+  "revision": 16,
+  "tv": "botanic-tv-fa7ee39c35f2c5eaee86.js",
+  "bytes": 590799,
+  "sha256": "fa7ee39c35f2c5eaee86b408def76c1480d79bcd605f41f9ec5d5cde30ef71a9",
+  "phone": "botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js",
+  "assist": "botanic-assist-3f5ab7988e7a3cab56fe.js",
+  "source": {
+    "file": "source/original-live/botanic-tv-af9d80109740d85ef30c-af9d80109740d85ef30c.js",
+    "sha256": "af9d80109740d85ef30c3424d1f50220f0aceeebee176e70c246b3cffafbe731"
+  },
+  "products": {
+    "live": 831592302,
+    "test": 876405767
+  }
+}
