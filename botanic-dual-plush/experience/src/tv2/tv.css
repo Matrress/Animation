@@ -292,7 +292,7 @@ a.choose{text-decoration:none;text-align:center;line-height:1.2;padding:4px 8px}
 .zoom .zb{display:flex;gap:12px;align-items:center;justify-content:space-between;width:min(94vw,1300px);color:#eee;margin-bottom:10px;font-size:14px}
 .zoom .zb button{min-height:40px;border:0;border-radius:9px;padding:0 14px;background:#fff;color:#222;font-weight:600}
 .zoom .zb .keep{color:#cfd;font-size:13px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--band);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.toast{position:fixed;left:50%;bottom:24px;max-width:min(560px,70vw);text-align:center;transform:translateX(-50%);background:var(--band);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
 .toast.on{opacity:1}
 .film{position:relative}
 .film .yt{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);border:0;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
@@ -315,4 +315,76 @@ a.choose{text-decoration:none;text-align:center;line-height:1.2;padding:4px 8px}
  .grid{columns:2}.grid.c4{columns:3}
  .rvr{grid-template-columns:30px 1fr auto auto;}.rvr .k{display:none}.rvr .mk{display:none}
 }
+
+/* ---------- Revision 18 ---------- */
+/* typography, the old rule (Rev 08): Light 300 questions and lead lines · Regular 400 text · Medium 500 labels · Semi-bold 600 titles and buttons · Bold 700 key words and facts */
+.h1{font-weight:600}
+.h1.q{font-weight:300;font-size:33px;letter-spacing:0}
+.lead{font-weight:300}
+.blocks p,.card .ds,.step p,.fact p,.note span,.chgbox span{font-weight:400}
+.sec h3,.fact h3,.card h3,.step h4{font-weight:600}
+b.kw,.blocks b.kw,.lead b.kw{font-weight:700;color:inherit}
+/* Quick Answer / Full Explanation: two clear buttons */
+.ctop{gap:10px;border-bottom:0;margin-bottom:12px}
+.ctop .tab{min-height:54px;padding:8px 18px 8px 14px;border:1.5px solid var(--line2);border-radius:12px;background:#fff;color:var(--ink);font-size:16.5px;font-weight:600;text-align:left;gap:10px}
+.ctop .tab > span{display:flex;flex-direction:column;line-height:1.2}
+.ctop .tab small{font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:.02em;margin-top:2px}
+.ctop .tab:hover{border-color:var(--ink)}
+.ctop .tab[aria-selected=true]{background:var(--sub2);border-color:var(--sub2);color:#fff}
+.ctop .tab[aria-selected=true] small{color:rgba(255,255,255,.82)}
+.ctop .tab[aria-selected=true]::after{display:none}
+.ctop .tab .dot{width:10px;height:10px}
+.ctop .tab[aria-selected=true] .dot{background:var(--active);border-color:var(--active)}
+.chips button{min-height:44px;font-size:14.5px}
+/* the selection chain: where you are, what comes next, every step open to change */
+.chain{display:flex;align-items:stretch;gap:6px;margin:0 0 6px;flex:0 0 auto}
+.chain .ar{display:flex;align-items:center;color:var(--ink3);flex:0 0 auto}.chain .ar svg{width:14px;height:14px}
+.ln{flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:7px 10px;border-radius:11px;border:1.5px solid var(--line2);background:#fff;color:var(--ink)}
+.ln i{grid-row:span 2;font-style:normal;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;background:var(--tint);color:var(--ink2)}
+.ln i svg{width:24px;height:24px}
+.ln b{font-size:13.5px;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln span{font-size:11.5px;font-weight:500;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ln:hover{border-color:var(--ink)}
+.ln.ok{border-color:var(--act)}
+.ln.nx{border-style:dashed;border-color:var(--ink3)}
+.ln.cur{background:var(--sub2);border-color:var(--sub2);color:#fff}.ln.cur span{color:rgba(255,255,255,.8)}.ln.cur i{background:var(--active);color:var(--activeInk,#222)}
+.ln.rv{flex:0 0 auto}
+.hint{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--ink3);margin:0 0 12px;font-weight:500}.hint svg{flex:0 0 auto}
+/* size: families, then the sizes as in the old version (name, centimetres, inches); no drawn mattresses */
+.fams{gap:8px;margin:2px 0 14px}
+.fams button{min-height:52px;padding:6px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.fams button b{font-size:14px;font-weight:600}
+.fams button i{margin:2px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stiles.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.stiles.n1{grid-template-columns:minmax(0,420px)}
+.stile{position:relative;border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px}
+.stile:hover{border-color:var(--ink3)}
+.stile.cmp{border-color:var(--ink);box-shadow:0 0 0 4px var(--soft)}
+.stile.sel{border-color:var(--act);box-shadow:0 0 0 2px var(--act) inset}
+.stile .badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.stile .badge.ok{background:var(--act);color:#fff}
+.stile .face{border:0;background:none;padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;color:var(--ink)}
+.stile .tn{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.stile .tcm{font-size:30px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.stile .tcm small,.stile .tin small{font-size:13px;font-weight:600;color:var(--acc)}
+.stile .tin{font-size:15px;font-weight:500;color:var(--ink2);border-bottom:1.5px solid var(--active);padding-bottom:2px}
+/* firmness: the calculator's result is the selection, recommended by the Dunlop regulation */
+.calc .out{font-weight:500}
+.calc .out .rk{color:var(--acc);font-weight:700}
+.calc .out .go{display:inline-flex;align-items:center;gap:5px;margin-left:6px;border:0;background:var(--act);color:#fff;border-radius:8px;padding:5px 11px;font-weight:600;font-size:13.5px}
+.m-dp .calc .out .go{background:var(--ink)}
+.calc .out .go svg{width:14px;height:14px}
+/* suitable for adjustable beds */
+.adj{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:14px 0 4px;padding:10px 14px 10px 10px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink)}
+.adj:hover{border-color:var(--ink)}
+.adj img{flex:0 0 auto;width:150px;height:74px;object-fit:cover;border-radius:10px;background:var(--tint)}
+.adj span{flex:1;font-size:14px;line-height:1.4;color:var(--ink2);font-weight:400}
+.adj small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.adj b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin:1px 0 2px}
+.adj > svg{width:18px;height:18px;flex:0 0 auto}
+@media (max-width:1299px){.ln span{display:none}.ln b{font-size:12.5px}.stile .tcm{font-size:25px}.ctop .tab{font-size:15px;min-height:50px}}
+/* Rev18: badges sit in their own row above the title (Chosen beside Recommended), never over the text */
+.card .bdgs{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;min-height:22px;margin:0 0 4px}
+.card .bdgs .badge,.card>.bdgs>.badge{position:static;top:auto;right:auto;left:auto}
+.card .bdgs:empty{min-height:22px}
 @media (prefers-reduced-motion:reduce){.tv2 *{animation:none!important;transition:none!important}}

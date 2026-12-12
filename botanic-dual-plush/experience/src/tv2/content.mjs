@@ -163,10 +163,10 @@ export function buildContent(model, explore, imgmap, D, extra) {
     });
   }
   const band = model === 'dp'
-    ? [['why', 'discover', 'comfort', 'benefits', 'support', 'adaptation'], ['expect', 'ventilation', 'hygiene', 'quality', 'delivery']]
+    ? [['discover', 'why', 'comfort', 'benefits', 'support', 'adaptation'], ['expect', 'ventilation', 'hygiene', 'quality', 'delivery']]
     : [['discover', 'comfort', 'benefits', 'support', 'adaptation', 'expect'], ['ventilation', 'hygiene', 'certs', 'warranty', 'delivery']];
   const allOrder = model === 'dp'
-    ? ['why', 'discover', 'comfort', 'benefits', 'support', 'zones', 'adaptation', 'expect', 'ventilation', 'hygiene', 'quality', 'delivery', 'guide']
+    ? ['discover', 'why', 'comfort', 'benefits', 'support', 'zones', 'adaptation', 'expect', 'ventilation', 'hygiene', 'quality', 'delivery', 'guide']
     : ['discover', 'comfort', 'benefits', 'support', 'zones', 'adaptation', 'expect', 'ventilation', 'hygiene', 'certs', 'warranty', 'delivery'];
   /* the gallery: every photograph and the topic it belongs to (the first answer that shows it) */
   const gtopic = gal.map(() => null);

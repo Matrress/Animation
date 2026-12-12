@@ -8,7 +8,7 @@ const URL = m === 'dp' ? 'https://divinedunlop.com/products/botanic-dual-plush-1
 const W = +(vw || 1440), Hh = +(vh || 1120);
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: Hh } });
-  const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (c) => { if (c.type() === 'error' && /ddtv/i.test(c.text())) errs.push(c.text().slice(0, 200)); });
+  const errs = []; p.on('pageerror', (e) => errs.push(e.message + ' @ ' + String(e.stack || '').split('\n').slice(1,4).join(' | '))); p.on('console', (c) => { if (c.type() === 'error' && /ddtv/i.test(c.text())) errs.push(c.text().slice(0, 200)); });
   const loaded = [];
   await p.route(/media\.divinedunlop\.com\/ddtv\/[a-z-]+-(tv|std)-[0-9a-f]{20}\.js/, (r) => {
     const u = r.request().url(), kind = /-std-/.test(u) ? 'std' : 'tv'; loaded.push(kind);
@@ -26,7 +26,7 @@ const W = +(vw || 1440), Hh = +(vh || 1120);
   const plan = JSON.parse(process.env.PLAN || '[]');
   await shot('start');
   for (const [name, ...sels] of plan) {
-    try { for (const s of sels) { if (typeof s === 'number') await p.waitForTimeout(s); else await click(s); } await shot(name); }
+    try { for (const s of sels) { if (typeof s === 'number') await p.waitForTimeout(s); else if (s && s.fill) await R(s.fill).first().pressSequentially(String(s.v), { delay: 60 }); else if (s && s.dbl) await R(s.dbl).nth(s.i || 0).dblclick(); else await click(s); } await shot(name); }
     catch (e) { console.log('FAIL', name, e.message.split('\n')[0]); }
   }
   const sel = await p.evaluate(() => [...document.querySelectorAll('.details-product-option select')].map((s) => s.options[s.selectedIndex] && s.options[s.selectedIndex].text).join(' | '));

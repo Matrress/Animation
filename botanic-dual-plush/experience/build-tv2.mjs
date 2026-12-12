@@ -18,7 +18,7 @@ const MODELS = {
   dp: { src: 'dist/botanic-dual-plush-tv-536fedbc7c2bc4ebaf00.js', srcSha: null, prefix: 'botanic-dual-plush', theme: { name: 'Botanic', model: 'Dual Plush', sub: 'Organic latex mattress + topper' } },
   bo: { src: 'dist/original/botanic-tv-8008c86e63a9bbbd1d58.js', srcSha: null, prefix: 'botanic', theme: { name: 'Botanic', model: 'Original', sub: 'Organic Dunlop Latex Mattress' } },
 };
-const KEEP = ['product', 'sizes', 'depths', 'covers', 'mixes', 'finishes', 'firmness', 'specialist', 'why', 'depthSub', 'coverSub', 'coverFacts', 'rangeNote', 'finishNote', 'videos', 'gallery', 'photo', 'photoW', 'photoH', 'dpDepths', 'reviewFacts'];
+const KEEP = ['product', 'sizes', 'depths', 'covers', 'mixes', 'finishes', 'firmness', 'specialist', 'why', 'depthSub', 'coverSub', 'coverFacts', 'rangeNote', 'finishNote', 'videos', 'gallery', 'photo', 'photoW', 'photoH', 'dpDepths', 'reviewFacts', 'terms'];
 
 const css = fs.readFileSync(P('src/tv2/tv.css'), 'utf8');
 const engine = fs.readFileSync(P('src/tv2/engine.js'), 'utf8');
