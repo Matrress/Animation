@@ -2,30 +2,11 @@
    1. 7-Zone leaves the Explore row and becomes a coloured part of Support (its film and its three parts stay whole).
    2. In its place in the Explore row: "What to Expect": the comfort to expect, the first contact and the support
       (the Comfort topic's "What to expect" part) and the first ten days. They move; nothing is written twice.
-   3. Covers (owner, 12 Dec, second word): the four fabrics as cubes made of the real fabric photographs ("the textures in cubism"),
-      baked by tools/make-cover-cubes.py into plain pictures (every browser, Safari included, shows the same thing).
+   3. Covers (owner, 12 Dec, final word): the cover choice stays exactly as it was before Revision 16 (the four photographs);
+      below it, the zip is described on its own: the approved "Zip-Off, Washable, 40°C" view and a way to the Zip And Washing part.
    4. Owner, 12 Dec: the presentation starts with the television (the Compact Module); the Standard Module is the second choice.
    applyRev16(js, model) works on a finished television bundle (Botanic Original or Botanic Dual Plush). Every anchor must be
    found exactly the stated number of times, or the build stops. */
-
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-
-/* the four fabric cubes, named as the media host names them: <name>-<first 20 of SHA-256>.webp */
-const CUBE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'cover-cubes');
-export const CUBE_FILES = { cotton: 'organic-cotton', wool: 'cotton-wool', aloe: 'aloe-vera', cashmere: 'cashmere-silver' };
-export function cubeUrls() {
-  const o = {};
-  for (const [key, name] of Object.entries(CUBE_FILES)) {
-    const f = path.join(CUBE_DIR, 'cover-cube-' + name + '.webp');
-    if (!fs.existsSync(f)) throw new Error('rev16: missing ' + f + ' (run tools/make-cover-cubes.py)');
-    const h = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 20);
-    o[key] = 'https://media.divinedunlop.com/ddtv/cover-cube-' + name + '-' + h + '.webp';
-  }
-  return o;
-}
 
 const CSS16 = `
 .ch[data-ch=expect]{}
@@ -38,28 +19,22 @@ const CSS16 = `
 .tbr .pn.zback{margin-top:12px;font-weight:700;border-style:dashed}
 .tree .tp .zof{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .x16film{margin:0 0 14px}
+.x16zip{margin:14px 0 0;background:#FEFEF6;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 16px}
+.x16zip .x16zh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}
+.x16zip .x16zh .k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#566901;width:100%}
+.x16zip .x16zh h3{margin:0;font-size:19px;line-height:1.2;color:#2E3633}
+.x16zip .x16zh p{margin:0;flex:1;min-width:220px;font-size:14px;color:#4E4B40}
+.x16zip .x16zl{margin-left:auto;font:inherit;font-size:13.5px;font-weight:700;color:#2E3633;background:#F3F2E2;border:1.5px solid #2E3633;border-radius:10px;padding:7px 12px;cursor:pointer}
+.x16zip .x16zl:hover,.x16zip .x16zl:focus-visible{background:#2E3633;color:#FEFEF6}
+.x16zip .ccare .czp svg{display:block;width:100%;height:auto;max-height:120px}
 .x16film .mini.fpan{width:100%;max-width:none;margin:0}
 .x16film .mini.fpan .vid{aspect-ratio:21/8;max-height:240px}
-.cv:has(.cube4){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
-.cv:has(.info .cln){grid-template-columns:minmax(0,1fr)}
-.cv .info:has(.cln){display:none}
-.cv .tiles.cube4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cv .tiles.cube4 .tile{aspect-ratio:auto;display:flex;flex-direction:column;background:#FEFEF6;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;padding:0}
-.cv .tiles.cube4 .tile .pic.cube{position:relative;inset:auto;height:auto;flex:none;background:linear-gradient(180deg,#F3F2E2,#FBFBED);padding:8px 8px 0}
-.cv .tiles.cube4 .tile .pic.cube img{display:block;width:100%;height:auto;max-width:none}
-.cv .tiles.cube4 .tile .cap{position:static;background:none;color:#2E3633;padding:8px 12px 0;font-size:15.5px}
-.cv .tiles.cube4 .tile[aria-pressed=true] .cap{background:none;color:#2E3633}
-.cv .tiles.cube4 .tile .cbt{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 12px 10px;font-size:13px;color:#646155;line-height:1.3}
-.cv .tiles.cube4 .tile .cbt b{font-weight:700;color:#566901;white-space:nowrap}
-.cv .tiles.cube4 .tile[aria-pressed=true]{border-color:#566901;box-shadow:0 0 0 2px #B2CC2E}
 `;
 
-/* ---- the fabric block (generated inside the bundle, per cover) ---- */
-const CUBE_FN = (cubes) => `
-  var CUBES = ${JSON.stringify(cubes)};   // Revision 16b: the four fabric cubes on the media host
-  function cubeImg(x) {   // Revision 16b: the fabric itself as a cube (baked picture, see tools/make-cover-cubes.py)
-    var u = CUBES[x.key]; if (!u) return '';
-    return '<img src="' + u + '" alt="' + esc(x.name) + ': the fabric of the cover as a cube" width="760" height="560" loading="lazy" decoding="async">';
+const HELPERS = `
+  function coverZipView() {   // owner, 12 Dec: the zip is described on its own, under the cover choice (the approved Zip And Washing view)
+    return coverView() + '<section class="x16zip" aria-label="The zip"><div class="x16zh"><span class="k">The zip</span><h3>Zip-off, washable, 40°C</h3><p>Every cover comes off with a zip and goes in the wash.</p>' +
+      '<button class="x16zl" data-goto="covers/care">Read more: Zip And Washing &#8594;</button></div>' + coverCareView() + '</section>';
   }
   function subLink(cur) {   // Revision 16: a topic that lives inside another (7-Zone inside Support) is reached from its parent's tree
     var h = CH.filter(function (c) { return c.under === cur.id; }).map(function (s) { var p0 = vis(s)[0];
@@ -125,12 +100,11 @@ export function applyRev16(js, model) {
   /* Botanic Original: its reading parts carry no film; What to Expect opens with its film above the text */
   const ART = "article: function () { return readerView(p); }";
   if (out.includes(ART)) out = once(out, ART, "article: function () { return c.id === 'expect' && c.media ? '<div class=\"x16film\">' + miniCard(c) + '</div>' + readerView(p) : readerView(p); }", 'article view');
-  /* the covers: the four fabric blocks, two by two */
-  out = once(out, "'<div class=\"cv\"><div class=\"tiles\">'", "'<div class=\"cv\"><div class=\"tiles cube4\">'", 'cover tiles');
-  out = once(out, "<span class=\"pic\" style=\"background-image:url(' + esc(x.img) + ')\"><span class=\"cap\">' + esc(SHORT[i]) + '</span></span>'",
-    "<span class=\"pic cube\">' + cubeImg(x) + '</span><span class=\"cap\">' + esc(x.full || x.name) + '</span><span class=\"cbt\"><span>' + esc(x.line || x.tag) + '</span><b>' + (x.mod ? '+£' + x.mod + ' in the shop' : 'Included') + '</b></span>'", 'cover tile');
+  /* the covers: the choice stays as it was; the zip is described on its own under it (owner, 12 Dec) */
+  out = once(out, 'cover: coverView,', 'cover: coverZipView,', 'cover step view');
+  if (out.includes('finish: coverView,')) out = once(out, 'finish: coverView,', 'finish: coverZipView,', 'finish step view');   // Dual Plush: the Cover Finish stage is the same screen
   /* the helpers, next to the tree function */
-  out = once(out, '  function drawRail() {', CUBE_FN(cubeUrls()) + '  function drawRail() {', 'drawRail');
+  out = once(out, '  function drawRail() {', HELPERS + '  function drawRail() {', 'drawRail');
   /* owner, 12 Dec: the television first, the Standard Module second (?view=std still opens the standard one) */
   out = once(out, "var S = { promo: 10, view: 'std',", "var S = { promo: 10, view: 'tv',", 'television first');
   /* the styles, inside the Shadow DOM only */

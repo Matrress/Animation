@@ -7,7 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { cubeUrls } from './src/rev16.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const R = (...p) => path.join(ROOT, ...p);
@@ -68,9 +67,6 @@ files.push(put('botanic-dual-plush/code/' + DP_TV, fs.readFileSync(R('dist', DP_
 files.push(put('botanic-original/1-TEST-876405767-product-description.html', orTest));
 files.push(put('botanic-original/2-LIVE-831592302-product-description.html', orLive));
 files.push(put('botanic-original/code/' + OM.tv, fs.readFileSync(R('dist/original', OM.tv))));
-/* the four fabric cubes (shared by both models), under the names the media host gives them */
-for (const u of Object.values(cubeUrls())) { const n = u.split('/').pop(), src = R('assets/cover-cubes', n.replace(/-[0-9a-f]{20}\.webp$/, '.webp'));
-  const b = fs.readFileSync(src); if (!n.includes(sha(b).slice(0, 20))) fail(n + ': hash differs'); files.push(put('media/cover-cubes/' + n, b)); }
 /* the short guides (written in docs/release-rev16/, copied here so a rebuild never loses them) */
 for (const [src, rel] of [['README.md', 'README.md'], ['botanic-dual-plush_README.md', 'botanic-dual-plush/README.md'], ['botanic-original_README.md', 'botanic-original/README.md']])
   fs.copyFileSync(R('docs/release-rev16', src), path.join(OUT, rel));
