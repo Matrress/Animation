@@ -1,0 +1,2114 @@
+{
+"o": [
+{
+"g": "Discover",
+"n": "A",
+"q": "Introduction",
+"qp": 7,
+"parts": [
+"The mattress",
+"Film and features"
+],
+"fp": [
+8,
+9
+],
+"asset": "O01 Inside / O02 Bedroom \u00b7 film: presentation loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "B",
+"q": "Custom made",
+"qp": 10,
+"parts": [
+"Four choices"
+],
+"fp": [
+11
+],
+"asset": "O01 Inside / O02 Bedroom \u00b7 film: presentation loop",
+"link": "Select & Buy: all four choices",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "C",
+"q": "At a glance",
+"qp": 12,
+"parts": [
+"Specification"
+],
+"fp": [
+13
+],
+"asset": "O01 Inside / O02 Bedroom \u00b7 film: presentation loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "D",
+"q": "Who it is for",
+"qp": 14,
+"parts": [
+"One firmness",
+"Two comfort levels",
+"Which model?"
+],
+"fp": [
+15,
+16,
+17
+],
+"asset": "O01 Inside / O02 Bedroom \u00b7 film: presentation loop",
+"link": "Firmness",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "E",
+"q": "Honest promise",
+"qp": 18,
+"parts": [
+"Our promise"
+],
+"fp": [
+19
+],
+"asset": "O01 Inside / O02 Bedroom \u00b7 film: presentation loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "A",
+"q": "What to expect",
+"qp": 20,
+"parts": [
+"Sitting and lying down",
+"Support and adaptation"
+],
+"fp": [
+21,
+22
+],
+"asset": "O03 How the body settles",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "B",
+"q": "Who it is for",
+"qp": 23,
+"parts": [
+"Who it suits"
+],
+"fp": [
+24
+],
+"asset": "O03 How the body settles",
+"link": "Firmness",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "C",
+"q": "Your first ten days",
+"qp": 25,
+"parts": [
+"Settling in"
+],
+"fp": [
+26
+],
+"asset": "O03 How the body settles",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "D",
+"q": "Keeps you on the surface",
+"qp": 27,
+"parts": [
+"How you settle",
+"How you move"
+],
+"fp": [
+28,
+29
+],
+"asset": "O03 How the body settles",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "E",
+"q": "Latex behaviour",
+"qp": 30,
+"parts": [
+"Support",
+"Weight and density",
+"Elasticity",
+"Dunlop process"
+],
+"fp": [
+31,
+32,
+33,
+34
+],
+"asset": "O03 How the body settles",
+"link": "Gallery O03",
+"screen": "Q: O02 \u00b7 F part 3: O03, O06",
+"status": "Illustrated"
+},
+{
+"g": "Comfort",
+"n": "F",
+"q": "How density works",
+"qp": 35,
+"parts": [
+"From density to comfort"
+],
+"fp": [
+36
+],
+"asset": "O03 How the body settles",
+"link": "Firmness",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "A",
+"q": "Origin",
+"qp": 37,
+"parts": [
+"Latex origin",
+"Foam and springs"
+],
+"fp": [
+38,
+39
+],
+"asset": "O10 Natural Dunlop latex \u00b7 film: milk to foam",
+"link": "Gallery O10",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "B",
+"q": "Proven benefits",
+"qp": 40,
+"parts": [
+"Materials",
+"Durability"
+],
+"fp": [
+41,
+42
+],
+"asset": "O10 Natural Dunlop latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Benefits",
+"n": "C",
+"q": "Why latex",
+"qp": 43,
+"parts": [
+"Foams",
+"Natural latex",
+"Airflow",
+"Cost"
+],
+"fp": [
+44,
+45,
+46,
+47
+],
+"asset": "O10 Natural Dunlop latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "D",
+"q": "Custom made",
+"qp": 48,
+"parts": [
+"Four choices"
+],
+"fp": [
+49
+],
+"asset": "O10 Natural Dunlop latex \u00b7 film: milk to foam",
+"link": "Select & Buy: all four choices",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "A",
+"q": "Bearing force",
+"qp": 50,
+"parts": [
+"Bearing force",
+"Density and comfort"
+],
+"fp": [
+51,
+52
+],
+"asset": "O06 / O08 resting photos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "B",
+"q": "How support feels",
+"qp": 53,
+"parts": [
+"Support"
+],
+"fp": [
+54
+],
+"asset": "O06 / O08 resting photos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "C",
+"q": "Keeps you on the surface",
+"qp": 55,
+"parts": [
+"How you settle",
+"How you move"
+],
+"fp": [
+56,
+57
+],
+"asset": "O06 / O08 resting photos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "D",
+"q": "Support + adaptation",
+"qp": 58,
+"parts": [
+"Density and elasticity",
+"How they work together"
+],
+"fp": [
+59,
+60
+],
+"asset": "O06 / O08 resting photos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "E",
+"q": "How density works",
+"qp": 61,
+"parts": [
+"From density to comfort"
+],
+"fp": [
+62
+],
+"asset": "O06 / O08 resting photos",
+"link": "Firmness",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "A",
+"q": "Elasticity",
+"qp": 63,
+"parts": [
+"Instant response",
+"Shoulders and pelvis",
+"Adjustable base"
+],
+"fp": [
+64,
+65,
+66
+],
+"asset": "O03 / O04 adjustable \u00b7 film: elasticity, adjustable bed",
+"link": "Gallery O03",
+"screen": "R1 before/after",
+"status": "Illustrated"
+},
+{
+"g": "Adaptation",
+"n": "B",
+"q": "Why it matters",
+"qp": 67,
+"parts": [
+"Pressure"
+],
+"fp": [
+68
+],
+"asset": "O03 / O04 adjustable \u00b7 film: elasticity, adjustable bed",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "C",
+"q": "Support + adaptation",
+"qp": 69,
+"parts": [
+"Density and elasticity",
+"How they work together"
+],
+"fp": [
+70,
+71
+],
+"asset": "O03 / O04 adjustable \u00b7 film: elasticity, adjustable bed",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "D",
+"q": "How it feels",
+"qp": 72,
+"parts": [
+"First impression",
+"Shoulders and hips",
+"Movement"
+],
+"fp": [
+73,
+74,
+75
+],
+"asset": "O03 / O04 adjustable \u00b7 film: elasticity, adjustable bed",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "E",
+"q": "Adjustable beds",
+"qp": 76,
+"parts": [
+"Sleeping positions",
+"As the base moves"
+],
+"fp": [
+77,
+78
+],
+"asset": "O03 / O04 adjustable \u00b7 film: elasticity, adjustable bed",
+"link": "Gallery O04",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "A",
+"q": "Zone map",
+"qp": 79,
+"parts": [
+"Anatomical map"
+],
+"fp": [
+80
+],
+"asset": "O07 Seven zones \u00b7 film: 7-zone",
+"link": "Gallery O07",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "B",
+"q": "How 7 zones work",
+"qp": 81,
+"parts": [
+"One core",
+"Perforations",
+"Your body"
+],
+"fp": [
+82,
+83,
+84
+],
+"asset": "O07 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "C",
+"q": "Zone by zone",
+"qp": 85,
+"parts": [
+"Head to pelvis",
+"Thighs to feet",
+"Air channels"
+],
+"fp": [
+86,
+87,
+88
+],
+"asset": "O07 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Ventilation",
+"n": "A",
+"q": "Airflow",
+"qp": 89,
+"parts": [
+"Heat",
+"Moisture",
+"Airflow path"
+],
+"fp": [
+90,
+91,
+92
+],
+"asset": "O12 Ventilation channels \u00b7 film: airflow",
+"link": "Gallery O12",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Ventilation",
+"n": "B",
+"q": "Why it matters",
+"qp": 93,
+"parts": [
+"Before sleep",
+"What to expect"
+],
+"fp": [
+94,
+95
+],
+"asset": "O12 Ventilation channels \u00b7 film: airflow",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "A",
+"q": "What we claim",
+"qp": 96,
+"parts": [
+"What it means",
+"In daily use"
+],
+"fp": [
+97,
+98
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Hypoallergenic",
+"n": "B",
+"q": "Why it works",
+"qp": 99,
+"parts": [
+"Materials and airflow",
+"Dust mites"
+],
+"fp": [
+100,
+101
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "C",
+"q": "Hygiene and allergies",
+"qp": 102,
+"parts": [
+"Hygiene",
+"Allergies and asthma"
+],
+"fp": [
+103,
+104
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Hypoallergenic",
+"n": "D",
+"q": "Cleaner sleep",
+"qp": 105,
+"parts": [
+"Moisture and mites",
+"Dust and ventilation"
+],
+"fp": [
+106,
+107
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "E",
+"q": "Zip and washing",
+"qp": 108,
+"parts": [
+"Care label"
+],
+"fp": [
+109
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "Cover \u00b7 gallery O09",
+"screen": "Q: O07 \u00b7 F: O08",
+"status": "Illustrated"
+},
+{
+"g": "Hypoallergenic",
+"n": "F",
+"q": "Realistic picture",
+"qp": 110,
+"parts": [
+"A realistic picture"
+],
+"fp": [
+111
+],
+"asset": "O09 Zip and core / O11 Washable cover",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Certifications",
+"n": "A",
+"q": "Certifications",
+"qp": 112,
+"parts": [
+"Materials",
+"Testing",
+"Factory",
+"Eurogarant"
+],
+"fp": [
+113,
+114,
+115,
+116
+],
+"asset": "film: durability test \u00b7 certificate logos (to confirm)",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Certifications",
+"n": "B",
+"q": "Three plants in Europe",
+"qp": 117,
+"parts": [
+"European factories"
+],
+"fp": [
+118
+],
+"asset": "film: durability test \u00b7 certificate logos (to confirm)",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Certifications",
+"n": "C",
+"q": "Where it is made",
+"qp": 119,
+"parts": [
+"OEKO-TEX\u00ae",
+"Oversight",
+"Origin",
+"Traceability"
+],
+"fp": [
+120,
+121,
+122,
+123
+],
+"asset": "film: durability test \u00b7 certificate logos (to confirm)",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Warranty",
+"n": "A",
+"q": "Warranty + gift",
+"qp": 124,
+"parts": [
+"Warranty",
+"Included pillows"
+],
+"fp": [
+125,
+126
+],
+"asset": "drawn measurement diagram",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Warranty",
+"n": "B",
+"q": "Covers and warranty",
+"qp": 127,
+"parts": [
+"Cover and core"
+],
+"fp": [
+128
+],
+"asset": "drawn measurement diagram",
+"link": "Cover",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Warranty",
+"n": "C",
+"q": "Conditions",
+"qp": 129,
+"parts": [
+"How to measure"
+],
+"fp": [
+130
+],
+"asset": "drawn measurement diagram",
+"link": "Depth (row for your depth)",
+"screen": "F: O09",
+"status": "Illustrated"
+},
+{
+"g": "Delivery",
+"n": "A",
+"q": "Made to order",
+"qp": 131,
+"parts": [
+"Your order",
+"Manufacture"
+],
+"fp": [
+132,
+133
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Delivery",
+"n": "B",
+"q": "What to expect",
+"qp": 134,
+"parts": [
+"Packaging",
+"Access",
+"Delivery team"
+],
+"fp": [
+135,
+136,
+137
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Delivery",
+"n": "C",
+"q": "Delivery journey",
+"qp": 138,
+"parts": [
+"Seven stages",
+"Updates and cost"
+],
+"fp": [
+139,
+140
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Delivery",
+"n": "D",
+"q": "Installation",
+"qp": 141,
+"parts": [
+"Prepare",
+"Unpack",
+"Position",
+"Care"
+],
+"fp": [
+142,
+143,
+144,
+145
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+}
+],
+"d": [
+{
+"g": "Why Dual Plush?",
+"n": "A",
+"q": "The concept",
+"qp": 2,
+"parts": [
+"The two pieces",
+"Matching firmness"
+],
+"fp": [
+3,
+4
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "B",
+"q": "Between firmnesses",
+"qp": 5,
+"parts": [
+"Between two levels",
+"How they pair"
+],
+"fp": [
+6,
+7
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "C",
+"q": "Combined comfort",
+"qp": 8,
+"parts": [
+"First contact",
+"The two roles"
+],
+"fp": [
+9,
+10
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "D",
+"q": "Confidence",
+"qp": 11,
+"parts": [
+"Choosing online",
+"Approved pairs",
+"Mix guide"
+],
+"fp": [
+12,
+13,
+14
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "Firmness mix",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "E",
+"q": "Your weight decides",
+"qp": 15,
+"parts": [
+"The starting point",
+"Personal preference",
+"The layers"
+],
+"fp": [
+16,
+17,
+18
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "Firmness mix",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "F",
+"q": "Precision",
+"qp": 19,
+"parts": [
+"Layer count",
+"The two functions"
+],
+"fp": [
+20,
+21
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "G",
+"q": "Adapt your comfort",
+"qp": 22,
+"parts": [
+"Changing needs",
+"Separate covers"
+],
+"fp": [
+23,
+24
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "Covers \u00b7 finish",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Why Dual Plush?",
+"n": "H",
+"q": "Original or Dual Plush?",
+"qp": 25,
+"parts": [
+"The difference",
+"Choosing a model"
+],
+"fp": [
+26,
+27
+],
+"asset": "D02 Under the covers / D03 Comfort and support \u00b7 drawings",
+"link": "link to the other model",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "A",
+"q": "Botanic Dual Plush",
+"qp": 28,
+"parts": [
+"The system",
+"What comes with it"
+],
+"fp": [
+29,
+30
+],
+"asset": "D01 Complete system / D06 Lake \u00b7 film: main loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "B",
+"q": "Two pillars",
+"qp": 31,
+"parts": [
+"The material",
+"Your choices"
+],
+"fp": [
+32,
+33
+],
+"asset": "D01 Complete system / D06 Lake \u00b7 film: main loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "C",
+"q": "At a glance",
+"qp": 34,
+"parts": [
+"Specification"
+],
+"fp": [
+35
+],
+"asset": "D01 Complete system / D06 Lake \u00b7 film: main loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "D",
+"q": "Our promise",
+"qp": 36,
+"parts": [
+"Our promise"
+],
+"fp": [
+37
+],
+"asset": "D01 Complete system / D06 Lake \u00b7 film: main loop",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Discover",
+"n": "E",
+"q": "Custom made",
+"qp": 38,
+"parts": [
+"Your specification"
+],
+"fp": [
+39
+],
+"asset": "D01 Complete system / D06 Lake \u00b7 film: main loop",
+"link": "all four steps",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "A",
+"q": "What to expect",
+"qp": 40,
+"parts": [
+"The feel",
+"The support"
+],
+"fp": [
+41,
+42
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "B",
+"q": "Latex comfort",
+"qp": 43,
+"parts": [
+"Sitting and lying down",
+"Balanced support"
+],
+"fp": [
+44,
+45
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "C",
+"q": "Your first ten days",
+"qp": 46,
+"parts": [
+"Settling in"
+],
+"fp": [
+47
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "D",
+"q": "Keeps you on the surface",
+"qp": 48,
+"parts": [
+"How you settle",
+"How you move"
+],
+"fp": [
+49,
+50
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "E",
+"q": "Latex behaviour",
+"qp": 51,
+"parts": [
+"Support",
+"Density",
+"Elasticity",
+"Dunlop"
+],
+"fp": [
+52,
+53,
+54,
+55
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Comfort",
+"n": "F",
+"q": "How density works",
+"qp": 56,
+"parts": [
+"How density works"
+],
+"fp": [
+57
+],
+"asset": "D03 Comfort and support",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "A",
+"q": "Two close firmnesses",
+"qp": 58,
+"parts": [
+"Why two levels?",
+"Your mix",
+"Mix guide"
+],
+"fp": [
+59,
+60,
+61
+],
+"asset": "D08 Perforated latex \u00b7 film: milk to foam",
+"link": "Firmness mix",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "B",
+"q": "Why two, not three?",
+"qp": 62,
+"parts": [
+"An example",
+"The design principle"
+],
+"fp": [
+63,
+64
+],
+"asset": "D08 Perforated latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "C",
+"q": "Origin",
+"qp": 65,
+"parts": [
+"Material",
+"Foam and springs"
+],
+"fp": [
+66,
+67
+],
+"asset": "D08 Perforated latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Benefits",
+"n": "D",
+"q": "Proven benefits",
+"qp": 68,
+"parts": [
+"Benefits"
+],
+"fp": [
+69
+],
+"asset": "D08 Perforated latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Benefits",
+"n": "E",
+"q": "Why latex",
+"qp": 70,
+"parts": [
+"Foams",
+"Natural latex",
+"Airflow",
+"Cost"
+],
+"fp": [
+71,
+72,
+73,
+74
+],
+"asset": "D08 Perforated latex \u00b7 film: milk to foam",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "A",
+"q": "Dual Plush support",
+"qp": 75,
+"parts": [
+"Where support comes from",
+"What the topper changes"
+],
+"fp": [
+76,
+77
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "B",
+"q": "Sitting and lying",
+"qp": 78,
+"parts": [
+"The explanation"
+],
+"fp": [
+79
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "C",
+"q": "Dunlop latex",
+"qp": 80,
+"parts": [
+"The explanation"
+],
+"fp": [
+81
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "D",
+"q": "Bearing force",
+"qp": 82,
+"parts": [
+"Holding the body",
+"Density and comfort"
+],
+"fp": [
+83,
+84
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "E",
+"q": "How support feels",
+"qp": 85,
+"parts": [
+"What you feel",
+"How latex responds"
+],
+"fp": [
+86,
+87
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "F",
+"q": "Keeps you on the surface",
+"qp": 88,
+"parts": [
+"How you settle",
+"How you move"
+],
+"fp": [
+89,
+90
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "G",
+"q": "Support + adaptation",
+"qp": 91,
+"parts": [
+"Density and elasticity",
+"How they work together"
+],
+"fp": [
+92,
+93
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Support",
+"n": "H",
+"q": "How density works",
+"qp": 94,
+"parts": [
+"How density works"
+],
+"fp": [
+95
+],
+"asset": "D02 Under the covers \u00b7 drawn stacks",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "A",
+"q": "Dual Plush adaptation",
+"qp": 96,
+"parts": [
+"First contact",
+"How far you settle"
+],
+"fp": [
+97,
+98
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "B",
+"q": "Elasticity",
+"qp": 99,
+"parts": [
+"Movement",
+"Shoulders and pelvis",
+"Flexible bases"
+],
+"fp": [
+100,
+101,
+102
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "C",
+"q": "Why it matters",
+"qp": 103,
+"parts": [
+"Contact pressure"
+],
+"fp": [
+104
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "D",
+"q": "Support + adaptation",
+"qp": 105,
+"parts": [
+"Density and elasticity",
+"How they work together"
+],
+"fp": [
+106,
+107
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "E",
+"q": "How it feels",
+"qp": 108,
+"parts": [
+"First contact",
+"Your shoulders",
+"Movement"
+],
+"fp": [
+109,
+110,
+111
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Adaptation",
+"n": "F",
+"q": "Adjustable beds",
+"qp": 112,
+"parts": [
+"Positions",
+"Movement"
+],
+"fp": [
+113,
+114
+],
+"asset": "D09 Elastic topper / D10 Adjustable \u00b7 film: elasticity",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "A",
+"q": "Two 7-zone cores",
+"qp": 115,
+"parts": [
+"Each core",
+"Working together",
+"Zone map"
+],
+"fp": [
+116,
+117,
+118
+],
+"asset": "D11 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "B",
+"q": "Zone by zone",
+"qp": 119,
+"parts": [
+"Body areas",
+"How they respond"
+],
+"fp": [
+120,
+121
+],
+"asset": "D11 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "C",
+"q": "Zone map",
+"qp": 122,
+"parts": [
+"The zone map"
+],
+"fp": [
+123
+],
+"asset": "D11 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "7-Zone",
+"n": "D",
+"q": "How 7 zones work",
+"qp": 124,
+"parts": [
+"One core",
+"Perforations",
+"Your body"
+],
+"fp": [
+125,
+126,
+127
+],
+"asset": "D11 Seven zones \u00b7 film: 7-zone",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Ventilation",
+"n": "A",
+"q": "Dual Plush airflow",
+"qp": 128,
+"parts": [
+"Open cells",
+"Airing the layers"
+],
+"fp": [
+129,
+130
+],
+"asset": "D12 Channels \u00b7 film: airflow",
+"link": "Covers \u00b7 finish \u00b7 gallery D12",
+"screen": "Q: D02 \u00b7 F1: D03 \u00b7 F2: D04",
+"status": "Illustrated"
+},
+{
+"g": "Ventilation",
+"n": "B",
+"q": "Airflow",
+"qp": 131,
+"parts": [
+"Heat",
+"Moisture",
+"Airflow path"
+],
+"fp": [
+132,
+133,
+134
+],
+"asset": "D12 Channels \u00b7 film: airflow",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Ventilation",
+"n": "C",
+"q": "Why it matters",
+"qp": 135,
+"parts": [
+"Before sleep",
+"What to expect"
+],
+"fp": [
+136,
+137
+],
+"asset": "D12 Channels \u00b7 film: airflow",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "A",
+"q": "Dual Plush care",
+"qp": 138,
+"parts": [
+"Everyday care",
+"Cover finish"
+],
+"fp": [
+139,
+140
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "Covers",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "B",
+"q": "What we claim",
+"qp": 141,
+"parts": [
+"What it means",
+"Daily use"
+],
+"fp": [
+142,
+143
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Hypoallergenic",
+"n": "C",
+"q": "Why it works",
+"qp": 144,
+"parts": [
+"Material and airflow",
+"Dust mites"
+],
+"fp": [
+145,
+146
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "D",
+"q": "Hygiene and allergies",
+"qp": 147,
+"parts": [
+"Cleaning",
+"Cover care",
+"Allergens",
+"Temperature"
+],
+"fp": [
+148,
+149,
+150,
+151
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Hypoallergenic",
+"n": "E",
+"q": "Cleaner sleep",
+"qp": 152,
+"parts": [
+"Moisture and mites",
+"Dust and ventilation"
+],
+"fp": [
+153,
+154
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "F",
+"q": "Zip and washing",
+"qp": 155,
+"parts": [
+"Cover care"
+],
+"fp": [
+156
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "Covers \u00b7 fabric",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Hypoallergenic",
+"n": "G",
+"q": "Realistic picture",
+"qp": 157,
+"parts": [
+"A realistic picture",
+"The reasoning"
+],
+"fp": [
+158,
+159
+],
+"asset": "D05 Lifting the topper \u00b7 cover textures",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Quality",
+"n": "A",
+"q": "Dual Plush quality",
+"qp": 160,
+"parts": [
+"Common standards",
+"Checks and warranty"
+],
+"fp": [
+161,
+162
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Quality",
+"n": "B",
+"q": "Overview",
+"qp": 163,
+"parts": [
+"Overview"
+],
+"fp": [
+164
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Quality",
+"n": "C",
+"q": "Warranty & durability",
+"qp": 165,
+"parts": [
+"Three time periods"
+],
+"fp": [
+166
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Quality",
+"n": "D",
+"q": "Warranty conditions",
+"qp": 167,
+"parts": [
+"Measurements",
+"Looking after the cores"
+],
+"fp": [
+168,
+169
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "Depth",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Quality",
+"n": "E",
+"q": "Certificates & standards",
+"qp": 170,
+"parts": [
+"Materials",
+"Testing",
+"Production",
+"Eurogarant"
+],
+"fp": [
+171,
+172,
+173,
+174
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Quality",
+"n": "F",
+"q": "Origin & manufacturing",
+"qp": 175,
+"parts": [
+"Where it starts",
+"Monitoring"
+],
+"fp": [
+176,
+177
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Quality",
+"n": "G",
+"q": "Covers and warranty",
+"qp": 178,
+"parts": [
+"The two cores",
+"Cover care"
+],
+"fp": [
+179,
+180
+],
+"asset": "D13 Complete profile \u00b7 drawn measurement \u00b7 certificate logos",
+"link": "Covers",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Delivery",
+"n": "A",
+"q": "Made to order",
+"qp": 181,
+"parts": [
+"Your specification",
+"Made to order"
+],
+"fp": [
+182,
+183
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Delivery",
+"n": "B",
+"q": "What to expect",
+"qp": 184,
+"parts": [
+"Packaging",
+"Access",
+"Arrival"
+],
+"fp": [
+185,
+186,
+187
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Delivery",
+"n": "C",
+"q": "Delivery journey",
+"qp": 188,
+"parts": [
+"Order stages",
+"Updates and cost"
+],
+"fp": [
+189,
+190
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Unverified"
+},
+{
+"g": "Delivery",
+"n": "D",
+"q": "Installation",
+"qp": 191,
+"parts": [
+"Prepare",
+"Unpack",
+"Position",
+"Care"
+],
+"fp": [
+192,
+193,
+194,
+195
+],
+"asset": "",
+"link": "",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "1",
+"q": "Why depth matters",
+"qp": 197,
+"parts": [
+"Depths"
+],
+"fp": [
+198
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Depth",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "2",
+"q": "How the mix works",
+"qp": 199,
+"parts": [
+"The starting point"
+],
+"fp": [
+200
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Firmness mix",
+"screen": "D08 (from the choice)",
+"status": "Illustrated"
+},
+{
+"g": "Selection guide",
+"n": "3",
+"q": "Two related firmnesses",
+"qp": 201,
+"parts": [
+"Two close levels"
+],
+"fp": [
+202
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Firmness mix",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "4",
+"q": "What firmness means",
+"qp": 203,
+"parts": [
+"Firmness"
+],
+"fp": [
+204
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Firmness mix",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "5",
+"q": "One cover or two?",
+"qp": 205,
+"parts": [
+"Compare finishes"
+],
+"fp": [
+206
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Covers \u00b7 finish \u00b7 gallery D05",
+"screen": "Q: D05 \u00b7 F: D06 \u00b7 R2",
+"status": "Illustrated"
+},
+{
+"g": "Selection guide",
+"n": "6",
+"q": "Covers and depth",
+"qp": 207,
+"parts": [
+"Included depth"
+],
+"fp": [
+208
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Depth + Covers",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "7",
+"q": "Zip and washing",
+"qp": 209,
+"parts": [
+"Cover care"
+],
+"fp": [
+210
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Covers \u00b7 fabric",
+"screen": "",
+"status": "Mapped"
+},
+{
+"g": "Selection guide",
+"n": "8",
+"q": "Cover system",
+"qp": 211,
+"parts": [
+"Construction",
+"Zip and fabric",
+"Care",
+"Four fabrics"
+],
+"fp": [
+212,
+213,
+214,
+215
+],
+"asset": "owner drawings (two covers / one cover) \u00b7 drawn stacks \u00b7 D05",
+"link": "Covers \u00b7 fabric",
+"screen": "",
+"status": "Mapped"
+}
+]
+}
