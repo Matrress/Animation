@@ -24,3 +24,6 @@ every choice (78 kg / 176 cm → Medium; manual Soft → SOFT; 100 kg → Power 
 Add to Bag was never pressed.
 
 Release kit: `node make-release-rev18.mjs` → `release/rev18/` (two new TV files, two live descriptions; standard files unchanged).
+
+## Published
+12 Dec 2026, after the owner's word: bridge PR #124 (Matrress/divine-siteground-bridge) merged, workflow green, both TV files answer HTTP 200 with the right hash. Live descriptions written byte for byte (readback verified): Dual Plush 775209252 (backup product-775209252-57c022dabebb83175542c39c.json) and Original 831592302 (backup product-831592302-14b2023135e3332a1594676c.json). Both live pages load the new files.
