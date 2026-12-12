@@ -434,12 +434,8 @@
     /* Revision 18: the selection is one mechanism: each choice opens the next open step until the cycle is complete; the rail shows
        where the customer is and every step stays open to change at any stage */
     function chainHtml() {
-      var cur = S.mode === 'step' ? S.step : S.mode === 'review' ? 'review' : null, nx = firstOpen();
-      var h = '<div class="chain" role="list" aria-label="Your selection, step by step">' + STEPS.map(function (st, i) {
-        var ok = stepDone(st), on = cur === st.id, v = rowVal(st);
-        return (i ? '<span class="ar" aria-hidden="true">' + IC.next + '</span>' : '') + '<button type="button" role="listitem" class="ln' + (on ? ' cur' : ok ? ' ok' : nx === st.id ? ' nx' : '') + '" data-a="step" data-v="' + st.id + '"' + (on ? ' aria-current="step"' : '') + '><i>' + (ok && !on ? IC.ok : (i + 1)) + '</i><b>' + esc(st.id === 'firmness' ? 'Firmness' : st.label) + '</b><span>' + esc(on && !ok ? 'Choosing now' : v || (nx === st.id ? 'Next' : 'Open')) + '</span></button>';
-      }).join('') + '<span class="ar" aria-hidden="true">' + IC.next + '</span><button type="button" role="listitem" class="ln rv' + (cur === 'review' ? ' cur' : doneCount() === STEPS.length ? ' ok' : '') + '" data-a="review"><i>' + (doneCount() === STEPS.length ? IC.ok : (STEPS.length + 1)) + '</i><b>Review</b><span>' + doneCount() + ' of ' + STEPS.length + '</span></button></div>';
-      return h + '<p class="hint">' + IC.help.replace('<svg', '<svg width="15" height="15"') + '<span>Each choice opens the next step. <b>Double-click</b> an option to choose it at once. Click any step to change it.</span></p>';
+      /* the rail of step buttons was removed at the owner's request: the right column (Your Selection) shows the progress and changes any choice */
+      return '<p class="hint">' + IC.help.replace('<svg', '<svg width="15" height="15"') + '<span>Each choice opens the next step. <b>Double-click</b> an option to choose it at once. Change any choice from Your Selection.</span></p>';
     }
     function zipLine() {
       var lead = 'Every cover is zip-off and comes away from the latex core, so you can wash it at 40°C at most.', sub = DP ? '' : String(D.coverSub || '');

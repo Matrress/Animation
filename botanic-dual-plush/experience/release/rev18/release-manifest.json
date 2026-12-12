@@ -2,8 +2,8 @@
  "revision": 18,
  "built": {
   "dp": {
-   "tv": "botanic-dual-plush-tv-750b8a9554c69daaa8ce.js",
-   "tvBytes": 380992,
+   "tv": "botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",
+   "tvBytes": 379978,
    "std": "botanic-dual-plush-std-8c5cde34f49b3175b3a7.js",
    "stdBytes": 597958,
    "from": "dist/botanic-dual-plush-tv-536fedbc7c2bc4ebaf00.js",
@@ -13,8 +13,8 @@
    "gallery": 12
   },
   "bo": {
-   "tv": "botanic-tv-47a11706b6d733683e09.js",
-   "tvBytes": 324351,
+   "tv": "botanic-tv-98b1fc000afb7b52177f.js",
+   "tvBytes": 323337,
    "std": "botanic-std-0f188349d10c9abbf753.js",
    "stdBytes": 515259,
    "from": "dist/original/botanic-tv-8008c86e63a9bbbd1d58.js",
@@ -49,29 +49,29 @@
   }
  },
  "files": {
-  "botanic-dual-plush/code/botanic-dual-plush-tv-750b8a9554c69daaa8ce.js": {
-   "bytes": 380992,
-   "sha256": "750b8a9554c69daaa8ce20481047cb436eaaec5c17acfa2029f576dfea16c040"
+  "botanic-dual-plush/code/botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js": {
+   "bytes": 379978,
+   "sha256": "f3c9dc7b2d171318b5aac8f11e03eb7546c25c20a8d607f03162c06a5de209ab"
   },
   "botanic-dual-plush/2-LIVE-775209252-product-description.html": {
    "bytes": 151882,
-   "sha256": "b72b02ffb8bb5eb3ddcc0b9903145665156da1dbc6d787214c1fff35aabe8062"
+   "sha256": "8e8740bcea6ee283027f214adc3f47047ee2d85885940b4ebd051fa0a419954a"
   },
   "botanic-dual-plush/README.md": {
    "bytes": 729,
-   "sha256": "49ddec44b0d11424af72dddfa28bdae4c6864cafb5813a5eefeecd52f11ad6f8"
+   "sha256": "d7874deb2c73dfb5a06d6069d5bd39ec606ec5dd429e3b4476c5d9fd47d4bc90"
   },
-  "botanic-original/code/botanic-tv-47a11706b6d733683e09.js": {
-   "bytes": 324351,
-   "sha256": "47a11706b6d733683e0984c9d74b6f4d5bf265ccee2345ee1d9c1df8cb4792f3"
+  "botanic-original/code/botanic-tv-98b1fc000afb7b52177f.js": {
+   "bytes": 323337,
+   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
   },
   "botanic-original/2-LIVE-831592302-product-description.html": {
    "bytes": 99721,
-   "sha256": "8405ad73bf242b35b7df8939fcf9690f66aea1a216d0cbbdfd9c515d0810b5a1"
+   "sha256": "4d04cf22de5593122fc11b4e1a083a67302f812b26336755a102583b69d36413"
   },
   "botanic-original/README.md": {
    "bytes": 683,
-   "sha256": "9dc02adc995d1bca7d55c7f0d8cee0b99cd440d7d3b4c39a757619acb5ca666b"
+   "sha256": "12b7869dc4a352659d6e725c4e161bcdcde4e261e4f59b1608ce4e4bedff322d"
   },
   "README.md": {
    "bytes": 1000,

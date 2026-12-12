@@ -1,7 +1,7 @@
 {
  "dp": {
-  "tv": "botanic-dual-plush-tv-750b8a9554c69daaa8ce.js",
-  "tvBytes": 380992,
+  "tv": "botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",
+  "tvBytes": 379978,
   "std": "botanic-dual-plush-std-8c5cde34f49b3175b3a7.js",
   "stdBytes": 597958,
   "from": "dist/botanic-dual-plush-tv-536fedbc7c2bc4ebaf00.js",
@@ -11,8 +11,8 @@
   "gallery": 12
  },
  "bo": {
-  "tv": "botanic-tv-47a11706b6d733683e09.js",
-  "tvBytes": 324351,
+  "tv": "botanic-tv-98b1fc000afb7b52177f.js",
+  "tvBytes": 323337,
   "std": "botanic-std-0f188349d10c9abbf753.js",
   "stdBytes": 515259,
   "from": "dist/original/botanic-tv-8008c86e63a9bbbd1d58.js",
