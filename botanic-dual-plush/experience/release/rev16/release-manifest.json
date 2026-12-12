@@ -1,7 +1,7 @@
 {
   "revision": 16,
-  "dualPlushTv": "botanic-dual-plush-tv-4ecf5fc7721f94a63c80.js",
-  "originalTv": "botanic-tv-fa7ee39c35f2c5eaee86.js",
+  "dualPlushTv": "botanic-dual-plush-tv-234aba2ac83911a0edc9.js",
+  "originalTv": "botanic-tv-3e870af1ceee59f10a60.js",
   "files": [
     {
       "file": "site-loader/CUSTOM-JS-FIELD-PASTE-v2.6.html",
@@ -11,32 +11,52 @@
     {
       "file": "botanic-dual-plush/1-TEST-881185369-product-description.html",
       "bytes": 151892,
-      "sha256": "1892b1c55b8211cd2b95541c0eb2481889958f60b784c074cf8b236ca07ab148"
+      "sha256": "439fe001d07f43d2f36233d37af56449aeddccdd0d2369f7939a57ce15d26302"
     },
     {
       "file": "botanic-dual-plush/2-LIVE-775209252-product-description.html",
       "bytes": 151892,
-      "sha256": "bcb85a755f38234dfb30a35b2797e34d1f7a0a587a231c555be4b57a2b82b4b1"
+      "sha256": "c0e2b1db3eda9cd03077d70910e0c294a01b5164cc98eb608931f903b0bff6cc"
     },
     {
-      "file": "botanic-dual-plush/code/botanic-dual-plush-tv-4ecf5fc7721f94a63c80.js",
-      "bytes": 683647,
-      "sha256": "4ecf5fc7721f94a63c804b5527bfe4af31faa028e569aa8eaeb411a943ee60de"
+      "file": "botanic-dual-plush/code/botanic-dual-plush-tv-234aba2ac83911a0edc9.js",
+      "bytes": 679154,
+      "sha256": "234aba2ac83911a0edc9f9a514b4adcf0113b3372b4c9e61178a5ea4f88a6cd4"
     },
     {
       "file": "botanic-original/1-TEST-876405767-product-description.html",
       "bytes": 99721,
-      "sha256": "8e468facbcd6a5a512e614692725b5ec734b3ddb0dc5d3484225aa8fe73dbd29"
+      "sha256": "0d1acd476f028163c9f0dfd037a407177680312795c86160bf4631bfac111ebf"
     },
     {
       "file": "botanic-original/2-LIVE-831592302-product-description.html",
       "bytes": 99721,
-      "sha256": "c28857936b63bf7edf7c84a07de87c24cef4738445a40eb898f3511ec431493e"
+      "sha256": "5e8cbc19fa17a40a1a5d7b6d4a1988a1e8d7bbf44676e7859fc7e8c7401f5de2"
     },
     {
-      "file": "botanic-original/code/botanic-tv-fa7ee39c35f2c5eaee86.js",
-      "bytes": 590799,
-      "sha256": "fa7ee39c35f2c5eaee86b408def76c1480d79bcd605f41f9ec5d5cde30ef71a9"
+      "file": "botanic-original/code/botanic-tv-3e870af1ceee59f10a60.js",
+      "bytes": 586306,
+      "sha256": "3e870af1ceee59f10a607f435187252e553ac36a90cd11bfa44b81f787b950f6"
+    },
+    {
+      "file": "media/cover-cubes/cover-cube-organic-cotton-f49efd90adf26e679ba0.webp",
+      "bytes": 31162,
+      "sha256": "f49efd90adf26e679ba065160d2fbf7b1287301c349ef0f46b7d9eee319d41bc"
+    },
+    {
+      "file": "media/cover-cubes/cover-cube-cotton-wool-270bf0b1f83e7813a52a.webp",
+      "bytes": 30406,
+      "sha256": "270bf0b1f83e7813a52a37b37523f56189907e96d36cc650e046e6f34121512e"
+    },
+    {
+      "file": "media/cover-cubes/cover-cube-aloe-vera-81735a23eca2cc258802.webp",
+      "bytes": 30380,
+      "sha256": "81735a23eca2cc258802a9a2c92dbd7c4f6c54bd33ee0cf25667616958223a01"
+    },
+    {
+      "file": "media/cover-cubes/cover-cube-cashmere-silver-728d28bf9db6e956c08e.webp",
+      "bytes": 29100,
+      "sha256": "728d28bf9db6e956c08e41ff451ec35f3743dbe86df7fe08203e2ecc5b58b055"
     }
   ]
 }
