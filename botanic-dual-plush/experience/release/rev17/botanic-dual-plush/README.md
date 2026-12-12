@@ -2,7 +2,7 @@
 
 Одобреният на 12 декември Experience TV (екрани D01–D10, R2).
 
-- `code/botanic-dual-plush-tv-6a1fd87a37e072df803b.js` — TV файлът (356 KB). Зарежда се с указателя в описанието.
+- `code/botanic-dual-plush-tv-bc156d9517ff9d8e1b66.js` — TV файлът (357 KB). Зарежда се с указателя в описанието.
 - `code/botanic-dual-plush-std-8c5cde34f49b3175b3a7.js` — стандартният модул (рисунки и избирачи, 584 KB). Зарежда се **само** при „Standard view“.
 - `1-TEST-881185369-product-description.html` — цялото описание за тестовия продукт.
 - `2-LIVE-775209252-product-description.html` — цялото описание за живия продукт (иска отделно одобрение).

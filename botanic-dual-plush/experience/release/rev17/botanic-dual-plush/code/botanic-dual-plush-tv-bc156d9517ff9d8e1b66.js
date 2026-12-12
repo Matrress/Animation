@@ -185,6 +185,8 @@
     /* ---------- Original firmness by body weight (DDFirmnessCore bands) ---------- */
     var B = window.DDFirmnessCore ? DDFirmnessCore.bands : { softMax: 48, mediumMax: 87, firmMax: 114, extraFirmMin: 115 };
     function st(kg) { var lb = Math.round(kg * 2.20462), s = Math.floor(lb / 14); return s + ' st ' + (lb - s * 14) + ' lb'; }
+    /* owner, 12 Dec: the ranges shown are the description's own (Medium 49–83 kg); the calculator's bands stay as they are */
+    B = { softMax: 48, mediumMax: 83, firmMax: 114, extraFirmMin: 115 };
     var FIRMS = [['Soft', 'Up to ' + B.softMax + ' kg', 'up to ' + st(B.softMax), 'soft'], ['Medium', (B.softMax + 1) + '–' + B.mediumMax + ' kg', st(B.softMax + 1) + ' – ' + st(B.mediumMax), 'medium'],
       ['Firm', (B.mediumMax + 1) + '–' + B.firmMax + ' kg', st(B.mediumMax + 1) + ' – ' + st(B.firmMax), 'firm'], ['Extra Firm', B.extraFirmMin + ' kg and over', st(B.extraFirmMin) + ' and over', 'xfirm']];
     function firmRec() {
