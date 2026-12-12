@@ -9,7 +9,7 @@ const ok = (c, m) => { if (c) pass++; else { fail++; log.push('FAIL ' + m); } };
 const br = await browser();
 const URL_ = (q = '') => `${BASE}sim.html?page=mattress${q}`;
 const C = collections.mattress, byId = Object.fromEntries(C.models.map((m) => [m.id, m]));
-const desc = fs.readFileSync(new URL('../ecwid/description-mattress-3.14.0.html', import.meta.url), 'utf8');
+const desc = fs.readFileSync(new URL('../ecwid/description-mattress-3.15.0.html', import.meta.url), 'utf8');
 const hero = JSON.parse(fs.readFileSync(new URL('../../divine-hero/src/sizes.json', import.meta.url), 'utf8'));
 const st = (p) => p.evaluate(() => { const o = document.querySelector('.ddc-ov'); if (!o) return null; return { open: o.classList.contains('is-open'), pinned: o.classList.contains('is-pinned'), view: o.getAttribute('data-view'), lock: document.documentElement.style.overflow === 'hidden', inCard: !!document.activeElement && !!document.activeElement.closest('.ddc-ov__card'), exp: [...document.querySelectorAll('[aria-controls]')].map((b) => b.getAttribute('aria-expanded')) }; });
 const ready = async (p, q) => { await p.goto(URL_(q)); await p.waitForSelector('.ddc.ddc--js .ddc__qb'); await p.evaluate(() => document.fonts.ready); await sleep(150); };
@@ -29,12 +29,12 @@ for (const r of ROUTES) {
 ok(!/Hotel Line/i.test(desc) && !desc.includes('hotel-line'), 'Hotel Line is gone from the description (tile, card, Buy links, navigator)');
 {
   const BABY = 'https://divinedunlop.com/products/dunlop-100-natural-baby--junior-mattress';
-  ok(byId.baby && byId.baby.url === BABY && desc.split('href="' + BABY + '"').length - 1 === 3, 'Baby & Junior has its own tile, Buy now and card links (3), the exact product URL');
+  ok(byId.baby && byId.baby.url === BABY && desc.split('href="' + BABY + '"').length - 1 === 2, 'Baby & Junior has its own tile and Buy now links (2), the exact product URL');
   ok(!/Baby & Junior|Baby &amp; Junior Mattress/.test(desc.slice(desc.indexOf('class="ddc__nv"'))), 'Baby & Junior is not part of the navigator routes (it stays a collection tile)');
   ok(desc.includes('ddc__fam--baby') && desc.includes('ddc-m-baby ddc-f-baby') && desc.includes('m-baby-junior.webp'), 'Baby & Junior sits in its own family with its own picture');
   ok(C.models.length === 8 && !byId.hotel && C.families.every((fa) => fa.models.length >= 1), 'still eight models, no empty family');
   const OLD_BOTANIC = 'botanic-100-organic-latex-mattress-dunlop-technology-831592302', NEW_BOTANIC = 'https://divinedunlop.com/products/botanic-original-100-organic-latex-mattress-dunlop';
-  ok(!desc.includes(OLD_BOTANIC) && byId.botanic.url === NEW_BOTANIC && desc.split('href="' + NEW_BOTANIC + '"').length - 1 === 4, 'Botanic uses the current product URL everywhere (tile, Buy now, card, navigator); the old URL is gone');
+  ok(!desc.includes(OLD_BOTANIC) && byId.botanic.url === NEW_BOTANIC && desc.split('href="' + NEW_BOTANIC + '"').length - 1 === 3,'Botanic uses the current product URL everywhere (tile, Buy now, navigator); the old URL is gone');
   const nav0 = await import('../src/nav.mjs'); const fm0 = JSON.stringify(nav0.heroFirmness());
   ok(fm0.includes(NEW_BOTANIC) && !fm0.includes(OLD_BOTANIC), 'the Firmness view (read from the unchanged hero card) is remapped to the current Botanic URL');
 }

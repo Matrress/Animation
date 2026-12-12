@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.15.0
+
+- The floating preview card is removed (hover, tap, keyboard): no popup markup, no popup script, no popup CSS. A model tile is now a plain link, so one click or one tap anywhere on it (picture, name, key line, Buy button or the empty edge of the card) opens the model page straight away. No first-tap preview on iPad / iPhone.
+- Normal hover effect, CSS only (mouse devices only): the tile lifts 3 px, its outline firms up to the family colour, a soft shadow appears and the picture zooms slightly. Disabled for reduced motion. Touch devices show only a pressed outline.
+- Every model tile has a very thin (1 px) outline all round, in a quiet tint of its family colour (solid blue-grey fallback where `color-mix` is not supported).
+- The whole card is clickable through one stretched link; the "View model & buy" button keeps its own link, so each model still has exactly two links in the tiles.
+- Everything else stays: eight models in four columns, families and labels, the route navigator (unchanged, including its Dual Plush icons), Baby & Junior and the Botanic URL from 3.14.0.
+- Descriptions shrink by more than half (mattress 32.7 KB -> about 14.8 KB, topper 10.5 KB -> about 4.8 KB) because the preview card markup is gone. The information that lived only in the card (firmness lists, depths, "who it suits") is no longer shown in the collection; it stays on each model page.
+
 ## 3.14.0
 
 - Hotel Line is removed from the Latex Mattresses Collection (tile, preview card, Buy links, picture). In its place: the Baby & Junior Mattress (https://divinedunlop.com/products/dunlop-100-natural-baby--junior-mattress), in its own family "Baby & Junior" (warm natural tone), still eight models and a four-column grid. Ambient now stands alone in Best Value.
