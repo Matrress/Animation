@@ -1,7 +1,7 @@
 # Divine DunlopDreams Collection 3.7.0 — installation and rollback
 
 Nothing below is done yet on the live store. Steps 1–2 are safe tests; steps 3–6 wait for Martin's approval.
-Pinned commit for every jsDelivr URL: `2508a9c377af09ad4f2939c9ca43458155906e86` (written into every file in `ecwid/` by the build).
+Pinned commit for every jsDelivr URL: `3a8e911443653073a11341ebd5b6b78ccbf3dbc8` (written into every file in `ecwid/` by the build).
 
 ## 0. Files
 | File | Where it goes |
