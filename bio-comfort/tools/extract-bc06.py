@@ -154,7 +154,12 @@ def render_region(pn, box, scale=SCALE, keep_text=False):
     page = pdoc[pn - 1]
     for o in list(page.get_objects(max_depth=1)):
         l, b, r, t = o.get_bounds()
-        full = (r - l) * (t - b) > 0.6 * 1440 * H
+        if o.type == pdfium.raw.FPDF_PAGEOBJ_IMAGE:
+            # an image is judged by what its clipping path lets show: a large photo cropped to a frame is content
+            cx, cy, cw, ch = clip_box(o)
+            full = cw * ch > 0.6 * 1440 * H
+        else:
+            full = (r - l) * (t - b) > 0.6 * 1440 * H
         if (o.type == pdfium.raw.FPDF_PAGEOBJ_TEXT and not keep_text) or full:
             page.remove_obj(o)
     x, y, w, h = box
@@ -280,21 +285,28 @@ def image_clips(pn):
     for o in page.get_objects(max_depth=5):
         if o.type != R.FPDF_PAGEOBJ_IMAGE:
             continue
-        l, b, r, t = o.get_bounds()
-        box = [l, H - t, r, H - b]
-        cp = R.FPDFPageObj_GetClipPath(o.raw)
-        if cp:
-            xs, ys = [], []
-            for i in range(R.FPDFClipPath_CountPaths(cp)):
-                for j in range(R.FPDFClipPath_CountPathSegments(cp, i)):
-                    seg = R.FPDFClipPath_GetPathSegment(cp, i, j); x = ctypes.c_float(); y = ctypes.c_float()
-                    R.FPDFPathSegment_GetPoint(seg, x, y); xs.append(x.value); ys.append(y.value)
-            if xs:
-                box = [max(box[0], min(xs)), max(box[1], H - max(ys)), min(box[2], max(xs)), min(box[3], H - min(ys))]
-        w, h = box[2] - box[0], box[3] - box[1]
+        x, y, w, h = clip_box(o)
         if w > 4 and h > 4:
-            out.append({'x': box[0], 'y': box[1], 'w': w, 'h': h})
+            out.append({'x': x, 'y': y, 'w': w, 'h': h})
     return out
+
+
+def clip_box(o):
+    """(x, y, w, h) in frame px of a page object's own box cut by its clipping path."""
+    import ctypes
+    R = pdfium.raw
+    l, b, r, t = o.get_bounds()
+    box = [l, H - t, r, H - b]
+    cp = R.FPDFPageObj_GetClipPath(o.raw)
+    if cp:
+        xs, ys = [], []
+        for i in range(R.FPDFClipPath_CountPaths(cp)):
+            for j in range(R.FPDFClipPath_CountPathSegments(cp, i)):
+                seg = R.FPDFClipPath_GetPathSegment(cp, i, j); x = ctypes.c_float(); y = ctypes.c_float()
+                R.FPDFPathSegment_GetPoint(seg, x, y); xs.append(x.value); ys.append(y.value)
+        if xs:
+            box = [max(box[0], min(xs)), max(box[1], H - max(ys)), min(box[2], max(xs)), min(box[3], H - min(ys))]
+    return box[0], box[1], box[2] - box[0], box[3] - box[1]
 
 
 def photo(pn, area, scale=2.5):
@@ -427,6 +439,12 @@ if cl:
         st['name'] = k['title'].split(' / ', 1)[1]
         out['studies'].append(st)
         print('study', st['name'], len(st['items']), 'items', file=sys.stderr)
+
+ig = out['special'].get('Individual Guidance')
+if ig:
+    pn = ig['children'][0]['page'] if ig['children'] else ig['page']
+    ws_, lk_ = words(pn), links(pn)
+    out['guide'] = {'page': pn, 'figure': figure(pn, (328, 520, 736, 300), ws_, lk_)}
 
 out['media'] = _media
 with open(os.path.join(OUT, 'book.json'), 'w') as f:

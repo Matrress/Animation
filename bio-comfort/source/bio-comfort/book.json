@@ -57452,7 +57452,7 @@
     "h": 494.8
    },
    "enlarged": {
-    "src": "bio-comfort-2148feba1ade4031.webp",
+    "src": "bio-comfort-7416011742416061.webp",
     "w": 789.5,
     "h": 965.5
    },
@@ -57486,7 +57486,7 @@
     "h": 494.8
    },
    "enlarged": {
-    "src": "bio-comfort-9ecf1efc29c113d9.webp",
+    "src": "bio-comfort-73ac9f427047d6dc.webp",
     "w": 964.1,
     "h": 965.5
    },
@@ -57520,7 +57520,7 @@
     "h": 494.8
    },
    "enlarged": {
-    "src": "bio-comfort-9ecf1efc29c113d9.webp",
+    "src": "bio-comfort-ecbcb64d1310cf8d.webp",
     "w": 964.1,
     "h": 965.5
    },
@@ -57549,7 +57549,7 @@
    "page": 214,
    "enlargedPage": 215,
    "image": {
-    "src": "bio-comfort-ccf811f666a44113.webp",
+    "src": "bio-comfort-2dc3c35ba48f10fa.webp",
     "w": 691.6,
     "h": 494.8
    },
@@ -57651,7 +57651,7 @@
    "page": 220,
    "enlargedPage": 221,
    "image": {
-    "src": "bio-comfort-fb00cb0480e4a494.webp",
+    "src": "bio-comfort-92584cad3a57119e.webp",
     "w": 682.8,
     "h": 494.8
    },
@@ -57724,7 +57724,7 @@
     "h": 494.8
    },
    "enlarged": {
-    "src": "bio-comfort-a82e100fd6af1b5c.webp",
+    "src": "bio-comfort-4cf27045a95bb547.webp",
     "w": 965.9,
     "h": 965.5
    },
@@ -57758,7 +57758,7 @@
     "h": 494.8
    },
    "enlarged": {
-    "src": "bio-comfort-a82e100fd6af1b5c.webp",
+    "src": "bio-comfort-9b77f5429fdd3a2d.webp",
     "w": 965.9,
     "h": 965.5
    },
@@ -58564,6 +58564,39 @@
    "name": "One Solid Natural Latex Core"
   }
  ],
+ "guide": {
+  "page": 247,
+  "figure": {
+   "src": "bio-comfort-0a53aa767b32c3d0.webp",
+   "w": 736,
+   "h": 300,
+   "img": {
+    "x": 47.5,
+    "y": 40.0,
+    "w": 601.0,
+    "h": 190.0
+   },
+   "labels": [
+    {
+     "x": 117.9,
+     "y": 247.9,
+     "w": 125.3,
+     "size": 18.0,
+     "bold": true,
+     "text": "**Local Contact**"
+    },
+    {
+     "x": 484.7,
+     "y": 247.9,
+     "w": 137.6,
+     "size": 18.0,
+     "bold": true,
+     "text": "**Shared Support**"
+    }
+   ],
+   "links": []
+  }
+ },
  "media": {
   "bio-comfort-050d4b4c98226b9d.webp": {
    "w": 1436,
@@ -58769,7 +58802,7 @@
    "w": 1011,
    "h": 1237
   },
-  "bio-comfort-2148feba1ade4031.webp": {
+  "bio-comfort-7416011742416061.webp": {
    "w": 1737,
    "h": 2124
   },
@@ -58777,7 +58810,7 @@
    "w": 1235,
    "h": 1237
   },
-  "bio-comfort-9ecf1efc29c113d9.webp": {
+  "bio-comfort-73ac9f427047d6dc.webp": {
    "w": 2121,
    "h": 2124
   },
@@ -58785,7 +58818,11 @@
    "w": 1235,
    "h": 1237
   },
-  "bio-comfort-ccf811f666a44113.webp": {
+  "bio-comfort-ecbcb64d1310cf8d.webp": {
+   "w": 2121,
+   "h": 2124
+  },
+  "bio-comfort-2dc3c35ba48f10fa.webp": {
    "w": 1729,
    "h": 1237
   },
@@ -58809,7 +58846,7 @@
    "w": 2975,
    "h": 999
   },
-  "bio-comfort-fb00cb0480e4a494.webp": {
+  "bio-comfort-92584cad3a57119e.webp": {
    "w": 1707,
    "h": 1237
   },
@@ -58829,13 +58866,17 @@
    "w": 1237,
    "h": 1237
   },
-  "bio-comfort-a82e100fd6af1b5c.webp": {
+  "bio-comfort-4cf27045a95bb547.webp": {
    "w": 2125,
    "h": 2124
   },
   "bio-comfort-220a204c7911aff5.webp": {
    "w": 1237,
    "h": 1237
+  },
+  "bio-comfort-9b77f5429fdd3a2d.webp": {
+   "w": 2125,
+   "h": 2124
   },
   "bio-comfort-e0e1f37f4e30d2fc.webp": {
    "w": 1267,
@@ -58908,6 +58949,10 @@
   "bio-comfort-c35dfe863867824d.webp": {
    "w": 2472,
    "h": 758
+  },
+  "bio-comfort-0a53aa767b32c3d0.webp": {
+   "w": 1202,
+   "h": 380
   }
  }
 }
