@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { MODELS } from './src/models.mjs';
+import { MODELS, HOME_SHARED } from './src/models.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -36,6 +36,31 @@ function css() {
   let s = fs.readFileSync(path.join(HERE, 'src/engine.css'), 'utf8');
   s = s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(?<![\w.#-])(-?\d+(?:\.\d+)?)u\b/g, (m, n) => `calc(var(--u)*${n})`);
   return s.replace(/\s*\n\s*/g, '').replace(/\s*([{};,])\s*/g, '$1');
+}
+
+
+/* the owner's own pictures for the Welcome screen and the cover step (bio-comfort/assets), content-addressed like the book's media */
+const ASSETS = path.join(HERE, 'assets'), assetPaths = new Map();
+function assetName(key, file) {
+  const buf = fs.readFileSync(path.join(ASSETS, file)), name = `${key}-${sha(buf).slice(0, 16)}${path.extname(file)}`;
+  assetPaths.set(name, path.join(ASSETS, file)); return name;
+}
+/* Depth: the owner's line drawing (body on a mattress, assets/depth-body-outline.svg) with the mattress made as deep as the option.
+   Measured in the drawing: the mattress side is 350 units tall; that is 23 cm, so 1 cm = 15.22 units (the drawing's own y scale is
+   1.109 per local unit). The other depth is a dashed line, so the two can be compared. */
+function depthFigure(cm, other) {
+  let s = fs.readFileSync(path.join(ASSETS, 'depth-body-outline.svg'), 'utf8');
+  s = s.slice(s.indexOf('<svg'));
+  const px = 350 / 23, d = (cm - 23) * px / 1.109, y = (c) => (820 + (c - 23) * px).toFixed(1);
+  s = s.replace(/<svg width="100%" height="100%" /, '<svg class="dsvg" role="img" aria-label="' + cm + ' cm mattress depth under a sleeping body" ');
+  s = once(s, 'L294.282,1275.41L2489.8,1285.48', `L294.282,${(1275.41 + d).toFixed(2)}L2489.8,${(1285.48 + d).toFixed(2)}`, 'depth bottom');
+  s = once(s, 'fill:rgb(57,57,57);', 'fill:#10283D;', 'depth background');
+  s = once(s, 'viewBox="0 0 2732 918"', 'viewBox="40 60 2692 858"', 'depth frame');
+  const mark = `<g aria-hidden="true"><line x1="106" y1="${y(other)}" x2="2606" y2="${y(other)}" style="stroke:#9EC6F2;stroke-width:5;stroke-dasharray:22 18;opacity:.55"/>` +
+    `<line x1="2680" y1="508" x2="2680" y2="${y(cm)}" style="stroke:#9EC6F2;stroke-width:7"/><line x1="2650" y1="508" x2="2710" y2="508" style="stroke:#9EC6F2;stroke-width:7"/>` +
+    `<line x1="2650" y1="${y(cm)}" x2="2710" y2="${y(cm)}" style="stroke:#9EC6F2;stroke-width:7"/>` +
+    `<text x="2560" y="${(+y(cm) - 40).toFixed(1)}" text-anchor="end" style="fill:#fff;font:600 96px Chillax,Arial,sans-serif">${cm} cm</text></g>`;
+  return s.replace(/<\/svg>\s*$/, mark + '</svg>').replace(/\s*\n\s*/g, ' ');
 }
 
 /* ---------- content: the book compiled to what the engine draws ---------- */
@@ -148,6 +173,23 @@ function compile(model, book) {
     guideFig: book.guide ? fig(book.guide.figure, 'Local contact and shared support') : null,
     contactUrl: model.contactUrl || null
   };
+  /* Welcome / Overview: the points lead to questions of the book; titles and short answers come from the book unless the owner wrote them */
+  const qOf = (to) => { const t = topics[to.t], q = t && t.qs[to.q]; if (!q) throw new Error('Welcome: no question ' + JSON.stringify(to)); return { t, q }; };
+  const pathOf = (to) => { const { t } = qOf(to); const g = t.groups && t.groups.find((x) => to.q >= x.from && to.q <= x.to); return t.title + (g && g.name !== t.title ? ' / ' + g.name : ''); };
+  const pic = (o) => o && { src: '__BASE__' + assetName(model.key, o.file), alt: o.alt };
+  const ans = (p) => { const { q } = qOf(p.to); return { id: p.id, label: p.label, x: p.x, y: p.y, lx: p.lx, ly: p.ly, kicker: pathOf(p.to), title: p.title || q.title,
+    body: p.body || q.lead, to: { k: 'q', t: p.to.t, q: p.to.q, tab: 'qa' }, img: pic(p.img) }; };
+  const H0 = model.home, HS = HOME_SHARED;
+  C.home = {
+    kicker: H0.kicker, title: H0.title, tag: H0.tag, hero: Object.assign(pic(H0.hero), { pos: H0.hero.pos }),
+    points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg),
+    core: Object.assign(pic(HS.core), { points: HS.core.points.map(ans) }),
+    tabs: HS.tabs.map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
+      link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
+  };
+  C.coverTex = HS.covers.map((f) => '__BASE__' + assetName(model.key, f));
+  if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
+  JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });
   return { C, media: [...media], routes };
 }
 
@@ -209,7 +251,7 @@ for (const key of want) {
   const name = `${key}-tv-${sha(js).slice(0, 20)}.js`;
   for (const f of fs.readdirSync(DIST)) if (new RegExp('^' + key + '-tv-[0-9a-f]{20}\\.js$').test(f)) fs.unlinkSync(path.join(DIST, f));
   fs.writeFileSync(path.join(DIST, name), js);
-  for (const m of media) fs.copyFileSync(path.join(HERE, 'source', key, 'media', m), path.join(DIST, 'media', m));
+  for (const m of media) fs.copyFileSync(assetPaths.get(m) || path.join(HERE, 'source', key, 'media', m), path.join(DIST, 'media', m));
   const nq = C.topics.reduce((n, t) => n + t.qs.length, 0);
   manifest[key] = { tv: name, bytes: js.length, media, topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length, host: model.host };
   console.log(`${key}: ${name} (${(js.length / 1024).toFixed(0)} KB) · ${C.topics.length} topics · ${nq} questions · ${C.gallery.length} views · ${C.studies.length} studies · ${media.length} media files`);

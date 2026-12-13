@@ -25,7 +25,22 @@ export const MODELS = {
     depthNames: { 23: 'Deep Adaptive Comfort', 26: 'Premium Deep Comfort' },
     reviewLine: '{depth} / Integrated Seven-Zone Synchroniser',   // {depth} = the chosen depth, e.g. 23 cm
     reviewTitle: 'Your Bio Comfort',
-    contactUrl: 'https://divinedunlop.com/contacts'   // owner, 13 Dec (K7)
+    contactUrl: 'https://divinedunlop.com/contacts',   // owner, 13 Dec (K7)
+    /* Welcome / Overview (BC08 layout, BC07 points and answers, owner 14 Dec): the first screen of the television.
+       Points sit in % of their photo box; to = the question the In Depth button opens (topic t, question q of the book). */
+    home: {
+      kicker: '100% Natural Dunlop Latex', title: ['Bio Comfort'], tag: ['Room for your shoulder.', 'Support for your waist.'],
+      hero: { file: 'home-bio-sleeper.webp', pos: '58% 62%', alt: 'A woman lies on her side on a Bio Comfort mattress with a contoured latex pillow' },
+      points: [
+        { id: 'waist', label: 'Waist', x: 22, y: 81, lx: 23, ly: 92, to: { t: 8, q: 5 }, title: 'What Happens At My Waist?',
+          body: 'As your shoulder settles, the latex beneath your waist can stay in contact with your body. The two areas respond to different loads.' },
+        { id: 'shoulder', label: 'Shoulder', x: 61, y: 82, lx: 69, ly: 92, to: { t: 8, q: 4 },
+          body: 'The latex beneath your shoulder can give a little more than the latex beside it. Both share one continuous base.' }
+      ],
+      link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
+      selLine: 'Natural latex mattress', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort opened: the Synchroniser above the capsule core' },
+      tabBody: 'A **Synchroniser** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+    }
   },
   'bio-comfort-dual-plush': {
     key: 'bio-comfort-dual-plush',
@@ -50,6 +65,40 @@ export const MODELS = {
     selLine: '28 cm / Mattress + Topper',
     reviewLine: '28 cm / Mattress 20 cm + Bio Support Topper 8 cm',
     reviewTitle: 'Your Bio Comfort Dual Plush',
-    contactUrl: 'https://divinedunlop.com/contacts'   // owner, 13 Dec (K7)
+    contactUrl: 'https://divinedunlop.com/contacts',   // owner, 13 Dec (K7)
+    home: {
+      kicker: '100% Natural Dunlop Latex', title: ['Bio Comfort', 'Dual Plush'], tag: ['A softer first touch.', 'Support beneath it.'],
+      hero: { file: 'home-dual-hand.webp', pos: '62% 40%', alt: 'A hand presses into the Bio Support topper on a Bio Comfort mattress' },
+      points: [
+        { id: 'topper', label: 'Topper', x: 58, y: 73, lx: 77, ly: 64, to: { t: 5, q: 1 }, title: 'How Does The Topper Feel?',
+          body: 'The separate Bio Support topper gives you a softer first touch. The capsule mattress below provides the underlying support.' },
+        { id: 'mattress', label: 'Mattress', x: 57, y: 91, lx: 78, ly: 86, to: { t: 8, q: 0 }, title: 'What Supports Me Beneath The Topper?',
+          body: 'Beneath the topper, the seven-zone natural latex core responds locally to your weight while its continuous base supports you.' }
+      ],
+      link: { id: 'both', label: 'Explore Both Layers', to: { t: 5, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
+        body: 'An 8 cm Bio Support latex topper sits on a 20 cm Bio Comfort mattress. Together they measure 28 cm.' },
+      selLine: 'Latex mattress + latex topper / 28 cm', selImg: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper above the Bio Comfort capsule mattress' },
+      tabBody: 'The **Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+    }
   }
+};
+
+/* Shared by both models: the lower half of the Welcome screen (BC08 p. 1–6) and the core photo with its two points */
+export const HOME_SHARED = {
+  core: { file: 'home-capsules.webp', alt: 'Close view of the latex capsule heads with their central openings and the gaps between them',
+    points: [
+      { id: 'air', label: 'Air Channel', x: 69, y: 43, lx: 79, ly: 13, to: { t: 2, q: 1 } },
+      { id: 'gap', label: 'Flex Gap', x: 26, y: 55, lx: 20, ly: 79, to: { t: 2, q: 4 } }
+    ] },
+  tabs: [
+    { name: 'Comfort', kicker: 'Inside The 18 cm Capsule Core', title: 'The Capsule Design', body: null,
+      link: { label: 'How Air Moves Through The Core', to: { t: 7, q: 0 } }, depth: { t: 2, q: 0 } },
+    { name: 'Adaptation', kicker: 'Inside The 18 cm Capsule Core', title: 'As You Turn',
+      body: 'When you roll onto your side, more pressure falls on the **capsules** beneath your shoulder. They yield a little further while the latex you have just moved away from **springs back**.',
+      link: { label: 'See How The Gaps Work', to: { t: 2, q: 4 } }, depth: { t: 4, q: 2 } },
+    { name: 'Support', kicker: 'Inside The 18 cm Capsule Core', title: 'One Continuous Base',
+      body: 'Each **capsule** is shaped from the same piece of **natural Dunlop latex**. Its head can flex locally while the **shared base** supports you across a much wider area.',
+      link: { label: 'Explore Seven Zones', to: { t: 8, q: 3 } }, depth: { t: 8, q: 2 } }
+  ],
+  covers: ['cover-natural-cotton.webp', 'cover-cotton-wool.webp', 'cover-aloe-vera-cotton-viscose.webp', 'cover-cashmere-silver-ions.webp']
 };

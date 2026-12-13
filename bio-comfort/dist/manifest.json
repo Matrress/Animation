@@ -1,7 +1,7 @@
 {
  "bio-comfort": {
-  "tv": "bio-comfort-tv-50d82894cf09e54529e7.js",
-  "bytes": 288053,
+  "tv": "bio-comfort-tv-50f5befe109daef1bc9a.js",
+  "bytes": 338671,
   "media": [
    "bio-comfort-050d4b4c98226b9d.webp",
    "bio-comfort-ccdd70d469c0fb1e.webp",
@@ -91,7 +91,14 @@
    "bio-comfort-b193508ceefeb501.webp",
    "bio-comfort-147d900943bcbbd5.webp",
    "bio-comfort-c35dfe863867824d.webp",
-   "bio-comfort-0a53aa767b32c3d0.webp"
+   "bio-comfort-0a53aa767b32c3d0.webp",
+   "bio-comfort-f44aaf0e1ebfc0d7.webp",
+   "bio-comfort-9cd3961ec4cc4121.webp",
+   "bio-comfort-f156b88f56f7834c.webp",
+   "bio-comfort-39c9170f0ef00012.webp",
+   "bio-comfort-27c11c49a5579607.webp",
+   "bio-comfort-bacc9822c04e8470.webp",
+   "bio-comfort-9ec92994a99e5d74.webp"
   ],
   "topics": 12,
   "questions": 64,
@@ -103,8 +110,8 @@
   }
  },
  "bio-comfort-dual-plush": {
-  "tv": "bio-comfort-dual-plush-tv-e1ac8b95526cb1bbe4be.js",
-  "bytes": 307128,
+  "tv": "bio-comfort-dual-plush-tv-da75481a6477aaeafa48.js",
+  "bytes": 334290,
   "media": [
    "bio-comfort-dual-plush-fcdcb20ba2b94401.webp",
    "bio-comfort-dual-plush-ccdd70d469c0fb1e.webp",
@@ -195,7 +202,14 @@
    "bio-comfort-dual-plush-b193508ceefeb501.webp",
    "bio-comfort-dual-plush-74036244bfd9ce89.webp",
    "bio-comfort-dual-plush-c35dfe863867824d.webp",
-   "bio-comfort-dual-plush-0a53aa767b32c3d0.webp"
+   "bio-comfort-dual-plush-0a53aa767b32c3d0.webp",
+   "bio-comfort-dual-plush-9d246852bd8ebef8.webp",
+   "bio-comfort-dual-plush-c11539c71c5b1eed.webp",
+   "bio-comfort-dual-plush-f156b88f56f7834c.webp",
+   "bio-comfort-dual-plush-39c9170f0ef00012.webp",
+   "bio-comfort-dual-plush-27c11c49a5579607.webp",
+   "bio-comfort-dual-plush-bacc9822c04e8470.webp",
+   "bio-comfort-dual-plush-9ec92994a99e5d74.webp"
   ],
   "topics": 12,
   "questions": 66,

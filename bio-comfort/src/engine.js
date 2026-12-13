@@ -16,7 +16,7 @@
     R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ' Experience TV">' +
       '<header class="hd" id="hd"></header><nav class="band" id="band" aria-label="Explore"></nav><div class="sv" id="sv" hidden></div>' +
       '<div class="lt" id="lt"></div><main class="ct" id="ct"></main><aside class="rt" id="rt" aria-label="Your selection"></aside>' +
-      '<div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
+      '<div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
     var W = R.querySelector('#bc'), ST = R.querySelector('#st');
     function $(s) { return R.querySelector(s); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -27,10 +27,12 @@
 
     /* ---------- the stage: the 1440 x 1120 frame of the book, scaled to the space the page gives it ---------- */
     function fit() {
-      var w = W.clientWidth || (R.host && R.host.clientWidth) || 1440, vh = window.innerHeight || 1120;
-      var u = Math.max(0.42, Math.min(1, w / 1440, Math.max(vh - 8, 620) / 1120));
+      /* the Welcome screen is the 1560 x 930 frame of BC08; the reading and the steps keep the 1440 x 1120 frame of the book */
+      var home = !!(S && S.at && S.at.k === 'home'), BW = home ? 1560 : 1440, BH = home ? 930 : 1120;
+      var w = W.clientWidth || (R.host && R.host.clientWidth) || BW, vh = window.innerHeight || BH;
+      var u = Math.max(0.42, Math.min(1, w / BW, Math.max(vh - 8, 560) / BH));
       W.style.setProperty('--u', u.toFixed(4) + 'px');
-      ST.style.width = Math.round(1440 * u) + 'px'; ST.style.height = Math.round(1120 * u) + 'px';
+      ST.style.width = Math.round(BW * u) + 'px'; ST.style.height = Math.round(BH * u) + 'px';
     }
     if (window.ResizeObserver) { try { new ResizeObserver(fit).observe(W); } catch (e) { /* the resize event does it */ } }
     window.addEventListener('resize', fit);
@@ -73,13 +75,13 @@
     readOptions();
 
     /* ---------- state ---------- */
-    var S = { view: 'tv', at: { k: 'q', t: 0, q: 0, tab: 'qa' }, ret: null, kg: '', cm: '', bagged: '', pick: {}, edit: {} };
+    var S = { view: 'tv', at: { k: 'home' }, hp: null, ht: 0, ret: null, kg: '', cm: '', bagged: '', pick: {}, edit: {} };
     ROLES.forEach(function (r) { S[r] = null; });
     try {   /* the reading place and the guide's inputs are kept for this visit (the choices themselves live in the shop's own dropdowns) */
       var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-      if (saved && saved.at) { S.at = saved.at; S.view = saved.view === 'std' ? 'std' : 'tv'; S.kg = saved.kg || ''; S.cm = saved.cm || ''; S.ret = saved.ret || null; }
+      if (saved && saved.at) { S.at = saved.at; S.view = saved.view === 'std' ? 'std' : 'tv'; S.kg = saved.kg || ''; S.cm = saved.cm || ''; S.ret = saved.ret || null; S.hp = saved.hp || null; S.ht = saved.ht || 0; }
     } catch (e) { /* private mode: start at the beginning */ }
-    function keep() { try { sessionStorage.setItem(KEY, JSON.stringify({ at: S.at, view: S.view, kg: S.kg, cm: S.cm, ret: S.ret })); } catch (e) { /* nothing to keep */ } }
+    function keep() { try { sessionStorage.setItem(KEY, JSON.stringify({ at: S.at, view: S.view, kg: S.kg, cm: S.cm, ret: S.ret, hp: S.hp, ht: S.ht })); } catch (e) { /* nothing to keep */ } }
 
     var QS = [];   /* every question in reading order */
     C.topics.forEach(function (t, ti) { t.qs.forEach(function (q, qi) { QS.push({ t: ti, q: qi }); }); });
@@ -116,7 +118,17 @@
       S[role] = v; S.bagged = S.bagged && S.bagged === signature() ? S.bagged : S.bagged;
       try { H.after(); } catch (e) { /* the shop catches up on its next look */ }
       draw();
-      toast(stepOf(role).title.replace(/^Choose /, '') + ': ' + valueText(role));
+      toast(stepOf(role).title.replace(/^Choose /, '') + ': ' + valueText(role) + (missing().length ? '' : ' / Your selection is complete'));
+      /* one choice leads to the next: on a step, the next open step (or the review when all are chosen) follows by itself */
+      if (S.at.k === 'step' && S.at.role === role) {
+        clearTimeout(choose.t);
+        choose.t = setTimeout(function () { if (S.at.k === 'step' && S.at.role === role) go(nextAfter(role)); }, 700);
+      }
+    }
+    function nextAfter(role) {
+      var i = ROLES.indexOf(role), open = missing().map(function (s) { return s.role; });
+      for (var j = 1; j <= ROLES.length; j++) { var r = ROLES[(i + j) % ROLES.length]; if (open.indexOf(r) >= 0) return { k: 'step', role: r }; }
+      return { k: 'review' };
     }
 
     /* the firmness guide: the parent Botanic rule, limited to this model's outcomes (owner, 13 Dec)
@@ -144,10 +156,10 @@
       opts = opts || {};
       if (opts.remember !== false && S.at.k !== at.k && /^(gal|study|big)$/.test(at.k) && !/^(gal|study|big)$/.test(S.at.k)) S.ret = S.at;
       S.at = at; keep(); draw();
-      var h = $('#ct h1, #ct h2, #ov h1, #ov h2'); if (h && opts.focus !== false) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } }
+      var h = $(at.k === 'home' ? '#hm h1' : '#ct h1, #ct h2, #ov h1, #ov h2'); if (h && opts.focus !== false) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } }
       var c = $('#ct'); if (c) c.scrollTop = 0;
     }
-    function back() { if (S.ret) { var r = S.ret; S.ret = null; go(r, { remember: false }); } else go({ k: 'q', t: 0, q: 0, tab: 'qa' }); }
+    function back() { if (S.ret) { var r = S.ret; S.ret = null; go(r, { remember: false }); } else go({ k: 'home' }); }
     function firstOpenStep() { var m = missing(); return m.length ? m[0].role : 'review'; }
     function route(r) {   /* the book's links, compiled to routes by the build */
       if (!r) return null;
@@ -169,7 +181,7 @@
         btn('vt' + (!tv ? ' on' : ''), 'data-view="std" aria-pressed="' + !tv + '"', 'Standard View') + '</div>';
     }
     function band() {
-      var cur = S.at.k === 'q' ? S.at.t : -1, h = '<p class="ex" aria-hidden="true">Explore</p>' + btn('tb all' + (S.at.k === 'all' ? ' on' : ''), a({ k: 'all' }) + (S.at.k === 'all' ? ' aria-current="page"' : ''), 'All Topics');
+      var cur = S.at.k === 'q' ? S.at.t : -1, h = '<a class="ex" href="#explore" ' + a({ k: 'home' }) + ' aria-label="Explore: the overview">Explore</a>' + btn('tb all' + (S.at.k === 'all' ? ' on' : ''), a({ k: 'all' }) + (S.at.k === 'all' ? ' aria-current="page"' : ''), 'All Topics');
       C.topics.forEach(function (t, i) { h += btn('tb' + (i === cur ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'qa' }) + (i === cur ? ' aria-current="true"' : ''), esc(t.title)); });
       return h;
     }
@@ -294,6 +306,11 @@
       h += '</ul><div class="lthumb"><img src="' + C.thumb + '" alt="" draggable="false"></div>' + btn('fb sm wide', a({ k: 'gal', i: 0 }), 'View Gallery');
       return h;
     }
+    function depthNote(cm) {   /* the drawings are to the same scale; the dashed line is the other depth */
+      var all = D.depths.map(function (d) { return d.cm; }), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+      if (all.length < 2) return '';
+      return cm > lo ? (cm - lo) + ' cm deeper than ' + lo + ' cm (dashed line)' : 'Dashed line: ' + hi + ' cm, for comparison';
+    }
     function stepHead(t, right) { return '<div class="sth"><h1 class="sh1">' + esc(t) + '</h1><p class="stn">' + esc(right) + '</p></div>'; }
     function stepScreen() {
       var role = S.at.role, i = ROLES.indexOf(role), s = STEPS[i], P = C.stepPages[role] || {}, h = '', foot;
@@ -307,7 +324,12 @@
         h += '</div><p class="ci b">' + (C.contactUrl ? '<a class="lk" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener">Need A Different Size? Contact Us</a>' : btn('lk', a({ k: 'guide', from: 'size' }), 'Need A Different Size? Contact Us')) + '</p><p class="ci b">' + (S.size ? esc((S.size.name ? S.size.name + ' / ' : '') + S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm') : '&nbsp;') + '</p>';
       } else if (s.kind === 'depth') {
         h += '<h2 class="ct2">How Deep Should It Be?</h2><div class="dp">';
-        D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm; h += '<div class="dc' + (on ? ' on' : '') + '"><p class="dh">' + d.cm + ' cm</p><div class="dcard">' + esc(d.name) + '</div>' + btn('ch' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', d.cm + ' cm') + '</div>'; });
+        D.depths.forEach(function (d) {   /* the whole card chooses; the drawing shows the real difference in thickness */
+          var on = S.depth && S.depth.cm === d.cm;
+          h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"',
+            '<span class="dfig">' + ((C.depthFig && C.depthFig[d.cm]) || '') + '</span><span class="dtx"><span class="dh">' + d.cm + ' cm</span><span class="dn">' + esc(d.name) + '</span>' +
+            '<span class="ddf">' + esc(depthNote(d.cm)) + '</span><span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + d.cm + ' cm') + '</span></span>');
+        });
         h += '</div><p class="ci">Check your bed rails and fitted sheet against the finished <b>depth</b>.</p>';
       } else if (s.kind === 'firmness') {
         var sg = suggestion();
@@ -316,7 +338,9 @@
           '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="100" max="240" id="cm" value="' + esc(S.cm) + '"></label></div><div class="fc">';
         M.firmness.bands.forEach(function (b, k) {
           var sug = sg && !sg.outside && sg.i === k;
-          h += '<div class="fcard f' + k + (sug ? ' sug' : '') + '"><p class="fn">' + esc(b.name) + '</p><p class="fr">' + esc(b.label) + '</p>' + (sug ? '<p class="fs">Suggested For You</p>' : '') + '</div>';
+          var on = S.firmness === fkey(b);   /* the cards choose too, not only the buttons under them */
+          h += btn('fcard f' + k + (sug ? ' sug' : '') + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
+            '<span class="fn">' + esc(b.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(b.label) + '</span>' + (sug ? '<span class="fs">Suggested For You</span>' : ''));
         });
         h += '</div><div class="fbtn">';
         M.firmness.bands.forEach(function (b) { var on = S.firmness === fkey(b); h += btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.name)); });
@@ -327,8 +351,9 @@
           '<div class="inp one"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label></div><div class="mx">';
         B.forEach(function (b, k) {
           var on = S.firmness === fkey(b), sug = sm && !sm.outside && sm.i === k;
-          h += '<div class="mc' + (on ? ' on' : '') + (sug ? ' sug' : '') + '"><p class="dh">' + esc(b.title) + '</p><div class="lay"><p class="ly t">' + esc(b.topper) + '</p><p class="ly m">' + esc(b.mattress) + '</p></div><p class="fr">' + esc(b.label) + '</p>' +
-            btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.title)) + '</div>';
+          h += btn('mc' + (on ? ' on' : '') + (sug ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
+            '<span class="dh">' + esc(b.title) + '</span><span class="lay"><span class="ly t">' + esc(b.topper) + '</span><span class="ly m">' + esc(b.mattress) + '</span></span><span class="fr">' + esc(b.label) + '</span>' +
+            '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(b.title)) + '</span>');
         });
         h += '</div><div class="sgr"><p class="sgt">' + (sm ? (sm.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(B[sm.i].title)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
       } else if (s.kind === 'finish') {   /* Dual Plush: the same two latex parts in separate covers or under one shared cover */
@@ -336,16 +361,19 @@
         [0, 1].forEach(function (k) {
           var f = D.finishes[k]; if (!f) return;
           var on = S.finish && S.finish.i === k;
-          h += '<div class="mc' + (on ? ' on' : '') + '"><p class="dh">' + esc(f.name) + '</p><div class="lay ' + (k ? 'one' : 'two') + '"><p class="ly t">Topper</p><p class="ly m">Mattress</p></div>' +
-            btn('ch' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"', esc(f.name)) + '</div>';
+          h += btn('mc' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"',
+            '<span class="dh">' + esc(f.name) + '</span><span class="lay ' + (k ? 'one' : 'two') + '"><span class="ly t">Topper</span><span class="ly m">Mattress</span></span>' +
+            '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(f.name)) + '</span>');
         });
         if (!D.finishes.length) h += '<p class="ci">The cover finishes appear as soon as the shop has loaded its options.</p>';
         h += '</div><p class="ci">The same two latex components sit inside either arrangement.</p>';
       } else if (s.kind === 'cover') {
         h += '<h2 class="ct2">Choose Your Fabric</h2><div class="cv">';
-        D.covers.forEach(function (c) { if (c) h += '<div class="ccard' + (S.cover && S.cover.i === c.i ? ' on' : '') + '"><p class="fn">' + esc(c.name) + '</p><p class="fr">' + esc(c.desc) + '</p></div>'; });
-        h += '</div><div class="cbtn">';
-        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i; h += btn('ch' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', esc(c.button)); });
+        D.covers.forEach(function (c) {   /* each fabric as the fabric itself (the textures of the Botanic covers), the card chooses */
+          if (!c) return; var on = S.cover && S.cover.i === c.i, tx = C.coverTex && C.coverTex[c.i];
+          h += btn('ccard' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.button) + '"',
+            (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="fn">' + esc(c.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(c.desc) + '</span>');
+        });
         h += '</div><p class="ci">Each <b>fabric</b> is removable and washable at up to 40°C.</p>';
       }
       foot = '<div class="ft">' + btn('fb', a(prev), 'Back') + btn('fb pri ctr', a(next), 'Next <i>/</i> ' + esc(nextName)) + '</div>';
@@ -416,6 +444,78 @@
       return btn('bag ok', 'data-bag="add"', '<b>Add To Bag</b>' + (S.bagged ? '<span>Your new choice is not in the bag yet</span>' : ''));
     }
 
+    /* ----- Welcome (BC08): the first screen. The product, two points on the photo, the core in three words (Comfort / Adaptation /
+       Support) and Your Selection with the shop's own choices, all at once. A point answers here (Quick Answer); In Depth opens the
+       same question in the television; Explore brings the customer back with the point still open. ----- */
+    var HM = C.home;
+    function hpOf(id) {
+      var all = HM.points.concat(HM.core.points, [HM.link]);
+      for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+      return null;
+    }
+    function deep(to) { return { k: 'q', t: to.t, q: to.q, tab: 'fe' }; }
+    function pin(p, on) {
+      return '<svg class="ld" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="' + p.x + '" y1="' + p.y + '" x2="' + p.lx + '" y2="' + p.ly + '" vector-effect="non-scaling-stroke"/></svg>' +
+        '<i class="dot' + (on ? ' on' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-hidden="true"></i>' +
+        btn('pin' + (on ? ' on' : ''), 'data-hp="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.label) + ': quick answer" style="left:' + p.lx + '%;top:' + p.ly + '%"', esc(p.label) + ' <i>' + (on ? '&minus;' : '+') + '</i>');
+    }
+    function homeCard() {
+      var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
+      if (p) return '<p class="hk">' + esc(p.kicker) + '</p><h2 class="hh2">' + esc(p.title) + '</h2><p class="hb">' + rich(p.body) + '</p>' +
+        '<div class="hl">' + btn('hlk', a(deep(p.to)), 'Read In Depth <i>+</i>') + btn('hlk2', 'data-hp-close', 'Back To ' + esc(t.name)) + '</div>';
+      return '<p class="hk">' + esc(t.kicker) + '</p><h2 class="hh2">' + esc(t.title) + '</h2><p class="hb">' + rich(t.body) + '</p>' +
+        '<div class="hl">' + btn('hlk', a(t.link.to), esc(t.link.label) + ' <i>+</i>') + '</div>';
+    }
+    function home() {
+      var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0], img = p && p.img;
+      var h = '<header class="oh"><img class="ologo" src="' + LOGO + '" alt=""><p class="obr">Divine DunlopDreams</p>' +
+        '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
+        '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Experience TV') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Standard View') + '</div></header>';
+      h += '<section class="hero"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg">' + HM.tag.map(esc).join(' <br>') + '</p>' +
+        btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
+        '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
+        HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div></section>';
+      h += '<div class="hbar"><div class="htabs" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
+        var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
+        '<div class="hmode">' + btn('hm1 on', 'aria-pressed="true" data-hp-stay', 'Quick Answer') + btn('hm1', a(deep(p ? p.to : t.depth)), 'In Depth <i>+</i>') + '</div></div>';
+      h += '<section class="low"><div class="limg' + (img ? ' fit' : '') + '">' + (img ? '<img src="' + img.src + '" alt="' + esc(img.alt) + '" draggable="false">' :
+        '<img src="' + HM.core.src + '" alt="' + esc(HM.core.alt) + '" draggable="false">' + HM.core.points.map(function (q) { return pin(q, S.hp === q.id); }).join('')) + '</div>' +
+        '<div class="card" aria-live="polite">' + homeCard() + '</div></section>';
+      return h + '<aside class="sel" aria-label="Your Selection">' + selPanel() + '</aside>';
+    }
+    /* the choices as the shop lists them, as simple dropdowns; firmness as words to tap, with the guide one tap away */
+    function optsOf(role) {
+      if (role === 'size') return D.sizes.map(function (z) { return { v: z.dims.join('x'), t: sizeText(z) }; });
+      if (role === 'depth') return D.depths.map(function (d) { return { v: String(d.cm), t: d.cm + ' cm' + (d.name ? ' / ' + d.name : '') }; });
+      if (role === 'cover') return D.covers.filter(Boolean).map(function (c) { return { v: String(c.i), t: c.name }; });
+      if (role === 'finish') return D.finishes.filter(Boolean).map(function (f) { return { v: String(f.i), t: f.name }; });
+      return [];
+    }
+    function mixLine(b) {
+      var w = function (x) { var m = /^(\S+)\s+(.*)$/.exec(x); return m ? '<b>' + esc(m[1]) + '</b> ' + esc(m[2].toLowerCase()) : esc(x); };
+      return w(b.mattress) + ' <i>+</i> ' + w(b.topper);
+    }
+    function selPanel() {
+      var nx = missing()[0], nxr = nx ? nx.role : null, h = '<h2 class="ysh">Your Selection</h2><p class="ysub">' + esc(HM.selLine) + '</p>' +
+        '<div class="sim">' + btn('simb', a({ k: 'gal', i: -1 }) + ' aria-label="Open the gallery"', '<img src="' + HM.selImg.src + '" alt="' + esc(HM.selImg.alt) + '" draggable="false">') + '</div><div class="srows">';
+      STEPS.forEach(function (s) {
+        var lab = s.title.replace(/^Choose /, ''), next = nxr === s.role;
+        if (s.kind === 'firmness' || s.kind === 'mix') {
+          var B = M.firmness.bands, b = S.firmness ? bandOf(S.firmness) : null;
+          h += '<div class="srow fm' + (next ? ' nx' : '') + '"><p class="sl1">' + esc(lab) + '</p>' + btn('shelp', a({ k: 'step', role: s.role }), 'Help Me Choose') +
+            '<div class="sfo" role="group" aria-label="' + esc(lab) + '">' + B.map(function (x) {
+              var on = S.firmness === fkey(x); return btn('sf' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(x)) + '" aria-pressed="' + on + '"', esc(x.title || x.name)); }).join('') + '</div>' +
+            (s.kind === 'mix' ? '<p class="smix">' + (b ? mixLine(b) : 'Choose a mix: mattress and topper together') + '</p>' : '') + '</div>';
+          return;
+        }
+        var k = keyOf(s.role), o = optsOf(s.role);
+        h += '<label class="srow' + (next ? ' nx' : '') + '"><span class="sl1">' + esc(lab) + '</span><span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><span class="spl" aria-hidden="true">+</span>' +
+          '<select data-sel="' + s.role + '" aria-label="' + esc(lab) + '">' + (k == null ? '<option value="" selected disabled>Choose ' + esc(lab.toLowerCase()) + '</option>' : '') +
+          o.map(function (x) { return '<option value="' + esc(x.v) + '"' + (x.v === String(k) ? ' selected' : '') + '>' + esc(x.t) + '</option>'; }).join('') + '</select></label>';
+      });
+      return h + '</div>' + btn('srev', a({ k: 'review' }), 'Review Your Choices <i>+</i>') + '<div class="spr" id="price">' + priceHtml() + '</div>' + bagHtml();
+    }
+
     /* ---------- the whole screen ---------- */
     function draw() {
       if (!D.sizes.length) readOptions();
@@ -424,8 +524,16 @@
       if ((k === 'gal' || k === 'big') && !C.gallery[S.at.i] && S.at.i !== -1) S.at = { k: 'gal', i: -1 };
       if (k === 'study' && !C.studies[S.at.i]) S.at = { k: 'study', i: 0 };
       if (k === 'step' && ROLES.indexOf(S.at.role) < 0) S.at = { k: 'step', role: ROLES[0] };
+      if (k === 'home' && std) S.at = { k: 'q', t: 0, q: 0, tab: 'fe' };   /* the Welcome screen belongs to Experience TV */
       k = S.at.k;
       W.className = 'bc v-' + S.view + ' k-' + k;
+      var hmEl = $('#hm');
+      hmEl.hidden = k !== 'home';
+      if (k === 'home') {
+        ov.hidden = true; ov.innerHTML = ''; sv.hidden = true; lt.innerHTML = ''; ct.innerHTML = ''; $('#rt').innerHTML = ''; $('#band').innerHTML = ''; $('#hd').innerHTML = '';
+        hmEl.innerHTML = home(); fit(); return;
+      }
+      hmEl.innerHTML = '';
       $('#hd').innerHTML = header();
       $('#band').innerHTML = std ? '' : band();
       $('#band').hidden = std;
@@ -456,23 +564,39 @@
       var el = e.target.closest ? e.target.closest('button,a') : null; if (!el || !R.contains(el)) return;
       var g = el.getAttribute('data-go');
       if (g) { e.preventDefault(); var at = route(JSON.parse(g)); if (at.k === 'gal' && at.i == null) at.i = -1; go(at); return; }
-      if (el.hasAttribute('data-view')) { var v = el.getAttribute('data-view'); if (v !== S.view) { S.view = v; if (S.at.k === 'q') S.at.tab = v === 'std' ? 'fe' : S.at.tab; keep(); draw(); } return; }
+      if (el.hasAttribute('data-view')) { var v = el.getAttribute('data-view'); if (v !== S.view) { S.view = v; if (S.at.k === 'home') S.at = { k: 'q', t: 0, q: 0, tab: 'fe' }; if (S.at.k === 'q') S.at.tab = v === 'std' ? 'fe' : S.at.tab; keep(); draw(); } return; }
+      var hp = el.getAttribute('data-hp');
+      if (hp) { S.hp = S.hp === hp ? null : hp; keep(); draw(); var f = $('[data-hp="' + hp + '"]'); if (f) f.focus({ preventScroll: true }); return; }
+      if (el.hasAttribute('data-hp-close')) { S.hp = null; keep(); draw(); var f2 = $('.htab.on'); if (f2) f2.focus({ preventScroll: true }); return; }
+      var ht = el.getAttribute('data-ht');
+      if (ht != null) { S.ht = +ht; S.hp = null; keep(); draw(); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
+      if (el.hasAttribute('data-hp-stay')) return;
       if (el.hasAttribute('data-back')) { back(); return; }
       var pk = el.getAttribute('data-pick');
       if (pk) {
-        var val = el.getAttribute('data-v'), v2 = null, i;
-        if (pk === 'size') for (i = 0; i < D.sizes.length; i++) { if (D.sizes[i].dims.join('x') === val) v2 = D.sizes[i]; }
-        if (pk === 'depth') for (i = 0; i < D.depths.length; i++) { if (String(D.depths[i].cm) === val) v2 = Object.assign({ i: i }, D.depths[i]); }
-        if (pk === 'firmness') v2 = val;
-        if (pk === 'cover') v2 = D.covers[+val] || null;
-        if (pk === 'finish') v2 = D.finishes && D.finishes[+val] ? Object.assign({}, D.finishes[+val]) : null;
-        if (v2 != null) choose(pk, v2);
+        var v2 = valueOf(pk, el.getAttribute('data-v'));
+        if (v2 != null) { choose(pk, v2); if (S.at.k === 'home') { var f4 = $('[data-pick="' + pk + '"][data-v="' + el.getAttribute('data-v') + '"]'); if (f4) f4.focus({ preventScroll: true }); } }
         return;
       }
       var bg = el.getAttribute('data-bag');
       if (bg === 'add') { var ok = false; try { ok = H.addToBag(signature()); } catch (er) { ok = false; } toast(ok ? 'Adding to your bag…' : 'The shop is not ready yet. Please try again in a moment.'); return; }
       if (bg === 'checkout') { try { H.checkout(); } catch (er) { /* the shop's own cart link remains */ } return; }
       if (el.hasAttribute('data-advice')) { toast('Please contact us: our team will check your details with you.'); return; }
+    });
+    function valueOf(pk, val) {
+      var i;
+      if (pk === 'size') for (i = 0; i < D.sizes.length; i++) { if (D.sizes[i].dims.join('x') === val) return D.sizes[i]; }
+      if (pk === 'depth') for (i = 0; i < D.depths.length; i++) { if (String(D.depths[i].cm) === val) return Object.assign({ i: i }, D.depths[i]); }
+      if (pk === 'firmness') return val || null;
+      if (pk === 'cover') return D.covers[+val] || null;
+      if (pk === 'finish') return D.finishes && D.finishes[+val] ? Object.assign({}, D.finishes[+val]) : null;
+      return null;
+    }
+    /* the Welcome dropdowns: the same choice as a step, the focus stays on the dropdown */
+    R.addEventListener('change', function (e) {
+      var t = e.target, role = t && t.getAttribute && t.getAttribute('data-sel'); if (!role) return;
+      var v = valueOf(role, t.value); if (v == null) return;
+      choose(role, v); var n = $('[data-sel="' + role + '"]'); if (n) n.focus({ preventScroll: true });
     });
     R.addEventListener('input', function (e) {
       var t = e.target; if (!t || (t.id !== 'kg' && t.id !== 'cm')) return;

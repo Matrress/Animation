@@ -16,7 +16,7 @@
 | `bio-comfort/fixtures/options-*.json` | Read-only snapshot (13 Dec) of the native Ecwid options, used only by the offline preview |
 | `bio-comfort/src/` | BC06 engine (`engine.js`, `engine.css` in frame units), model settings (`models.mjs`), header logo |
 | `bio-comfort/build-bio.mjs` | Builds `dist/<model>-tv-<20hex>.js`: hash-checked Botanic Rev18 start + host (unchanged rules; only the config, the palette of the page around the TV, two button words and an `options()` reader added, each patch exactly once) + the BC06 engine |
-| `bio-comfort/dist/` | `bio-comfort-tv-50d82894cf09e54529e7.js` (281 KB), `bio-comfort-dual-plush-tv-e1ac8b95526cb1bbe4be.js` (300 KB), media, manifest. **Not uploaded** |
+| `bio-comfort/dist/` | `bio-comfort-tv-50f5befe109daef1bc9a.js` (331 KB), `bio-comfort-dual-plush-tv-da75481a6477aaeafa48.js` (326 KB) (14 Dec, with the Welcome screen), media, manifest. **Not uploaded** |
 | `bio-comfort/preview/` | Offline product page simulated from the fixtures (sizes, prices, bag, checkout are simulated; no order is created) |
 | `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: see the last line of this file for the current count (an earlier note said 99/99; the real count was 66: 33 per model) |
 
@@ -68,3 +68,24 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 - Visual check (Playwright screenshots against BC06 pages): Quick Answer, Full Explanation, Standard View, Natural Support groups, All Topics (p.193), Gallery overview (p.205) and view, A Closer Look, Size, Firmness, Cover, Review; Dual: Quick Answer, Firmness Mix (p.202), Cover Finish (p.204), Review
 - Tests: loader 17/17; TV 67/67 (13 Dec, after the owner decisions; Bio 34 incl. the 1440-pair Botanic Original grid, Dual 33) — every question and both tabs, Next order, gallery and keys, view switch, two-way option sync, simulated bag, firmness guide edges, tablet widths 1180×820, 1024×768, 820×1180
 - Not done / next: owner review of the offline previews (`preview/build-standalone.mjs`); BC07 Overview start screen (analysis sent 13 Dec, awaiting approval); then, only on the owner's explicit word: upload of `dist/`, pointers in live products 644897086 / 775209253, loader v2.7 in the Custom JS field
+
+## 14 Dec: Welcome screen (BC07 + BC08) and the choices reworked (owner's notes on the preview)
+
+- **Welcome / Overview is now the first screen of the television** (replaces the start on Discover; Bio had no intro animation of its
+  own, the Botanic intros are untouched). BC08 layout in its own 1560 × 930 frame:
+  - header: Explore · Gallery · All Topics · Experience TV / Standard View;
+  - hero photo with two points (Bio: Waist, Shoulder; Dual: Topper, Mattress) and the link See Inside The Mattress / Explore Both Layers;
+  - Comfort · Adaptation · Support with the capsule-core photo (Air Channel, Flex Gap);
+  - Quick Answer in place;
+  - In Depth opens the same question in the television, Full Explanation;
+  - Explore in the band brings the Welcome screen back with the point still open.
+- **Your Selection beside the product, always**: simple dropdowns fed by the shop's own options (Size, Depth or Finish, Cover); Firmness / Firmness Mix as words to tap with Help Me Choose; the next open choice is marked; price and Add To Bag are the shop's own. Nothing is preselected.
+- **Choosing (owner, 14 Dec)**:
+  1. Depth: the owner's body-on-mattress line drawing, the mattress drawn to scale at 23 and 26 cm, the other depth as a dashed line.
+  2. Firmness: the Soft / Medium / Firm cards choose too, not only the buttons below them; the Dual mix cards choose.
+  3. Covers: the four fabrics shown as their textures (the same texture pictures as the Botanic covers).
+  4. One choice leads to the next: a step opens the next open step by itself, and the last one ends at the Review with Add To Bag.
+- Texts: BC08 wording on the Welcome screen; BC07 wording for the point answers. Photos are the owner's originals from BC07, in `bio-comfort/assets/`; 32.webp is cropped above its burnt-in line of text.
+- Not done in this round: portrait tablet (768 × 1024) has no stacked layout of its own yet; it is the same frame, scaled.
+- Build 14 Dec: `bio-comfort-tv-50f5befe109daef1bc9a.js` (96 media), `bio-comfort-dual-plush-tv-da75481a6477aaeafa48.js` (97 media). Private previews republished (owner only): Bio https://claude.ai/artifact/7NQFAsrzJ4RpLHn2r1kJiZ, Dual https://claude.ai/artifact/MESfqNZnYR5ygPQ52sw5xE.
+- Tests 14 Dec: new sections 8 (Welcome) and 9 (choosing). `DD_FAST=1` skips only the 1440-pair table while iterating. Full run: **124 passed, 0 failed** (Bio and Dual, incl. the 1440-pair table).

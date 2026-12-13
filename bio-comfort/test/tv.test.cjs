@@ -41,7 +41,7 @@ function serve(dir) {
     page.on('console', (c) => { if (c.type() === 'error' && !/favicon|fonts?\.|fontshare|ERR_|net::/i.test(c.text())) errors.push(c.text()); });
     await page.goto(base + '/' + model + '/index.html' + (at ? '?ddat=' + encodeURIComponent(JSON.stringify(at)) : '') + (opts.std ? (at ? '&' : '?') + 'ddview=std' : ''));
     const R = page.locator('#ddtv-experience');
-    await R.locator('#ct').first().waitFor({ timeout: 15000 });
+    await R.locator('#ct:visible, #hm:visible').first().waitFor({ timeout: 15000 });   /* the Welcome hides the reading frame */
     await page.waitForTimeout(400);
     return { ctx, page, R, errors };
   }
@@ -97,6 +97,8 @@ function serve(dir) {
       const { ctx, page, R } = await open(model, { k: 'q', t: 1, q: 2, tab: 'qa' });
       await R.locator('.rth').click();
       ok(clean(await R.locator('.gc p').textContent()).startsWith('1 / 16'), 'View Gallery opens view 1 of 16');
+      /* the strip's pictures load lazily: give them up to 8 s before judging */
+      await page.waitForFunction(() => { const r = document.getElementById('ddtv-experience').shadowRoot; const l = [...r.querySelectorAll('.gs img')]; return l.length === 16 && l.every((i) => i.complete && i.naturalWidth > 0); }, null, { timeout: 8000 }).catch(() => {});
       const imgs = await R.locator('.gs img').evaluateAll((l) => l.map((i) => i.naturalWidth > 0));
       ok(imgs.length === 16 && imgs.every(Boolean), 'all 16 gallery pictures load');
       await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150);
@@ -153,6 +155,7 @@ function serve(dir) {
       } else {
         await page.evaluate(() => { for (const b of document.querySelectorAll('.details-product-option')) if (/cover\s*finish/i.test(b.textContent)) { const s = b.querySelector('select'); s.selectedIndex = 2; s.dispatchEvent(new Event('change', { bubbles: true })); } });
         await page.waitForTimeout(900);
+        await R.locator('.sr').nth(3).click(); await page.waitForTimeout(300);
         ok((await R.locator('[data-pick="finish"][data-v="1"]').getAttribute('aria-pressed')) === 'true', 'changing Cover Finish in the shop shows One Shared Cover on the television');
       }
       const price = clean(await R.locator('.pr').first().textContent());
@@ -182,7 +185,7 @@ function serve(dir) {
         if (!(exp === 'Outside' ? /Outside The Guide/.test(t) : new RegExp('Suggested For You / ' + exp).test(t))) bad.push(`${kg} kg ${cm} cm -> "${t}"`);
       }
       /* the whole Botanic Original table: every whole kg and every 5 cm, the television against DDFirmnessCore itself */
-      if (model === 'bio-comfort') {
+      if (model === 'bio-comfort' && !process.env.DD_FAST) {   /* DD_FAST=1 skips this 9-minute table while iterating; the full run keeps it */
         const grid = []; for (let kg = 30; kg <= 125; kg++) for (let cm = 140; cm <= 210; cm += 5) grid.push([kg, cm]);
         const mism = await page.evaluate(async (g) => {
           const R = document.getElementById('ddtv-experience').shadowRoot, out = [];
@@ -200,6 +203,83 @@ function serve(dir) {
       ok(!bad.length, `firmness guide edges (${cases.length} cases)`, bad.join(' | '));
       await R.locator('.sgr .fb').click(); await page.waitForTimeout(200);
       ok(clean(await R.locator('.sh1').first().textContent()) === 'Individual Guidance', 'Outside The Guide? opens Individual Guidance');
+      await ctx.close();
+    }
+
+
+    /* 8. Welcome (BC08): the first screen, its points, In Depth into the television and back, the dropdowns as the shop's own choices */
+    {
+      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Natural Support', link: 'how' },
+        'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both' } }[model];
+      const { ctx, page, R, errors } = await open(model, null);
+      ok(clean(await R.locator('#hm h1').textContent()) === W.title, 'the television opens on the Welcome screen (' + W.title + ')');
+      ok(await R.locator('#hm .pin').count() === 4 && await R.locator('#hm [data-hp="' + W.pts[0] + '"]').count() === 1 && await R.locator('#hm [data-hp="' + W.pts[1] + '"]').count() === 1, 'two points on the photo and two on the core');
+      const imgs = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('#hm img')].map((i) => i.complete && i.naturalWidth > 0));
+      ok(imgs.length >= 4 && imgs.every(Boolean), 'every Welcome picture loads (' + imgs.length + ')');
+      await R.locator('[data-hp="' + W.ask + '"]').click(); await page.waitForTimeout(250);
+      ok(clean(await R.locator('#hm .card h2').textContent()) === W.q, 'a point answers in place: ' + W.q);
+      ok((await R.locator('[data-hp="' + W.ask + '"]').getAttribute('aria-pressed')) === 'true', 'the point shows that it is open');
+      await R.locator('[data-ht="1"]').click(); await page.waitForTimeout(250);
+      ok(clean(await R.locator('#hm .card h2').textContent()) === 'As You Turn', 'Adaptation shows As You Turn');
+      await R.locator('[data-hp="' + W.ask + '"]').click(); await page.waitForTimeout(250);
+      await R.locator('.hm1:not(.on)').click(); await page.waitForTimeout(400);
+      ok(clean(await R.locator('.tb.on').first().textContent()) === W.topic && /Full Explanation/.test(clean(await R.locator('.tab.on').first().textContent())), 'In Depth opens the same question in the television, Full Explanation (' + W.topic + ')');
+      await R.locator('a.ex').click(); await page.waitForTimeout(300);
+      ok(await R.locator('#hm h1').count() === 1 && (await R.locator('[data-hp="' + W.ask + '"]').getAttribute('aria-pressed')) === 'true', 'Explore brings the Welcome screen back with the point still open');
+      /* the dropdowns are the shop's own choices */
+      const shop = (re) => page.evaluate((src) => { const r = new RegExp(src, 'i'); for (const b of document.querySelectorAll('.details-product-option')) { const t = b.querySelector('.details-product-option__title'); if (t && r.test(t.textContent)) { const s = b.querySelector('select'); return s.selectedIndex > 0 ? s.options[s.selectedIndex].textContent : ''; } } return null; }, re);
+      await R.locator('select[data-sel="size"]').selectOption('150x200'); await page.waitForTimeout(400);
+      ok(/150\s*x\s*200/.test(await shop('^\\s*size')), 'the Size dropdown sets the shop\'s SIZE');
+      ok(/150\s*×\s*200/.test(clean(await R.locator('label.srow').first().textContent())), 'the row shows the chosen size');
+      const roles = model === 'bio-comfort' ? ['depth', 'cover'] : ['cover', 'finish'];
+      for (const r of roles) { await R.locator('select[data-sel="' + r + '"]').selectOption({ index: 1 }); await page.waitForTimeout(400); }
+      ok(await R.locator('.srow.nx').count() === 1 && /firmness/i.test(await R.locator('.srow.nx').textContent()), 'Next points to the one choice still open (Firmness)');
+      await R.locator('.sel [data-pick="firmness"]').first().click(); await page.waitForTimeout(400);
+      ok(await R.locator('.sel .bag.ok[data-bag="add"]').count() === 1 && await R.locator('.srow.nx').count() === 0, 'with every choice made, Add To Bag turns on beside the product');
+      ok(/£[\d,]+\.\d\d/.test(clean(await R.locator('.sel .spr').textContent())), 'the price is the shop\'s own');
+      await R.locator('.on1').nth(2).click(); await page.waitForTimeout(300);
+      ok(await R.locator('.sr.done').count() === 4, 'the same four choices are kept in the television (All Topics)');
+      await R.locator('a.ex').click(); await page.waitForTimeout(300);
+      await R.locator('.ov1').nth(1).click(); await page.waitForTimeout(400);
+      ok(await page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#bc').classList.contains('v-std')) && await R.locator('#hm h1').count() === 0, 'Standard View from the Welcome screen opens the standard page');
+      ok(!errors.length, 'no script errors on the Welcome screen', errors.slice(0, 3).join(' | '));
+      await ctx.close();
+      for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }]) {
+        const o = await open(model, null, { viewport: vp });
+        const fit = await o.page.evaluate(() => { const st = document.getElementById('ddtv-experience').shadowRoot.getElementById('st').getBoundingClientRect(); return { over: document.documentElement.scrollWidth - innerWidth, right: st.right, h: st.height }; });
+        ok(fit.over <= 0 && fit.right <= vp.width + 1 && fit.h <= vp.height, `Welcome ${vp.width}×${vp.height}: fits the width and the window height (${Math.round(fit.h)} px)`);
+        await o.ctx.close();
+      }
+    }
+
+    /* 9. choosing: the cards choose, the next step follows by itself, the fabrics show their texture, the depths their thickness */
+    {
+      const { ctx, page, R, errors } = await open(model, { k: 'step', role: 'size' });
+      await R.locator('[data-pick="size"][data-v="150x200"]').click(); await page.waitForTimeout(1200);
+      const second = model === 'bio-comfort' ? 'Choose Depth' : 'Choose Firmness Mix';
+      ok(clean(await R.locator('.sh1').first().textContent()) === second, 'after the size, the next step opens by itself (' + second + ')');
+      if (model === 'bio-comfort') {
+        const hs = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('.dc .dsvg')].map((s) => s.querySelector('path').getBBox().height));
+        /* same scale: 23 cm = 350 units before the drawing's 1.109 scale, so the extra 3 cm is about 41 units */
+        ok(hs.length === 2 && Math.abs(hs[1] - hs[0] - 3 * 350 / 23 / 1.109) < 3, 'the two depth drawings differ by 3 cm to scale (' + hs.map(Math.round).join(' / ') + ')');
+        await R.locator('.dc').nth(1).click(); await page.waitForTimeout(1200);
+        ok(clean(await R.locator('.sh1').first().textContent()) === 'Choose Firmness', 'the depth card chooses and Firmness follows');
+        await R.locator('.fcard').nth(1).click(); await page.waitForTimeout(150);
+        ok((await R.locator('.fcard').nth(1).getAttribute('aria-pressed')) === 'true', 'a firmness card itself chooses (Medium)');
+      } else {
+        await R.locator('.mc').nth(1).click(); await page.waitForTimeout(150);
+        ok((await R.locator('.mc').nth(1).getAttribute('aria-pressed')) === 'true', 'a mix card itself chooses (Safe Mix)');
+      }
+      await page.waitForTimeout(1100);
+      ok(/Choose Cover/.test(clean(await R.locator('.sh1').first().textContent())), 'Cover follows by itself');
+      const tex = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('.ccard .ctx img')].map((i) => i.complete && i.naturalWidth > 0));
+      ok(tex.length === 4 && tex.every(Boolean), 'the four fabrics show their texture');
+      await R.locator('.ccard').nth(0).click(); await page.waitForTimeout(1200);
+      const last = model === 'bio-comfort' ? 'Review' : 'Choose Cover Finish';
+      ok(clean(await R.locator('.sh1').first().textContent()) === last, 'and then ' + last);
+      if (model !== 'bio-comfort') { await R.locator('.mc').nth(0).click(); await page.waitForTimeout(1200); ok(clean(await R.locator('.sh1').first().textContent()) === 'Review', 'the last choice closes the cycle at the Review'); }
+      ok(await R.locator('.bag.ok[data-bag="add"]').count() === 1, 'the Review offers Add To Bag');
+      ok(!errors.length, 'no script errors while choosing step by step', errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
 
