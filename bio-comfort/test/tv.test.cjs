@@ -169,15 +169,33 @@ function serve(dir) {
     /* 6. the firmness guide at its edges (K3 bands as printed in the BC06 book; outside: Individual Guidance) */
     {
       const { ctx, page, R } = await open(model, { k: 'step', role: 'firmness' });
+      /* anchors: Botanic Original's own answers (72 kg / 175 cm is Firm in Botanic; 100–114 kg is Extra Firm there, so guidance in Bio) */
       const cases = model === 'bio-comfort'
-        ? [['47', '175', 'Soft'], ['48', '175', 'Soft'], ['49', '175', 'Medium'], ['83', '175', 'Medium'], ['84', '175', 'Firm'], ['114', '175', 'Firm'], ['115', '175', 'Outside'], ['72', '119', 'Outside'], ['72', '231', 'Outside']]
-        : [['59', '', 'Light'], ['59.9', '', 'Light'], ['60', '', 'Safe'], ['94.9', '', 'Safe'], ['95', '', 'Outside']];
+        ? [['47', '175', 'Soft'], ['48', '175', 'Soft'], ['55', '172', 'Medium'], ['72', '175', 'Firm'], ['90', '172', 'Firm'], ['99', '185', 'Firm'],
+           ['100', '185', 'Outside'], ['114', '175', 'Outside'], ['115', '175', 'Outside'], ['29', '175', 'Outside'], ['72', '119', 'Outside'], ['72', '231', 'Outside']]
+        : [['30', '', 'Light'], ['59', '', 'Light'], ['59.4', '', 'Light'], ['59.5', '', 'Safe'], ['94', '', 'Safe'], ['94.4', '', 'Safe'], ['94.5', '', 'Outside'], ['95', '', 'Outside'], ['29', '', 'Outside']];
       const bad = [];
       for (const [kg, cm, exp] of cases) {
         await R.locator('#kg').fill(kg); if (cm) await R.locator('#cm').fill(cm);
         await page.waitForTimeout(500);
         const t = clean(await R.locator('.sgt').textContent());
         if (!(exp === 'Outside' ? /Outside The Guide/.test(t) : new RegExp('Suggested For You / ' + exp).test(t))) bad.push(`${kg} kg ${cm} cm -> "${t}"`);
+      }
+      /* the whole Botanic Original table: every whole kg and every 5 cm, the television against DDFirmnessCore itself */
+      if (model === 'bio-comfort') {
+        const grid = []; for (let kg = 30; kg <= 125; kg++) for (let cm = 140; cm <= 210; cm += 5) grid.push([kg, cm]);
+        const mism = await page.evaluate(async (g) => {
+          const R = document.getElementById('ddtv-experience').shadowRoot, out = [];
+          const put = (id, v) => { const n = R.getElementById(id); n.value = String(v); n.dispatchEvent(new Event('input', { bubbles: true, composed: true })); };
+          for (const [kg, cm] of g) {
+            put('kg', kg); put('cm', cm); await new Promise((r) => setTimeout(r, 380));
+            const d = window.DDFirmnessCore.recommend(kg, cm).display, want = { SOFT: 'Soft', MEDIUM: 'Medium', FIRM: 'Firm' }[d] || 'Outside';
+            const t = R.querySelector('.sgt').textContent.replace(/\s+/g, ' ');
+            if (!(want === 'Outside' ? /Outside The Guide/.test(t) : t.indexOf('Suggested For You / ' + want) >= 0)) out.push(kg + '/' + cm + ' ' + d + ' -> ' + t);
+          }
+          return out;
+        }, grid);
+        ok(!mism.length, `Bio Comfort follows Botanic Original on all ${grid.length} weight/height pairs (Extra Firm -> guidance)`, mism.slice(0, 4).join(' | '));
       }
       ok(!bad.length, `firmness guide edges (${cases.length} cases)`, bad.join(' | '));
       await R.locator('.sgr .fb').click(); await page.waitForTimeout(200);

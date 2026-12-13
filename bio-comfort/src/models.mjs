@@ -17,13 +17,15 @@ export const MODELS = {
       { role: 'firmness', kind: 'firmness', title: 'Choose Firmness', done: 'Edit Firmness', hint: 'Soft, Medium or Firm', page: 'Experience TV / Firmness' },
       { role: 'cover', kind: 'cover', title: 'Choose Cover', done: 'Edit Cover', hint: 'Compare fabrics', page: 'Experience TV / Cover' }
     ],
-    /* K3 (open): the bands the BC06 book prints on the firmness card. Weight decides; height only checks that the guide applies.
-       Outside the bands or the limits -> Individual Guidance (no Extra Firm in Bio). */
-    firmness: { bands: [{ name: 'Soft', min: 30, max: 48, label: 'Up to 48 kg' }, { name: 'Medium', min: 49, max: 83, label: '49 to 83 kg' }, { name: 'Firm', min: 84, max: 114, label: '84 to 114 kg' }],
-      height: [120, 230], source: 'BC06 book p.197 (provisional, K3)' },
+    /* owner, 13 Dec (K3): the same firmness regulation as Botanic Original. The engine asks DDFirmnessCore of the approved Botanic start
+       (weight and height); where Botanic would say Extra Firm, Bio offers individual guidance. The card ranges are the ones Botanic
+       Original shows (owner, 12 Dec: Medium 49–83 kg on the cards; the calculator keeps its own bands). */
+    firmness: { rule: 'botanic-original', bands: [{ name: 'Soft', label: 'Up to 48 kg' }, { name: 'Medium', label: '49 to 83 kg' }, { name: 'Firm', label: '84 to 114 kg' }],
+      source: 'Botanic Original DDFirmnessCore (Rev18 start), Extra Firm -> individual guidance' },
     depthNames: { 23: 'Deep Adaptive Comfort', 26: 'Premium Deep Comfort' },
     reviewLine: '{depth} / Integrated Seven-Zone Synchroniser',   // {depth} = the chosen depth, e.g. 23 cm
-    reviewTitle: 'Your Bio Comfort'
+    reviewTitle: 'Your Bio Comfort',
+    contactUrl: 'https://divinedunlop.com/contacts'   // owner, 13 Dec (K7)
   },
   'bio-comfort-dual-plush': {
     key: 'bio-comfort-dual-plush',
@@ -40,11 +42,14 @@ export const MODELS = {
     ],
     /* key = the Dual host's own key for the shop's label (firmOf: 'soft' -> Medium + Soft, 'firm' -> Firm + Medium); show = the BC06 value text */
     firmness: { bands: [
-      { name: 'Light', key: 'Medium + Soft', show: 'Medium + Soft', title: 'Light Mix', topper: 'Soft Topper', mattress: 'Medium Mattress', min: 30, max: 59.99, label: 'Under 60 kg' },
-      { name: 'Safe', key: 'Firm + Medium', show: 'Firm + Medium', title: 'Safe Mix', topper: 'Medium Topper', mattress: 'Firm Mattress', min: 60, max: 94.99, label: '60 to under 95 kg' }],
-      height: [120, 230], source: 'BC06 START_HERE: Light <60 kg, Safe 60 to <95 kg, 95 kg and above: consultation' },
+      { name: 'Light', key: 'Medium + Soft', show: 'Medium + Soft', title: 'Light Mix', topper: 'Soft Topper', mattress: 'Medium Mattress', label: 'Under 60 kg' },
+      { name: 'Safe', key: 'Firm + Medium', show: 'Firm + Medium', title: 'Safe Mix', topper: 'Medium Topper', mattress: 'Firm Mattress', label: '60 to under 95 kg' }],
+      /* owner, 13 Dec: the system of Botanic Dual Plush (weight: under 60 kg, under 95 kg, then the third mix) without its Extra Firm mix:
+         95 kg and over is individual guidance; weight limits 30–250 kg as in the parent */
+      rule: 'botanic-dual', source: 'Botanic Dual Plush firmRec (Rev18), Extra Firm + Firm -> individual guidance' },
     selLine: '28 cm / Mattress + Topper',
     reviewLine: '28 cm / Mattress 20 cm + Bio Support Topper 8 cm',
-    reviewTitle: 'Your Bio Comfort Dual Plush'
+    reviewTitle: 'Your Bio Comfort Dual Plush',
+    contactUrl: 'https://divinedunlop.com/contacts'   // owner, 13 Dec (K7)
   }
 };

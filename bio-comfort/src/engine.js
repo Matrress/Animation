@@ -119,13 +119,24 @@
       toast(stepOf(role).title.replace(/^Choose /, '') + ': ' + valueText(role));
     }
 
-    /* the firmness guide (K3: bands printed in the BC06 book; outside them: Individual Guidance) */
+    /* the firmness guide: the parent Botanic rule, limited to this model's outcomes (owner, 13 Dec)
+       - 'botanic-original' (Bio Comfort): DDFirmnessCore of the approved Botanic Original start, weight and height; Extra Firm does not
+         exist in Bio, so where Botanic would say Extra Firm the customer is offered individual guidance
+       - 'botanic-dual' (Bio Comfort Dual Plush): the Botanic Dual Plush rule by weight, under 60 kg Light, under 95 kg Safe; the third
+         Botanic mix (Extra Firm + Firm) does not exist in Bio, so 95 kg and over is individual guidance
+       The limits are the parent's own (weight 30–250 kg, height 120–230 cm); a value outside them is also individual guidance. */
+    function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) && n > 0 ? n : null; }
     function suggestion() {
-      var kg = parseFloat(String(S.kg).replace(',', '.')), cm = parseFloat(String(S.cm).replace(',', '.'));
-      if (!(kg > 0)) return null;
-      var F = M.firmness, hOk = !(cm > 0) || (cm >= F.height[0] && cm <= F.height[1]);
-      for (var i = 0; i < F.bands.length; i++) if (kg >= F.bands[i].min && kg <= F.bands[i].max && hOk) return { name: F.bands[i].name, i: i };
-      return { outside: true };
+      var F = M.firmness, kg = num(S.kg), cm = num(S.cm), L = (window.DDFirmnessCore && DDFirmnessCore.limits) || { weight: [30, 250], height: [120, 230] };
+      if (kg == null) return null;
+      kg = Math.round(kg);
+      if (kg < L.weight[0] || kg > L.weight[1]) return { outside: true };
+      if (F.rule === 'botanic-dual') return kg < 60 ? { i: 0 } : kg < 95 ? { i: 1 } : { outside: true };
+      if (cm == null) return null;
+      cm = Math.round(cm);
+      if (cm < L.height[0] || cm > L.height[1] || !window.DDFirmnessCore) return { outside: true };
+      var d = DDFirmnessCore.recommend(kg, cm).display, k = { 'SOFT': 0, 'MEDIUM': 1, 'FIRM': 2 }[d];
+      return k == null ? { outside: true } : { i: k };
     }
 
     /* ---------- navigation ---------- */
@@ -293,7 +304,7 @@
         h += '<h2 class="ct2">Measure Inside The Bed Frame</h2><p class="ci">Width × length in centimetres</p><div class="sz">';
         D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x'); h += btn('ch' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '" aria-label="' + esc(sizeText(z)) + '"', z.dims[0] + ' × ' + z.dims[1]); });
         if (!D.sizes.length) h += '<p class="ci">The sizes appear as soon as the shop has loaded its options.</p>';
-        h += '</div><p class="ci b">' + btn('lk', a({ k: 'guide', from: 'size' }), 'Need A Different Size? Contact Us') + '</p><p class="ci b">' + (S.size ? esc((S.size.name ? S.size.name + ' / ' : '') + S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm') : '&nbsp;') + '</p>';
+        h += '</div><p class="ci b">' + (C.contactUrl ? '<a class="lk" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener">Need A Different Size? Contact Us</a>' : btn('lk', a({ k: 'guide', from: 'size' }), 'Need A Different Size? Contact Us')) + '</p><p class="ci b">' + (S.size ? esc((S.size.name ? S.size.name + ' / ' : '') + S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm') : '&nbsp;') + '</p>';
       } else if (s.kind === 'depth') {
         h += '<h2 class="ct2">How Deep Should It Be?</h2><div class="dp">';
         D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm; h += '<div class="dc' + (on ? ' on' : '') + '"><p class="dh">' + d.cm + ' cm</p><div class="dcard">' + esc(d.name) + '</div>' + btn('ch' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', d.cm + ' cm') + '</div>'; });
@@ -309,7 +320,7 @@
         });
         h += '</div><div class="fbtn">';
         M.firmness.bands.forEach(function (b) { var on = S.firmness === fkey(b); h += btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.name)); });
-        h += '</div><div class="sgr"><p class="sgt">' + (sg ? (sg.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(M.firmness.bands[sg.i].name)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
+        h += '</div><div class="sgr"><p class="sgt">' + (sg ? (sg.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(M.firmness.bands[sg.i].name)) : 'Suggested For You <i>/</i> enter your weight and height') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
       } else if (s.kind === 'mix') {   /* Dual Plush: two approved mattress + topper mixes, guided by weight alone */
         var sm = suggestion(), B = M.firmness.bands;
         h += '<h2 class="ct2">Compare The Two Mixes</h2><p class="ci">Enter your weight to see your suggested mix.</p>' +

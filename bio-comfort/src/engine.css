@@ -197,7 +197,7 @@
 .ct2{font-size:32u;line-height:40u;font-weight:600;flex:none}
 .ci{font-size:19u;line-height:25u;margin-top:16u;flex:none;color:var(--ink)}
 .ci.b{font-weight:600}
-.lk{color:var(--qa);font-weight:600}
+.lk{color:var(--qa);font-weight:600;text-decoration:none}
 .sz{display:grid;grid-template-columns:repeat(4,172u);gap:14u 13u;margin-top:18u;flex:none}
 .ch{height:58u;display:grid;place-items:center;font-size:18u;font-weight:600;background:#fff;border-radius:9u 9u 0 0;border-bottom:2u solid var(--line);text-align:center;padding:0 8u}
 .ch:hover{background:#F1F8FD}
@@ -212,11 +212,11 @@
 .inp label{display:flex;flex-direction:column;gap:8u;font-size:16u;font-weight:600;padding:0 16u 10u;border-bottom:2u solid var(--line)}
 .inp input{all:unset;font-family:var(--f);font-size:23u;font-weight:600;color:var(--ink);width:100%}
 .fc{display:grid;grid-template-columns:repeat(3,1fr);gap:12u;margin-top:52u;flex:none}
-.fcard{height:110u;border-radius:14u;padding:18u 20u;position:relative}
+.fcard{height:116u;border-radius:14u;padding:18u 20u;position:relative}
 .fcard.f0{background:#F6F4FC}.fcard.f1{background:#ECF8FD}.fcard.f2{background:#F0FAF8}
 .fcard.sug{box-shadow:inset 0 0 0 2u var(--blue2)}
 .fn{font-size:23u;font-weight:600}.fr{font-size:19u;font-weight:600;margin-top:10u}
-.fs{position:absolute;right:14u;bottom:14u;font-size:13u;font-weight:600;color:var(--blue2)}
+.fs{position:absolute;left:20u;bottom:9u;font-size:13u;font-weight:600;color:var(--blue2)}
 .inp.one{grid-template-columns:283u;margin-top:24u}
 .mx{display:grid;grid-template-columns:repeat(2,350u);gap:24u;margin-top:34u;flex:none}
 .mc .dh{font-size:21u;font-weight:600;text-align:center;margin-bottom:14u}

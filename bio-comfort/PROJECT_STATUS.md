@@ -16,9 +16,9 @@
 | `bio-comfort/fixtures/options-*.json` | Read-only snapshot (13 Dec) of the native Ecwid options, used only by the offline preview |
 | `bio-comfort/src/` | BC06 engine (`engine.js`, `engine.css` in frame units), model settings (`models.mjs`), header logo |
 | `bio-comfort/build-bio.mjs` | Builds `dist/<model>-tv-<20hex>.js`: hash-checked Botanic Rev18 start + host (unchanged rules; only the config, the palette of the page around the TV, two button words and an `options()` reader added, each patch exactly once) + the BC06 engine |
-| `bio-comfort/dist/` | `bio-comfort-tv-6abd3cf7b9bf813d31a1.js` (280 KB), `bio-comfort-dual-plush-tv-beceabb85cefd2057d34.js` (299 KB), media, manifest. **Not uploaded** |
+| `bio-comfort/dist/` | `bio-comfort-tv-50d82894cf09e54529e7.js` (281 KB), `bio-comfort-dual-plush-tv-e1ac8b95526cb1bbe4be.js` (300 KB), media, manifest. **Not uploaded** |
 | `bio-comfort/preview/` | Offline product page simulated from the fixtures (sizes, prices, bag, checkout are simulated; no order is created) |
-| `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: **99/99 pass** (Bio 66, Dual 33) |
+| `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: see the last line of this file for the current count (an earlier note said 99/99; the real count was 66: 33 per model) |
 
 ## Phase 0 — verified technical base (read-only checks, 13 Dec 2026)
 
@@ -54,17 +54,17 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 |---|---|---|---|---|
 | K1 | 13 Dec | both | Structured BC06 files and IMG_6800.webp missing from the package | WORKED AROUND — content rebuilt from the PDFs by `extract-bc06.py` (text, links, figures, gallery, studies). Owner may still supply the files; the build would then switch to them |
 | K2 | 13 Dec | both | Loader v2.6 allowlist has no Bio model | PREPARED — loader 2.7 with both Bio models, tested 17/17. Pasting it into the live Custom JS field needs the owner's explicit word |
-| K3 | 13 Dec | Bio Comfort | Firmness thresholds: BC06 p.197 prints Up to 48 / 49–83 / 84–114 kg (example 72 kg / 175 cm → Medium). Live Ecwid labels say ≤47 / 48–85 / 85–110. Botanic rule: softMax 48, mediumMax 87, firmMax 114 with height windows (72 / 175 → Firm). | **OPEN — owner decision.** Built provisionally with the BC06 bands; outside them (above 114 kg, height outside 120–230 cm) → Individual Guidance. The guide only suggests; the customer's choice always sets the shop's own FIRMNESS dropdown |
+| K3 | 13 Dec | Bio Comfort | Firmness thresholds: BC06 p.197 prints Up to 48 / 49–83 / 84–114 kg (example 72 kg / 175 cm → Medium). Live Ecwid labels say ≤47 / 48–85 / 85–110. Botanic rule: softMax 48, mediumMax 87, firmMax 114 with height windows (72 / 175 → Firm). | **RESOLVED 13 Dec (owner): same firmness rule as Botanic Original** (`DDFirmnessCore.recommend`, weight 30–250 kg, height 120–230 cm, card labels Up to 48 / 49–83 / 84–114 kg as on Botanic). Bio has no Extra Firm: a result of Extra Firm (e.g. 100–114 kg) or outside the limits → Individual Guidance. Checked against the core on a 1440-pair grid |
 | K4 | 13 Dec | Bio Dual | Live data observations, not changed: option text "Topper Mediu"; "Euro King Lomg"; "Super King XL 180x210 cm" (Botanic uses 180×220); SEO description "25 or 28 cm" vs BC06 28 cm only | REPORTED — owner decision, commercial data |
 | K5 | 13 Dec | both | Network for screenshots | RESOLVED — media.divinedunlop.com, api.fontshare.com and cdn.fontshare.com reachable; Chillax loads in the previews |
 | K6 | 13 Dec | Botanic | Rev 18 bundle headers still read "Revision 17"; default `products` list names test IDs | NOTED — Botanic not touched |
-| K7 | 13 Dec | both | "Ask For Advice" / "Contact Us" target (Individual Guidance, custom size) is not named in BC06 | **OPEN — owner to give the URL or e-mail.** Until then the button shows a short message instead of leaving the page |
-| K8 | 13 Dec | Bio Dual | Light / Safe lower limit: BC06 says Light under 60 kg, no lower bound. Built with 30 kg as the lower edge of the guide (same as Bio), below it → Individual Guidance | OPEN — confirm with K3 |
-| K9 | 13 Dec | Bio Dual | No test product for Bio Comfort Dual (Bio Comfort has 881153238, disabled) | OPEN — a test product is the safe way to try the TV on the real shop before the live one |
+| K7 | 13 Dec | both | "Ask For Advice" / "Contact Us" target (Individual Guidance, custom size) is not named in BC06 | **RESOLVED 13 Dec (owner): https://divinedunlop.com/contacts** for Ask For Advice and Need A Different Size |
+| K8 | 13 Dec | Bio Dual | Light / Safe lower limit: BC06 says Light under 60 kg, no lower bound. Built with 30 kg as the lower edge of the guide (same as Bio), below it → Individual Guidance | **RESOLVED 13 Dec (owner): same systems as Botanic Dual Plush, without Extra.** Weight only, 30–250 kg: under 60 Light Mix (Medium + Soft), 60 to under 95 Safe Mix (Firm + Medium), 95 and above or outside → Individual Guidance |
+| K9 | 13 Dec | Bio Dual | No test product for Bio Comfort Dual (Bio Comfort has 881153238, disabled) | **RESOLVED 13 Dec (owner): no test product.** Plan: offline preview for the owner, then installation straight on the live products, only on the owner's explicit word |
 
 ## Latest milestone (13 Dec 2026)
 - Implemented: loader 2.7 for all models; BC06 extraction; BC06 engine for both models inside the approved Botanic host; Dual Plush steps Firmness Mix and Cover Finish; offline preview; functional tests
 - Commits on `claude/bio-comfort-bc06`: `8c24c46` loader 2.7 · `a26939c` extraction · `4b4f95f` cropped gallery photos · `444d5d8` engine and build · `a5d7c61` preview and tests · `deb34ab` build output
 - Visual check (Playwright screenshots against BC06 pages): Quick Answer, Full Explanation, Standard View, Natural Support groups, All Topics (p.193), Gallery overview (p.205) and view, A Closer Look, Size, Firmness, Cover, Review; Dual: Quick Answer, Firmness Mix (p.202), Cover Finish (p.204), Review
-- Tests: loader 17/17; TV 99/99 — every question and both tabs, Next order, gallery and keys, view switch, two-way option sync, simulated bag, firmness guide edges, tablet widths 1180×820, 1024×768, 820×1180
-- Not done / next: owner decisions K3, K7, K8; upload of `dist/` to the media host and pointer in the test product description (needs approval); trial on test product 881153238 with `?ddtv=test`; then, on the owner's word, the live products and the Custom JS field
+- Tests: loader 17/17; TV 67/67 (13 Dec, after the owner decisions; Bio 34 incl. the 1440-pair Botanic Original grid, Dual 33) — every question and both tabs, Next order, gallery and keys, view switch, two-way option sync, simulated bag, firmness guide edges, tablet widths 1180×820, 1024×768, 820×1180
+- Not done / next: owner review of the offline previews (`preview/build-standalone.mjs`); BC07 Overview start screen (analysis sent 13 Dec, awaiting approval); then, only on the owner's explicit word: upload of `dist/`, pointers in live products 644897086 / 775209253, loader v2.7 in the Custom JS field
