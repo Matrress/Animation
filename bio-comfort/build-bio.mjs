@@ -1,0 +1,217 @@
+#!/usr/bin/env node
+/* Builds the Bio Experience TV bundles (BC06) from three verified parts:
+     1. START and HOST: taken from the approved, published Botanic Revision 18 bundle of the parent model (hash-checked below), so the
+        proven Ecwid binding (options, price, bag, checkout, folding of the description, phone exclusion, ?ddtv=off) is reused, not rewritten.
+        Only these are changed in them, each by an exact, counted replacement: the product list and assets of the config, the page
+        colours (Botanic olive -> BC06 blue), the words of the box under the television, and one new read-only call (options) that lets
+        the television list the shop's own sizes, depths and fabrics.
+     2. ENGINE: src/engine.js + src/engine.css (the BC06 design).
+     3. CONTENT: source/<model>/book.json (extracted from the owner's BC06 book by tools/extract-bc06.py) + src/models.mjs.
+   Output: dist/<model>-tv-<20 hex>.js, the media it uses (dist/media/), dist/manifest.json.
+   Usage: node bio-comfort/build-bio.mjs [model ...]      (default: both models) */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { MODELS } from './src/models.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
+const DIST = path.join(HERE, 'dist');
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+fs.mkdirSync(path.join(DIST, 'media'), { recursive: true });
+
+function once(s, from, to, what) {
+  const n = s.split(from).length - 1;
+  if (n !== 1) throw new Error(`patch "${what}": expected exactly one match, found ${n}`);
+  return s.split(from).join(to);
+}
+function onceRe(s, re, to, what) {
+  const m = s.match(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g')) || [];
+  if (m.length !== 1) throw new Error(`patch "${what}": expected exactly one match, found ${m.length}`);
+  return s.replace(re, to);
+}
+
+/* ---------- CSS: frame units -> calc(var(--u) * n) ---------- */
+function css() {
+  let s = fs.readFileSync(path.join(HERE, 'src/engine.css'), 'utf8');
+  s = s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(?<![\w.#-])(-?\d+(?:\.\d+)?)u\b/g, (m, n) => `calc(var(--u)*${n})`);
+  return s.replace(/\s*\n\s*/g, '').replace(/\s*([{};,])\s*/g, '$1');
+}
+
+/* ---------- content: the book compiled to what the engine draws ---------- */
+function compile(model, book) {
+  const routes = new Map();   // book page -> route
+  book.topics.forEach((t, ti) => t.questions.forEach((q, qi) => {
+    routes.set(q.qa.page, { k: 'q', t: ti, q: qi, tab: 'qa' });
+    routes.set(q.fe.page, { k: 'q', t: ti, q: qi, tab: 'fe' });
+    if (q.standardPage) routes.set(q.standardPage, { k: 'std', t: ti, q: qi });
+  }));
+  const sp = book.special;
+  if (sp['All Topics']) routes.set(sp['All Topics'].page, { k: 'all' });
+  if (sp['Standard View / All Questions']) routes.set(sp['Standard View / All Questions'].page, { k: 'all' });
+  (book.gallery || []).forEach((g, i) => { routes.set(g.page, { k: 'gal', i }); if (g.enlargedPage) routes.set(g.enlargedPage, { k: 'big', i }); });
+  if (sp.Gallery) routes.set(sp.Gallery.page, { k: 'gal', i: -1 });
+  (book.studies || []).forEach((s, i) => routes.set(s.page, { k: 'study', i }));
+  const stepPages = {};
+  for (const sec of ['Select & Buy / TV', 'Select & Buy / Standard']) {
+    if (!sp[sec]) continue;
+    sp[sec].children.forEach((c, i) => {
+      const st = model.steps.find((s) => s.page.replace('Experience TV', '') === c.title.replace(/^(Experience TV|Standard View)/, ''));
+      routes.set(c.page, st ? { k: 'step', role: st.role } : /Review$/.test(c.title) ? { k: 'review' } : { k: 'step', role: model.steps[0].role });
+    });
+  }
+  if (sp['Individual Guidance']) sp['Individual Guidance'].children.forEach((c) => routes.set(c.page, { k: 'guide' }));
+  /* "Saved Choices" pages show the kept selection while reading: they lead back into the reading and the steps they name */
+  const byTitle = new Map(); book.topics.forEach((t, ti) => t.questions.forEach((q, qi) => byTitle.set(q.qa.title, { k: 'q', t: ti, q: qi, tab: 'qa' })));
+  if (sp['Saved Choices']) sp['Saved Choices'].children.forEach((c) => {
+    const d = sp['Saved Choices'].dump[c.page]; const h = d && d.lines.find((l) => l.size >= 30);
+    const r = h && byTitle.get(h.text.replace(/\*\*/g, '').replace(/\s+\?/, '?'));
+    routes.set(c.page, r || (/Resume/.test(c.title) ? { k: 'step', role: 'cover' } : { k: 'gal', i: -1 }));
+  });
+  const R = (p) => (p == null ? null : routes.get(p) || null);
+  const media = new Set();
+  const src = (n) => { media.add(n); return '__BASE__' + n; };
+  const titleOf = (r) => {
+    if (!r) return 'Open';
+    if (r.k === 'gal') return r.i < 0 ? 'Open the gallery' : 'View in the gallery: ' + book.gallery[r.i].title;
+    if (r.k === 'big') return 'Enlarge: ' + book.gallery[r.i].title;
+    if (r.k === 'study') return 'A Closer Look: ' + book.studies[r.i].name;
+    if (r.k === 'q' || r.k === 'std') return 'Read: ' + book.topics[r.t].questions[r.q].label;
+    return 'Open';
+  };
+  const fig = (f, alt) => f && {
+    src: src(f.src), w: f.w, h: f.h, img: f.img, alt,
+    labels: f.labels.map((l) => ({ x: l.x, y: l.y, size: l.size, bold: l.bold, text: l.text })),
+    links: f.links.map((l) => ({ x: l.x, y: l.y, w: l.w, h: l.h, to: R(l.to), label: titleOf(R(l.to)) })).filter((l) => l.to)
+  };
+  const rowTo = (row, re) => { const r = (row || []).find((x) => re.test(x.text)); return r ? R(r.to) : null; };
+  const altOf = (f, title) => {   // the figure's own words name what it shows; otherwise the question
+    const w = (f && f.labels || []).map((l) => l.text.replace(/\*\*/g, '')).filter((t) => t.length > 2);
+    return (w.length ? w.slice(0, 4).join(', ') : 'Illustration') + ' (' + title + ')';
+  };
+  const topics = book.topics.map((t, ti) => {
+    const own = new Set(t.questions.flatMap((q) => [q.qa.page, q.fe.page]));
+    const first = t.questions[0].qa;
+    const qs = t.questions.map((q) => ({
+      label: q.label, title: q.qa.title, lead: q.qa.lead,
+      qa: { fig: fig(q.qa.figure, altOf(q.qa.figure, q.qa.title)), parts: q.qa.parts.filter((p) => p !== 'All Topics' && p !== 'Full Explanation'), closer: rowTo(q.qa.row, /Closer/), gallery: rowTo(q.qa.row, /Gallery/) },
+      fe: { fig: fig(q.fe.figure, altOf(q.fe.figure, q.fe.title)), secs: q.fe.sections.map((s) => ({ h: s.heading, b: s.body })), closer: rowTo(q.fe.row, /Closer/), gallery: rowTo(q.fe.row, /Gallery/) }
+    }));
+    /* groups (Natural Support): the group buttons are the left links that lead to the topic's own questions above the list */
+    /* groups (Natural Support): the group buttons stand above the question list and lead forward to the first question of each group;
+       the question list below them starts again from a smaller number. A plain topic's list only ever goes forward. */
+    let groups = null;
+    const ownL = first.left.filter((l) => own.has(l.to)).sort((a, b) => a.y - b.y);
+    let cut = -1;
+    for (let i = 1; i < ownL.length; i++) if (R(ownL[i].to).q < R(ownL[i - 1].to).q) { cut = i; break; }
+    if (cut > 0) {
+      const gl = ownL.slice(0, cut), starts = [0].concat(gl.map((l) => R(l.to).q));
+      const named = new Map(gl.map((l) => [R(l.to).q, l.text]));
+      const back = t.questions.map((q) => q.qa.left.find((l) => own.has(l.to) && R(l.to).q === 0 && l.y < ownL[cut].y)).find(Boolean);
+      groups = starts.map((s, i) => ({ from: s, to: (starts[i + 1] || t.questions.length) - 1, name: s === 0 ? (back ? back.text : t.title) : named.get(s) }));
+    }
+    const extras = first.left.filter((l) => !own.has(l.to) && R(l.to)).map((l) => ({ text: l.text, to: R(l.to) }));
+    t.questions.forEach((q) => q.qa.left.forEach((l) => { if (!own.has(l.to) && R(l.to) && !extras.some((x) => x.text === l.text)) extras.push({ text: l.text, to: R(l.to) }); }));
+    return { title: t.title, qs, groups, extras };
+  });
+  const gallery = book.gallery.map((g) => {
+    const about = g.actions.find((a) => /Read About/.test(a.text)) || g.actions.find((a) => /Explore/.test(a.text));
+    return { title: g.title, img: { src: src(g.image.src), w: g.image.w, h: g.image.h }, big: g.enlarged ? { src: src(g.enlarged.src) } : null,
+      about: R(about && about.to), aboutTitle: g.about, alt: g.title + ', ' + model.full };
+  });
+  const studies = book.studies.map((s) => ({
+    name: s.name, title: s.title, sub: s.subtitle, fig: fig(s.figure, altOf(s.figure, s.title)), items: s.items, foot: s.foot,
+    explore: R((s.actions.find((a) => /Explore/.test(a.text)) || {}).to)
+  }));
+  for (const sec of ['Select & Buy / TV']) {
+    if (!sp[sec]) continue;
+    sp[sec].children.forEach((c) => {
+      const r = R(c.page); const key = r.k === 'step' ? r.role : r.k;
+      const d = sp[sec].dump[c.page];
+      const left = d.lines.filter((l) => l.x < 300 && l.y > 400 && l.y < 840);
+      stepPages[key] = { about: d.links.filter((l) => l.x < 300 && l.y > 380 && l.y < 840).map((l) => {
+        const t = left.find((x) => Math.abs(x.y - (l.y + l.h / 2 - 10)) < 22); return t && R(l.to) ? { text: t.text.replace(/\*\*/g, ''), to: R(l.to) } : null; }).filter(Boolean) };
+    });
+  }
+  if (sp['Individual Guidance']) {
+    const pg = sp['Individual Guidance'].children[0].page, d = sp['Individual Guidance'].dump[pg];
+    const left = d.lines.filter((l) => l.x < 300 && l.y > 400 && l.y < 840);
+    stepPages.guide = { about: d.links.filter((l) => l.x < 300 && l.y > 380 && l.y < 840).map((l) => {
+      const t = left.find((x) => Math.abs(x.y - (l.y + l.h / 2 - 10)) < 22); return t && R(l.to) ? { text: t.text.replace(/\*\*/g, ''), to: R(l.to) } : null; }).filter(Boolean) };
+  }
+  const q0 = topics[0].qs[0];
+  const C = {
+    model: { key: model.key, name: model.name, full: model.full, sub: model.sub, steps: model.steps.map(({ role, kind, title, done, hint }) => ({ role, kind, title, done, hint })),
+      firmness: model.firmness, depthNames: model.depthNames || null, reviewLine: model.reviewLine, reviewTitle: model.reviewTitle, selLine: model.selLine || null },
+    topics, gallery, studies, stepPages,
+    thumb: gallery[0].img.src, reviewFig: q0.fe.fig,
+    guideFig: book.guide ? fig(book.guide.figure, 'Local contact and shared support') : null,
+    contactUrl: model.contactUrl || null
+  };
+  return { C, media: [...media], routes };
+}
+
+/* ---------- the bundle ---------- */
+function bundle(model, C) {
+  const hostPath = path.join(REPO, model.host.src), hostBuf = fs.readFileSync(hostPath);
+  if (!sha(hostBuf).startsWith(model.host.sha256)) throw new Error('the parent bundle is not the approved one: ' + model.host.src);
+  const src = hostBuf.toString('utf8');
+  const iEngine = src.indexOf('\n  /* Revision 17: THE EXPERIENCE TV AS APPROVED');
+  const iHost = src.search(/\/\* Botanic (Dual Plush )?Experience: the host of the television/);
+  if (iEngine < 0 || iHost < 0) throw new Error('cannot find the engine / host boundaries in ' + model.host.src);
+  let start = src.slice(0, iEngine), host = src.slice(iHost);
+  if (!/\}\)\(\);\s*$/.test(src.slice(0, iHost))) throw new Error('unexpected end of the start part');
+
+  /* START: our header and config (products: live + test; no Standard kit or certificate logos: BC06 draws its own) */
+  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${model.full} Experience TV (BC06). Built by bio-comfort/build-bio.mjs from the approved Botanic Revision 18 start and host
+   (${path.basename(model.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the BC06 engine. Ecwid stays the executor: options, price,
+   bag and checkout are the shop's own. Starts only on the listed products, never on phones. ?ddtv=off switches it off. */\n`, 'header');
+  start = onceRe(start, /window\.__DDTVX_CONFIG = window\.__DDTVX_CONFIG \|\| \{[\s\S]*?\};/,
+    `window.__DDTVX_CONFIG = window.__DDTVX_CONFIG || { version: "__VERSION__", products: ${JSON.stringify([model.live, model.test].filter(Boolean))}, phoneMaxShortSide: 600,\n    base: base, fontCss: "https://api.fontshare.com/v2/css?f[]=chillax@400,500,600&display=swap" };`, 'config');
+
+  /* HOST: one read-only call more for the television: the shop's own choices of an option (text only, enabled only) */
+  host = once(host, 'shop: shop, addToBag: addToBag, checkout: checkout,',
+    "options: function (role) { var s = ROLE[role] ? selectFor(role) : null; if (!s) return []; var o = [], i, t; for (i = 0; i < s.options.length; i++) { t = txt(s.options[i]); if (!t || s.options[i].disabled || /^please\\s+choose/i.test(t) || /contact\\s+us/i.test(t)) continue; o.push({ text: t.replace(/\\s*\\(\\+[^)]*\\)\\s*$/, '') }); } return o; },\n      shop: shop, addToBag: addToBag, checkout: checkout,", 'options');
+  /* the page around the television in the BC06 colours (the host's rules themselves are unchanged) */
+  const PAL = [['#6E8601', '#006591'], ['#566901', '#004F72'], ['#FBFBED', '#F4F9FC'], ['#D6CFBC', '#CFE0EC'], ['#FEFEF6', '#FFFFFF'], ['#384442', '#112B40'], ['#2E3633', '#112B40'], ['rgba(24,29,27,.96)', 'rgba(17,43,64,.96)'], ['rgba(251,251,237,.88)', 'rgba(255,255,255,.88)'], ['rgba(46,54,51,.86)', 'rgba(17,43,64,.86)']];
+  const iCss = host.indexOf('var PAGE_CSS ='), jCss = host.indexOf('function pageStyle()');
+  let pageCss = host.slice(iCss, jCss);
+  for (const [a, b] of PAL) pageCss = pageCss.split(a).join(b);
+  host = host.slice(0, iCss) + pageCss + host.slice(jCss);
+  /* the words of the box between the television and the shop's own page, in the BC06 names (Experience TV / Standard View are both inside the television) */
+  host = onceRe(host, /function infoHtml\(inStd\) \{[\s\S]*?\n  \}\n/, `function infoHtml(inStd) {
+    if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are on the shop page</p><p>Every option of this mattress in the shop\\'s own selectors. The Experience TV shows the same choices with the explanations beside them.</p></div>';
+    return '<p class="ddtv-info__h">${model.full}: the full description</p><p>The Experience TV above holds every answer and both views (Experience TV and Standard View). The complete written description and the shop page stay available here.</p>';
+  }\n`, 'info words');
+  /* the two parent hosts name these buttons differently (Botanic: Standard Product View / Optimised Preview; Dual: Standard / Compact Module) */
+  host = onceRe(host, /to\.textContent = 'Open the Standard (Product View|Module)';/, "to.textContent = 'Open the shop page';", 'button 1');
+  host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Experience TV';", 'button 2');
+  host = onceRe(host, /\/\* Botanic (Dual Plush )?Experience: the host of the television/, `/* ${model.full} Experience: the host of the television (Botanic Revision 18 host, reused; see build-bio.mjs for every change)`, 'host header');
+
+  let engine = fs.readFileSync(path.join(HERE, 'src/engine.js'), 'utf8');
+  const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(HERE, 'src/logo.webp')).toString('base64');
+  engine = once(engine, '__CSS__', JSON.stringify(css()), 'css');
+  engine = once(engine, '__LOGO__', JSON.stringify(logo), 'logo');
+  engine = once(engine, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
+  let out = start + engine + '})();\n' + host;
+  const version = sha(out).slice(0, 10);
+  out = once(out, '__VERSION__', version, 'version');
+  return out;
+}
+
+const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(MODELS);
+const manifest = fs.existsSync(path.join(DIST, 'manifest.json')) ? JSON.parse(fs.readFileSync(path.join(DIST, 'manifest.json'), 'utf8')) : {};
+for (const key of want) {
+  const model = MODELS[key]; if (!model) throw new Error('unknown model ' + key);
+  const book = JSON.parse(fs.readFileSync(path.join(HERE, 'source', key, 'book.json'), 'utf8'));
+  const { C, media } = compile(model, book);
+  const js = bundle(model, C);
+  const name = `${key}-tv-${sha(js).slice(0, 20)}.js`;
+  for (const f of fs.readdirSync(DIST)) if (new RegExp('^' + key + '-tv-[0-9a-f]{20}\\.js$').test(f)) fs.unlinkSync(path.join(DIST, f));
+  fs.writeFileSync(path.join(DIST, name), js);
+  for (const m of media) fs.copyFileSync(path.join(HERE, 'source', key, 'media', m), path.join(DIST, 'media', m));
+  const nq = C.topics.reduce((n, t) => n + t.qs.length, 0);
+  manifest[key] = { tv: name, bytes: js.length, media, topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length, host: model.host };
+  console.log(`${key}: ${name} (${(js.length / 1024).toFixed(0)} KB) · ${C.topics.length} topics · ${nq} questions · ${C.gallery.length} views · ${C.studies.length} studies · ${media.length} media files`);
+}
+fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 1));

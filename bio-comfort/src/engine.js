@@ -1,0 +1,495 @@
+  /* BIO COMFORT EXPERIENCE TV, BC06 (owner's design baseline, 13 Dec 2026). One engine for Bio Comfort and Bio Comfort Dual Plush.
+     Header (Select & Buy · Experience TV · Standard View) · Explore band (12 topics + All Topics) · left: the questions of the topic ·
+     centre: Quick Answer / Full Explanation with its figure · right: View Gallery, Start Here / Your Selection, price, Add To Bag.
+     Reading never selects; selecting never forces reading. Every choice, the step in progress and the place in the reading are kept
+     while the customer moves between topics, the gallery, the studies and the two views.
+     Ecwid stays the executor: the host (below) sets the shop's own dropdowns, reads the shop's own price and presses the shop's own
+     Add to Bag, only when the customer presses ours. Sizes, depths and fabrics are read from the shop's own options, never typed here.
+     Placeholders (__X__) are filled in by bio-comfort/build-bio.mjs. */
+  window.__DDTVX_TV = function (R, H) {
+    'use strict';
+    var CSS = __CSS__, LOGO = __LOGO__;
+    var C = JSON.parse(__DATA__.split('__BASE__').join(window.__DDTVX_CONFIG.base));
+    var M = C.model, STEPS = M.steps, ROLES = STEPS.map(function (s) { return s.role; });
+    var KEY = 'ddtv-bio:' + M.key;
+
+    R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ' Experience TV">' +
+      '<header class="hd" id="hd"></header><nav class="band" id="band" aria-label="Explore"></nav><div class="sv" id="sv" hidden></div>' +
+      '<div class="lt" id="lt"></div><main class="ct" id="ct"></main><aside class="rt" id="rt" aria-label="Your selection"></aside>' +
+      '<div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
+    var W = R.querySelector('#bc'), ST = R.querySelector('#st');
+    function $(s) { return R.querySelector(s); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    /* the book's emphasis: **word** is Chillax 600 */
+    function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>'); }
+    function plain(s) { return String(s || '').replace(/\*\*/g, ''); }
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    /* ---------- the stage: the 1440 x 1120 frame of the book, scaled to the space the page gives it ---------- */
+    function fit() {
+      var w = W.clientWidth || (R.host && R.host.clientWidth) || 1440, vh = window.innerHeight || 1120;
+      var u = Math.max(0.42, Math.min(1, w / 1440, Math.max(vh - 8, 620) / 1120));
+      W.style.setProperty('--u', u.toFixed(4) + 'px');
+      ST.style.width = Math.round(1440 * u) + 'px'; ST.style.height = Math.round(1120 * u) + 'px';
+    }
+    if (window.ResizeObserver) { try { new ResizeObserver(fit).observe(W); } catch (e) { /* the resize event does it */ } }
+    window.addEventListener('resize', fit);
+
+    /* ---------- icons ---------- */
+    var IC = {
+      ch: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      bk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+    };
+
+    /* ---------- the shop's options -> the television's data (D). The host maps both sides with the same keys. ---------- */
+    var COVER = [['Cotton', 'Light and breathable', 'Cotton'], ['Cotton & Wool', 'Two different faces', 'Cotton & Wool'], ['Aloe Vera Blend', 'Cotton and viscose', 'Aloe Vera Blend'], ['Cashmere', 'With silver ions', 'Cashmere + Silver Ions']];
+    var D = { sizes: [], depths: [], covers: [], mixes: [], finishes: [] };
+    function title(s) { return String(s).toLowerCase().replace(/(^|[\s(\/–-])([a-z])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+    function readOptions() {
+      if (!H.options) return;
+      var got = false;
+      D.sizes = H.options('size').map(function (o) {
+        var m = /(\d{2,3})\s*[x×]\s*(\d{2,3})/.exec(o.text); if (!m) return null;
+        var name = o.text.slice(0, m.index).replace(/[\s–-]+$/, '').trim();
+        return { dims: [+m[1], +m[2]], name: name, text: o.text };
+      }).filter(Boolean);
+      D.depths = H.options('depth').map(function (o) { var m = /(\d{2})\s*cm/i.exec(o.text); return m ? { cm: +m[1], name: (M.depthNames && M.depthNames[m[1]]) || '', text: o.text } : null; }).filter(Boolean);
+      D.covers = [];
+      H.options('cover').forEach(function (o) {
+        var t = o.text, k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1;
+        if (k >= 0) D.covers[k] = { i: k, name: COVER[k][0], desc: COVER[k][1], button: COVER[k][2], text: t };
+      });
+      D.firms = H.options('firmness').map(function (o) { return o.text; });
+      D.finishes = [];
+      H.options('finish').forEach(function (o) {   /* Cover Finish (Dual Plush): the host keys it 0 = separate covers, 1 = one shared cover */
+        var t = o.text, k = /under\s+one|one\s+cover|shared/i.test(t) ? 1 : /separate/i.test(t) ? 0 : -1;
+        if (k >= 0) D.finishes[k] = { i: k, name: k ? 'One Shared Cover' : 'Separate Covers', text: t };
+      });
+      got = D.sizes.length > 0;
+      return got;
+    }
+    readOptions();
+
+    /* ---------- state ---------- */
+    var S = { view: 'tv', at: { k: 'q', t: 0, q: 0, tab: 'qa' }, ret: null, kg: '', cm: '', bagged: '', pick: {}, edit: {} };
+    ROLES.forEach(function (r) { S[r] = null; });
+    try {   /* the reading place and the guide's inputs are kept for this visit (the choices themselves live in the shop's own dropdowns) */
+      var saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+      if (saved && saved.at) { S.at = saved.at; S.view = saved.view === 'std' ? 'std' : 'tv'; S.kg = saved.kg || ''; S.cm = saved.cm || ''; S.ret = saved.ret || null; }
+    } catch (e) { /* private mode: start at the beginning */ }
+    function keep() { try { sessionStorage.setItem(KEY, JSON.stringify({ at: S.at, view: S.view, kg: S.kg, cm: S.cm, ret: S.ret })); } catch (e) { /* nothing to keep */ } }
+
+    var QS = [];   /* every question in reading order */
+    C.topics.forEach(function (t, ti) { t.qs.forEach(function (q, qi) { QS.push({ t: ti, q: qi }); }); });
+    function qOf(at) { var t = C.topics[at.t]; return t && t.qs[at.q]; }
+    function flat(at) { for (var i = 0; i < QS.length; i++) if (QS[i].t === at.t && QS[i].q === at.q) return i; return 0; }
+
+    /* ---------- the choices ---------- */
+    function stepOf(role) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].role === role) return STEPS[i]; return null; }
+    function keyOf(role) {
+      var v = S[role]; if (v == null) return null;
+      if (role === 'size') return v.dims ? v.dims.join('x') : null;
+      if (role === 'depth') return String(v.cm);
+      if (role === 'firmness') return String(v);
+      if (role === 'cover' || role === 'finish') return v.i != null ? String(v.i) : null;
+      return String(v);
+    }
+    function sizeText(v) { return v ? (v.name ? v.name + ' ' : '') + v.dims[0] + ' × ' + v.dims[1] + ' cm' : ''; }
+    function valueText(role) {
+      var v = S[role]; if (v == null) return '';
+      if (role === 'size') return sizeText(v);
+      if (role === 'depth') return v.cm + ' cm';
+      if (role === 'cover') return v.name;
+      if (role === 'finish') return v.name || '';
+      if (role === 'firmness') { var b = bandOf(v); return b && b.show ? b.show : String(v); }
+      return String(v);
+    }
+    /* a firmness band's value is the host's own key for the shop's label (Bio: Soft / Medium / Firm; Dual: Medium + Soft / Firm + Medium) */
+    function fkey(b) { return b.key || b.name; }
+    function bandOf(v) { var B = M.firmness.bands; for (var i = 0; i < B.length; i++) if (fkey(B[i]) === v) return B[i]; return null; }
+    function chosen() { return ROLES.filter(function (r) { return keyOf(r) != null; }); }
+    function missing() { return STEPS.filter(function (s) { return keyOf(s.role) == null; }); }
+    function signature() { return missing().length ? '' : ROLES.map(function (r) { return r + '=' + keyOf(r); }).join('|'); }
+    function choose(role, v) {
+      S[role] = v; S.bagged = S.bagged && S.bagged === signature() ? S.bagged : S.bagged;
+      try { H.after(); } catch (e) { /* the shop catches up on its next look */ }
+      draw();
+      toast(stepOf(role).title.replace(/^Choose /, '') + ': ' + valueText(role));
+    }
+
+    /* the firmness guide (K3: bands printed in the BC06 book; outside them: Individual Guidance) */
+    function suggestion() {
+      var kg = parseFloat(String(S.kg).replace(',', '.')), cm = parseFloat(String(S.cm).replace(',', '.'));
+      if (!(kg > 0)) return null;
+      var F = M.firmness, hOk = !(cm > 0) || (cm >= F.height[0] && cm <= F.height[1]);
+      for (var i = 0; i < F.bands.length; i++) if (kg >= F.bands[i].min && kg <= F.bands[i].max && hOk) return { name: F.bands[i].name, i: i };
+      return { outside: true };
+    }
+
+    /* ---------- navigation ---------- */
+    function go(at, opts) {
+      opts = opts || {};
+      if (opts.remember !== false && S.at.k !== at.k && /^(gal|study|big)$/.test(at.k) && !/^(gal|study|big)$/.test(S.at.k)) S.ret = S.at;
+      S.at = at; keep(); draw();
+      var h = $('#ct h1, #ct h2, #ov h1, #ov h2'); if (h && opts.focus !== false) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } }
+      var c = $('#ct'); if (c) c.scrollTop = 0;
+    }
+    function back() { if (S.ret) { var r = S.ret; S.ret = null; go(r, { remember: false }); } else go({ k: 'q', t: 0, q: 0, tab: 'qa' }); }
+    function firstOpenStep() { var m = missing(); return m.length ? m[0].role : 'review'; }
+    function route(r) {   /* the book's links, compiled to routes by the build */
+      if (!r) return null;
+      if (r.k === 'std') { S.view = 'std'; return { k: 'q', t: r.t, q: r.q, tab: 'fe' }; }
+      return r;
+    }
+
+    /* ---------- drawing ---------- */
+    function btn(cls, attrs, html) { return '<button type="button" class="' + cls + '" ' + attrs + '>' + html + '</button>'; }
+    function a(at) { return "data-go='" + esc(JSON.stringify(at)) + "'"; }
+
+    function header() {
+      var tv = S.view === 'tv';
+      return '<img class="logo" src="' + LOGO + '" alt="Divine DunlopDreams">' +
+        '<div class="nm"><p class="n1">' + esc(M.name) + '</p><p class="n2">' + esc(M.sub) + '</p></div>' +
+        btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
+        '<div class="vw" role="group" aria-label="View">' +
+        btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Experience TV') +
+        btn('vt' + (!tv ? ' on' : ''), 'data-view="std" aria-pressed="' + !tv + '"', 'Standard View') + '</div>';
+    }
+    function band() {
+      var cur = S.at.k === 'q' ? S.at.t : -1, h = '<p class="ex" aria-hidden="true">Explore</p>' + btn('tb all' + (S.at.k === 'all' ? ' on' : ''), a({ k: 'all' }) + (S.at.k === 'all' ? ' aria-current="page"' : ''), 'All Topics');
+      C.topics.forEach(function (t, i) { h += btn('tb' + (i === cur ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'qa' }) + (i === cur ? ' aria-current="true"' : ''), esc(t.title)); });
+      return h;
+    }
+
+    /* the figure of an answer: the drawing from the book (no words in it) with its words as live text, and its links */
+    function figure(f, title, cls) {
+      if (!f) return '';
+      var h = '<div class="fig ' + (cls || '') + '" style="width:calc(var(--u)*' + f.w + ');height:calc(var(--u)*' + f.h + ')">';
+      h += '<img src="' + f.src + '" alt="' + esc(f.alt || ('Illustration: ' + plain(title))) + '" draggable="false" style="left:calc(var(--u)*' + f.img.x + ');top:calc(var(--u)*' + f.img.y + ');width:calc(var(--u)*' + f.img.w + ');height:calc(var(--u)*' + f.img.h + ')">';
+      (f.links || []).forEach(function (l) {
+        if (!l.to) return;
+        h += '<button type="button" class="hot" ' + a(l.to) + ' aria-label="' + esc(l.label || 'Open') + '" style="left:calc(var(--u)*' + l.x + ');top:calc(var(--u)*' + l.y + ');width:calc(var(--u)*' + l.w + ');height:calc(var(--u)*' + l.h + ')"></button>';
+      });
+      (f.labels || []).forEach(function (l) {
+        h += '<span class="lb' + (l.bold ? ' b' : '') + '" style="left:calc(var(--u)*' + l.x + ');top:calc(var(--u)*' + l.y + ');font-size:calc(var(--u)*' + l.size + ')">' + rich(l.text) + '</span>';
+      });
+      return h + '</div>';
+    }
+
+    /* ----- the reading screens (Experience TV) ----- */
+    function leftTopic() {
+      var t = C.topics[S.at.t], h = '<h2 class="lh">' + esc(t.title) + '</h2><p class="ls">Choose A Question</p>';
+      var list = function (from, to) {
+        var s = '<ul class="ql">';
+        for (var i = from; i <= to; i++) s += '<li>' + btn('qb' + (i === S.at.q ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'qa' }) + (i === S.at.q ? ' aria-current="true"' : ''), '<span>' + esc(t.qs[i].label) + '</span>' + IC.ch) + '</li>';
+        return s + '</ul>';
+      };
+      if (t.groups) {
+        var g = 0; t.groups.forEach(function (gr, i) { if (S.at.q >= gr.from && S.at.q <= gr.to) g = i; });
+        h += '<ul class="gl">'; t.groups.forEach(function (gr, i) { h += '<li>' + btn('gb' + (i === g ? ' on' : ''), a({ k: 'q', t: S.at.t, q: gr.from, tab: 'qa' }), '<span>' + esc(gr.name) + '</span>' + IC.ch) + '</li>'; }); h += '</ul>';
+        h += list(t.groups[g].from, t.groups[g].to);
+      } else h += list(0, t.qs.length - 1);
+      (t.extras || []).forEach(function (x) { h += btn('xb', a(x.to), '<span>' + esc(x.text) + '</span>' + IC.ch); });
+      h += '<div class="lf"><p>In This Topic</p><p class="b">' + (S.at.q + 1) + ' of ' + t.qs.length + ' questions</p></div>';
+      return h;
+    }
+    function tabs(qa) {
+      return '<div class="tabs" role="tablist" aria-label="Answer">' +
+        btn('tab' + (qa ? ' on' : ''), 'role="tab" aria-selected="' + qa + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer' + (qa ? IC.ok : IC.ch)) +
+        btn('tab' + (!qa ? ' on' : ''), 'role="tab" aria-selected="' + !qa + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + (!qa ? IC.ok : IC.ch)) + '</div>';
+    }
+    function linkRow(q, part) {
+      var p = q[part];
+      return '<div class="lr"><p class="ql2">' + esc(q.label) + '</p>' +
+        (p.closer ? btn('cl', a(p.closer), 'Take A Closer Look') : '<span></span>') +
+        (p.gallery ? btn('vg', a(p.gallery), 'View Gallery' + IC.ch) : '<span></span>') + '</div>';
+    }
+    function centreQuestion() {
+      var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
+      if (qa) {
+        h += '<p class="lead">' + rich(q.lead) + '</p>' + figure(q.qa.fig, q.title) + linkRow(q, 'qa');
+        h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
+        h += '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + btn('fb pri', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + IC.ch) + '</div>';
+      } else {
+        h += figure(q.fe.fig, q.title, 'fe') + linkRow(q, 'fe');
+        h += '<div class="secs">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
+        var n = QS[flat(S.at) + 1], nx = n ? C.topics[n.t].qs[n.q] : null;
+        h += '<div class="ft">' + btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
+          (nx ? btn('fb pri', a({ k: 'q', t: n.t, q: n.q, tab: 'qa' }), 'Next <i>/</i> ' + esc(nx.label) + IC.ch) : btn('fb pri', a({ k: 'all' }), 'All Topics' + IC.ch)) + '</div>';
+      }
+      return h;
+    }
+
+    /* ----- All Topics (TV) / All Questions (Standard View) ----- */
+    function allTopics() {
+      var std = S.view === 'std', h = '<div class="ah"><h1 class="tt">' + (std ? 'All Questions' : 'All Topics') + '</h1><p class="ls">Open Any Question</p>' + btn('fb sm', a({ k: 'gal', i: -1 }), 'View Gallery') + '</div><div class="cols">';
+      var cols = [[0, 1, 2], [3, 4, 5], [6, 8], [7, 9, 10, 11]];
+      cols.forEach(function (col) {
+        h += '<div class="col">';
+        col.forEach(function (ti) {
+          var t = C.topics[ti]; if (!t) return;
+          h += '<section class="tg" style="flex:' + (t.qs.length + 1.25) + ' 1 0"><h2>' + esc(t.title) + '</h2><ol>';
+          t.qs.forEach(function (q, qi) { h += '<li>' + btn('ab', a({ k: 'q', t: ti, q: qi, tab: std ? 'fe' : 'qa' }), '<i>' + pad(qi + 1) + '</i><span>' + esc(q.label) + '</span>' + IC.ch) + '</li>'; });
+          h += '</ol></section>';
+        });
+        h += '</div>';
+      });
+      return h + '</div>';
+    }
+
+    /* ----- Gallery: all views, one view, the enlarged view ----- */
+    function gallery() {
+      var i = S.at.i, G = C.gallery, h;
+      if (i < 0) {
+        h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm on', 'aria-pressed="true"', 'All ' + G.length + ' Views') + btn('fb sm', a(S.ret || { k: 'all' }), 'Browse Questions') + '</div><ul class="gg">';
+        G.forEach(function (g, k) { h += '<li>' + btn('gt', a({ k: 'gal', i: k }), '<span class="im"><img src="' + g.img.src + '" alt="" loading="lazy" draggable="false"></span><span>' + esc(g.title) + '</span>') + '</li>'; });
+        return h + '</ul>';
+      }
+      var g = G[i];
+      h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm', a({ k: 'gal', i: -1 }), 'All ' + G.length + ' Views') + btn('fb sm', a(g.about), 'Read About This Image') + '</div>';
+      h += '<div class="gv">' + btn('nv', a({ k: 'gal', i: (i + G.length - 1) % G.length }) + ' aria-label="Previous view"', 'Prev') +
+        '<button type="button" class="gm" ' + a({ k: 'big', i: i }) + ' aria-label="Enlarge ' + esc(g.title) + '"><img src="' + g.img.src + '" alt="' + esc(g.alt) + '" draggable="false"></button>' +
+        btn('nv', a({ k: 'gal', i: (i + 1) % G.length }) + ' aria-label="Next view"', 'Next') + '</div>';
+      h += '<div class="gc"><p><b>' + (i + 1) + ' / ' + G.length + '</b><span>' + esc(g.title) + '</span></p>' + btn('fb sm', a({ k: 'big', i: i }), 'Enlarge') + '</div>';
+      h += '<ul class="gs" aria-label="All views">';
+      G.forEach(function (x, k) { h += '<li>' + btn('st2' + (k === i ? ' on' : ''), a({ k: 'gal', i: k }) + ' aria-label="' + esc(x.title) + '"' + (k === i ? ' aria-current="true"' : ''), '<img src="' + x.img.src + '" alt="" loading="lazy" draggable="false">') + '</li>'; });
+      h += '</ul><div class="ga"><p>' + esc(g.aboutTitle) + '</p>' + btn('fb pri', a(g.about), 'Explore This Topic') + '</div>';
+      return h;
+    }
+    function enlarged() {
+      var g = C.gallery[S.at.i];
+      return '<div class="bgh"><h1>' + esc(g.title) + '</h1>' + btn('fb pri sm', a({ k: 'gal', i: S.at.i }), 'Return To Gallery') + '</div>' +
+        '<div class="bgi"><img src="' + (g.big || g.img).src + '" alt="' + esc(g.alt) + '" draggable="false"></div>';
+    }
+
+    /* ----- A Closer Look: the nine studies ----- */
+    function study() {
+      var s = C.studies[S.at.i], n = C.studies.length;
+      var h = '<div class="sh"><img class="logo" src="' + LOGO + '" alt=""><p class="n1">' + esc(M.name) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
+        btn('cx', 'data-back aria-label="Close A Closer Look"', IC.x) + '</div>';
+      h += '<h1 class="stt">' + esc(s.title) + '</h1><p class="ssub">' + rich(s.sub) + '</p>' + figure(s.fig, s.title, 'sf');
+      h += '<div class="si n' + s.items.length + '">' + s.items.map(function (it) { return '<section><p class="kk"><i>' + esc(it.num) + '</i>' + esc(it.kicker) + '</p><h3>' + esc(it.heading) + '</h3><p>' + rich(it.body) + '</p></section>'; }).join('') + '</div>';
+      h += '<div class="sft"><p>' + esc(s.foot) + '</p>' + (s.explore ? btn('fb', a(s.explore), 'Explore This Topic') : '') +
+        btn('fb pri', a({ k: 'study', i: (S.at.i + 1) % n }), S.at.i + 1 < n ? 'Next Study' : 'First Study') + '</div>';
+      return h;
+    }
+
+    /* ----- Select & Buy: one step at a time ----- */
+    function aboutCol(links) {
+      var h = '<h2 class="ah2">About Your Choice</h2><ul class="ql sm">';
+      (links || []).forEach(function (l) { h += '<li>' + btn('qb', a(l.to), '<span>' + esc(l.text) + '</span>' + IC.ch) + '</li>'; });
+      h += '</ul><div class="lthumb"><img src="' + C.thumb + '" alt="" draggable="false"></div>' + btn('fb sm wide', a({ k: 'gal', i: 0 }), 'View Gallery');
+      return h;
+    }
+    function stepHead(t, right) { return '<div class="sth"><h1 class="sh1">' + esc(t) + '</h1><p class="stn">' + esc(right) + '</p></div>'; }
+    function stepScreen() {
+      var role = S.at.role, i = ROLES.indexOf(role), s = STEPS[i], P = C.stepPages[role] || {}, h = '', foot;
+      var prev = i > 0 ? { k: 'step', role: ROLES[i - 1] } : (S.ret || { k: 'q', t: 0, q: 0, tab: 'qa' });
+      var next = i < STEPS.length - 1 ? { k: 'step', role: ROLES[i + 1] } : { k: 'review' };
+      var nextName = i < STEPS.length - 1 ? STEPS[i + 1].title.replace(/^Choose /, '') : 'Review';
+      if (s.kind === 'size') {
+        h += '<h2 class="ct2">Measure Inside The Bed Frame</h2><p class="ci">Width × length in centimetres</p><div class="sz">';
+        D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x'); h += btn('ch' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '" aria-label="' + esc(sizeText(z)) + '"', z.dims[0] + ' × ' + z.dims[1]); });
+        if (!D.sizes.length) h += '<p class="ci">The sizes appear as soon as the shop has loaded its options.</p>';
+        h += '</div><p class="ci b">' + btn('lk', a({ k: 'guide', from: 'size' }), 'Need A Different Size? Contact Us') + '</p><p class="ci b">' + (S.size ? esc((S.size.name ? S.size.name + ' / ' : '') + S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm') : '&nbsp;') + '</p>';
+      } else if (s.kind === 'depth') {
+        h += '<h2 class="ct2">How Deep Should It Be?</h2><div class="dp">';
+        D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm; h += '<div class="dc' + (on ? ' on' : '') + '"><p class="dh">' + d.cm + ' cm</p><div class="dcard">' + esc(d.name) + '</div>' + btn('ch' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', d.cm + ' cm') + '</div>'; });
+        h += '</div><p class="ci">Check your bed rails and fitted sheet against the finished <b>depth</b>.</p>';
+      } else if (s.kind === 'firmness') {
+        var sg = suggestion();
+        h += '<h2 class="ct2">Find Your Firmness</h2><p class="ci">Enter your weight and height for personal guidance.</p>' +
+          '<div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label>' +
+          '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="100" max="240" id="cm" value="' + esc(S.cm) + '"></label></div><div class="fc">';
+        M.firmness.bands.forEach(function (b, k) {
+          var sug = sg && !sg.outside && sg.i === k;
+          h += '<div class="fcard f' + k + (sug ? ' sug' : '') + '"><p class="fn">' + esc(b.name) + '</p><p class="fr">' + esc(b.label) + '</p>' + (sug ? '<p class="fs">Suggested For You</p>' : '') + '</div>';
+        });
+        h += '</div><div class="fbtn">';
+        M.firmness.bands.forEach(function (b) { var on = S.firmness === fkey(b); h += btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.name)); });
+        h += '</div><div class="sgr"><p class="sgt">' + (sg ? (sg.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(M.firmness.bands[sg.i].name)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
+      } else if (s.kind === 'mix') {   /* Dual Plush: two approved mattress + topper mixes, guided by weight alone */
+        var sm = suggestion(), B = M.firmness.bands;
+        h += '<h2 class="ct2">Compare The Two Mixes</h2><p class="ci">Enter your weight to see your suggested mix.</p>' +
+          '<div class="inp one"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label></div><div class="mx">';
+        B.forEach(function (b, k) {
+          var on = S.firmness === fkey(b), sug = sm && !sm.outside && sm.i === k;
+          h += '<div class="mc' + (on ? ' on' : '') + (sug ? ' sug' : '') + '"><p class="dh">' + esc(b.title) + '</p><div class="lay"><p class="ly t">' + esc(b.topper) + '</p><p class="ly m">' + esc(b.mattress) + '</p></div><p class="fr">' + esc(b.label) + '</p>' +
+            btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.title)) + '</div>';
+        });
+        h += '</div><div class="sgr"><p class="sgt">' + (sm ? (sm.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(B[sm.i].title)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
+      } else if (s.kind === 'finish') {   /* Dual Plush: the same two latex parts in separate covers or under one shared cover */
+        h += '<h2 class="ct2">How Should The Covers Fit?</h2><div class="mx fin">';
+        [0, 1].forEach(function (k) {
+          var f = D.finishes[k]; if (!f) return;
+          var on = S.finish && S.finish.i === k;
+          h += '<div class="mc' + (on ? ' on' : '') + '"><p class="dh">' + esc(f.name) + '</p><div class="lay ' + (k ? 'one' : 'two') + '"><p class="ly t">Topper</p><p class="ly m">Mattress</p></div>' +
+            btn('ch' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"', esc(f.name)) + '</div>';
+        });
+        if (!D.finishes.length) h += '<p class="ci">The cover finishes appear as soon as the shop has loaded its options.</p>';
+        h += '</div><p class="ci">The same two latex components sit inside either arrangement.</p>';
+      } else if (s.kind === 'cover') {
+        h += '<h2 class="ct2">Choose Your Fabric</h2><div class="cv">';
+        D.covers.forEach(function (c) { if (c) h += '<div class="ccard' + (S.cover && S.cover.i === c.i ? ' on' : '') + '"><p class="fn">' + esc(c.name) + '</p><p class="fr">' + esc(c.desc) + '</p></div>'; });
+        h += '</div><div class="cbtn">';
+        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i; h += btn('ch' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', esc(c.button)); });
+        h += '</div><p class="ci">Each <b>fabric</b> is removable and washable at up to 40°C.</p>';
+      }
+      foot = '<div class="ft">' + btn('fb', a(prev), 'Back') + btn('fb pri ctr', a(next), 'Next <i>/</i> ' + esc(nextName)) + '</div>';
+      return { head: stepHead(s.title, 'Step ' + (i + 1) + ' of ' + STEPS.length), left: aboutCol(P.about), centre: h + foot };
+    }
+    function reviewScreen() {
+      var P = C.stepPages.review || {}, h = '<h2 class="ct2">' + esc(M.reviewTitle) + '</h2>' + figure(C.reviewFig, M.reviewTitle, 'rv') + '<table class="rvt"><tbody>';
+      STEPS.forEach(function (s) { h += '<tr><th scope="row">' + esc(s.title.replace(/^Choose /, '')) + '</th><td>' + (valueText(s.role) ? esc(valueText(s.role)) : '<em>Not chosen yet</em>') + '</td><td>' + btn('ed', a({ k: 'step', role: s.role }), keyOf(s.role) != null ? 'Edit' : 'Choose') + '</td></tr>'; });
+      h += '</tbody></table><p class="rl">' + esc(M.reviewLine.replace('{depth}', S.depth ? S.depth.cm + ' cm' : '23 cm or 26 cm')) + '</p>';
+      h += '<div class="ft">' + btn('fb', a({ k: 'step', role: ROLES[ROLES.length - 1] }), 'Back') + btn('fb pri', a(S.ret && S.ret.k === 'q' ? S.ret : { k: 'q', t: 0, q: 0, tab: 'qa' }), 'Back To Your Mattress') + '</div>';
+      return { head: stepHead('Review', 'Order Review'), left: aboutCol(P.about), centre: h };
+    }
+    function guideScreen() {
+      var P = C.stepPages.guide || {};
+      var h = '<h2 class="ct2">Let Us Check Your Fit</h2><p class="gl1">Your details fall outside the automatic guide for this model. We have kept your choices so far.</p>' +
+        figure(C.guideFig, 'Individual guidance', 'gd') +
+        '<p class="gl2">Tell us your weight, <b>height</b>, usual <b>sleeping position</b> and how your current bed feels. For two sleepers, give us each person’s details separately.</p>' +
+        '<div class="ft">' + btn('fb', a({ k: 'step', role: 'firmness' }), 'Check My Details') + (C.contactUrl ? '<a class="fb pri" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener">Ask For Advice</a>' : btn('fb pri', 'data-advice', 'Ask For Advice')) + '</div>';
+      return { head: stepHead('Individual Guidance', 'Step ' + (ROLES.indexOf('firmness') + 1) + ' of ' + STEPS.length), left: aboutCol(P.about), centre: h };
+    }
+
+    /* ----- Standard View: one page per question, the topics in a list ----- */
+    function stdLeft() {
+      var h = '<h2 class="lh std">Product Details</h2><ul class="ql std">';
+      C.topics.forEach(function (t, i) { var on = S.at.k === 'q' && S.at.t === i; h += '<li>' + btn('qb' + (on ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'fe' }) + (on ? ' aria-current="true"' : ''), '<span>' + esc(t.title) + '</span>' + IC.ch) + '</li>'; });
+      return h + '</ul><div class="lf"><p class="b">Standard View</p><p>Choose any section.</p></div>';
+    }
+    function stdCentre() {
+      var q = qOf(S.at), t = C.topics[S.at.t];
+      var h = '<div class="sdh">' + btn('fb sm', a({ k: 'all' }), 'All Questions') + '</div><p class="tk">' + esc(t.title) + '</p><h1 class="tt">' + esc(q.title) + '</h1><p class="lead">' + rich(q.lead) + '</p>' +
+        figure(q.fe.fig, q.title, 'fe') + '<div class="secs">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
+      h += '<div class="lr std">' + (q.fe.closer || q.qa.closer ? btn('cl', a(q.fe.closer || q.qa.closer), 'Take A Closer Look') : '') + (q.fe.gallery || q.qa.gallery ? btn('vg', a(q.fe.gallery || q.qa.gallery), 'View Gallery' + IC.ch) : '') + '</div>';
+      h += '<ul class="chips">' + t.qs.map(function (x, i) { return '<li>' + btn('chp' + (i === S.at.q ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'fe' }) + (i === S.at.q ? ' aria-current="true"' : ''), esc(x.label)) + '</li>'; }).join('') + '</ul>';
+      return h;
+    }
+    function stdBar() {
+      var cur = S.at.k === 'step' ? S.at.role : S.at.k;
+      return '<p class="svt">Custom Made To Order</p><div class="svb" role="tablist">' + STEPS.map(function (s) { var on = cur === s.role; return btn('svs' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" ' + a({ k: 'step', role: s.role }), esc(s.title.replace(/^Choose /, ''))); }).join('') +
+        btn('svs' + (cur === 'review' ? ' on' : ''), 'role="tab" aria-selected="' + (cur === 'review') + '" ' + a({ k: 'review' }), 'Review') + '</div>';
+    }
+
+    /* ----- the right column: gallery, Start Here / Your Selection, price, Add To Bag ----- */
+    function right() {
+      var n = chosen().length, onStep = S.at.k === 'step' ? S.at.role : null, done = !missing().length;
+      var h = '<button type="button" class="rth" ' + a({ k: 'gal', i: 0 }) + ' aria-label="View gallery, ' + C.gallery.length + ' views"><span class="im"><img src="' + C.thumb + '" alt="" draggable="false"></span><span class="rg"><b>View Gallery</b><span>' + C.gallery.length + ' views' + IC.ch + '</span></span></button>';
+      h += '<div class="sc"><p class="s1">' + (n ? 'Your Selection' : 'Start Here') + '</p><p class="s2">' + esc(M.selLine || 'Customise Your Mattress') + '</p><p class="s3">' + (done ? 'Check your choices below.' : 'Choose any step below.') + '</p></div><ol class="sl">';
+      STEPS.forEach(function (s, i) {
+        var has = keyOf(s.role) != null, cur = onStep === s.role;
+        h += '<li>' + btn('sr' + (cur ? ' cur' : '') + (has ? ' done' : ''), a({ k: 'step', role: s.role }) + (cur ? ' aria-current="step"' : ''),
+          '<span class="nu">' + (has && !cur ? IC.ok : (i + 1)) + '</span><span class="tx"><b>' + esc(cur ? s.title : has ? s.done : s.title) + '</b><span>' + esc(cur ? 'Choosing now' : has ? valueText(s.role) : s.hint) + '</span></span>' + IC.ch) + '</li>';
+      });
+      h += '</ol><p class="pg">' + n + ' of ' + STEPS.length + ' selected</p><div class="bars" aria-hidden="true">' + STEPS.map(function (s) { return '<i' + (keyOf(s.role) != null ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+      h += '<div class="pr" id="price">' + priceHtml() + '</div>';
+      h += btn('rs', a({ k: 'review' }), 'Review Selection') + bagHtml();
+      return h;
+    }
+    function priceHtml() {
+      var p = null; try { p = H.shop(S); } catch (e) { p = null; }
+      if (!S.size) return '<p class="p1">Your Price</p><p class="p2">Choose a size to see the price.</p>';
+      if (!p) return '<p class="p0">…</p><p class="p2">' + esc(S.size.name || sizeText(S.size)) + ' <i>/</i> Price incl. taxes</p>';
+      return '<p class="p0">' + esc(p.cur) + (p.old ? ' <s>' + esc(p.old) + '</s>' : '') + '</p>' + (p.badge ? '<p class="pb">' + esc(p.badge) + '</p>' : '') +
+        '<p class="p2">' + esc(S.size.name || sizeText(S.size)) + ' <i>/</i> Price incl. taxes</p>';
+    }
+    function bagHtml() {
+      var m = missing(), sig = signature();
+      if (m.length) return '<button type="button" class="bag" disabled aria-disabled="true"><b>Add To Bag</b><span>Complete your selection first</span></button>';
+      if (S.bagged && S.bagged === sig) return btn('bag ok', 'data-bag="checkout"', '<b>Go To Checkout</b><span>Added to your bag</span>');
+      return btn('bag ok', 'data-bag="add"', '<b>Add To Bag</b>' + (S.bagged ? '<span>Your new choice is not in the bag yet</span>' : ''));
+    }
+
+    /* ---------- the whole screen ---------- */
+    function draw() {
+      if (!D.sizes.length) readOptions();
+      var k = S.at.k, std = S.view === 'std', lt = $('#lt'), ct = $('#ct'), ov = $('#ov'), sv = $('#sv');
+      if (k === 'q' && !qOf(S.at)) S.at = { k: 'q', t: 0, q: 0, tab: 'qa' };
+      if ((k === 'gal' || k === 'big') && !C.gallery[S.at.i] && S.at.i !== -1) S.at = { k: 'gal', i: -1 };
+      if (k === 'study' && !C.studies[S.at.i]) S.at = { k: 'study', i: 0 };
+      if (k === 'step' && ROLES.indexOf(S.at.role) < 0) S.at = { k: 'step', role: ROLES[0] };
+      k = S.at.k;
+      W.className = 'bc v-' + S.view + ' k-' + k;
+      $('#hd').innerHTML = header();
+      $('#band').innerHTML = std ? '' : band();
+      $('#band').hidden = std;
+      var stepLike = k === 'step' || k === 'review' || k === 'guide';
+      sv.hidden = !(std && stepLike); sv.innerHTML = std && stepLike ? stdBar() : '';
+      ov.hidden = !(k === 'study' || k === 'big');
+      ov.innerHTML = k === 'study' ? study() : k === 'big' ? enlarged() : '';
+      ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', k === 'study' ? 'A Closer Look' : 'Enlarged view');
+      var L = '', Ce = '', head = '';
+      if (k === 'q') { L = std ? stdLeft() : leftTopic(); Ce = std ? stdCentre() : centreQuestion(); }
+      else if (k === 'all') { Ce = allTopics(); }
+      else if (k === 'gal') Ce = gallery();
+      /* a study and the enlarged view cover the whole stage; nothing is drawn under them */
+      else if (stepLike) { var o = k === 'step' ? stepScreen() : k === 'review' ? reviewScreen() : guideScreen(); head = o.head; L = o.left; Ce = o.centre; }
+      lt.innerHTML = (head ? '<div class="sthw">' + head + '</div>' : '') + L;
+      ct.innerHTML = Ce;
+      W.classList.toggle('wide', k === 'all' || k === 'gal');
+      W.classList.toggle('steps', stepLike);
+      $('#rt').innerHTML = right();
+      fit();
+    }
+    function drawPrice() { var p = $('#price'); if (p) p.innerHTML = priceHtml(); }
+
+    function toast(m) { var t = $('#toast'); t.textContent = m; t.className = 'toast on'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = 'toast'; }, 2600); }
+
+    /* ---------- input ---------- */
+    R.addEventListener('click', function (e) {
+      var el = e.target.closest ? e.target.closest('button,a') : null; if (!el || !R.contains(el)) return;
+      var g = el.getAttribute('data-go');
+      if (g) { e.preventDefault(); var at = route(JSON.parse(g)); if (at.k === 'gal' && at.i == null) at.i = -1; go(at); return; }
+      if (el.hasAttribute('data-view')) { var v = el.getAttribute('data-view'); if (v !== S.view) { S.view = v; if (S.at.k === 'q') S.at.tab = v === 'std' ? 'fe' : S.at.tab; keep(); draw(); } return; }
+      if (el.hasAttribute('data-back')) { back(); return; }
+      var pk = el.getAttribute('data-pick');
+      if (pk) {
+        var val = el.getAttribute('data-v'), v2 = null, i;
+        if (pk === 'size') for (i = 0; i < D.sizes.length; i++) { if (D.sizes[i].dims.join('x') === val) v2 = D.sizes[i]; }
+        if (pk === 'depth') for (i = 0; i < D.depths.length; i++) { if (String(D.depths[i].cm) === val) v2 = Object.assign({ i: i }, D.depths[i]); }
+        if (pk === 'firmness') v2 = val;
+        if (pk === 'cover') v2 = D.covers[+val] || null;
+        if (pk === 'finish') v2 = D.finishes && D.finishes[+val] ? Object.assign({}, D.finishes[+val]) : null;
+        if (v2 != null) choose(pk, v2);
+        return;
+      }
+      var bg = el.getAttribute('data-bag');
+      if (bg === 'add') { var ok = false; try { ok = H.addToBag(signature()); } catch (er) { ok = false; } toast(ok ? 'Adding to your bag…' : 'The shop is not ready yet. Please try again in a moment.'); return; }
+      if (bg === 'checkout') { try { H.checkout(); } catch (er) { /* the shop's own cart link remains */ } return; }
+      if (el.hasAttribute('data-advice')) { toast('Please contact us: our team will check your details with you.'); return; }
+    });
+    R.addEventListener('input', function (e) {
+      var t = e.target; if (!t || (t.id !== 'kg' && t.id !== 'cm')) return;
+      S[t.id] = t.value; keep();
+      clearTimeout(R.__t); R.__t = setTimeout(function () {
+        var pos = t.selectionStart, id = t.id; draw();
+        var n = $('#' + id); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (er) { /* number inputs */ } }
+      }, 350);
+    });
+    /* keys: on the document, so they also work before anything inside the television has the focus (a page opened on a study);
+       only while the television is shown, and never while the customer types or works in the shop's own fields */
+    document.addEventListener('keydown', function (e) {
+      var t = e.composedPath ? e.composedPath()[0] : e.target, D0 = document;
+      if (t && !(R.contains(t) || t === R.host || t === D0.body || t === D0.documentElement)) return;
+      if (!R.host || !R.host.isConnected || !R.host.getClientRects().length) return;
+      if (e.key === 'Escape' && (S.at.k === 'study' || S.at.k === 'big')) { e.preventDefault(); if (S.at.k === 'big') go({ k: 'gal', i: S.at.i }, { remember: false }); else back(); }
+      if ((S.at.k === 'gal' && S.at.i >= 0) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(t && /INPUT|TEXTAREA|SELECT/.test(t.tagName))) {
+        e.preventDefault(); var n = C.gallery.length; go({ k: 'gal', i: (S.at.i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n });
+      }
+    });
+
+    /* ---------- start ---------- */
+    (function () {
+      var q = function (k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&]+)')); return m ? decodeURIComponent(m[1]) : null; };
+      if (q('ddview') === 'std' || q('mode') === 'std') S.view = 'std';
+      if (q('ddat')) { try { S.at = JSON.parse(q('ddat')); } catch (e) { /* keep */ } }
+    })();
+    draw();
+    H.attach({ S: S, D: D, draw: draw, drawPrice: drawPrice });
+    return { S: S, draw: draw, go: go, C: C };
+  };
