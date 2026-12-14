@@ -374,13 +374,23 @@ for (const key of want) {
   const book = JSON.parse(fs.readFileSync(path.join(HERE, 'source', key, 'book.json'), 'utf8'));
   const { C, media } = compile(model, book);
   if (process.env.DUMP_C) fs.writeFileSync(process.env.DUMP_C + '/' + key + '.C.json', JSON.stringify(C, null, 1));
-  const js = bundle(model, C);
+  let js = bundle(model, C);
+  /* publication names: the media host stores a file as <stem>-<first 20 hex of its sha256>.<ext> (the bridge's content-addressed publisher),
+     so the bundle names every picture that way: stem = the model key, hash = the file's own bytes. A job publishes it as <key>.<ext>. */
+  const pub = new Map();
+  for (const m of media) {
+    const buf = fs.readFileSync(assetPaths.get(m) || path.join(HERE, 'source', key, 'media', m));
+    pub.set(m, { to: `${key}-${sha(buf).slice(0, 20)}${path.extname(m)}`, from: assetPaths.get(m) || path.join(HERE, 'source', key, 'media', m) });
+  }
+  for (const [m, v] of pub) js = js.split(m).join(v.to);
   const name = `${key}-tv-${sha(js).slice(0, 20)}.js`;
   for (const f of fs.readdirSync(DIST)) if (new RegExp('^' + key + '-tv-[0-9a-f]{20}\\.js$').test(f)) fs.unlinkSync(path.join(DIST, f));
   fs.writeFileSync(path.join(DIST, name), js);
-  for (const m of media) fs.copyFileSync(assetPaths.get(m) || path.join(HERE, 'source', key, 'media', m), path.join(DIST, 'media', m));
+  for (const v of pub.values()) fs.copyFileSync(v.from, path.join(DIST, 'media', v.to));
   const nq = C.topics.reduce((n, t) => n + t.qs.length, 0);
-  manifest[key] = { tv: name, bytes: js.length, media, topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length, host: model.host };
+  manifest[key] = { tv: name, bytes: js.length, media: [...pub.values()].map((v) => v.to), topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length, host: model.host };
   console.log(`${key}: ${name} (${(js.length / 1024).toFixed(0)} KB) · ${C.topics.length} topics · ${nq} questions · ${C.gallery.length} views · ${C.studies.length} studies · ${media.length} media files`);
 }
 fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 1));
+{ const keep = new Set(Object.values(manifest).flatMap((v) => v.media));   // no stale pictures of earlier builds in dist/media
+  for (const f of fs.readdirSync(path.join(DIST, 'media'))) if (!keep.has(f)) fs.unlinkSync(path.join(DIST, 'media', f)); }
