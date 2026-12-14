@@ -520,6 +520,15 @@ function serve(dir) {
     }
   }
 
+  /* 9. the shop's own picture gallery is not left under the television (as in Botanic: kept in the page, out of sight) */
+  for (const model of MODELS) {
+    const { ctx, page, errors } = await open(model, null);
+    await page.evaluate(() => { const g = document.createElement('div'); g.className = 'product-details__gallery'; g.innerHTML = '<img alt="" width="400" height="300" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">'; g.style.minHeight = '300px'; document.body.appendChild(g); });
+    const box = await page.evaluate(() => { const r = document.querySelector('.product-details__gallery').getBoundingClientRect(); return { w: r.width, h: r.height, on: document.documentElement.classList.contains('ddtv-on') }; });
+    ok(box.on && box.w <= 2 && box.h <= 2, `${model}: the shop's own gallery is out of sight while the television is on (${Math.round(box.w)}x${Math.round(box.h)})`);
+    await ctx.close();
+  }
+
   await browser.close(); srv.close();
   fs.rmSync(OUT, { recursive: true, force: true });
   console.log(`\n${passed} passed, ${failed} failed`);
