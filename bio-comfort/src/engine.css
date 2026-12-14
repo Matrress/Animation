@@ -433,3 +433,17 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .htabs.n4{gap:34u}.htabs.n4 .htab{font-size:21u}
 
 .ql.dn{margin-top:30u;gap:8u}.ql.dn .qb{min-height:56u;padding-top:5u;padding-bottom:5u}
+
+/* ---- Welcome: one picture language (owner, 14 Dec: "a collage of photographs with different backgrounds is not acceptable").
+   The hero photograph, the capsule photograph and the cut-away drawing are given the same cool snow-white grade and no hard
+   rectangles: they dissolve into the surface they sit on, so the screen reads as one concept. Fabric swatches keep their true colours. */
+.hph,.limg,.sim{--grade:rgba(205,226,244,.34)}
+.hpi,.limg>img{filter:saturate(.88) contrast(1.02) brightness(1.02)}
+.hph::before,.limg::after{content:"";position:absolute;inset:0;background:var(--grade);mix-blend-mode:multiply;pointer-events:none;z-index:1}
+.hph::after{width:230u;background:linear-gradient(90deg,#EEF5FC 8%,rgba(238,245,252,.55) 55%,rgba(238,245,252,0));z-index:2}
+.hph{-webkit-mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(180deg,#000 80%,rgba(0,0,0,.55) 100%)}
+.limg>img,.limg::after{-webkit-mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(90deg,#000 72%,rgba(0,0,0,0) 100%)}
+.limg{background:#EEF5FC}
+.limg.fit{background:#EEF5FC}
+.sim{background:transparent;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 50%,#000 52%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 62% 66% at 50% 50%,#000 52%,rgba(0,0,0,0) 100%)}
+.simb img{mix-blend-mode:multiply;filter:saturate(.8) contrast(1.03)}
