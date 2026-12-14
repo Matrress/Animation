@@ -19,6 +19,7 @@
       '<div class="mv" id="mv" hidden></div><div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
     var W = R.querySelector('#bc'), ST = R.querySelector('#st');
     function $(s) { return R.querySelector(s); }
+    function $$(s) { return [].slice.call(R.querySelectorAll(s)); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     /* the book's emphasis: **word** is Chillax 600 */
     function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>'); }
@@ -59,17 +60,18 @@
         var name = o.text.slice(0, m.index).replace(/[\s–-]+$/, '').trim();
         return { dims: [+m[1], +m[2]], name: name, text: o.text };
       }).filter(Boolean);
-      D.depths = H.options('depth').map(function (o) { var m = /(\d{2})\s*cm/i.exec(o.text); return m ? { cm: +m[1], name: (M.depthNames && M.depthNames[m[1]]) || '', text: o.text } : null; }).filter(Boolean);
+      D.depths = H.options('depth').map(function (o) { var m = /(\d{2})\s*cm/i.exec(o.text); return m ? { cm: +m[1], name: (M.depthNames && M.depthNames[m[1]]) || '', text: o.text, mod: o.mod } : null; }).filter(Boolean);
       D.covers = [];
       H.options('cover').forEach(function (o) {
         var t = o.text, k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1;
-        if (k >= 0) D.covers[k] = { i: k, name: COVER[k][0], desc: COVER[k][1], button: COVER[k][2], text: t };
+        if (k >= 0) D.covers[k] = { i: k, name: COVER[k][0], desc: COVER[k][1], button: COVER[k][2], text: t, mod: o.mod };
       });
       D.firms = H.options('firmness').map(function (o) { return o.text; });
+      D.firmMod = {}; H.options('firmness').forEach(function (o) { if (o.key != null) D.firmMod[o.key] = o.mod; });
       D.finishes = [];
       H.options('finish').forEach(function (o) {   /* Cover Finish (Dual Plush): the host keys it 0 = separate covers, 1 = one shared cover */
         var t = o.text, k = /under\s+one|one\s+cover|shared/i.test(t) ? 1 : /separate/i.test(t) ? 0 : -1;
-        if (k >= 0) D.finishes[k] = { i: k, name: k ? 'One Shared Cover' : 'Separate Covers', text: t };
+        if (k >= 0) D.finishes[k] = { i: k, name: k ? 'One Shared Cover' : 'Separate Covers', text: t, mod: o.mod };
       });
       got = D.sizes.length > 0;
       return got;
@@ -112,6 +114,27 @@
     }
     /* a firmness band's value is the host's own key for the shop's label (Bio: Soft / Medium / Firm; Dual: Medium + Soft / Firm + Medium) */
     function fkey(b) { return b.key || b.name; }
+    /* ---------- the price policy (the Botanic rules): the shop's own texts drive every price shown; the television only labels them ---------- */
+    function shopNow() { var p = null; try { p = H.shop ? H.shop(S) : null; } catch (e) { p = null; } return p && p.cur && p.cur !== '…' ? p : null; }
+    function pnum(t) {   /* the number inside a shop price text: £1 003 · £1,003.50 · 1.003,50 € */
+      var x = String(t || '').replace(/[\s\u00a0\u202f]/g, '').replace(/[^\d.,]/g, ''); if (!x) return NaN;
+      var c = x.lastIndexOf(','), d = x.lastIndexOf('.'), k = Math.max(c, d); if (k < 0) return +x;
+      if ((c >= 0 && d >= 0) || x.length - k - 1 <= 2) return +(x.slice(0, k).replace(/[.,]/g, '') + '.' + x.slice(k + 1));
+      return +x.replace(/[.,]/g, '');
+    }
+    function sym() { var p = shopNow(), m = p && String(p.cur).match(/^[^\d]*/); return m && m[0].trim() ? m[0].trim() : '£'; }
+    function money(v) { var n = Math.abs(v), t = n.toFixed(2).split('.'); return sym() + t[0].replace(/\B(?=(\d{3})+$)/g, ',') + '.' + t[1]; }
+    /* the share of the list price the shop asks today (0.85 with 15% off); null while the shop shows no earlier price */
+    function factor() { var p = shopNow(); if (!p || !p.old) return null; var a = pnum(p.old), b = pnum(p.cur); return a > 0 && b > 0 && b < a ? b / a : null; }
+    function offPct() { var f = factor(); return f ? Math.round((1 - f) * 100) : 0; }
+    /* a choice's price on its card: "Included", or "+ £195.50 15% off included" (the shop's list modifier after the shop's offer) */
+    function delta(mod) {
+      if (mod == null || mod !== mod) return '';
+      if (!mod) return 'Included <small>in the starting price</small>';
+      var f = factor(); return '+ ' + money(mod * (f || 1)) + ' <small>' + (f ? offPct() + '% off included' : 'list price') + '</small>';
+    }
+    function dtext(mod) { return mod == null || mod !== mod ? '' : '<span class="pd" data-mod="' + mod + '">' + delta(mod) + '</span>'; }
+    function firmMod(b) { return D.firmMod ? D.firmMod[fkey(b)] : undefined; }
     function bandOf(v) { var B = M.firmness.bands; for (var i = 0; i < B.length; i++) if (fkey(B[i]) === v) return B[i]; return null; }
     function chosen() { return ROLES.filter(function (r) { return keyOf(r) != null; }); }
     function missing() { return STEPS.filter(function (s) { return keyOf(s.role) == null; }); }
@@ -335,7 +358,7 @@
           var on = S.depth && S.depth.cm === d.cm;
           h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"',
             '<span class="dfig">' + ((C.depthFig && C.depthFig[d.cm]) || '') + '</span><span class="dtx"><span class="dh">' + d.cm + ' cm</span><span class="dn">' + esc(d.name) + '</span>' +
-            '<span class="ddf">' + esc(depthNote(d.cm)) + '</span><span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + d.cm + ' cm') + '</span></span>');
+            '<span class="ddf">' + esc(depthNote(d.cm)) + '</span>' + dtext(d.mod) + '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + d.cm + ' cm') + '</span></span>');
         });
         h += '</div><p class="ci">Check your bed rails and fitted sheet against the finished <b>depth</b>.</p>';
       } else if (s.kind === 'firmness') {
@@ -347,7 +370,7 @@
           var sug = sg && !sg.outside && sg.i === k;
           var on = S.firmness === fkey(b);   /* the cards choose too, not only the buttons under them */
           h += btn('fcard f' + k + (sug ? ' sug' : '') + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
-            '<span class="fn">' + esc(b.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(b.label) + '</span>' + (sug ? '<span class="fs">Suggested For You</span>' : ''));
+            '<span class="fn">' + esc(b.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(b.label) + '</span>' + (sug ? '<span class="fs">Suggested For You</span>' : '') + dtext(firmMod(b)));
         });
         h += '</div><div class="fbtn">';
         M.firmness.bands.forEach(function (b) { var on = S.firmness === fkey(b); h += btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.name)); });
@@ -359,7 +382,7 @@
         B.forEach(function (b, k) {
           var on = S.firmness === fkey(b), sug = sm && !sm.outside && sm.i === k;
           h += btn('mc' + (on ? ' on' : '') + (sug ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
-            '<span class="dh">' + esc(b.title) + '</span><span class="lay"><span class="ly t">' + esc(b.topper) + '</span><span class="ly m">' + esc(b.mattress) + '</span></span><span class="fr">' + esc(b.label) + '</span>' +
+            '<span class="dh">' + esc(b.title) + '</span><span class="lay"><span class="ly t">' + esc(b.topper) + '</span><span class="ly m">' + esc(b.mattress) + '</span></span><span class="fr">' + esc(b.label) + '</span>' + dtext(firmMod(b)) +
             '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(b.title)) + '</span>');
         });
         h += '</div><div class="sgr"><p class="sgt">' + (sm ? (sm.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(B[sm.i].title)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
@@ -369,7 +392,7 @@
           var f = D.finishes[k]; if (!f) return;
           var on = S.finish && S.finish.i === k;
           h += btn('mc' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"',
-            '<span class="dh">' + esc(f.name) + '</span><span class="lay ' + (k ? 'one' : 'two') + '"><span class="ly t">Topper</span><span class="ly m">Mattress</span></span>' +
+            '<span class="dh">' + esc(f.name) + '</span><span class="lay ' + (k ? 'one' : 'two') + '"><span class="ly t">Topper</span><span class="ly m">Mattress</span></span>' + dtext(f.mod) +
             '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(f.name)) + '</span>');
         });
         if (!D.finishes.length) h += '<p class="ci">The cover finishes appear as soon as the shop has loaded its options.</p>';
@@ -379,17 +402,30 @@
         D.covers.forEach(function (c) {   /* each fabric as the fabric itself (the textures of the Botanic covers), the card chooses */
           if (!c) return; var on = S.cover && S.cover.i === c.i, tx = C.coverTex && C.coverTex[c.i];
           h += btn('ccard' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.button) + '"',
-            (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="fn">' + esc(c.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(c.desc) + '</span>');
+            (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="fn">' + esc(c.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(c.desc) + '</span>' + dtext(c.mod));
         });
         h += '</div><p class="ci">Each <b>fabric</b> is removable and washable at up to 40°C.</p>';
       }
       foot = '<div class="ft">' + btn('fb', a(prev), 'Back') + btn('fb pri ctr', a(next), 'Next <i>/</i> ' + esc(nextName)) + '</div>';
       return { head: stepHead(s.title, 'Step ' + (i + 1) + ' of ' + STEPS.length), left: aboutCol(P.about), centre: h + foot };
     }
+    function rowMod(role) {   /* the shop's own list modifier of the chosen option (undefined for the size, which carries the starting price) */
+      if (role === 'depth') return S.depth ? S.depth.mod : undefined;
+      if (role === 'cover') return S.cover ? S.cover.mod : undefined;
+      if (role === 'finish') return S.finish ? S.finish.mod : undefined;
+      if (role === 'firmness') { var b = (M.firmness.bands || []).filter(function (x) { return fkey(x) === S.firmness; })[0]; return b ? firmMod(b) : undefined; }
+      return undefined;
+    }
+    function rowPrice(role) { var m = rowMod(role); return m == null || m !== m ? '' : '<span class="rpm" data-mod="' + m + '">' + delta(m) + '</span>'; }
+    function sumHtml() {   /* what the shop will charge: its earlier price, its offer, the total (the shop's own texts) */
+      var p = shopNow(); if (missing().length || !p) return '';
+      return '<div class="sum" id="sum">' + (p.old ? '<span>Before discount</span><b>' + esc(p.old) + '</b><span>' + esc(p.save ? p.save.pct + '% off, applied by the shop' : p.badge || 'Offer applied by the shop') + '</span><b>' + (p.save ? '− ' + esc(p.save.amount) : '') + '</b>' : '') +
+        '<b class="tot">Total</b><b class="tot">' + esc(p.cur) + '</b></div><p class="rl sn">The bag and checkout show the final price from the shop.</p>';
+    }
     function reviewScreen() {
       var P = C.stepPages.review || {}, h = '<h2 class="ct2">' + esc(M.reviewTitle) + '</h2>' + figure(C.reviewFig, M.reviewTitle, 'rv') + '<table class="rvt"><tbody>';
-      STEPS.forEach(function (s) { h += '<tr><th scope="row">' + esc(s.title.replace(/^Choose /, '')) + '</th><td>' + (valueText(s.role) ? esc(valueText(s.role)) : '<em>Not chosen yet</em>') + '</td><td>' + btn('ed', a({ k: 'step', role: s.role }), keyOf(s.role) != null ? 'Edit' : 'Choose') + '</td></tr>'; });
-      h += '</tbody></table><p class="rl">' + esc(M.reviewLine.replace('{depth}', S.depth ? S.depth.cm + ' cm' : '23 cm or 26 cm')) + '</p><p class="rl">Custom made to order. 20 Days Delivery from your confirmed order.</p>';
+      STEPS.forEach(function (s) { h += '<tr><th scope="row">' + esc(s.title.replace(/^Choose /, '')) + '</th><td>' + (valueText(s.role) ? esc(valueText(s.role)) + rowPrice(s.role) : '<em>Not chosen yet</em>') + '</td><td>' + btn('ed', a({ k: 'step', role: s.role }), keyOf(s.role) != null ? 'Edit' : 'Choose') + '</td></tr>'; });
+      h += '</tbody></table>' + sumHtml() + '<p class="rl">' + esc(M.reviewLine.replace('{depth}', S.depth ? S.depth.cm + ' cm' : '23 cm or 26 cm')) + '</p><p class="rl">Custom made to order. 20 Days Delivery from your confirmed order.</p>';
       h += '<div class="ft">' + btn('fb', a({ k: 'step', role: ROLES[ROLES.length - 1] }), 'Back') + btn('fb pri', a(S.ret && S.ret.k === 'q' ? S.ret : { k: 'q', t: 0, q: 0, tab: 'qa' }), 'Back To Your Mattress') + '</div>';
       return { head: stepHead('Review', 'Order Review'), left: aboutCol(P.about), centre: h };
     }
@@ -438,11 +474,14 @@
       return h;
     }
     function priceHtml() {
-      var p = null; try { p = H.shop(S); } catch (e) { p = null; }
       if (!S.size) return '<p class="p1">Your Price</p><p class="p2">Choose a size to see the price.</p>';
-      if (!p) return '<p class="p0">…</p><p class="p2">' + esc(S.size.name || sizeText(S.size)) + ' <i>/</i> Price incl. taxes</p>';
-      return '<p class="p0">' + esc(p.cur) + (p.old ? ' <s>' + esc(p.old) + '</s>' : '') + '</p>' + (p.badge ? '<p class="pb">' + esc(p.badge) + '</p>' : '') +
-        '<p class="p2">' + esc(S.size.name || sizeText(S.size)) + ' <i>/</i> Price incl. taxes</p>';
+      var p = shopNow(), all = !missing().length, n = chosen().length;
+      var lab = all ? 'Your price' : n <= 1 && !S.depth && !S.firmness ? 'Starting price' : 'Price so far';
+      if (!p) return '<p class="p1">' + (all ? 'Your price' : 'Price so far') + '</p><p class="p0 wt">The shop is updating the price…</p><p class="p2">' + esc(S.size.name || sizeText(S.size)) + ' <i>/</i> Price incl. taxes</p>';
+      var off = p.save ? p.save.pct + '% off included' : p.badge || '';
+      var note = all ? '' : (S.size.name || sizeText(S.size)) + (S.depth ? ', ' + S.depth.cm + ' cm' : '');
+      return '<p class="p1">' + lab + '</p><p class="p0">' + esc(p.cur) + (p.old ? ' <s>' + esc(p.old) + '</s>' : '') + '</p>' + (off ? '<p class="pb">' + esc(off) + '</p>' : '') +
+        '<p class="p2">' + esc(note || (S.size.name || sizeText(S.size))) + ' <i>/</i> Price incl. taxes</p>';
     }
     function bagHtml() {
       var m = missing(), sig = signature();
@@ -607,7 +646,11 @@
       }
       el.hidden = false;
     }
-    function drawPrice() { var p = $('#price'); if (p) p.innerHTML = priceHtml(); }
+    function drawPrice() {   /* the shop's price changed (an offer arrived or ended): the price, each choice's price on its card and the review lines follow */
+      var p = $('#price'); if (p) p.innerHTML = priceHtml();
+      $$('[data-mod]').forEach(function (e) { e.innerHTML = delta(+e.getAttribute('data-mod')); });
+      var m = $('#sum'); if (m) { var t = document.createElement('div'); t.innerHTML = sumHtml(); var n = t.querySelector('.sum'); if (n) m.innerHTML = n.innerHTML; }
+    }
 
     function toast(m) { var t = $('#toast'); t.textContent = m; t.className = 'toast on'; clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = 'toast'; }, 2600); }
 

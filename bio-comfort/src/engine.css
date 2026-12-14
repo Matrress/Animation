@@ -447,3 +447,25 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .limg.fit{background:#EEF5FC}
 .sim{background:transparent;border-radius:0;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 50%,#000 52%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(ellipse 62% 66% at 50% 50%,#000 52%,rgba(0,0,0,0) 100%)}
 .simb img{mix-blend-mode:multiply;filter:saturate(.8) contrast(1.03)}
+
+/* Price policy (the Botanic rules): a label for the stage of the price, the shop's earlier price struck through, "NN% off included",
+   each choice's price after the offer on its card, and the shop's own lines in the review */
+.p1{font-size:13u;line-height:16u;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.spr .p1{display:block;margin-bottom:2u}
+.p0.wt{font-size:17u;font-weight:400;color:var(--ink2)}
+.p0 s{opacity:.8}
+.pd{display:block;font-size:15u;line-height:19u;font-weight:600;color:var(--b,#112B40);margin-top:8u}
+.pd small{font-size:12.5u;font-weight:400;color:var(--ink2);margin-left:4u}
+.ccard .pd{padding:0 6u;margin-top:6u}.fcard .pd{position:absolute;left:20u;bottom:10u;margin:0}
+.mc .pd{text-align:center;margin-top:12u}
+.rpm{display:block;font-size:14u;line-height:18u;font-weight:400;color:var(--ink2);margin-top:2u}.rpm small{font-size:12.5u;margin-left:4u}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6u 18u;margin-top:14u;padding:14u 0 4u;border-top:1u solid #D8E9F4;font-size:17u;line-height:22u;flex:none}
+.sum b{font-weight:600;text-align:right}.sum span{color:var(--ink2)}.sum .tot{font-size:22u;line-height:28u;border-top:1u solid #D8E9F4;padding-top:8u;margin-top:4u;color:var(--b,#112B40)}
+.rl.sn{margin-top:8u;color:var(--ink2)}
+/* Review with the price lines: a lower picture and tighter rows keep the footer inside the frame */
+.fig.rv{zoom:.66;margin-top:8u}
+.rvt{margin-top:8u}.rvt th,.rvt td{padding:7u 0;height:56u}
+.rvt td:nth-child(2) b,.rvt td:nth-child(2){line-height:22u}
+.sum{margin-top:8u;padding:10u 0 2u;gap:4u 18u;font-size:16u;line-height:20u}.sum .tot{font-size:20u;line-height:24u;padding-top:6u;margin-top:2u}
+.rl{margin-top:10u}.rl.sn{margin-top:6u;font-size:16u;font-weight:400}
+.fig.rv{align-self:center}

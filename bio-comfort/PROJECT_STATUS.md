@@ -129,3 +129,14 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 - **Welcome: one picture language (owner, 14 Dec; Dual Plush, applied to both models).** The hero photograph, the capsule photograph and the cut-away drawing in "Your Selection" looked like a collage of pictures with different backgrounds. All three now share one cool snow-white grade (a multiply tint plus a light desaturation), and none is a hard rectangle: the hero fades into the sky-blue ground, the capsule picture dissolves into the white text area (the pins stay sharp), the cut-away drawing is multiplied onto the panel and feathered at its edges. The cover swatches keep their true fabric colours. CSS only (`engine.css`, last block); fast test 232 passed, 0 failed.
 - **PUBLISHED on the live products (owner's word, 14 Dec).** Pictures and both television files are on the media host, and the pointer is in the live descriptions of 644897086 and 775209253 (readback exact). The loader in the Custom JS field is still 2.6: **the field must be replaced with `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v2.7-ALL-MODELS.html` by the owner** (the bridge cannot write it); until then nothing changes for visitors. Details, hashes and rollback: `RELEASE-2026-12-14.md`.
 
+
+
+## 14 Dec 2026 (evening): price policy aligned with Botanic (not yet published)
+
+Bio Comfort and Bio Comfort Dual Plush now follow the Botanic price rules. Every number still comes from the shop's own price and option texts; nothing is typed in the bundle.
+- The price block is labelled by stage: Starting price (size only), Price so far, Your price (every choice made); the shop's earlier price is struck through; "NN% off included" (computed from the shop's price and earlier price) replaces the shop's "Save NN%" note; "The shop is updating the price…" while the shop recalculates.
+- Each choice card shows its price after the offer: "Included in the starting price", or "+ £195.50 15% off included" (list modifier read from the option's own text x the shop's factor); "list price" when no offer is running. Cards, review rows and the review lines follow a price change without a full redraw.
+- Review: price under each choice, then Before discount / NN% off, applied by the shop / Total, and "The bag and checkout show the final price from the shop."
+- Host: `options()` now also returns each option's modifier (`mod`, from "(+£230.00)"; null for percent modifiers) and the firmness key.
+- Tests: section 8 of tv.test.cjs runs both models with no offer, 15% and 20% (preview `?promo=`). Fast test: 296 passed, 0 failed.
+- Bundles from this build: see dist/manifest.json. The two bundles live today are the earlier ones; publishing the new ones means new files plus new description pointers, which waits for the owner's word.

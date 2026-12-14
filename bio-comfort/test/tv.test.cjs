@@ -41,7 +41,7 @@ function serve(dir) {
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (c) => { if (c.type() === 'error' && !/favicon|fonts?\.|fontshare|ERR_|net::/i.test(c.text())) errors.push(c.text()); });
-    await page.goto(base + '/' + model + '/index.html' + (at ? '?ddat=' + encodeURIComponent(JSON.stringify(at)) : '') + (opts.std ? (at ? '&' : '?') + 'ddview=std' : ''));
+    await page.goto(base + '/' + model + '/index.html' + (at ? '?ddat=' + encodeURIComponent(JSON.stringify(at)) : '') + (opts.std ? (at ? '&' : '?') + 'ddview=std' : '') + (opts.promo ? (at || opts.std ? '&' : '?') + 'promo=' + opts.promo : ''));
     const R = page.locator('#ddtv-experience');
     await R.locator('#ct:visible, #hm:visible').first().waitFor({ timeout: 15000 });   /* the Welcome hides the reading frame */
     await page.waitForTimeout(400);
@@ -475,6 +475,47 @@ function serve(dir) {
       });
       ok(fit.over <= 0 && fit.right <= fit.w + 1, `${vp.width}×${vp.height}: the frame fits the width (right edge ${Math.round(fit.right)} of ${fit.w})`);
       ok(!errors.length, `${vp.width}×${vp.height}: no script errors`, errors.join(' | '));
+      await ctx.close();
+    }
+  }
+
+  /* 8. the price policy (the Botanic rules): labels, the shop's earlier price, "NN% off included", each choice's price after the offer, the review lines */
+  for (const model of MODELS) {
+    console.log('\n' + model + ' · price policy');
+    const dual = model === 'bio-comfort-dual-plush';
+    const steps = dual ? ['firmness', 'cover', 'finish'] : ['depth', 'firmness', 'cover'], order = ['size'].concat(steps);
+    const pn = (t) => +String(t).replace(/[^\d.]/g, '');
+    for (const promo of [0, 15, 20]) {
+      const { ctx, page, R, errors } = await open(model, { k: 'step', role: 'size' }, { promo });
+      const pr = async () => clean(await R.locator('.pr').first().textContent());
+      ok(/Choose a size to see the price/.test(await pr()), `promo ${promo}%: no price before a size is chosen`);
+      await R.locator('[data-pick="size"][data-v="80x200"]').click(); await page.waitForTimeout(500);
+      let t = await pr();
+      ok(/Starting price/i.test(t), `promo ${promo}%: the first price is labelled Starting price`, t);
+      const hasOld = await R.locator('.pr s').count();
+      if (promo) {
+        const cur = pn(await R.locator('.pr .p0').first().evaluate((e) => e.firstChild.textContent)), old = pn(await R.locator('.pr s').first().textContent());
+        ok(hasOld === 1 && Math.abs(cur - old * (100 - promo) / 100) < 0.02, `promo ${promo}%: earlier price struck through, today's price ${cur} is ${promo}% below ${old}`);
+        ok(new RegExp(promo + '% off included').test(t), `promo ${promo}%: says "${promo}% off included"`, t);
+      } else ok(hasOld === 0 && !/off included/.test(t), 'no offer: no struck price and no "off included"', t);
+      /* the choices' prices on their cards: the shop's own list modifier, after the offer (Bio: 26 cm +230; Dual: Cashmere +77) */
+      const cardRole = dual ? 'cover' : 'depth';
+      await R.locator('.sr').nth(order.indexOf(cardRole)).click(); await page.waitForTimeout(300);
+      const f = promo ? (100 - promo) / 100 : 1, want = '+ £' + ((dual ? 77 : 230) * f).toFixed(2);
+      const cards = (await R.locator('.pd').allTextContents()).map(clean), priced = cards.filter((x) => /^\+/.test(x)), incl = cards.filter((x) => /^Included/.test(x));
+      ok(priced.length === 1 && priced[0].indexOf(want) === 0 && (promo ? new RegExp(promo + '% off included').test(priced[0]) : /list price/.test(priced[0])), `promo ${promo}%: the ${dual ? 'Cashmere' : '26 cm'} card says ${want}`, cards.join(' | '));
+      ok(incl.length >= 1, 'the no-charge choices say Included', cards.join(' | '));
+      /* every choice made: Your price, and the review keeps the shop's lines */
+      for (const role of steps) { await R.locator('.sr').nth(order.indexOf(role)).click(); await R.locator(`[data-pick="${role}"]`).first().click(); await page.waitForTimeout(300); }
+      t = await pr();
+      ok(/Your price/i.test(t) && !/Starting price|Price so far/.test(t), `promo ${promo}%: with every choice made the price is labelled Your price`, t);
+      await R.locator('.rs').first().click(); await page.waitForTimeout(400);
+      const sum = clean(await R.locator('#sum').count() ? await R.locator('#sum').textContent() : '');
+      if (promo) ok(/Before discount/.test(sum) && new RegExp(promo + '% off, applied by the shop').test(sum) && /Total/.test(sum), `promo ${promo}%: the review shows Before discount, the offer and the Total`, sum);
+      else ok(/Total/.test(sum) && !/Before discount/.test(sum), 'no offer: the review shows only the Total', sum);
+      ok(/final price from the shop/i.test(clean(await R.locator('#ct').textContent())), 'the review says the bag and checkout show the final price');
+      ok(await footerIn(R), `promo ${promo}%: the review page keeps its footer inside the frame`);
+      ok(!errors.length, 'no script errors in the price policy run', errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
   }
