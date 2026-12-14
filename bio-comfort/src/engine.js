@@ -470,12 +470,15 @@
     function extract(src) {
       var P = '-4,119 74,10 253,87 146,167';
       return '<svg class="xtr" viewBox="0 0 480 368" aria-hidden="true" focusable="false"><defs><clipPath id="xcp"><polygon points="' + P + '"/></clipPath>' +
-        '<filter id="xsh" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0B2A44" flood-opacity=".32"/></filter></defs>' +
-        '<path d="M0 0H480V368H0Z M' + P.replace(/ /g, ' L').replace(/^/, '') + 'Z" fill="#fff" fill-opacity=".38" fill-rule="evenodd"/>' +
-        '<g class="xo"><polygon points="' + P + '"/><ellipse cx="130" cy="85" rx="99" ry="65"/><ellipse cx="140" cy="80" rx="35" ry="23"/></g>' +
+        '<mask id="xmk"><rect width="480" height="368" fill="#fff"/><polygon points="' + P + '" fill="#000" filter="url(#xbl)"/></mask>' +
+        '<filter id="xbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>' +
+        '<filter id="xgl" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#2D7DB8" flood-opacity=".55"/></filter>' +
+        '<filter id="xsh" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#0B2A44" flood-opacity=".22"/></filter></defs>' +
+        '<rect width="480" height="368" fill="#E6F0F9" fill-opacity=".55" mask="url(#xmk)"/>' +
+        '<g class="xo" filter="url(#xgl)"><polygon points="' + P + '" class="xf"/></g>' +
         '<g class="xl"><line x1="253" y1="87" x2="443" y2="247"/><line x1="146" y1="167" x2="336" y2="327"/></g>' +
-        '<g transform="translate(190 160)" filter="url(#xsh)"><polygon points="' + P + '" fill="#E4ECF4"/><g clip-path="url(#xcp)"><image href="' + src + '" x="-36" y="0" width="552" height="368" preserveAspectRatio="xMidYMid slice"/></g>' +
-        '<g class="xo"><polygon points="' + P + '"/><ellipse cx="130" cy="85" rx="99" ry="65"/><ellipse cx="140" cy="80" rx="35" ry="23"/></g></g>' +
+        '<g transform="translate(190 160)" filter="url(#xsh)"><polygon points="' + P + '" fill="#F3F8FC"/><g clip-path="url(#xcp)"><image href="' + src + '" x="-36" y="0" width="552" height="368" preserveAspectRatio="xMidYMid slice"/></g>' +
+        '<g class="xo"><polygon points="' + P + '" class="xf"/></g></g>' +
         '<text x="316" y="352" text-anchor="middle" class="xt">One capsule</text></svg>';
     }
     function homeCard() {
@@ -495,7 +498,7 @@
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
         btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<span>Ready For The Detail?</span><b>Enter The Experience TV ' + IC.ch + '</b>') +
-        '<div class="nat" role="note"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + esc(HM.nat.line) + '</p></div></section>';
+        '<div class="nat" role="note"><div class="l"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + rich(HM.nat.no) + '</p></div><div class="r"><p>' + rich(HM.nat.eu) + '</p><p>' + rich(HM.nat.direct) + '</p><p>' + rich(HM.nat.custom) + '</p></div></div></section>';
       h += '<div class="hbar"><div class="htabs n' + HM.tabs.length + '" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
         var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="hmode">' + btn('hm1 on', 'aria-pressed="true" data-hp-stay', 'Quick Answer') + btn('hm1', a(deep(p ? p.to : t.depth)), 'In Depth <i>+</i>') + '</div></div>';

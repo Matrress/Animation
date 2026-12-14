@@ -39,7 +39,7 @@ export const MODELS = {
           body: 'The latex beneath your shoulder can give a little more than the latex beside it. Both share one continuous base.' }
       ],
       link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
-      nat: { head: '100% natural latex. No hybrids.', line: 'Solid latex throughout. Made only in Europe, certified for the UK and EU. Buy directly from the manufacturer. Custom made to order.' },
+      nat: { head: '100% Natural Latex', no: '**No Hybrids** · only **pure solid latex foam**, no other kind of materials', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
       extraTabs: [{ name: 'Synchroniser', kicker: 'Inside Bio Comfort', title: 'Comfort In The Comfort',
         body: 'The **Synchroniser** is a **seven-zone** layer of **100% natural latex** with the **same firmness** as the mattress. It **balances** the whole and gives an **optional** touch of extra adaptivity. Need more support? **Turn the mattress over.**',
         link: { label: 'Meet The Synchroniser', to: { t: 5, q: 0 } }, depth: { t: 5, q: 1 } }],
@@ -82,7 +82,7 @@ export const MODELS = {
       ],
       link: { id: 'both', label: 'Explore Both Layers', to: { t: 5, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
         body: 'An 8 cm Bio Support latex topper sits on a 20 cm Bio Comfort mattress. Together they measure 28 cm.' },
-      nat: { head: '100% natural latex. No hybrids.', line: 'Mattress and topper in solid latex. Made only in Europe, certified for the UK and EU. Buy direct from the manufacturer. Custom made to order.' },
+      nat: { head: '100% Natural Latex', no: '**No Hybrids** · **pure solid latex foam** only, topper included', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
       selLine: '100% natural latex mattress + topper · custom made to order', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
       tabBody: 'The **natural latex Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }

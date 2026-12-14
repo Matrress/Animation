@@ -16,7 +16,7 @@
 | `bio-comfort/fixtures/options-*.json` | Read-only snapshot (13 Dec) of the native Ecwid options, used only by the offline preview |
 | `bio-comfort/src/` | BC06 engine (`engine.js`, `engine.css` in frame units), model settings (`models.mjs`), header logo |
 | `bio-comfort/build-bio.mjs` | Builds `dist/<model>-tv-<20hex>.js`: hash-checked Botanic Rev18 start + host (unchanged rules; only the config, the palette of the page around the TV, two button words and an `options()` reader added, each patch exactly once) + the BC06 engine |
-| `bio-comfort/dist/` | `bio-comfort-tv-4ca220f9f384945baede.js` (348 KB), `bio-comfort-dual-plush-tv-86497c67e4dfedab8e89.js` (346 KB) (14 Dec, Welcome screen, natural latex everywhere, micro films, open channels), media, manifest. **Not uploaded** |
+| `bio-comfort/dist/` | `bio-comfort-tv-de5f018d7682ced8e0c9.js` (349 KB), `bio-comfort-dual-plush-tv-d0846746a213b920fe7d.js` (347 KB) (14 Dec, Welcome screen, natural latex everywhere, micro films, open channels), media, manifest. **Not uploaded** |
 | `bio-comfort/preview/` | Offline product page simulated from the fixtures (sizes, prices, bag, checkout are simulated; no order is created) |
 | `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: see the last line of this file for the current count (an earlier note said 99/99; the real count was 66: 33 per model) |
 
@@ -116,3 +116,4 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 - **No dead ends:** the gallery, every enlarged view and every study have a close button (X) and Escape; the enlarged view shows a placeholder at once (the large file is decoded behind it, so it is never blank), a caption, "Read About This Image" and "Return To Gallery". A question without a link shows no empty link row. Every route of both models was visited (178 / 182): none without a way out.
 - **Capsule photographs:** three of the owner's pictures are appended to the gallery (19 views): the core photo, the 3D capsule bodies, the channels between capsules. Their topic buttons open Capsule Core, Ventilation and Central Channel.
 - Tests: section 13; full run **225 passed, 0 failed**.
+- **Welcome, second pass (owner, 14 Dec):** the dark band is gone. A light line under the hero: **100% Natural Latex** large, then thin and bold words in contrast: No Hybrids, only pure solid latex foam (no other kind of materials); EU – UK manufacturing process; directly from the manufacturer; custom made to order. The capsule is now a soft mask: a pale blue tint and a thin glowing edge over the capsule, the rest of the photo slightly veiled, and the lifted copy beside it. Fast run 224 passed, 0 failed.

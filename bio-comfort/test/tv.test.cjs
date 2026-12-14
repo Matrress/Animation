@@ -402,9 +402,9 @@ function serve(dir) {
     {
       const { ctx, page, R, errors } = await open(model, { k: 'home' });
       const hm = clean(await R.locator('#hm').innerText());
-      ok(/100% natural latex\. No hybrids\./i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% natural latex, no hybrids, in the first look');
-      ok(/solid latex/i.test(hm) && /made only in europe/i.test(hm) && /uk and eu/i.test(hm), 'Welcome: solid latex, made only in Europe, certified for the UK and EU');
-      ok(/directly from the manufacturer|direct from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
+      ok(/100% Natural Latex/.test(clean(await R.locator('.nat').innerText())) && /No Hybrids/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Natural Latex, no hybrids, in the first look');
+      ok(/pure solid latex foam/i.test(hm) && /(no other|only)/i.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: pure solid latex foam, no other materials, EU – UK manufacturing process');
+      ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
       ok(await R.locator('.hgo').count() === 1 && /Enter The Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: a button enters the Experience TV');
       ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
       const tabs = await R.locator('.htab').allInnerTexts();
