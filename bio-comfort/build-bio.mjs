@@ -64,6 +64,19 @@ function depthFigure(cm, other) {
 }
 
 /* ---------- content: the book compiled to what the engine draws ---------- */
+/* The Synchroniser is always named for what it is: natural latex, seven zones (owner, 14 Dec). The first mention in a text is made explicit
+   unless the words already stand beside it; drawing labels and the titles of questions are left as the book has them. */
+function syn(s) {
+  if (typeof s !== 'string') return s;
+  const i = s.indexOf('Synchroniser'); if (i < 0) return s;
+  const before = s.slice(Math.max(0, i - 34), i).replace(/\*\*/g, ''), after = s.slice(i, i + 60).replace(/\*\*/g, '');
+  const needNat = !/natural latex\s+(seven[- ]zone\s+)?$/i.test(before) && !/natural latex/i.test(before.slice(-30)), needSeven = !/seven[- ]zone/i.test(before.slice(-24)) && !/seven[- ]zone/i.test(after);
+  let pre = (needNat ? 'natural latex ' : '') + (needSeven ? 'seven-zone ' : '');
+  if (!pre) return s;
+  if (/(^|[.!?]\s+)(\*\*)?$/.test(s.slice(0, i))) pre = pre[0].toUpperCase() + pre.slice(1);
+  return s.slice(0, i) + pre + s.slice(i);
+}
+
 function compile(model, book) {
   const routes = new Map();   // book page -> route
   book.topics.forEach((t, ti) => t.questions.forEach((q, qi) => {
@@ -118,9 +131,10 @@ function compile(model, book) {
     const own = new Set(t.questions.flatMap((q) => [q.qa.page, q.fe.page]));
     const first = t.questions[0].qa;
     const qs = t.questions.map((q) => ({
-      label: q.label, title: q.qa.title, lead: q.qa.lead,
+      label: q.label, title: q.qa.title, lead: syn(q.qa.lead),
+      note: /Synchroniser/.test(q.qa.title + q.label + t.title) && !/Dual/.test(model.full) ? 'The **Synchroniser**: **seven zones** of **100% natural latex**.' : undefined,
       qa: { fig: fig(q.qa.figure, altOf(q.qa.figure, q.qa.title)), parts: q.qa.parts.filter((p) => p !== 'All Topics' && p !== 'Full Explanation'), closer: rowTo(q.qa.row, /Closer/), gallery: rowTo(q.qa.row, /Gallery/) },
-      fe: { fig: fig(q.fe.figure, altOf(q.fe.figure, q.fe.title)), secs: q.fe.sections.map((s) => ({ h: s.heading, b: s.body })), closer: rowTo(q.fe.row, /Closer/), gallery: rowTo(q.fe.row, /Gallery/) }
+      fe: { fig: fig(q.fe.figure, altOf(q.fe.figure, q.fe.title)), secs: q.fe.sections.map((s) => ({ h: s.heading, b: syn(s.body) })), closer: rowTo(q.fe.row, /Closer/), gallery: rowTo(q.fe.row, /Gallery/) }
     }));
     /* groups (Natural Support): the group buttons are the left links that lead to the topic's own questions above the list */
     /* groups (Natural Support): the group buttons stand above the question list and lead forward to the first question of each group;
@@ -142,10 +156,10 @@ function compile(model, book) {
   const gallery = book.gallery.map((g) => {
     const about = g.actions.find((a) => /Read About/.test(a.text)) || g.actions.find((a) => /Explore/.test(a.text));
     return { title: g.title, img: { src: src(g.image.src), w: g.image.w, h: g.image.h }, big: g.enlarged ? { src: src(g.enlarged.src) } : null,
-      about: R(about && about.to), aboutTitle: g.about, alt: g.title + ', ' + model.full };
+      about: R(about && about.to), aboutTitle: g.about, alt: g.title + ', ' + model.full + ', 100% natural latex mattress' };
   });
   const studies = book.studies.map((s) => ({
-    name: s.name, title: s.title, sub: s.subtitle, fig: fig(s.figure, altOf(s.figure, s.title)), items: s.items, foot: s.foot,
+    name: s.name, title: s.title, sub: syn(s.subtitle), fig: fig(s.figure, altOf(s.figure, s.title)), items: s.items.map((it) => Object.assign({}, it, { body: syn(it.body) })), foot: s.foot,
     explore: R((s.actions.find((a) => /Explore/.test(a.text)) || {}).to)
   }));
   for (const sec of ['Select & Buy / TV']) {

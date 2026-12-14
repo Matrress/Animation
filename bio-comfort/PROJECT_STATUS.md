@@ -16,7 +16,7 @@
 | `bio-comfort/fixtures/options-*.json` | Read-only snapshot (13 Dec) of the native Ecwid options, used only by the offline preview |
 | `bio-comfort/src/` | BC06 engine (`engine.js`, `engine.css` in frame units), model settings (`models.mjs`), header logo |
 | `bio-comfort/build-bio.mjs` | Builds `dist/<model>-tv-<20hex>.js`: hash-checked Botanic Rev18 start + host (unchanged rules; only the config, the palette of the page around the TV, two button words and an `options()` reader added, each patch exactly once) + the BC06 engine |
-| `bio-comfort/dist/` | `bio-comfort-tv-50f5befe109daef1bc9a.js` (331 KB), `bio-comfort-dual-plush-tv-da75481a6477aaeafa48.js` (326 KB) (14 Dec, with the Welcome screen), media, manifest. **Not uploaded** |
+| `bio-comfort/dist/` | `bio-comfort-tv-d80ff663ac25d7368997.js` (333 KB), `bio-comfort-dual-plush-tv-e397abdab9fda4b9c42b.js` (328 KB) (14 Dec, Welcome screen + natural latex everywhere), media, manifest. **Not uploaded** |
 | `bio-comfort/preview/` | Offline product page simulated from the fixtures (sizes, prices, bag, checkout are simulated; no order is created) |
 | `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: see the last line of this file for the current count (an earlier note said 99/99; the real count was 66: 33 per model) |
 
@@ -89,3 +89,8 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 - Not done in this round: portrait tablet (768 × 1024) has no stacked layout of its own yet; it is the same frame, scaled.
 - Build 14 Dec: `bio-comfort-tv-50f5befe109daef1bc9a.js` (96 media), `bio-comfort-dual-plush-tv-da75481a6477aaeafa48.js` (97 media). Private previews republished (owner only): Bio https://claude.ai/artifact/7NQFAsrzJ4RpLHn2r1kJiZ, Dual https://claude.ai/artifact/MESfqNZnYR5ygPQ52sw5xE.
 - Tests 14 Dec: new sections 8 (Welcome) and 9 (choosing). `DD_FAST=1` skips only the 1440-pair table while iterating. Full run: **124 passed, 0 failed** (Bio and Dual, incl. the 1440-pair table).
+
+## 14 Dec (2): natural latex is always on the screen (owner's corrections)
+- The **Synchroniser** is always named for what it is: a seven-zone sheet of natural latex. Every text that names it says so (the first mention is made explicit when the book's words are not already beside it); the Synchroniser pages also carry the line "The Synchroniser: seven zones of 100% natural latex". Drawing labels and the book's question titles are as the book has them.
+- **100% natural latex mattress is on every screen**: the header line under the name (bold) in the reading and the steps, the A Closer Look header, the Welcome kicker, the Your Selection panel (both the Welcome one and the one beside the steps), the Review line, picture alts and the television's accessible name. The Welcome screen explains the Dunlop process in one line (the book's own words: natural latex turned into resilient foam).
+- Tests: section 10 (every screen, Standard View, the Synchroniser page). Full run **129 passed, 0 failed**.

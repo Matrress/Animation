@@ -7,7 +7,7 @@ export const MODELS = {
     key: 'bio-comfort',
     name: 'Bio Comfort',
     full: 'Bio Comfort',
-    sub: 'Latest-Generation Dunlop / 100% Natural Latex Mattress',
+    sub: 'Latest-Generation Dunlop / **100% Natural Latex Mattress**',
     live: 644897086, test: 881153238,
     host: { src: 'botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js', sha256: '98b1fc000afb7b52177f' },
     /* the steps in the order the book (and the shop) asks them; role = the shop option it sets (host ROLE) */
@@ -23,14 +23,15 @@ export const MODELS = {
     firmness: { rule: 'botanic-original', bands: [{ name: 'Soft', label: 'Up to 48 kg' }, { name: 'Medium', label: '49 to 83 kg' }, { name: 'Firm', label: '84 to 114 kg' }],
       source: 'Botanic Original DDFirmnessCore (Rev18 start), Extra Firm -> individual guidance' },
     depthNames: { 23: 'Deep Adaptive Comfort', 26: 'Premium Deep Comfort' },
-    reviewLine: '{depth} / Integrated Seven-Zone Synchroniser',   // {depth} = the chosen depth, e.g. 23 cm
+    selLine: '100% Natural Latex Mattress',
+    reviewLine: '{depth} / 100% natural latex with a seven-zone Synchroniser',   // {depth} = the chosen depth, e.g. 23 cm
     reviewTitle: 'Your Bio Comfort',
     contactUrl: 'https://divinedunlop.com/contacts',   // owner, 13 Dec (K7)
     /* Welcome / Overview (BC08 layout, BC07 points and answers, owner 14 Dec): the first screen of the television.
        Points sit in % of their photo box; to = the question the In Depth button opens (topic t, question q of the book). */
     home: {
-      kicker: '100% Natural Dunlop Latex', title: ['Bio Comfort'], tag: ['Room for your shoulder.', 'Support for your waist.'],
-      hero: { file: 'home-bio-sleeper.webp', pos: '58% 62%', alt: 'A woman lies on her side on a Bio Comfort mattress with a contoured latex pillow' },
+      kicker: '100% Natural Dunlop Latex Mattress', title: ['Bio Comfort'], tag: ['Room for your shoulder.', 'Support for your waist.'],
+      hero: { file: 'home-bio-sleeper.webp', pos: '58% 62%', alt: 'A woman lies on her side on a Bio Comfort 100% natural latex mattress with a contoured latex pillow' },
       points: [
         { id: 'waist', label: 'Waist', x: 22, y: 81, lx: 23, ly: 92, to: { t: 8, q: 5 }, title: 'What Happens At My Waist?',
           body: 'As your shoulder settles, the latex beneath your waist can stay in contact with your body. The two areas respond to different loads.' },
@@ -38,15 +39,15 @@ export const MODELS = {
           body: 'The latex beneath your shoulder can give a little more than the latex beside it. Both share one continuous base.' }
       ],
       link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
-      selLine: 'Natural latex mattress', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort opened: the Synchroniser above the capsule core' },
-      tabBody: 'A **Synchroniser** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+      selLine: '100% natural Dunlop latex mattress', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
+      tabBody: 'A **natural latex Synchroniser** with **seven zones** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }
   },
   'bio-comfort-dual-plush': {
     key: 'bio-comfort-dual-plush',
     name: 'Bio Comfort Dual',
     full: 'Bio Comfort Dual Plush',
-    sub: 'Latest-Generation Dunlop / 100% Natural Latex Mattress & Topper In One System',
+    sub: 'Latest-Generation Dunlop / **100% Natural Latex Mattress & Topper** In One System',
     live: 775209253, test: null,
     host: { src: 'botanic-dual-plush/experience/dist/tv2/botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js', sha256: 'f3c9dc7b2d171318b5aa' },
     steps: [
@@ -62,13 +63,13 @@ export const MODELS = {
       /* owner, 13 Dec: the system of Botanic Dual Plush (weight: under 60 kg, under 95 kg, then the third mix) without its Extra Firm mix:
          95 kg and over is individual guidance; weight limits 30–250 kg as in the parent */
       rule: 'botanic-dual', source: 'Botanic Dual Plush firmRec (Rev18), Extra Firm + Firm -> individual guidance' },
-    selLine: '28 cm / Mattress + Topper',
-    reviewLine: '28 cm / Mattress 20 cm + Bio Support Topper 8 cm',
+    selLine: '100% Natural Latex / 28 cm',
+    reviewLine: '28 cm / Natural latex mattress 20 cm + natural latex topper 8 cm',
     reviewTitle: 'Your Bio Comfort Dual Plush',
     contactUrl: 'https://divinedunlop.com/contacts',   // owner, 13 Dec (K7)
     home: {
-      kicker: '100% Natural Dunlop Latex', title: ['Bio Comfort', 'Dual Plush'], tag: ['A softer first touch.', 'Support beneath it.'],
-      hero: { file: 'home-dual-hand.webp', pos: '62% 40%', alt: 'A hand presses into the Bio Support topper on a Bio Comfort mattress' },
+      kicker: '100% Natural Dunlop Latex Mattress + Topper', title: ['Bio Comfort', 'Dual Plush'], tag: ['A softer first touch.', 'Support beneath it.'],
+      hero: { file: 'home-dual-hand.webp', pos: '62% 40%', alt: 'A hand presses into the natural latex Bio Support topper on a Bio Comfort 100% natural latex mattress' },
       points: [
         { id: 'topper', label: 'Topper', x: 58, y: 73, lx: 77, ly: 64, to: { t: 5, q: 1 }, title: 'How Does The Topper Feel?',
           body: 'The separate Bio Support topper gives you a softer first touch. The capsule mattress below provides the underlying support.' },
@@ -77,8 +78,8 @@ export const MODELS = {
       ],
       link: { id: 'both', label: 'Explore Both Layers', to: { t: 5, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
         body: 'An 8 cm Bio Support latex topper sits on a 20 cm Bio Comfort mattress. Together they measure 28 cm.' },
-      selLine: 'Latex mattress + latex topper / 28 cm', selImg: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper above the Bio Comfort capsule mattress' },
-      tabBody: 'The **Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+      selLine: '100% natural latex mattress + topper', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
+      tabBody: 'The **natural latex Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }
   }
 };

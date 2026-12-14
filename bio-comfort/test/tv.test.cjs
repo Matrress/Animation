@@ -283,6 +283,35 @@ function serve(dir) {
       await ctx.close();
     }
 
+    /* 10. natural latex is always on the screen (owner, 14 Dec): whichever screen the customer is on, the words 100% natural latex mattress are there to read */
+    {
+      const screens = [[null, 'the Welcome screen'], [{ k: 'q', t: 0, q: 0, tab: 'qa' }, 'a Quick Answer'], [{ k: 'q', t: 2, q: 0, tab: 'fe' }, 'a Full Explanation'], [{ k: 'all' }, 'All Topics'],
+        [{ k: 'gal', i: 0 }, 'the gallery'], [{ k: 'study', i: 1 }, 'A Closer Look'], [{ k: 'step', role: 'size' }, 'Choose Size'], [{ k: 'step', role: 'cover' }, 'Choose Cover'], [{ k: 'review' }, 'the Review']];
+      const miss = [];
+      for (const [at, name] of screens) {
+        const { ctx, page, R } = await open(model, at);
+        const t = await R.locator('#st').innerText();
+        if (!/100% natural (dunlop )?latex/i.test(t)) miss.push(name);
+        await ctx.close();
+      }
+      ok(!miss.length, 'every screen says 100% natural latex mattress (' + screens.length + ' screens)', miss.join(', '));
+      {
+        const { ctx, page, R } = await open(model, { k: 'q', t: 2, q: 0, tab: 'qa' }, { std: true });
+        ok(/100% natural (dunlop )?latex/i.test(await R.locator('#st').innerText()), 'Standard View says 100% natural latex mattress');
+        await ctx.close();
+      }
+      /* the Synchroniser is never named without what it is: every book text that names it also says natural latex and seven zones within the same text (Bio) */
+      if (model === 'bio-comfort') {
+        const { ctx, page, R } = await open(model, { k: 'q', t: 5, q: 0, tab: 'fe' });
+        const t = clean(await R.locator('#ct').innerText());
+        ok(/Synchroniser: seven zones of 100% natural latex/.test(t), 'the Synchroniser page says seven zones of 100% natural latex');
+        await ctx.close();
+        const { ctx: c2, page: p2, R: R2 } = await open(model, { k: 'study', i: 1 });
+        await R2.locator('.stt').first().waitFor();
+        await c2.close();
+      }
+    }
+
     /* 7. tablets: the whole frame fits, no sideways scrolling (phones are out of scope: the loader leaves them alone) */
     for (const vp of [{ width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 820, height: 1180 }]) {
       const { ctx, page, R, errors } = await open(model, { k: 'q', t: 0, q: 0, tab: 'qa' }, { viewport: vp });

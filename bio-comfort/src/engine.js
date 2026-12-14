@@ -13,7 +13,7 @@
     var M = C.model, STEPS = M.steps, ROLES = STEPS.map(function (s) { return s.role; });
     var KEY = 'ddtv-bio:' + M.key;
 
-    R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ' Experience TV">' +
+    R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ', 100% natural latex mattress: Experience TV">' +
       '<header class="hd" id="hd"></header><nav class="band" id="band" aria-label="Explore"></nav><div class="sv" id="sv" hidden></div>' +
       '<div class="lt" id="lt"></div><main class="ct" id="ct"></main><aside class="rt" id="rt" aria-label="Your selection"></aside>' +
       '<div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
@@ -174,7 +174,7 @@
     function header() {
       var tv = S.view === 'tv';
       return '<img class="logo" src="' + LOGO + '" alt="Divine DunlopDreams">' +
-        '<div class="nm"><p class="n1">' + esc(M.name) + '</p><p class="n2">' + esc(M.sub) + '</p></div>' +
+        '<div class="nm"><p class="n1">' + esc(M.name) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
         btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
         '<div class="vw" role="group" aria-label="View">' +
         btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Experience TV') +
@@ -232,11 +232,11 @@
     function centreQuestion() {
       var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
       if (qa) {
-        h += '<p class="lead">' + rich(q.lead) + '</p>' + figure(q.qa.fig, q.title) + linkRow(q, 'qa');
+        h += '<p class="lead">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + linkRow(q, 'qa');
         h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
         h += '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + btn('fb pri', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + IC.ch) + '</div>';
       } else {
-        h += figure(q.fe.fig, q.title, 'fe') + linkRow(q, 'fe');
+        h += (q.note ? '<p class="lead">' + rich(q.note) + '</p>' : '') + figure(q.fe.fig, q.title, 'fe') + linkRow(q, 'fe');
         h += '<div class="secs">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
         var n = QS[flat(S.at) + 1], nx = n ? C.topics[n.t].qs[n.q] : null;
         h += '<div class="ft">' + btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
@@ -290,7 +290,7 @@
     /* ----- A Closer Look: the nine studies ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh"><img class="logo" src="' + LOGO + '" alt=""><p class="n1">' + esc(M.name) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
+      var h = '<div class="sh"><img class="logo" src="' + LOGO + '" alt=""><p class="n1">' + esc(M.name) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
         btn('cx', 'data-back aria-label="Close A Closer Look"', IC.x) + '</div>';
       h += '<h1 class="stt">' + esc(s.title) + '</h1><p class="ssub">' + rich(s.sub) + '</p>' + figure(s.fig, s.title, 'sf');
       h += '<div class="si n' + s.items.length + '">' + s.items.map(function (it) { return '<section><p class="kk"><i>' + esc(it.num) + '</i>' + esc(it.kicker) + '</p><h3>' + esc(it.heading) + '</h3><p>' + rich(it.body) + '</p></section>'; }).join('') + '</div>';
@@ -472,7 +472,7 @@
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Experience TV') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Standard View') + '</div></header>';
       h += '<section class="hero"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg">' + HM.tag.map(esc).join(' <br>') + '</p>' +
-        btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
+        btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '<p class="hdn">Made with the <b>Dunlop process</b>: <b>natural latex</b> turned into resilient foam.</p></div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div></section>';
       h += '<div class="hbar"><div class="htabs" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
