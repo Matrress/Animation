@@ -267,7 +267,6 @@ function applyContent(topics, model) {
     const q = { label: o.label, title: o.title, lead: fill(o.lead), note: undefined,
       qa: { fig: null, facts: o.facts, parts: o.parts, closer: null, gallery: keep && old ? old.qa.gallery : null },
       fe: { fig: null, secs: o.secs.map((s) => ({ h: s.h, b: fill(s.b) })), closer: null, gallery: keep && old ? old.fe.gallery : null } };
-    if (o.dl) q.dl = JSON.parse(fill(JSON.stringify(o.dl)));   // the designed Delivery pages (as Botanic's): the same text for every mattress and topper
     if (o.add) T.qs.push(q); else T.qs[i] = q;
   }
   if (dual) topics[11].qs.push(keepSetUp);
