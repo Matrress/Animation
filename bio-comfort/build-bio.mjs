@@ -14,7 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
-import { SYNCHRONISER, DUAL_NOTE, CERTIFICATES, DELIVERY } from './src/content.mjs';
+import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY } from './src/content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -242,16 +242,37 @@ function compile(model, book) {
     kicker: H0.kicker, title: H0.title, tag: H0.tag, hero: Object.assign(pic(H0.hero), { pos: H0.hero.pos }),
     points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg), nat: H0.nat,
     core: Object.assign(pic(HS.core), { points: HS.core.points.map(ans) }),
-    tabs: HS.tabs.concat(H0.extraTabs || []).map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
+    tabs: HS.tabs.map((x) => Object.assign({}, x, (H0.tabPatch || {})[x.name])).map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
       link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
   };
   C.micro = { films: MICRO.films, rules: MICRO.rules, prod: 'https://media.divinedunlop.com/videos/' };
+  if (!/Dual/.test(model.full)) moveSynchroniser(C);   // Bio Comfort: the Synchroniser is part of the product, not a menu topic (owner, 14 Dec)
   C.coverTex = HS.covers.map((f) => '__BASE__' + assetName(model.key, f));
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
   JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });
   return { C, media: [...media], routes };
 }
 
+
+/* The Synchroniser is not a topic of the menu (owner, 14 Dec). Its four questions go where it belongs: the construction with the capsules (Capsule Core),
+   the adaptation of the mattress to the body (Cloud Comfort) and the ventilation. The topic is taken out and every link that pointed into it or past it follows. */
+function moveSynchroniser(C) {
+  const T = C.topics, S = 5;
+  if (!/^Synchroniser/.test(T[S].title) || T[S].qs.length !== 4) throw new Error('the Synchroniser topic is not where it was expected');
+  const q = T[S].qs, MOVED = { 0: [2, 6], 1: [4, 6], 2: [4, 7], 3: [7, 4] };
+  [[0, 2], [1, 4], [2, 4], [3, 7]].forEach(([i, to]) => { if (T[to].qs.length !== MOVED[i][1]) throw new Error('Synchroniser: topic ' + to + ' does not end where expected'); T[to].qs.push(q[i]); });
+  T.splice(S, 1);
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== 'object') return;
+    if (typeof o.t === 'number' && typeof o.q === 'number' && (o.k === 'q' || o.k === undefined) && !('film' in o)) {
+      if (o.t === S) { const m = MOVED[o.q] || MOVED[0]; o.t = m[0]; o.q = m[1]; } else if (o.t > S) o.t -= 1;
+    }
+    Object.keys(o).forEach((k) => walk(o[k]));
+  };
+  walk(C.topics); walk(C.gallery); walk(C.studies); walk(C.stepPages); walk(C.home); walk(C.guideFig);
+  C.micro.rules = C.micro.rules.filter((r) => r.t !== S).map((r) => Object.assign({}, r, r.t > S ? { t: r.t - 1 } : {})).concat([{ film: 'zones', t: 2, from: 6, to: 6 }]);
+}
 
 /* The owner's own wording (src/content.mjs) replaces the book's questions in place; new questions go to the end of a topic. */
 function applyContent(topics, model) {
@@ -270,6 +291,7 @@ function applyContent(topics, model) {
     if (o.add) T.qs.push(q); else T.qs[i] = q;
   }
   if (dual) topics[11].qs.push(keepSetUp);
+  if (!dual) topics[SYNCHRONISER_NOTE.at[0]].qs[SYNCHRONISER_NOTE.at[1]].fe.secs.push({ h: SYNCHRONISER_NOTE.sec.h, b: SYNCHRONISER_NOTE.sec.b });
   if (dual) { const q = topics[DUAL_NOTE.at[0]].qs[DUAL_NOTE.at[1]]; q.fe.secs.push({ h: DUAL_NOTE.sec.h, b: DUAL_NOTE.sec.b }); }
 }
 
@@ -302,12 +324,12 @@ function bundle(model, C) {
   host = host.slice(0, iCss) + pageCss + host.slice(jCss);
   /* the words of the box between the television and the shop's own page, in the BC06 names (Experience TV / Standard View are both inside the television) */
   host = onceRe(host, /function infoHtml\(inStd\) \{[\s\S]*?\n  \}\n/, `function infoHtml(inStd) {
-    if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are on the shop page</p><p>Every option of this mattress in the shop\\'s own selectors. The Experience TV shows the same choices with the explanations beside them.</p></div>';
-    return '<p class="ddtv-info__h">${model.full}: the full description</p><p>The Experience TV above holds every answer and both views (Experience TV and Standard View). The complete written description and the shop page stay available here.</p>';
+    if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are on the shop page</p><p>Every option of this mattress in the shop\\'s own selectors. The Interactive View shows the same choices with the explanations beside them.</p></div>';
+    return '<p class="ddtv-info__h">${model.full}: the full description</p><p>The Interactive View above holds every answer, and the Classic View lists the same answers plainly. The complete written description and the shop page stay available here.</p>';
   }\n`, 'info words');
   /* the two parent hosts name these buttons differently (Botanic: Standard Product View / Optimised Preview; Dual: Standard / Compact Module) */
   host = onceRe(host, /to\.textContent = 'Open the Standard (Product View|Module)';/, "to.textContent = 'Open the shop page';", 'button 1');
-  host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Experience TV';", 'button 2');
+  host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Interactive View';", 'button 2');
   host = onceRe(host, /\/\* Botanic (Dual Plush )?Experience: the host of the television/, `/* ${model.full} Experience: the host of the television (Botanic Revision 18 host, reused; see build-bio.mjs for every change)`, 'host header');
 
   let engine = fs.readFileSync(path.join(HERE, 'src/engine.js'), 'utf8');

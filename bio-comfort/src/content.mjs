@@ -42,6 +42,8 @@ export const SYNCHRONISER = [
 ];
 
 /* ---------- Dual Plush: no Synchroniser; the topper does it at a higher level (owner, 14 Dec) ---------- */
+/* Bio Comfort: the Synchroniser belongs to the product description (owner, 14 Dec): one more section in the first Discover question */
+export const SYNCHRONISER_NOTE = { at: [0, 0], sec: { h: 'A Seven-Zone Synchroniser', b: 'Above the capsule core sits a **seven-zone Synchroniser** of **100% natural latex**, with the **same firmness** as the mattress. It is **part of the Bio Comfort concept**, not an accessory: it brings the whole mattress into step.' } };
 export const DUAL_NOTE = { at: [5, 0], sec: { h: 'No Synchroniser Here', b: 'Bio Comfort Dual Plush does **not** have a Synchroniser. Here that work is done at a **higher level** by the **topper**.' } };
 
 /* ---------- certificates and European production, as Botanic states them (both models; {name} = the model) ---------- */

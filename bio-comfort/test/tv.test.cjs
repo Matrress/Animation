@@ -35,6 +35,7 @@ function serve(dir) {
 
   async function open(model, at, opts) {
     opts = opts || {};
+    if (at && at.k === 'q' && model === 'bio-comfort' && at.t > 5) at = Object.assign({}, at, { t: at.t - 1 });   // Bio Comfort: the Synchroniser is no topic of the menu, the topics after it move up by one
     const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1440, height: 1200 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage(), errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -58,11 +59,13 @@ function serve(dir) {
         if (o.add) book.topics[o.at[0]].questions.push(q); else book.topics[o.at[0]].questions[o.at[1]] = q;
       }
       if (dual) book.topics[11].questions.push(keep);
+      if (!dual) { const t5 = book.topics[5].questions; [[0, 2], [1, 4], [2, 4], [3, 7]].forEach(([i, to]) => book.topics[to].questions.push(t5[i])); book.topics.splice(5, 1); }   // the Synchroniser lives in Capsule Core, Cloud Comfort and Ventilation
     }
     const want = { 'bio-comfort': 67, 'bio-comfort-dual-plush': 69 }[model];
     const nq = book.topics.reduce((n, t) => n + t.questions.length, 0);
     console.log('\n' + model);
-    ok(book.topics.length === 12 && nq === want, `12 topics, ${want} questions in the book (found ${book.topics.length}, ${nq})`);
+    const wantT = model === 'bio-comfort' ? 11 : 12;
+    ok(book.topics.length === wantT && nq === want, `${wantT} topics, ${want} questions in the book (found ${book.topics.length}, ${nq})`);
 
     /* 1. every question is reachable from All Topics, and both of its tabs open */
     {
@@ -314,10 +317,10 @@ function serve(dir) {
       }
       /* the Synchroniser is never named without what it is: every book text that names it also says natural latex and seven zones within the same text (Bio) */
       if (model === 'bio-comfort') {
-        const { ctx, page, R } = await open(model, { k: 'q', t: 5, q: 0, tab: 'fe' });
+        const { ctx, page, R } = await open(model, { k: 'q', t: 2, q: 6, tab: 'fe' });
         const t = clean(await R.locator('#ct').innerText());
         ok(/seven zones of 100% natural latex/.test(t)&& /same firmness/.test(t), 'the Synchroniser page says seven zones of 100% natural latex and the same firmness');
-        { const { ctx: c3, R: R3 } = await open(model, { k: 'q', t: 5, q: 2, tab: 'fe' });
+        { const { ctx: c3, R: R3 } = await open(model, { k: 'q', t: 4, q: 7, tab: 'fe' });
           const t3 = clean(await R3.locator('#ct').innerText());
           ok(/turn the mattress upside down/i.test(t3) && /unzip/i.test(t3), 'more support: turn the mattress over, no unzipping'); await c3.close(); }
         await ctx.close();
@@ -330,7 +333,7 @@ function serve(dir) {
     /* 11. the micro films (owner, 14 Dec): seven zones, natural origin, ventilation — small, muted, in the free part of the left column, never in the way */
     {
       const spots = [[{ k: 'q', t: 7, q: 1, tab: 'qa' }, 'ventilation', 'natural-latex-airflow-ventilation-channels.mp4'], [{ k: 'q', t: 8, q: 6, tab: 'qa' }, 'zones', 'natural-latex-7-zone-spinal-alignment.mp4'],
-        [{ k: 'q', t: 3, q: 4, tab: 'qa' }, 'origin', 'natural-latex-milk-to-foam-origin.mp4'], [{ k: 'q', t: 5, q: 0, tab: 'fe' }, 'zones', 'natural-latex-7-zone-spinal-alignment.mp4']];
+        [{ k: 'q', t: 3, q: 4, tab: 'qa' }, 'origin', 'natural-latex-milk-to-foam-origin.mp4'], [model === 'bio-comfort' ? { k: 'q', t: 2, q: 6, tab: 'fe' } : { k: 'q', t: 5, q: 0, tab: 'fe' }, 'zones', 'natural-latex-7-zone-spinal-alignment.mp4']];
       for (const [at, film, file] of spots) {
         const { ctx, page, R, errors } = await open(model, at);
         await page.waitForTimeout(1500);
@@ -408,8 +411,10 @@ function serve(dir) {
       ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');
       ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
       const tabs = await R.locator('.htab').allInnerTexts();
-      ok(model === 'bio-comfort' ? tabs.some((t) => /Synchroniser/.test(t)) : !hm.match(/Synchroniser/i), model === 'bio-comfort' ? 'Welcome: Bio Comfort has its Synchroniser tab' : 'Welcome: Dual Plush does not mention a Synchroniser');
-      ok(await R.locator('.xtr').count() === 1, 'Welcome: one capsule is outlined and lifted out of the photo');
+      ok(!tabs.some((t) => /Synchroniser/.test(t)) && tabs.length === 3, 'Welcome: no Synchroniser tab, three tabs');
+      if (model === 'bio-comfort') { await R.locator('[data-ht="1"]').click(); await page.waitForTimeout(150); ok(/Synchroniser/.test(clean(await R.locator('.low .card').innerText())), 'Welcome: the Adaptation tab presents the Synchroniser'); }
+      else ok(!hm.match(/Synchroniser/i), 'Welcome: Dual Plush does not mention a Synchroniser');
+      ok(await R.locator('.xtr').count() === 1, 'Welcome: one capsule is tinted in place (head and foundation), nothing lifted or outlined');
       await R.locator('.hgo').click(); await page.waitForTimeout(300);
       ok(await R.locator('#ct h1').count() === 1 && await R.locator('.band').isVisible(), 'the button opens the television on its first question');
       if (model === 'bio-comfort-dual-plush') {

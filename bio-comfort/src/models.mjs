@@ -40,9 +40,8 @@ export const MODELS = {
       ],
       link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
       nat: { head: '100% Natural Latex', no: '**No Hybrids** · only **pure solid latex foam**, no other kind of materials', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
-      extraTabs: [{ name: 'Synchroniser', kicker: 'Inside Bio Comfort', title: 'Comfort In The Comfort',
-        body: 'The **Synchroniser** is a **seven-zone** layer of **100% natural latex** with the **same firmness** as the mattress. It **balances** the whole and gives an **optional** touch of extra adaptivity. Need more support? **Turn the mattress over.**',
-        link: { label: 'Meet The Synchroniser', to: { t: 5, q: 0 } }, depth: { t: 5, q: 1 } }],
+      tabPatch: { Adaptation: { body: 'When you roll onto your side, more pressure falls on the **capsules** beneath your shoulder. They yield a little further while the latex you have just moved away from **springs back**. Above them, the natural latex **Synchroniser** brings the whole mattress into step.',
+        link: { label: 'Meet The Synchroniser', to: { t: 2, q: 6 } }, depth: { t: 4, q: 2 } } },
       selLine: '100% natural Dunlop latex mattress · custom made to order', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
       tabBody: 'A **natural latex Synchroniser** with **seven zones** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }

@@ -1,5 +1,5 @@
   /* BIO COMFORT EXPERIENCE TV, BC06 (owner's design baseline, 13 Dec 2026). One engine for Bio Comfort and Bio Comfort Dual Plush.
-     Header (Select & Buy · Experience TV · Standard View) · Explore band (12 topics + All Topics) · left: the questions of the topic ·
+     Header (Select & Buy · Interactive View · Classic View) · Explore band (12 topics + All Topics) · left: the questions of the topic ·
      centre: Quick Answer / Full Explanation with its figure · right: View Gallery, Start Here / Your Selection, price, Add To Bag.
      Reading never selects; selecting never forces reading. Every choice, the step in progress and the place in the reading are kept
      while the customer moves between topics, the gallery, the studies and the two views.
@@ -13,7 +13,7 @@
     var M = C.model, STEPS = M.steps, ROLES = STEPS.map(function (s) { return s.role; });
     var KEY = 'ddtv-bio:' + M.key;
 
-    R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ', 100% natural latex mattress: Experience TV">' +
+    R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Interactive product guide" aria-label="' + esc(M.full) + ', 100% natural latex mattress: interactive product guide">' +
       '<header class="hd" id="hd"></header><nav class="band" id="band" aria-label="Explore"></nav><div class="sv" id="sv" hidden></div>' +
       '<div class="lt" id="lt"></div><main class="ct" id="ct"></main><aside class="rt" id="rt" aria-label="Your selection"></aside>' +
       '<div class="mv" id="mv" hidden></div><div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
@@ -179,8 +179,8 @@
         '<div class="nm"><p class="n1">' + esc(M.name) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
         btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
         '<div class="vw" role="group" aria-label="View">' +
-        btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Experience TV') +
-        btn('vt' + (!tv ? ' on' : ''), 'data-view="std" aria-pressed="' + !tv + '"', 'Standard View') + '</div>';
+        btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Interactive View') +
+        btn('vt' + (!tv ? ' on' : ''), 'data-view="std" aria-pressed="' + !tv + '"', 'Classic View') + '</div>';
     }
     function band() {
       var cur = S.at.k === 'q' ? S.at.t : -1, h = '<a class="ex" href="#explore" ' + a({ k: 'home' }) + ' aria-label="Explore: the overview">Explore</a>' + btn('tb all' + (S.at.k === 'all' ? ' on' : ''), a({ k: 'all' }) + (S.at.k === 'all' ? ' aria-current="page"' : ''), 'All Topics');
@@ -207,7 +207,7 @@
     function leftTopic() {
       var t = C.topics[S.at.t], h = '<h2 class="lh">' + esc(t.title) + '</h2><p class="ls">Choose A Question</p>';
       var list = function (from, to) {
-        var s = '<ul class="ql">';
+        var s = '<ul class="ql' + (to - from > 5 ? ' dn' : '') + '">';   /* seven or more questions: slightly slimmer buttons, so the list never reaches the film */
         for (var i = from; i <= to; i++) s += '<li>' + btn('qb' + (i === S.at.q ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'qa' }) + (i === S.at.q ? ' aria-current="true"' : ''), '<span>' + esc(t.qs[i].label) + '</span>' + IC.ch) + '</li>';
         return s + '</ul>';
       };
@@ -254,7 +254,7 @@
     /* ----- All Topics (TV) / All Questions (Standard View) ----- */
     function allTopics() {
       var std = S.view === 'std', h = '<div class="ah"><h1 class="tt">' + (std ? 'All Questions' : 'All Topics') + '</h1><p class="ls">Open Any Question</p>' + btn('fb sm', a({ k: 'gal', i: -1 }), 'View Gallery') + '</div><div class="cols">';
-      var cols = [[0, 1, 2], [3, 4, 5], [6, 8], [7, 9, 10, 11]];
+      var cols = C.topics.length === 11 ? [[0, 1, 2], [3, 4, 5], [6, 8, 9], [7, 10]] : [[0, 1, 2], [3, 4, 5], [6, 8], [7, 9, 10, 11]];   /* Bio Comfort has eleven topics: Ventilation · Covers & Care · Quality and Natural Support · Delivery keep every column the same height */
       cols.forEach(function (col) {
         h += '<div class="col">';
         col.forEach(function (ti) {
@@ -406,7 +406,7 @@
     function stdLeft() {
       var h = '<h2 class="lh std">Product Details</h2><ul class="ql std">';
       C.topics.forEach(function (t, i) { var on = S.at.k === 'q' && S.at.t === i; h += '<li>' + btn('qb' + (on ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'fe' }) + (on ? ' aria-current="true"' : ''), '<span>' + esc(t.title) + '</span>' + IC.ch) + '</li>'; });
-      return h + '</ul><div class="lf"><p class="b">Standard View</p><p>Choose any section.</p></div>';
+      return h + '</ul><div class="lf"><p class="b">Classic View</p><p>Choose any section.</p></div>';
     }
     function stdCentre() {
       var q = qOf(S.at), t = C.topics[S.at.t];
@@ -467,17 +467,16 @@
         btn('pin' + (on ? ' on' : ''), 'data-hp="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.label) + ': quick answer" style="left:' + p.lx + '%;top:' + p.ly + '%"', esc(p.label) + ' <i>' + (on ? '&minus;' : '+') + '</i>');
     }
     /* one capsule, outlined as the owner drew it (the square tile, the head and its opening) and lifted out of the photo as an excerpt */
-    function extract(src) {   /* the one capsule of the photograph, coloured with a transparent tint that follows its own shape (head and opening): it shows through, and stands out */
-      var O = 'M148 184a214 141 -5 1 0 428 0a214 141 -5 1 0 -428 0Z', Hh = 'M306 173a77 51 -4 1 0 154 0a77 51 -4 1 0 -154 0Z';
+    function extract(src) {   /* the one capsule, in two pale tones that follow its real shapes: the head (the donut with its opening) and the foundation it stands on; the capsule shows through, nothing is outlined */
+      var O = 'M148 184a214 141 -5 1 0 428 0a214 141 -5 1 0 -428 0Z', Hh = 'M306 173a77 51 -4 1 0 154 0a77 51 -4 1 0 -154 0Z', B = 'M272 22L612 167L398 357L86 252Z';
       return '<svg class="xtr" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
-        '<filter id="xs" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
-        '<filter id="xg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>' +
-        '<mask id="xm"><rect width="1200" height="800" fill="#fff"/><path d="' + O + '" fill="#000" filter="url(#xs)"/></mask>' +
-        '<mask id="xr"><rect width="1200" height="800" fill="#000"/><path d="' + O + '" fill="#fff" filter="url(#xs)"/><path d="' + Hh + '" fill="#000" filter="url(#xs)"/></mask>' +
-        '<mask id="xn"><rect width="1200" height="800" fill="#fff"/><path d="' + O + '" fill="#000"/></mask></defs>' +
-        '<rect width="1200" height="800" fill="#fff" fill-opacity=".30" mask="url(#xm)"/>' +
-        '<g mask="url(#xn)"><path d="' + O + '" fill="#2D7DB8" fill-opacity=".5" filter="url(#xg)"/></g>' +
-        '<rect width="1200" height="800" fill="#2F86CC" fill-opacity=".40" mask="url(#xr)" style="mix-blend-mode:multiply"/></svg>';
+        '<filter id="xs" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.4"/></filter>' +
+        '<mask id="xv"><rect width="1200" height="800" fill="#fff"/><path d="' + B + '" fill="#000" filter="url(#xs)" stroke="#000" stroke-width="6" stroke-linejoin="round"/></mask>' +
+        '<mask id="xb"><rect width="1200" height="800" fill="#000"/><path d="' + B + '" fill="#fff" filter="url(#xs)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="' + O + '" fill="#000" filter="url(#xs)"/></mask>' +
+        '<mask id="xh"><rect width="1200" height="800" fill="#000"/><path d="' + O + '" fill="#fff" filter="url(#xs)"/><path d="' + Hh + '" fill="#000" filter="url(#xs)"/></mask></defs>' +
+        '<rect width="1200" height="800" fill="#fff" fill-opacity=".22" mask="url(#xv)"/>' +
+        '<rect width="1200" height="800" fill="#D3E8F7" fill-opacity=".34" mask="url(#xb)" style="mix-blend-mode:multiply"/>' +
+        '<rect width="1200" height="800" fill="#AAD3F0" fill-opacity=".26" mask="url(#xh)" style="mix-blend-mode:multiply"/></svg>';
     }
     function homeCard() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
@@ -490,12 +489,12 @@
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0], img = p && p.img;
       var h = '<header class="oh"><img class="ologo" src="' + LOGO + '" alt=""><p class="obr">Divine DunlopDreams</p>' +
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
-        '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Experience TV') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Standard View') + '</div></header>';
+        '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Interactive View') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Classic View') + '</div></header>';
       h += '<section class="hero"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg">' + HM.tag.map(esc).join(' <br>') + '</p>' +
         btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
-        btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<b>Explore Deeper ' + IC.ch + '</b>') +
+        btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<span class="hp"><b>Explore Deeper</b><i aria-hidden="true">' + IC.ch + '</i></span>') +
         '<div class="nat" role="note"><div class="l"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + rich(HM.nat.no) + '</p></div><div class="r"><p>' + rich(HM.nat.eu) + '</p><p>' + rich(HM.nat.direct) + '</p><p>' + rich(HM.nat.custom) + '</p></div></div></section>';
       h += '<div class="hbar"><div class="htabs n' + HM.tabs.length + '" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
         var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +

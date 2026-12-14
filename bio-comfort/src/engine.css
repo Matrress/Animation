@@ -186,7 +186,6 @@
 .bgi img{grid-area:1/1;width:1334u;height:900u;object-fit:contain;display:block}
 .bgi .bgl{opacity:0;transition:opacity .25s}.bgi .bgl.on{opacity:1}.bgi .bgp{filter:blur(1.5px)}
 .bgc{height:60u;display:flex;align-items:center;justify-content:center;font-size:18u;color:var(--ink2);text-align:center;padding:0 80u}
-.xb{flex:none;width:50u;height:50u;border-radius:12u;display:grid;place-items:center;background:#fff;border-bottom:2u solid var(--line)}.xb svg{width:22u;height:22u}
 
 /* ---------- Select & Buy ---------- */
 .steps .lt{top:240u}.steps .ct{top:240u;padding-top:110u;border-left:0;background:linear-gradient(#E1EBED,#E1EBED) 0 100u/1u calc(100% - 100u) no-repeat}
@@ -402,10 +401,12 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .nat .l .n2{font-size:16u;line-height:22u;margin-top:1u;font-weight:400;color:#5C7A91}
 .nat .r{display:flex;flex-direction:column;gap:1u;font-size:15.5u;line-height:21u;border-left:1.5u solid #CFE0EC;padding-left:26u;font-weight:400;color:#5C7A91}
 .nat b{font-weight:600;color:#0F2A40}
-.hgo{position:absolute;right:30u;top:26u;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:3u;background:#fff;border-radius:12u;padding:15u 22u 14u 26u;border-bottom:3u solid var(--b);box-shadow:0 6u 18u rgba(15,58,90,.16)}
-.hgo span{font-size:13u;line-height:16u;font-weight:500;color:#26445B}
-.hgo b{font-size:19u;line-height:24u;font-weight:600;color:var(--b);display:flex;align-items:center;gap:8u}.hgo b svg{width:18u;height:18u}
-.hgo:hover{background:var(--b)}.hgo:hover span,.hgo:hover b{color:#fff}
+.hgo{position:absolute;right:30u;top:26u;z-index:3;display:block;padding:12u;border-radius:30u;background:linear-gradient(160deg,#17425F 0%,#0A2336 100%);box-shadow:0 16u 36u rgba(8,28,44,.36),inset 0 1u 0 rgba(255,255,255,.12);transition:transform .25s ease,box-shadow .25s ease}
+.hgo .hp{display:flex;align-items:center;gap:22u;padding:11u 11u 11u 28u;border-radius:18u;background:#fff;box-shadow:0 1u 0 rgba(255,255,255,.6) inset}
+.hgo b{font-size:19u;line-height:24u;font-weight:600;letter-spacing:.06em;color:#0B2438;white-space:nowrap}
+.hgo i{flex:none;width:42u;height:42u;border-radius:50%;background:#0B2438;color:#fff;display:grid;place-items:center;transition:transform .25s ease,background .25s ease}
+.hgo i svg{width:18u;height:18u}
+.hgo:hover{transform:translateY(-2u);box-shadow:0 20u 42u rgba(8,28,44,.42),inset 0 1u 0 rgba(255,255,255,.16)}.hgo:hover i{transform:translateX(3u);background:#006591}
 .hlink{top:262u}
 .htabs.n4{gap:56u}
 .xtr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -428,3 +429,4 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .secs.c2 section{margin-top:14u}.secs.c2 h3{font-size:18.5u;line-height:23u}.secs.c2 p{font-size:15.5u;line-height:21u;margin-top:3u}
 .htabs.n4{gap:34u}.htabs.n4 .htab{font-size:21u}
 
+.ql.dn{margin-top:30u;gap:8u}.ql.dn .qb{min-height:56u;padding-top:5u;padding-bottom:5u}
