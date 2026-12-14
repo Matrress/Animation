@@ -14,7 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
-import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY } from './src/content.mjs';
+import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY, DUAL_WHY, WHO } from './src/content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -88,7 +88,7 @@ const CHANNEL_TEXT = [
     to: 'The **central channel** runs the **full depth** of the **natural latex** core, from the top surface to the underside, through every capsule. It is the largest part of a much finer network of **pores** and channels.' },
   { t: 2, q: 1, at: 0, from: 'A moulded channel is large enough to see. The **open cells**', to: 'A moulded channel is large enough to see. It runs **straight through** the core, **open at the top** and **open at the underside**, from edge to edge of the mattress. The **open cells**' },
   { t: 7, q: 0, at: 'qa', from: 'Air has space inside the **open cells** of the **natural latex**, in the **central channels** and between the **capsule heads**.',
-    to: 'Air has space inside the **open cells** of the **natural latex**, between the **capsule heads** and, above all, in the **central channels**. Each one runs the **full depth** of the core, from the top surface to the underside, edge to edge.' },
+    to: 'Air has space inside the **open cells** of the **natural latex**, between the **capsule heads** and, above all, in the **central channels**, each running the **full depth**, from the top surface to the underside.' },
   { t: 7, q: 0, at: 0, from: 'The **central openings** and spaces between heads are visible features of the moulded design.', to: 'The **central channels** run through the whole core and are its strongest ventilation route. The spaces between heads are visible features of the moulded design.' },
   { t: 7, q: 1, at: 'qa', from: 'The larger openings you can see in the core are **moulded channels**.', to: 'The larger openings you can see in the core are **moulded channels**, running from the top surface right through to the underside.' },
   { t: 7, q: 1, at: 1, from: 'The larger **central openings** are a second scale of space. Trace one opening to its **rim**, then look for the **gap** beyond it.',
@@ -246,6 +246,7 @@ function compile(model, book) {
       link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
   };
   C.micro = { films: MICRO.films, rules: MICRO.rules, prod: 'https://media.divinedunlop.com/videos/' };
+  if (/Dual/.test(model.full)) moveWhy(C);
   if (!/Dual/.test(model.full)) moveSynchroniser(C);   // Bio Comfort: the Synchroniser is part of the product, not a menu topic (owner, 14 Dec)
   C.coverTex = HS.covers.map((f) => '__BASE__' + assetName(model.key, f));
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
@@ -277,22 +278,45 @@ function moveSynchroniser(C) {
 /* The owner's own wording (src/content.mjs) replaces the book's questions in place; new questions go to the end of a topic. */
 function applyContent(topics, model) {
   const dual = /Dual/.test(model.full), fill = (s) => s && s.replace(/\{name\}/g, model.full);
-  const list = [].concat(dual ? [] : SYNCHRONISER, CERTIFICATES, DELIVERY);
+  const list = [].concat(dual ? DUAL_WHY : SYNCHRONISER, CERTIFICATES, DELIVERY);
   const keepSetUp = dual ? Object.assign({}, topics[11].qs[2], { label: 'Topper On Top' }) : null;   // Dual Plush: where the two pieces go is its own, so it stays
+  const before = topics.map((t) => t.qs.slice());   // the book's own questions, for the pictures the new ones keep
+  if (dual) {   // "Why Dual Plush?" replaces "Why Bio Comfort?": its capsule questions move to the topics they belong to, "Made To Order" is Delivery's
+    const old = topics[1].qs;
+    topics[3].qs.push(old[0], old[1]); topics[4].qs.push(old[2]); topics[6].qs.push(old[4]);
+    topics[1] = { title: 'Why Dual Plush?', qs: [], groups: topics[1].groups, extras: topics[1].extras };
+  }
   for (const o of list) {
     const [t, i] = o.at, T = topics[t];
     if (!T) throw new Error('content: no topic ' + t);
     const old = o.add ? null : T.qs[i];
     if (o.add ? i !== T.qs.length : !old) throw new Error(`content: question ${t}/${i} does not fit (${T.qs.length} questions)`);
     const keep = t === 5;   // the Synchroniser keeps the book's gallery link
+    const src = o.inherit ? before[o.inherit[0]][o.inherit[1]] : null;
     const q = { label: o.label, title: o.title, lead: fill(o.lead), note: undefined,
-      qa: { fig: null, facts: o.facts, parts: o.parts, closer: null, gallery: keep && old ? old.qa.gallery : null },
-      fe: { fig: null, secs: o.secs.map((s) => ({ h: s.h, b: fill(s.b) })), closer: null, gallery: keep && old ? old.fe.gallery : null } };
+      qa: { fig: src ? src.qa.fig : null, facts: src ? undefined : o.facts,   // a picture and the fact tiles do not both fit the Quick Answer frame
+         parts: o.parts, closer: src ? src.qa.closer : null, gallery: src ? src.qa.gallery : keep && old ? old.qa.gallery : null },
+      fe: { fig: src ? src.fe.fig : null, secs: o.secs.map((s) => ({ h: s.h, b: fill(s.b) })), closer: src ? src.fe.closer : null, gallery: src ? src.fe.gallery : keep && old ? old.fe.gallery : null } };
     if (o.add) T.qs.push(q); else T.qs[i] = q;
   }
+  { const w = WHO[dual ? 'dual' : 'bio'], q = topics[w.at[0]].qs[w.at[1]];   // the first question of "Who Is It For?": the buyer, then the book's own words
+    q.label = w.label; q.title = w.title; q.lead = w.lead; q.qa.fig = null; q.fe.fig = null; q.qa.facts = w.facts;   // text first: the buyer is described in words, with three fact tiles q.qa.parts = w.parts;
+    q.fe.secs = w.secs.map((s) => ({ h: s.h, b: s.b })); }
   if (dual) topics[11].qs.push(keepSetUp);
-  if (!dual) topics[SYNCHRONISER_NOTE.at[0]].qs[SYNCHRONISER_NOTE.at[1]].fe.secs.push({ h: SYNCHRONISER_NOTE.sec.h, b: SYNCHRONISER_NOTE.sec.b });
+  if (!dual) { const sc = topics[SYNCHRONISER_NOTE.at[0]].qs[SYNCHRONISER_NOTE.at[1]].fe.secs; sc[sc.length - 1].b += ' ' + SYNCHRONISER_NOTE.sec.b; }   // one sentence added to the last section: the page has no room for a further section
   if (dual) { const q = topics[DUAL_NOTE.at[0]].qs[DUAL_NOTE.at[1]]; q.fe.secs.push({ h: DUAL_NOTE.sec.h, b: DUAL_NOTE.sec.b }); }
+}
+
+/* Dual Plush: the book's links to the five old "Why Bio Comfort?" questions follow them to their new places */
+function moveWhy(C) {
+  const MOVED = { 0: [3, 5], 1: [3, 6], 2: [4, 6], 3: [11, 0], 4: [6, 5] };
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!o || typeof o !== 'object') return;
+    if (o.k === 'q' && o.t === 1 && typeof o.q === 'number') { const m = MOVED[o.q]; if (!m) throw new Error('Why: no new place for question ' + o.q); o.t = m[0]; o.q = m[1]; }
+    Object.keys(o).forEach((k) => walk(o[k]));
+  };
+  walk(C.gallery); walk(C.studies); walk(C.stepPages); walk(C.guideFig);   // not the topics or the Welcome screen: they already speak the new numbers
 }
 
 /* ---------- the bundle ---------- */
@@ -349,6 +373,7 @@ for (const key of want) {
   const model = MODELS[key]; if (!model) throw new Error('unknown model ' + key);
   const book = JSON.parse(fs.readFileSync(path.join(HERE, 'source', key, 'book.json'), 'utf8'));
   const { C, media } = compile(model, book);
+  if (process.env.DUMP_C) fs.writeFileSync(process.env.DUMP_C + '/' + key + '.C.json', JSON.stringify(C, null, 1));
   const js = bundle(model, C);
   const name = `${key}-tv-${sha(js).slice(0, 20)}.js`;
   for (const f of fs.readdirSync(DIST)) if (new RegExp('^' + key + '-tv-[0-9a-f]{20}\\.js$').test(f)) fs.unlinkSync(path.join(DIST, f));

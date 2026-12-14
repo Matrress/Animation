@@ -79,8 +79,8 @@ export const MODELS = {
         { id: 'mattress', label: 'Mattress', x: 57, y: 91, lx: 78, ly: 86, to: { t: 8, q: 0 }, title: 'What Supports Me Beneath The Topper?',
           body: 'Beneath the topper, the seven-zone natural latex core responds locally to your weight while its continuous base supports you.' }
       ],
-      link: { id: 'both', label: 'Explore Both Layers', to: { t: 5, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
-        body: 'An 8 cm Bio Support latex topper sits on a 20 cm Bio Comfort mattress. Together they measure 28 cm.' },
+      link: { id: 'both', label: 'Explore Both Layers', to: { t: 1, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
+        body: 'A latex topper and a latex mattress, made together as one concept. The mattress carries your weight, the topper follows your shape. An 8 cm Bio Support topper on a 20 cm mattress: 28 cm.' },
       nat: { head: '100% Natural Latex', no: '**No Hybrids** · **pure solid latex foam** only, topper included', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
       selLine: '100% natural latex mattress + topper · custom made to order', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
       tabBody: 'The **natural latex Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'

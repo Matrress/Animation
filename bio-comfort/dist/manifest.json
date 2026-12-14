@@ -1,7 +1,7 @@
 {
  "bio-comfort": {
-  "tv": "bio-comfort-tv-54dcf374545d9fb710c8.js",
-  "bytes": 358843,
+  "tv": "bio-comfort-tv-f9bc394f404d9ee3631e.js",
+  "bytes": 358585,
   "media": [
    "bio-comfort-050d4b4c98226b9d.webp",
    "bio-comfort-a6ca9b9e7fb8c51b.png",
@@ -113,8 +113,8 @@
   }
  },
  "bio-comfort-dual-plush": {
-  "tv": "bio-comfort-dual-plush-tv-9544b7bfa3ba501851ae.js",
-  "bytes": 357096,
+  "tv": "bio-comfort-dual-plush-tv-a9db3555328829a8fc5e.js",
+  "bytes": 373211,
   "media": [
    "bio-comfort-dual-plush-fcdcb20ba2b94401.webp",
    "bio-comfort-dual-plush-a6ca9b9e7fb8c51b.png",
@@ -218,7 +218,7 @@
    "bio-comfort-dual-plush-9ec92994a99e5d74.webp"
   ],
   "topics": 12,
-  "questions": 69,
+  "questions": 76,
   "gallery": 19,
   "studies": 9,
   "host": {

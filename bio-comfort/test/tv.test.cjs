@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..'), REPO = path.join(ROOT, '..');
 const MODELS = process.argv.slice(2).length ? process.argv.slice(2) : ['bio-comfort', 'bio-comfort-dual-plush'];
-const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'bio-tv-'));
+const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'bio-tv-')), DUMP = fs.mkdtempSync(path.join(os.tmpdir(), 'bio-C-'));
 
 let failed = 0, passed = 0;
 function ok(cond, what, extra) { if (cond) { passed++; console.log('  ok  ' + what); } else { failed++; console.log('  FAIL ' + what + (extra ? ' :: ' + extra : '')); } }
@@ -29,6 +29,7 @@ function serve(dir) {
 }
 
 (async () => {
+  execFileSync('node', [path.join(ROOT, 'build-bio.mjs')], { cwd: ROOT, stdio: 'ignore', env: Object.assign({}, process.env, { DUMP_C: DUMP }) });
   for (const m of MODELS) execFileSync('node', [path.join(ROOT, 'preview', 'build-preview.mjs'), OUT, m], { cwd: REPO, stdio: 'inherit' });
   const srv = await serve(OUT), base = 'http://127.0.0.1:' + srv.address().port;
   const browser = await chromium.launch();
@@ -47,30 +48,34 @@ function serve(dir) {
     return { ctx, page, R, errors };
   }
   const h1 = async (R) => clean(await R.locator('#ct h1, #ov h1').first().textContent());
+  /* a page that holds more than the frame pushes its footer (Next / All Topics) out of the frame: the slack must stay >= 0 */
+  const footerIn = (R) => R.evaluate((h) => { const r = h.shadowRoot, ft = r.querySelector('#ct .ft'), st = r.getElementById('st'); return !ft || ft.getBoundingClientRect().bottom <= st.getBoundingClientRect().bottom + 1; });
 
   for (const model of MODELS) {
-    const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'source', model, 'book.json'), 'utf8'));
-    /* the owner's own wording (src/content.mjs) replaces or adds questions after the book: the test reads the same list */
-    {
-      const X = await import('../src/content.mjs'), dual = model === 'bio-comfort-dual-plush';
-      const keep = dual ? book.topics[11].questions[2] : null;
-      for (const o of [].concat(dual ? [] : X.SYNCHRONISER, X.CERTIFICATES, X.DELIVERY)) {
-        const q = { qa: { title: o.title }, fe: { title: o.title } };
-        if (o.add) book.topics[o.at[0]].questions.push(q); else book.topics[o.at[0]].questions[o.at[1]] = q;
-      }
-      if (dual) book.topics[11].questions.push(keep);
-      if (!dual) { const t5 = book.topics[5].questions; [[0, 2], [1, 4], [2, 4], [3, 7]].forEach(([i, to]) => book.topics[to].questions.push(t5[i])); book.topics.splice(5, 1); }   // the Synchroniser lives in Capsule Core, Cloud Comfort and Ventilation
-    }
-    const want = { 'bio-comfort': 67, 'bio-comfort-dual-plush': 69 }[model];
+    /* the book as the engine gets it: the compiled content (source book + the owner's own wording, src/content.mjs), dumped by the build */
+    const C = JSON.parse(fs.readFileSync(path.join(DUMP, model + '.C.json'), 'utf8'));
+    const book = { topics: C.topics.map((t) => ({ title: t.title, questions: t.qs.map((q) => ({ qa: { title: q.title }, fe: { title: q.title } })) })) };
+    const want = { 'bio-comfort': 67, 'bio-comfort-dual-plush': 76 }[model];
     const nq = book.topics.reduce((n, t) => n + t.questions.length, 0);
     console.log('\n' + model);
     const wantT = model === 'bio-comfort' ? 11 : 12;
     ok(book.topics.length === wantT && nq === want, `${wantT} topics, ${want} questions in the book (found ${book.topics.length}, ${nq})`);
 
+    /* the idea, the how and the who: Dual Plush opens with its own Why topic; both models say who the mattress is for */
+    {
+      const dual = model === 'bio-comfort-dual-plush', who = book.topics.find((t) => t.title === 'Who Is It For?');
+      ok(!!who && clean(who.questions[0].qa.title) === (dual ? 'Who Is Dual Plush For?' : 'Who Is Bio Comfort For?'), 'the first question of "Who Is It For?" says who this mattress is for');
+      if (dual) {
+        const w = book.topics[1], names = w.questions.map((q) => clean(q.qa.title));
+        ok(w.title === 'Why Dual Plush?' && w.questions.length === 8, 'Dual Plush opens with its own Why topic (8 questions)');
+        ok(['Why Dual Plush?', 'How Does Dual Plush Work?', 'Who Is Dual Plush For?'].every((n) => names.indexOf(n) >= 0), 'it holds the idea, how it works and who it helps', names.join(' | '));
+      }
+    }
+
     /* 1. every question is reachable from All Topics, and both of its tabs open */
     {
       const { ctx, R, errors } = await open(model, { k: 'all' });
-      let bad = [];
+      let bad = [], over = [];
       for (let ti = 0; ti < book.topics.length; ti++) {
         for (let qi = 0; qi < book.topics[ti].questions.length; qi++) {
           const q = book.topics[ti].questions[qi];
@@ -80,12 +85,15 @@ function serve(dir) {
           await sec.locator('.ab').nth(qi).click();
           const t1 = await h1(R);
           if (t1 !== clean(q.qa.title)) bad.push(`${ti}.${qi} QA "${t1}" ≠ "${clean(q.qa.title)}"`);
+          if (!(await footerIn(R))) over.push(`${ti}.${qi} QA`);
           if (await R.locator('.tabs .tab').count()) await R.locator('.tabs .tab').nth(1).click();   // the designed Delivery pages have one page, no tabs
           const t2 = await h1(R);
           if (t2 !== clean(q.fe.title)) bad.push(`${ti}.${qi} FE "${t2}" ≠ "${clean(q.fe.title)}"`);
+          if (!(await footerIn(R))) over.push(`${ti}.${qi} FE`);
         }
       }
       ok(!bad.length, `all ${nq} questions open from All Topics, Quick Answer and Full Explanation`, bad.slice(0, 4).join(' | '));
+      ok(!over.length, `no question page overflows the frame (footer stays inside) in ${nq} questions`, over.slice(0, 6).join(' | '));
       ok(!errors.length, 'no script errors while reading', errors.slice(0, 3).join(' | '));
       await ctx.close();
     }

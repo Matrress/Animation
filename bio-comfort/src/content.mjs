@@ -43,7 +43,7 @@ export const SYNCHRONISER = [
 
 /* ---------- Dual Plush: no Synchroniser; the topper does it at a higher level (owner, 14 Dec) ---------- */
 /* Bio Comfort: the Synchroniser belongs to the product description (owner, 14 Dec): one more section in the first Discover question */
-export const SYNCHRONISER_NOTE = { at: [0, 0], sec: { h: 'A Seven-Zone Synchroniser', b: 'Above the capsule core sits a **seven-zone Synchroniser** of **100% natural latex**, with the **same firmness** as the mattress. It is **part of the Bio Comfort concept**, not an accessory: it brings the whole mattress into step.' } };
+export const SYNCHRONISER_NOTE = { at: [0, 0], sec: { h: 'A Seven-Zone Synchroniser', b: 'It has the **same firmness** as the mattress and is **part of the Bio Comfort concept**, not an accessory.' } };
 export const DUAL_NOTE = { at: [5, 0], sec: { h: 'No Synchroniser Here', b: 'Bio Comfort Dual Plush does **not** have a Synchroniser. Here that work is done at a **higher level** by the **topper**.' } };
 
 /* ---------- certificates and European production, as Botanic states them (both models; {name} = the model) ---------- */
@@ -125,3 +125,113 @@ export const DELIVERY = [
       { h: 'Turn It Every Month, For The First Six Months', b: 'Turn the mattress about once a month during the first six months, and then regularly. Turning keeps the surface even over the years, and it is what helps a well-made mattress keep its shape for a long time.' }
     ] }
 ];
+
+/* ---------- Dual Plush: "Why Dual Plush?" (owner, 14 Dec) ----------
+   The first topic of Botanic Dual Plush is "Why Dual Plush?" (the concept, between two firmnesses, combined comfort, confidence, your weight
+   decides, precision, adapt your comfort, Original or Dual Plush). Bio Comfort Dual Plush gets the same story in the same order, in Bio words:
+   a latex mattress and a latex topper, the Bio Support topper (Botanic's classic in topper form) in the place of the Synchroniser, 20 cm + 8 cm = 28 cm,
+   Light Mix and Safe Mix only. Every figure and weight band is the one already in the book or in models.mjs. `inherit` = [topic, question] of the
+   BC06 book whose picture, closer look and gallery link the new question keeps. The five old "Why Bio Comfort?" questions move to
+   Nature & Design (Same Latex, The Design Choice), Cloud Comfort (Support And Feel) and Who Is It For? (Inside Other Beds); "Made To Order" is Delivery's. */
+export const DUAL_WHY = [
+  { at: [1, 0], add: true, inherit: [5, 0], label: 'The Idea', title: 'Why Dual Plush?',
+    lead: 'Dual Plush puts a **100% natural latex topper** on a **100% natural latex mattress** and makes them together as **one concept**. The **mattress carries** your weight. The **topper follows** your shape.',
+    facts: [{ k: 'The mattress', v: 'Carries your weight' }, { k: 'The topper', v: 'Follows your shape' }, { k: 'Together', v: '20 cm + 8 cm = 28 cm' }],
+    parts: ['Support And Softness', 'Innovation Meets The Classic'],
+    secs: [
+      { h: 'Support And Softness In One System', b: 'The **mattress** carries you and the **topper** meets you, so you do not trade one for the other. A **separate, softer layer** follows your **shoulders** and **hips** while the **support** stays put.' },
+      { h: 'Innovation Meets The Classic', b: 'The **Bio Support topper** is the established **Botanic seven-zone** design as a topper, above the **Bio Comfort capsule core**. **Innovation** and **proven classic**, both **100% natural Dunlop latex**: no hybrid, no third layer.' }
+    ] },
+  { at: [1, 1], add: true, inherit: [5, 1], label: 'How It Works', title: 'How Does Dual Plush Work?',
+    lead: 'Your weight meets the **topper** first. It **yields** at the shoulders and hips, while the **capsule mattress** beneath takes the deeper load through its **seven zones** and **continuous base**.',
+    facts: [{ k: 'First touch', v: 'The topper yields softly' }, { k: 'Deeper load', v: 'The capsule core carries it' }, { k: 'When you turn', v: 'Latex springs back' }],
+    parts: ['The Topper Meets You', 'The Core Carries You', 'When You Turn'],
+    secs: [
+      { h: 'The Topper Meets You', b: 'The **Bio Support topper** spans many capsule heads, so the first contact is **softer**.' },
+      { h: 'The Core Carries You', b: 'The **18 cm capsule core** flexes zone by zone over one **continuous base**.' },
+      { h: 'When You Turn', b: 'Some latex **springs back**, some **yields**; the **support** stays steady.' }
+    ] },
+  { at: [1, 2], add: true, label: 'Who It Helps', title: 'Who Is Dual Plush For?',
+    lead: 'Dual Plush is for you if you **hesitate between two firmnesses**, sit on the **edge of two levels**, or simply want **more comfort** on the **same support**.',
+    facts: [{ k: 'Between two levels', v: 'Both feel almost right' }, { k: 'A softer first touch', v: 'Without losing support' }, { k: 'More freedom', v: 'Lift the topper after you buy' }],
+    parts: ['Between Two Levels', 'A Softer First Touch', 'The Buyer It Suits'],
+    secs: [
+      { h: 'You Sit Between Two Levels', b: 'Your body weight sits close to the **boundary** between two firmness levels and **both feel almost right**. Dual Plush pairs the **two neighbouring levels**: the firmer one becomes the **mattress**, the softer one the **topper**.' },
+      { h: 'You Want A Softer First Touch', b: 'You like a **lighter, more cushioned** first contact than a single latex mattress gives, but you still want **real support** beneath your shoulder, waist and hips.' },
+      { h: 'You Like To Keep Your Options', b: 'With **separate covers** you can lift the **topper** to air, turn or care for it. With **one shared cover** you handle both pieces together. Any change of use is agreed with us first, so the support stays right for your body.' },
+      { h: 'The Buyer It Suits', b: 'You want to understand **what is engineered** and to **choose for yourself**: a **custom-made**, **100% natural latex** mattress and topper, produced in **Europe** and bought **directly from the manufacturer**.' },
+      { h: 'When Bio Comfort May Suit You Better', b: 'If **one firmness** already feels exactly right and you prefer the **surface built into one mattress**, look at **Bio Comfort**.' }
+    ] },
+  { at: [1, 3], add: true, inherit: [5, 2], label: 'Between Two Firmnesses', title: 'What If I Am Between Two Firmness Levels?',
+    lead: 'Dual Plush pairs **two neighbouring firmness levels**. The **firmer** one goes underneath for **support** and the **softer** one sits on top for **comfort**. You stop rejecting one of two good answers.',
+    facts: [{ k: 'Light Mix', v: 'Medium mattress + Soft topper' }, { k: 'Safe Mix', v: 'Firm mattress + Medium topper' }, { k: 'No guesswork', v: 'Only approved pairs' }],
+    parts: ['Two Neighbours', 'Two Approved Pairs'],
+    secs: [
+      { h: 'Two Neighbours', b: 'Near the edge of a level, the **neighbouring level** is the natural partner.' },
+      { h: 'Two Approved Pairs', b: '**Light Mix** (Medium mattress, Soft topper) and **Safe Mix** (Firm mattress, Medium topper). No random mixing and no guesswork: two neighbouring levels cover a **wider range of comfort** than one.' }
+    ] },
+  { at: [1, 4], add: true, inherit: [0, 0], label: 'Where Softness Comes From', title: 'Where Does The Softness Come From?',
+    lead: 'You meet the **topper** first. It **yields** at the shoulders and hips while the **mattress** underneath carries your weight. They do **two different jobs**.',
+    facts: [{ k: 'The topper', v: 'Softer contact' }, { k: 'The mattress', v: 'Firmer base' }],
+    parts: ['Two Different Jobs', 'Support And Softness Together'],
+    secs: [
+      { h: 'Two Different Jobs', b: 'A **stable base** supports you; an **elastic surface** relieves pressure.' },
+      { h: 'Support And Softness Together', b: 'The **mattress carries the weight**, so the topper can be **softer**.' },
+      { h: 'Still Latex', b: 'The surface **springs back** as you turn instead of holding a deep impression.' }
+    ] },
+  { at: [1, 5], add: true, inherit: [5, 2], label: 'Your Weight Decides', title: 'What Sets The Firmness?',
+    lead: 'Start with **your own body weight**. The **mattress** follows the firmness your weight calls for and the **topper** is the **softer neighbouring** level on top of it.',
+    facts: [{ k: 'Light Mix', v: 'Under 60 kg' }, { k: 'Safe Mix', v: '60 to under 95 kg' }, { k: 'Build and feel', v: 'Fine-tune the choice' }],
+    parts: ['Weight First', 'Proportions Second', 'Preference Third'],
+    secs: [
+      { h: 'Weight First', b: '**Light Mix** under **60 kg**, **Safe Mix** from **60 to under 95 kg**: recommended ranges, not limits. Use your own weight, not the weight of two people.' },
+      { h: 'Proportions Second', b: 'Your **build and sleeping position** change how your weight loads the latex.' },
+      { h: 'Preference Third', b: 'Your **preferred feel** adds to a sound starting point. At **95 kg and over**, or if unsure, **ask us**.' }
+    ] },
+  { at: [1, 6], add: true, inherit: [5, 0], label: 'Only Two Parts', title: 'Why Just Two Components?',
+    lead: 'More layers do not make a better mattress. A good fit depends on how well the parts **work together**, so every part has **one job**: the **mattress supports** you and the **topper adapts** to you.',
+    facts: [{ k: 'Mattress', v: '20 cm, capsule core' }, { k: 'Topper', v: '8 cm, Bio Support' }, { k: 'Total', v: '28 cm of natural latex' }],
+    parts: ['Every Layer Has A Job', 'Every Centimetre Works'],
+    secs: [
+      { h: 'Every Layer Has A Job', b: 'Exactly **two functional components**, nothing added only to lengthen a list.' },
+      { h: 'Every Centimetre Works', b: '**20 cm** mattress and **8 cm** topper make **28 cm** of working latex.' },
+      { h: 'Nothing Hidden', b: 'No springs, no third component. The **Bio Support topper** takes the place of the Synchroniser in Bio Comfort.' }
+    ] },
+  { at: [1, 7], add: true, inherit: [0, 3], label: 'Dual Plush Or Bio Comfort?', title: 'Which One Is Right For Me?',
+    lead: 'Choose **Bio Comfort** if **one firmness** suits you and you like the surface built into **one mattress**. Choose **Dual Plush** if you sit **between two levels** or want **more surface comfort**.',
+    facts: [{ k: 'Bio Comfort', v: 'One mattress, Synchroniser inside' }, { k: 'Dual Plush', v: 'Mattress + Bio Support topper' }, { k: 'Depth', v: '28 cm in Dual Plush' }],
+    parts: ['Bio Comfort', 'Dual Plush', 'The Same Latex'],
+    secs: [
+      { h: 'Bio Comfort', b: 'A **Synchroniser** inside the mattress: **one firmness**, one depth.' },
+      { h: 'Dual Plush', b: 'The **Bio Support topper** replaces it: **two neighbouring firmnesses**, **28 cm**.' },
+      { h: 'The Same Latex, The Same Promise', b: 'Both are **100% natural Dunlop latex**, custom made in Europe. The difference is the **comfort architecture**.' }
+    ] }
+];
+
+/* ---------- "Who Is It For?" (owner, 14 Dec): the buyer each model is made for ----------
+   Botanic states it in the same terms: Original "for people who want one clear firmness and stable support"; Dual Plush "for you if you hesitate
+   between two firmnesses, sit on the edge of two levels, or simply want more comfort on the same support". The buyer line is the owner's own
+   brief for the television (a demanding customer who wants to understand what is engineered and choose for themselves). The first question of
+   the topic is replaced in place (its old text stays below as two sections); nothing here makes a medical claim. */
+export const WHO = {
+  bio: { at: [6, 0], prepend: true, label: 'Who It Is For', title: 'Who Is Bio Comfort For?',
+    lead: 'Bio Comfort is for sleepers who want a **light, responsive natural latex surface** with **steady support** beneath: room for the **shoulder** and contact for the **waist**.',
+    facts: [{ k: 'The sleeper', v: 'Room at the shoulder, contact at the waist' }, { k: 'The buyer', v: 'Wants to understand and to choose' }, { k: 'The firmness', v: 'One that feels right' }],
+    parts: ['The Sleeper', 'The Buyer', 'One Firmness'],
+    secs: [
+      { h: 'The Sleeper', b: 'You like to feel **held up**, yet want **room for your shoulder** to settle. You may sleep on your **side**, **turn often**, or prefer a surface that **springs back** rather than one that holds an impression.' },
+      { h: 'The Buyer', b: 'You want to understand **what is engineered** and to **choose for yourself**. Bio Comfort is **100% natural Dunlop latex**, produced in **Europe**, **custom made to order** and bought **directly from the manufacturer**.' },
+      { h: 'One Firmness You Can Name', b: 'It suits you if **one firmness** feels right. Your **body weight and proportions** guide the choice, and you can ask us if you are close to the boundary between two levels.' },
+      { h: 'If You Are Between Two Levels', b: 'If you hesitate between two firmnesses, look at **Bio Comfort Dual Plush**: a **softer topper** over a **firmer mattress**.' }
+    ] },
+  dual: { at: [6, 0], prepend: true, label: 'Who It Is For', title: 'Who Is Dual Plush For?',
+    lead: 'Dual Plush is for sleepers who want a **soft first touch** with **steady support** underneath, and for anyone who **hesitates between two firmnesses**.',
+    facts: [{ k: 'The sleeper', v: 'A soft first touch, steady support' }, { k: 'Between two levels', v: 'Both feel almost right' }, { k: 'The buyer', v: 'Wants to understand and to choose' }],
+    parts: ['The Sleeper', 'Between Two Levels', 'The Buyer'],
+    secs: [
+      { h: 'The Sleeper', b: 'You like a **soft first touch** but want your **shoulder**, **waist** and **hips** carried by **steady support**. You may sleep on your **side**, **turn often**, or prefer a surface that **springs back**.' },
+      { h: 'Between Two Levels', b: 'Your body sits close to the **boundary** between two firmness levels, or you simply want **more comfort** on the **same support**. The **topper** and the **mattress** let you have both neighbouring levels.' },
+      { h: 'The Buyer', b: 'You want to understand **what is engineered** and to **choose for yourself**: **100% natural latex**, produced in **Europe**, **custom made to order** and bought **directly from the manufacturer**.' },
+      { h: 'If One Firmness Is Enough', b: 'If **one firmness** already feels exactly right and you prefer the surface **built into one mattress**, look at **Bio Comfort**.' }
+    ] }
+};
