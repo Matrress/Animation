@@ -16,7 +16,7 @@
     R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Experience TV" aria-label="' + esc(M.full) + ', 100% natural latex mattress: Experience TV">' +
       '<header class="hd" id="hd"></header><nav class="band" id="band" aria-label="Explore"></nav><div class="sv" id="sv" hidden></div>' +
       '<div class="lt" id="lt"></div><main class="ct" id="ct"></main><aside class="rt" id="rt" aria-label="Your selection"></aside>' +
-      '<div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
+      '<div class="mv" id="mv" hidden></div><div class="hm" id="hm" hidden></div><div class="ov" id="ov" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>';
     var W = R.querySelector('#bc'), ST = R.querySelector('#st');
     function $(s) { return R.querySelector(s); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -42,6 +42,8 @@
       ch: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       bk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      ps: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11M13.5 4.5v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      pl: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor"/></svg>',
       x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
     };
 
@@ -531,7 +533,7 @@
       hmEl.hidden = k !== 'home';
       if (k === 'home') {
         ov.hidden = true; ov.innerHTML = ''; sv.hidden = true; lt.innerHTML = ''; ct.innerHTML = ''; $('#rt').innerHTML = ''; $('#band').innerHTML = ''; $('#hd').innerHTML = '';
-        hmEl.innerHTML = home(); fit(); return;
+        hmEl.innerHTML = home(); micro(); fit(); return;
       }
       hmEl.innerHTML = '';
       $('#hd').innerHTML = header();
@@ -553,7 +555,29 @@
       W.classList.toggle('wide', k === 'all' || k === 'gal');
       W.classList.toggle('steps', stepLike);
       $('#rt').innerHTML = right();
+      micro();
       fit();
+    }
+    /* ---------- the micro films: small, muted, beside the questions they belong to; the same element stays while the topic stays ---------- */
+    var MVB = /^https:\/\/media\.divinedunlop\.com\//.test(window.__DDTVX_CONFIG.base || '') ? C.micro.prod : window.__DDTVX_CONFIG.base;
+    var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function microFor() {
+      if (S.view !== 'tv' || S.at.k !== 'q') return null;
+      var r = C.micro.rules, i, x;
+      for (i = 0; i < r.length; i++) { x = r[i]; if (x.t === S.at.t && (x.from == null || (S.at.q >= x.from && S.at.q <= x.to))) return x.film; }
+      return null;
+    }
+    function micro() {
+      var el = $('#mv'), key = microFor(), v;
+      if (!key) { if (el._k) { v = el.querySelector('video'); if (v) v.pause(); el.innerHTML = ''; el._k = null; } el.hidden = true; return; }
+      if (el._k !== key) {
+        var f = C.micro.films[key];
+        el.innerHTML = '<video src="' + esc(MVB + f.file) + '" data-file="' + esc(f.file) + '" muted loop playsinline preload="metadata" tabindex="-1" aria-label="' + esc(f.alt) + '"></video>' +
+          btn('mvb', 'data-mv aria-label="' + (REDUCED ? 'Play' : 'Pause') + ' the short film" aria-pressed="' + (REDUCED ? 'false' : 'true') + '"', REDUCED ? IC.pl : IC.ps) + '<p>' + esc(f.cap) + '</p>';
+        el._k = key; v = el.querySelector('video'); v.muted = true;
+        if (!REDUCED) { var p = v.play(); if (p && p.catch) p.catch(function () { /* the browser may hold it back: the button plays it */ }); }
+      }
+      el.hidden = false;
     }
     function drawPrice() { var p = $('#price'); if (p) p.innerHTML = priceHtml(); }
 
@@ -571,6 +595,7 @@
       var ht = el.getAttribute('data-ht');
       if (ht != null) { S.ht = +ht; S.hp = null; keep(); draw(); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
       if (el.hasAttribute('data-hp-stay')) return;
+      if (el.hasAttribute('data-mv')) { var mv = $('#mv video'); if (mv) { if (mv.paused) { mv.play(); el.setAttribute('aria-pressed', 'true'); el.setAttribute('aria-label', 'Pause the short film'); el.innerHTML = IC.ps; } else { mv.pause(); el.setAttribute('aria-pressed', 'false'); el.setAttribute('aria-label', 'Play the short film'); el.innerHTML = IC.pl; } } return; }
       if (el.hasAttribute('data-back')) { back(); return; }
       var pk = el.getAttribute('data-pick');
       if (pk) {

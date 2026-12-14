@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { MODELS, HOME_SHARED } from './src/models.mjs';
+import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -201,6 +201,7 @@ function compile(model, book) {
     tabs: HS.tabs.map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
       link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
   };
+  C.micro = { films: MICRO.films, rules: MICRO.rules, prod: 'https://media.divinedunlop.com/videos/' };
   C.coverTex = HS.covers.map((f) => '__BASE__' + assetName(model.key, f));
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
   JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });

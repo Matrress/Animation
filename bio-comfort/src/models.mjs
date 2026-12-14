@@ -85,6 +85,22 @@ export const MODELS = {
 };
 
 /* Shared by both models: the lower half of the Welcome screen (BC08 p. 1–6) and the core photo with its two points */
+/* The micro films (owner, 14 Dec): the three short films the Botanic television already shows, shared files on media.divinedunlop.com/videos/
+   (no sound, 910 x 512, index first). Nothing is uploaded: the television only points at them. They sit in the left column of the questions
+   they belong to, small and muted, never over a picture or a text. Question numbers are the same in both books. */
+export const MICRO = {
+  films: {
+    zones: { file: 'natural-latex-7-zone-spinal-alignment.mp4', cap: 'Watch: the seven zones', alt: 'Short film, no sound: a woman lies on her side while seven natural latex support zones, from head to ankle, follow her spine' },
+    origin: { file: 'natural-latex-milk-to-foam-origin.mp4', cap: 'Watch: the natural origin', alt: 'Short film, no sound: from the trees and the milky latex to natural Dunlop latex foam' },
+    ventilation: { file: 'natural-latex-airflow-ventilation-channels.mp4', cap: 'Watch: air through latex', alt: 'Short film, no sound: a fine cloth lifts above open-cell natural latex to show how air moves' }
+  },
+  rules: [
+    { film: 'zones', t: 5 }, { film: 'zones', t: 8, from: 3, to: 6 },     // Synchroniser / Dual Plush; Natural Support: Seven Zones group
+    { film: 'ventilation', t: 7 },                                       // Ventilation
+    { film: 'origin', t: 3, from: 4, to: 4 }, { film: 'origin', t: 10, from: 0, to: 0 }, { film: 'origin', t: 10, from: 4, to: 4 }   // Where natural latex begins; From sap to foam
+  ]
+};
+
 export const HOME_SHARED = {
   core: { file: 'home-capsules.webp', alt: 'Close view of the latex capsule heads with their central openings and the gaps between them',
     points: [

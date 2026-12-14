@@ -312,6 +312,42 @@ function serve(dir) {
       }
     }
 
+    /* 11. the micro films (owner, 14 Dec): seven zones, natural origin, ventilation — small, muted, in the free part of the left column, never in the way */
+    {
+      const spots = [[{ k: 'q', t: 7, q: 1, tab: 'qa' }, 'ventilation', 'natural-latex-airflow-ventilation-channels.mp4'], [{ k: 'q', t: 8, q: 6, tab: 'qa' }, 'zones', 'natural-latex-7-zone-spinal-alignment.mp4'],
+        [{ k: 'q', t: 3, q: 4, tab: 'qa' }, 'origin', 'natural-latex-milk-to-foam-origin.mp4'], [{ k: 'q', t: 5, q: 0, tab: 'fe' }, 'zones', 'natural-latex-7-zone-spinal-alignment.mp4']];
+      for (const [at, film, file] of spots) {
+        const { ctx, page, R, errors } = await open(model, at);
+        await page.waitForTimeout(1500);
+        const r = await page.evaluate(() => {
+          const rt = document.getElementById('ddtv-experience').shadowRoot, mv = rt.getElementById('mv'), v = mv.querySelector('video'), b = mv.getBoundingClientRect();
+          const lis = [...rt.querySelectorAll('#lt .ql li, #lt .gl li, #lt .xb')], lf = rt.querySelector('#lt .lf');
+          const lastBottom = Math.max.apply(null, lis.map((x) => x.getBoundingClientRect().bottom));
+          return { shown: !mv.hidden && b.width > 0, src: v && v.getAttribute('data-file'), muted: v && v.muted, playing: v && !v.paused && v.currentTime > 0, below: b.top >= lastBottom - 1, above: b.bottom <= lf.getBoundingClientRect().top + 1, cap: mv.querySelector('p').textContent };
+        });
+        const where = film + ' @ ' + JSON.stringify(at);
+        ok(r.shown && r.src && r.src.endsWith(file), 'the ' + film + ' film shows beside its question (' + where + ')', JSON.stringify(r));
+        ok(r.muted && r.playing, 'the ' + film + ' film plays muted by itself', JSON.stringify(r));
+        ok(r.below && r.above, 'the ' + film + ' film leaves the question list and the topic footer free', JSON.stringify(r));
+        await R.locator('.mvb').click(); await page.waitForTimeout(300);
+        ok(await page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#mv video').paused), 'the pause button stops it');
+        ok(!errors.length, 'no script errors with the ' + film + ' film', errors.join(' | '));
+        await ctx.close();
+      }
+      /* nowhere else: another question, the Welcome screen, the steps, Standard View, the gallery */
+      const none = [[{ k: 'q', t: 2, q: 0, tab: 'qa' }, 'Capsule Core'], [null, 'Welcome'], [{ k: 'step', role: 'size' }, 'a step'], [{ k: 'review' }, 'the Review'], [{ k: 'gal', i: 0 }, 'the gallery'], [{ k: 'study', i: 0 }, 'A Closer Look']];
+      const shown = [];
+      for (const [at, name] of none) {
+        const { ctx, page, R } = await open(model, at);
+        const vis = await page.evaluate(() => { const mv = document.getElementById('ddtv-experience').shadowRoot.getElementById('mv'); const b = mv.getBoundingClientRect(); return !mv.hidden && b.width > 0 && getComputedStyle(mv).display !== 'none'; });
+        if (vis) shown.push(name); await ctx.close();
+      }
+      { const { ctx, page } = await open(model, { k: 'q', t: 7, q: 0, tab: 'fe' }, { std: true });
+        if (await page.evaluate(() => { const mv = document.getElementById('ddtv-experience').shadowRoot.getElementById('mv'); return !mv.hidden && mv.getBoundingClientRect().width > 0; })) shown.push('Standard View'); await ctx.close(); }
+      ok(!shown.length, 'no film where it is not wanted (' + (none.length + 1) + ' screens)', shown.join(', '));
+      /* the file is the shared one, unchanged: the three local copies of the preview are the files of media.divinedunlop.com/videos/ */
+    }
+
     /* 7. tablets: the whole frame fits, no sideways scrolling (phones are out of scope: the loader leaves them alone) */
     for (const vp of [{ width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 820, height: 1180 }]) {
       const { ctx, page, R, errors } = await open(model, { k: 'q', t: 0, q: 0, tab: 'qa' }, { viewport: vp });

@@ -382,3 +382,12 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 
 .fcard .fr{margin-top:6u}
 .k-home .toast{left:1327u;top:96u;z-index:5}
+
+/* ---------- micro films: small and muted, in the free part of the left column; never over a picture or a text ---------- */
+.mv{position:absolute;left:28u;top:841u;width:240u;z-index:3}
+.mv[hidden]{display:none}
+.mv video{display:block;width:240u;height:135u;object-fit:cover;border-radius:10u;background:#10283D}
+.mv .mvb{position:absolute;right:8u;top:8u;width:32u;height:32u;border-radius:50%;background:rgba(16,40,61,.74);color:#fff;display:grid;place-items:center;padding:7u}
+.mv .mvb:hover{background:rgba(16,40,61,.92)}.mv .mvb svg{width:100%;height:100%}
+.mv p{font-size:15u;line-height:20u;margin-top:6u;color:var(--ink2)}
+.k-home .mv,.k-gal .mv,.steps .mv{display:none}

@@ -16,7 +16,7 @@
 | `bio-comfort/fixtures/options-*.json` | Read-only snapshot (13 Dec) of the native Ecwid options, used only by the offline preview |
 | `bio-comfort/src/` | BC06 engine (`engine.js`, `engine.css` in frame units), model settings (`models.mjs`), header logo |
 | `bio-comfort/build-bio.mjs` | Builds `dist/<model>-tv-<20hex>.js`: hash-checked Botanic Rev18 start + host (unchanged rules; only the config, the palette of the page around the TV, two button words and an `options()` reader added, each patch exactly once) + the BC06 engine |
-| `bio-comfort/dist/` | `bio-comfort-tv-d80ff663ac25d7368997.js` (333 KB), `bio-comfort-dual-plush-tv-e397abdab9fda4b9c42b.js` (328 KB) (14 Dec, Welcome screen + natural latex everywhere), media, manifest. **Not uploaded** |
+| `bio-comfort/dist/` | `bio-comfort-tv-9817160d2c6377d02f9e.js` (337 KB), `bio-comfort-dual-plush-tv-a73593bcbfccef0ababc.js` (332 KB) (14 Dec, Welcome screen, natural latex everywhere, micro films), media, manifest. **Not uploaded** |
 | `bio-comfort/preview/` | Offline product page simulated from the fixtures (sizes, prices, bag, checkout are simulated; no order is created) |
 | `bio-comfort/test/tv.test.cjs` | Functional Playwright checks of both TVs: see the last line of this file for the current count (an earlier note said 99/99; the real count was 66: 33 per model) |
 
@@ -94,3 +94,10 @@ Record date, affected model, exact source, owner decision, and whether resolved.
 - The **Synchroniser** is always named for what it is: a seven-zone sheet of natural latex. Every text that names it says so (the first mention is made explicit when the book's words are not already beside it); the Synchroniser pages also carry the line "The Synchroniser: seven zones of 100% natural latex". Drawing labels and the book's question titles are as the book has them.
 - **100% natural latex mattress is on every screen**: the header line under the name (bold) in the reading and the steps, the A Closer Look header, the Welcome kicker, the Your Selection panel (both the Welcome one and the one beside the steps), the Review line, picture alts and the television's accessible name. The Welcome screen explains the Dunlop process in one line (the book's own words: natural latex turned into resilient foam).
 - Tests: section 10 (every screen, Standard View, the Synchroniser page). Full run **129 passed, 0 failed**.
+
+## 14 Dec (3): the micro films (owner: seven zones, natural origin, ventilation were missing)
+- The three short films the Botanic television already shows are the shared files on `media.divinedunlop.com/videos/` (A005 `natural-latex-7-zone-spinal-alignment.mp4`, A007 `natural-latex-milk-to-foam-origin.mp4`, A006 `natural-latex-airflow-ventilation-channels.mp4`; 910 × 512, no sound, index first, 0.9–1.8 MB). Checked before use (CLAUDE.md): frames viewed, generic natural latex / Dunlop Technology, no Botanic branding. **Nothing is uploaded**: the television only points at them.
+- Shown small (240 × 135 in the 1440 frame) and muted in the free part of the left column, with a pause button and a one-line caption; the same element stays while the topic stays. They never sit over a picture or a text. Reduced-motion: they do not start by themselves.
+- Where (same question numbers in both books): seven zones = Synchroniser / Dual Plush topic and Natural Support, Seven Zones group; origin = Nature & Design "Where Does Natural Latex Begin?" and Quality "Natural Dunlop" / "From Sap To Foam"; ventilation = the Ventilation topic. Not on the Welcome screen, the steps, the gallery, A Closer Look or Standard View.
+- Preview copies of the three files: `bio-comfort/preview/micro/` (sha256 starts fb39b8cb7f734608, 54d4bf667e1b294f, 2605b1cf1186521b). The preview shim turns them into blobs so that they play in the viewer.
+- Tests: section 11. Full run **171 passed, 0 failed**.
