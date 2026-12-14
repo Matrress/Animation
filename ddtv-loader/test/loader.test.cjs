@@ -7,7 +7,12 @@ const path = require('path');
 
 const HERE = __dirname;
 const V26 = fs.readFileSync(path.join(HERE, 'loader-v2.6.reference.js'), 'utf8');
-const V27 = fs.readFileSync(path.join(HERE, '..', 'ddtv-loader-v2.7.js'), 'utf8');
+/* 2.7 is tested as it is pasted into Ecwid: the loader script of the paste file (the readable source is ddtv-loader-v2.7.js).
+   The Custom JS field keeps 6000 characters at most and silently cuts the rest, so the whole paste must fit. */
+const PASTE = fs.readFileSync(path.join(HERE, '..', 'CUSTOM-JS-FIELD-PASTE-v2.7-ALL-MODELS.html'), 'utf8');
+if (PASTE.length > 5800) { console.error('FAIL the paste is ' + PASTE.length + ' characters; the Custom JS field keeps 6000'); process.exit(1); }
+const V27 = PASTE.slice(PASTE.lastIndexOf('<script>') + 8, PASTE.lastIndexOf('</script>'));
+if (!/__ddtvLoader/.test(V27) || /<\/?(script|body|html)/i.test(V27)) { console.error('FAIL the loader script of the paste is not whole'); process.exit(1); }
 const H20 = 'a1b2c3d4e5f60718293a';
 const ptr = (o) => `<div id="ddtv-pointer" hidden data-ddtv-v="1" data-ddtv-model="${o.model}" data-ddtv-channel="${o.channel}" data-ddtv-product="${o.id}" data-ddtv-tv="${o.tv}" data-ddtv-phone="${o.phone || o.tv}"></div>`;
 const LONG = '<p>' + 'Natural latex text for readers and search engines. '.repeat(4) + '</p>';
