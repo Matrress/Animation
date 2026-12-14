@@ -1,7 +1,7 @@
 {
  "bio-comfort": {
-  "tv": "bio-comfort-tv-89849ffabfb9a499ba8d.js",
-  "bytes": 345342,
+  "tv": "bio-comfort-tv-4ca220f9f384945baede.js",
+  "bytes": 356471,
   "media": [
    "bio-comfort-050d4b4c98226b9d.webp",
    "bio-comfort-a6ca9b9e7fb8c51b.png",
@@ -92,6 +92,9 @@
    "bio-comfort-147d900943bcbbd5.webp",
    "bio-comfort-c35dfe863867824d.webp",
    "bio-comfort-0a53aa767b32c3d0.webp",
+   "bio-comfort-5195a96701625a1c.webp",
+   "bio-comfort-8b082251fdeeaef8.webp",
+   "bio-comfort-9e3562e623726e62.webp",
    "bio-comfort-f44aaf0e1ebfc0d7.webp",
    "bio-comfort-9cd3961ec4cc4121.webp",
    "bio-comfort-f156b88f56f7834c.webp",
@@ -101,8 +104,8 @@
    "bio-comfort-9ec92994a99e5d74.webp"
   ],
   "topics": 12,
-  "questions": 64,
-  "gallery": 16,
+  "questions": 67,
+  "gallery": 19,
   "studies": 9,
   "host": {
    "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
@@ -110,8 +113,8 @@
   }
  },
  "bio-comfort-dual-plush": {
-  "tv": "bio-comfort-dual-plush-tv-6722e82a00e7c9a19fd9.js",
-  "bytes": 340488,
+  "tv": "bio-comfort-dual-plush-tv-86497c67e4dfedab8e89.js",
+  "bytes": 354546,
   "media": [
    "bio-comfort-dual-plush-fcdcb20ba2b94401.webp",
    "bio-comfort-dual-plush-a6ca9b9e7fb8c51b.png",
@@ -203,6 +206,9 @@
    "bio-comfort-dual-plush-74036244bfd9ce89.webp",
    "bio-comfort-dual-plush-c35dfe863867824d.webp",
    "bio-comfort-dual-plush-0a53aa767b32c3d0.webp",
+   "bio-comfort-dual-plush-5195a96701625a1c.webp",
+   "bio-comfort-dual-plush-8b082251fdeeaef8.webp",
+   "bio-comfort-dual-plush-9e3562e623726e62.webp",
    "bio-comfort-dual-plush-9d246852bd8ebef8.webp",
    "bio-comfort-dual-plush-c11539c71c5b1eed.webp",
    "bio-comfort-dual-plush-f156b88f56f7834c.webp",
@@ -212,8 +218,8 @@
    "bio-comfort-dual-plush-9ec92994a99e5d74.webp"
   ],
   "topics": 12,
-  "questions": 66,
-  "gallery": 16,
+  "questions": 69,
+  "gallery": 19,
   "studies": 9,
   "host": {
    "src": "botanic-dual-plush/experience/dist/tv2/botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",

@@ -39,7 +39,11 @@ export const MODELS = {
           body: 'The latex beneath your shoulder can give a little more than the latex beside it. Both share one continuous base.' }
       ],
       link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
-      selLine: '100% natural Dunlop latex mattress', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
+      nat: { head: '100% natural latex. No hybrids.', line: 'Solid latex throughout. Made only in Europe, certified for the UK and EU. Buy directly from the manufacturer. Custom made to order.' },
+      extraTabs: [{ name: 'Synchroniser', kicker: 'Inside Bio Comfort', title: 'Comfort In The Comfort',
+        body: 'The **Synchroniser** is a **seven-zone** layer of **100% natural latex** with the **same firmness** as the mattress. It **balances** the whole and gives an **optional** touch of extra adaptivity. Need more support? **Turn the mattress over.**',
+        link: { label: 'Meet The Synchroniser', to: { t: 5, q: 0 } }, depth: { t: 5, q: 1 } }],
+      selLine: '100% natural Dunlop latex mattress · custom made to order', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
       tabBody: 'A **natural latex Synchroniser** with **seven zones** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }
   },
@@ -78,7 +82,8 @@ export const MODELS = {
       ],
       link: { id: 'both', label: 'Explore Both Layers', to: { t: 5, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
         body: 'An 8 cm Bio Support latex topper sits on a 20 cm Bio Comfort mattress. Together they measure 28 cm.' },
-      selLine: '100% natural latex mattress + topper', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
+      nat: { head: '100% natural latex. No hybrids.', line: 'Mattress and topper in solid latex. Made only in Europe, certified for the UK and EU. Buy direct from the manufacturer. Custom made to order.' },
+      selLine: '100% natural latex mattress + topper · custom made to order', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
       tabBody: 'The **natural latex Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
     }
   }
@@ -102,6 +107,15 @@ export const MICRO = {
 };
 
 export const HOME_SHARED = {
+  /* the owner's capsule photographs (14 Dec), added to the gallery after the book's own views; to = the question each one opens */
+  extraGallery: [
+    { file: 'capsule-core-photo.webp', w: 1700, h: 1529, title: 'The Capsule Core', to: { t: 2, q: 0 },
+      alt: 'Corner of a natural latex core: rows of latex capsule heads, each with its central opening, above a solid latex base with small air holes along its edge' },
+    { file: 'capsule-3d-render.webp', w: 1565, h: 876, title: 'A Capsule In 3D', to: { t: 7, q: 0 },
+      alt: 'Three latex capsule bodies side by side, each with a hollow top and an opening for air' },
+    { file: 'capsule-channel-photo.webp', w: 1140, h: 876, title: 'Channels Between Capsules', to: { t: 2, q: 1 },
+      alt: 'Capsule heads with their central openings and the channels that run between them' }
+  ],
   core: { file: 'home-capsules.webp', alt: 'Close view of the latex capsule heads with their central openings and the gaps between them',
     points: [
       { id: 'air', label: 'Air Channel', x: 69, y: 43, lx: 79, ly: 13, to: { t: 2, q: 1 } },

@@ -226,20 +226,24 @@
         btn('tab' + (!qa ? ' on' : ''), 'role="tab" aria-selected="' + !qa + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + (!qa ? IC.ok : IC.ch)) + '</div>';
     }
     function linkRow(q, part) {
-      var p = q[part];
+      var p = q[part]; if (!p.closer && !p.gallery) return '';   /* nothing to link to: no empty row */
       return '<div class="lr"><p class="ql2">' + esc(q.label) + '</p>' +
         (p.closer ? btn('cl', a(p.closer), 'Take A Closer Look') : '<span></span>') +
         (p.gallery ? btn('vg', a(p.gallery), 'View Gallery' + IC.ch) : '<span></span>') + '</div>';
     }
+    function facts(f) {   /* the short facts of an answer that has no drawing: a few tiles, each a real text */
+      if (!f || !f.length) return '';
+      return '<ul class="fx n' + f.length + '">' + f.map(function (x) { return '<li><b>' + rich(x.k) + '</b><span>' + rich(x.v) + '</span></li>'; }).join('') + '</ul>';
+    }
     function centreQuestion() {
       var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
       if (qa) {
-        h += '<p class="lead">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + linkRow(q, 'qa');
+        h += '<p class="lead">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + facts(q.qa.facts) + linkRow(q, 'qa');
         h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
         h += '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + btn('fb pri', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + IC.ch) + '</div>';
       } else {
         h += (q.note ? '<p class="lead">' + rich(q.note) + '</p>' : '') + figure(q.fe.fig, q.title, 'fe') + linkRow(q, 'fe');
-        h += '<div class="secs">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
+        h += '<div class="secs' + (q.fe.secs.length > 4 ? ' c2' : '') + '">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
         var n = QS[flat(S.at) + 1], nx = n ? C.topics[n.t].qs[n.q] : null;
         h += '<div class="ft">' + btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
           (nx ? btn('fb pri', a({ k: 'q', t: n.t, q: n.q, tab: 'qa' }), 'Next <i>/</i> ' + esc(nx.label) + IC.ch) : btn('fb pri', a({ k: 'all' }), 'All Topics' + IC.ch)) + '</div>';
@@ -268,12 +272,12 @@
     function gallery() {
       var i = S.at.i, G = C.gallery, h;
       if (i < 0) {
-        h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm on', 'aria-pressed="true"', 'All ' + G.length + ' Views') + btn('fb sm', a(S.ret || { k: 'all' }), 'Browse Questions') + '</div><ul class="gg">';
+        h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm on', 'aria-pressed="true"', 'All ' + G.length + ' Views') + btn('fb sm', a(S.ret || { k: 'all' }), 'Browse Questions') + btn('xc', 'data-back aria-label="Close the gallery"', IC.x) + '</div><ul class="gg">';
         G.forEach(function (g, k) { h += '<li>' + btn('gt', a({ k: 'gal', i: k }), '<span class="im"><img src="' + g.img.src + '" alt="" loading="lazy" draggable="false"></span><span>' + esc(g.title) + '</span>') + '</li>'; });
         return h + '</ul>';
       }
       var g = G[i];
-      h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm', a({ k: 'gal', i: -1 }), 'All ' + G.length + ' Views') + btn('fb sm', a(g.about), 'Read About This Image') + '</div>';
+      h = '<div class="gh"><h1 class="tt">Gallery</h1>' + btn('fb sm', a({ k: 'gal', i: -1 }), 'All ' + G.length + ' Views') + btn('fb sm', a(g.about), 'Read About This Image') + btn('xc', 'data-back aria-label="Close the gallery"', IC.x) + '</div>';
       h += '<div class="gv">' + btn('nv', a({ k: 'gal', i: (i + G.length - 1) % G.length }) + ' aria-label="Previous view"', 'Prev') +
         '<button type="button" class="gm" ' + a({ k: 'big', i: i }) + ' aria-label="Enlarge ' + esc(g.title) + '"><img src="' + g.img.src + '" alt="' + esc(g.alt) + '" draggable="false"></button>' +
         btn('nv', a({ k: 'gal', i: (i + 1) % G.length }) + ' aria-label="Next view"', 'Next') + '</div>';
@@ -283,10 +287,11 @@
       h += '</ul><div class="ga"><p>' + esc(g.aboutTitle) + '</p>' + btn('fb pri', a(g.about), 'Explore This Topic') + '</div>';
       return h;
     }
-    function enlarged() {
+    function enlarged() {   /* the picture, what it shows, and three ways out: the gallery, the topic it belongs to, and the close button */
       var g = C.gallery[S.at.i];
-      return '<div class="bgh"><h1>' + esc(g.title) + '</h1>' + btn('fb pri sm', a({ k: 'gal', i: S.at.i }), 'Return To Gallery') + '</div>' +
-        '<div class="bgi"><img src="' + (g.big || g.img).src + '" alt="' + esc(g.alt) + '" draggable="false"></div>';
+      return '<div class="bgh"><h1>' + esc(g.title) + '</h1>' + btn('fb sm', a(g.about), 'Read About This Image') + btn('fb pri sm', a({ k: 'gal', i: S.at.i }), 'Return To Gallery') + btn('xc', 'data-back aria-label="Close the enlarged view"', IC.x) + '</div>' +
+        '<div class="bgi"><img class="bgp" src="' + g.img.src + '" alt="" draggable="false"><img class="bgl" src="' + (g.big || g.img).src + '" alt="' + esc(g.alt) + '" draggable="false"></div>' +
+        '<p class="bgc">' + esc(g.alt) + '</p>';
     }
 
     /* ----- A Closer Look: the nine studies ----- */
@@ -384,7 +389,7 @@
     function reviewScreen() {
       var P = C.stepPages.review || {}, h = '<h2 class="ct2">' + esc(M.reviewTitle) + '</h2>' + figure(C.reviewFig, M.reviewTitle, 'rv') + '<table class="rvt"><tbody>';
       STEPS.forEach(function (s) { h += '<tr><th scope="row">' + esc(s.title.replace(/^Choose /, '')) + '</th><td>' + (valueText(s.role) ? esc(valueText(s.role)) : '<em>Not chosen yet</em>') + '</td><td>' + btn('ed', a({ k: 'step', role: s.role }), keyOf(s.role) != null ? 'Edit' : 'Choose') + '</td></tr>'; });
-      h += '</tbody></table><p class="rl">' + esc(M.reviewLine.replace('{depth}', S.depth ? S.depth.cm + ' cm' : '23 cm or 26 cm')) + '</p>';
+      h += '</tbody></table><p class="rl">' + esc(M.reviewLine.replace('{depth}', S.depth ? S.depth.cm + ' cm' : '23 cm or 26 cm')) + '</p><p class="rl">Custom made to order. 20 Days Delivery from your confirmed order.</p>';
       h += '<div class="ft">' + btn('fb', a({ k: 'step', role: ROLES[ROLES.length - 1] }), 'Back') + btn('fb pri', a(S.ret && S.ret.k === 'q' ? S.ret : { k: 'q', t: 0, q: 0, tab: 'qa' }), 'Back To Your Mattress') + '</div>';
       return { head: stepHead('Review', 'Order Review'), left: aboutCol(P.about), centre: h };
     }
@@ -406,7 +411,7 @@
     function stdCentre() {
       var q = qOf(S.at), t = C.topics[S.at.t];
       var h = '<div class="sdh">' + btn('fb sm', a({ k: 'all' }), 'All Questions') + '</div><p class="tk">' + esc(t.title) + '</p><h1 class="tt">' + esc(q.title) + '</h1><p class="lead">' + rich(q.lead) + '</p>' +
-        figure(q.fe.fig, q.title, 'fe') + '<div class="secs">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
+        figure(q.fe.fig, q.title, 'fe') + '<div class="secs' + (q.fe.secs.length > 4 ? ' c2' : '') + '">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
       h += '<div class="lr std">' + (q.fe.closer || q.qa.closer ? btn('cl', a(q.fe.closer || q.qa.closer), 'Take A Closer Look') : '') + (q.fe.gallery || q.qa.gallery ? btn('vg', a(q.fe.gallery || q.qa.gallery), 'View Gallery' + IC.ch) : '') + '</div>';
       h += '<ul class="chips">' + t.qs.map(function (x, i) { return '<li>' + btn('chp' + (i === S.at.q ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'fe' }) + (i === S.at.q ? ' aria-current="true"' : ''), esc(x.label)) + '</li>'; }).join('') + '</ul>';
       return h;
@@ -461,6 +466,18 @@
         '<i class="dot' + (on ? ' on' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-hidden="true"></i>' +
         btn('pin' + (on ? ' on' : ''), 'data-hp="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.label) + ': quick answer" style="left:' + p.lx + '%;top:' + p.ly + '%"', esc(p.label) + ' <i>' + (on ? '&minus;' : '+') + '</i>');
     }
+    /* one capsule, outlined as the owner drew it (the square tile, the head and its opening) and lifted out of the photo as an excerpt */
+    function extract(src) {
+      var P = '-4,119 74,10 253,87 146,167';
+      return '<svg class="xtr" viewBox="0 0 480 368" aria-hidden="true" focusable="false"><defs><clipPath id="xcp"><polygon points="' + P + '"/></clipPath>' +
+        '<filter id="xsh" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0B2A44" flood-opacity=".32"/></filter></defs>' +
+        '<path d="M0 0H480V368H0Z M' + P.replace(/ /g, ' L').replace(/^/, '') + 'Z" fill="#fff" fill-opacity=".38" fill-rule="evenodd"/>' +
+        '<g class="xo"><polygon points="' + P + '"/><ellipse cx="130" cy="85" rx="99" ry="65"/><ellipse cx="140" cy="80" rx="35" ry="23"/></g>' +
+        '<g class="xl"><line x1="253" y1="87" x2="443" y2="247"/><line x1="146" y1="167" x2="336" y2="327"/></g>' +
+        '<g transform="translate(190 160)" filter="url(#xsh)"><polygon points="' + P + '" fill="#E4ECF4"/><g clip-path="url(#xcp)"><image href="' + src + '" x="-36" y="0" width="552" height="368" preserveAspectRatio="xMidYMid slice"/></g>' +
+        '<g class="xo"><polygon points="' + P + '"/><ellipse cx="130" cy="85" rx="99" ry="65"/><ellipse cx="140" cy="80" rx="35" ry="23"/></g></g>' +
+        '<text x="316" y="352" text-anchor="middle" class="xt">One capsule</text></svg>';
+    }
     function homeCard() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
       if (p) return '<p class="hk">' + esc(p.kicker) + '</p><h2 class="hh2">' + esc(p.title) + '</h2><p class="hb">' + rich(p.body) + '</p>' +
@@ -474,14 +491,16 @@
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Experience TV') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Standard View') + '</div></header>';
       h += '<section class="hero"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg">' + HM.tag.map(esc).join(' <br>') + '</p>' +
-        btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '<p class="hdn">Made with the <b>Dunlop process</b>: <b>natural latex</b> turned into resilient foam.</p></div>' +
+        btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
-        HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div></section>';
-      h += '<div class="hbar"><div class="htabs" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
+        HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
+        btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<span>Ready For The Detail?</span><b>Enter The Experience TV ' + IC.ch + '</b>') +
+        '<div class="nat" role="note"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + esc(HM.nat.line) + '</p></div></section>';
+      h += '<div class="hbar"><div class="htabs n' + HM.tabs.length + '" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
         var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="hmode">' + btn('hm1 on', 'aria-pressed="true" data-hp-stay', 'Quick Answer') + btn('hm1', a(deep(p ? p.to : t.depth)), 'In Depth <i>+</i>') + '</div></div>';
       h += '<section class="low"><div class="limg' + (img ? ' fit' : '') + '">' + (img ? '<img src="' + img.src + '" alt="' + esc(img.alt) + '" draggable="false">' :
-        '<img src="' + HM.core.src + '" alt="' + esc(HM.core.alt) + '" draggable="false">' + HM.core.points.map(function (q) { return pin(q, S.hp === q.id); }).join('')) + '</div>' +
+        '<img src="' + HM.core.src + '" alt="' + esc(HM.core.alt) + '" draggable="false">' + extract(HM.core.src) + HM.core.points.map(function (q) { return pin(q, S.hp === q.id); }).join('')) + '</div>' +
         '<div class="card" aria-live="polite">' + homeCard() + '</div></section>';
       return h + '<aside class="sel" aria-label="Your Selection">' + selPanel() + '</aside>';
     }
@@ -511,6 +530,12 @@
           return;
         }
         var k = keyOf(s.role), o = optsOf(s.role);
+        if (s.kind === 'cover' && C.coverTex) {   /* the fabrics as the fabrics themselves, as in the cover step */
+          h += '<div class="srow cvr' + (next ? ' nx' : '') + '"><p class="sl1">' + esc(lab) + '</p><span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><div class="swr" role="group" aria-label="' + esc(lab) + '">' +
+            D.covers.filter(Boolean).map(function (c) { var on = S.cover && S.cover.i === c.i, tx = C.coverTex[c.i];
+              return btn('sw' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '"', (tx ? '<img src="' + tx + '" alt="" draggable="false">' : esc(c.name))); }).join('') + '</div></div>';
+          return;
+        }
         h += '<label class="srow' + (next ? ' nx' : '') + '"><span class="sl1">' + esc(lab) + '</span><span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><span class="spl" aria-hidden="true">+</span>' +
           '<select data-sel="' + s.role + '" aria-label="' + esc(lab) + '">' + (k == null ? '<option value="" selected disabled>Choose ' + esc(lab.toLowerCase()) + '</option>' : '') +
           o.map(function (x) { return '<option value="' + esc(x.v) + '"' + (x.v === String(k) ? ' selected' : '') + '>' + esc(x.t) + '</option>'; }).join('') + '</select></label>';
@@ -543,6 +568,7 @@
       sv.hidden = !(std && stepLike); sv.innerHTML = std && stepLike ? stdBar() : '';
       ov.hidden = !(k === 'study' || k === 'big');
       ov.innerHTML = k === 'study' ? study() : k === 'big' ? enlarged() : '';
+      if (k === 'big') { var bl = $('.bgl'); if (bl) { var ok = function () { bl.classList.add('on'); }; if (bl.complete && bl.naturalWidth) ok(); else bl.addEventListener('load', ok); if (bl.decode) bl.decode().then(ok, function () { /* shown on load */ }); } }
       ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', k === 'study' ? 'A Closer Look' : 'Enlarged view');
       var L = '', Ce = '', head = '';
       if (k === 'q') { L = std ? stdLeft() : leftTopic(); Ce = std ? stdCentre() : centreQuestion(); }
@@ -638,6 +664,7 @@
       if (t && !(R.contains(t) || t === R.host || t === D0.body || t === D0.documentElement)) return;
       if (!R.host || !R.host.isConnected || !R.host.getClientRects().length) return;
       if (e.key === 'Escape' && (S.at.k === 'study' || S.at.k === 'big')) { e.preventDefault(); if (S.at.k === 'big') go({ k: 'gal', i: S.at.i }, { remember: false }); else back(); }
+      else if (e.key === 'Escape' && S.at.k === 'gal') { e.preventDefault(); back(); }
       if ((S.at.k === 'gal' && S.at.i >= 0) && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(t && /INPUT|TEXTAREA|SELECT/.test(t.tagName))) {
         e.preventDefault(); var n = C.gallery.length; go({ k: 'gal', i: (S.at.i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n });
       }

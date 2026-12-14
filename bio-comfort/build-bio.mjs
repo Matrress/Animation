@@ -14,6 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
+import { SYNCHRONISER, DUAL_NOTE, CERTIFICATES, DELIVERY } from './src/content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -193,6 +194,14 @@ function compile(model, book) {
     return { title: g.title, img: { src: src(g.image.src), w: g.image.w, h: g.image.h }, big: g.enlarged ? { src: src(g.enlarged.src) } : null,
       about: R(about && about.to), aboutTitle: g.about, alt: g.title + ', ' + model.full + ', 100% natural latex mattress' };
   });
+  applyContent(topics, model);
+  gallery.forEach((g) => { if (g.about && g.about.k === 'q') g.aboutTitle = topics[g.about.t].qs[g.about.q].title; });   // the view's topic button names the question as it now reads
+  /* the owner's capsule photographs (14 Dec): appended to the gallery, so the book's own links to its views stay valid */
+  for (const x of HOME_SHARED.extraGallery) {
+    const q = topics[x.to.t].qs[x.to.q];
+    gallery.push({ title: x.title, img: { src: '__BASE__' + assetName(model.key, x.file), w: x.w, h: x.h }, big: null,
+      about: { k: 'q', t: x.to.t, q: x.to.q, tab: 'qa' }, aboutTitle: q.title, alt: x.alt });
+  }
   const studies = book.studies.map((s) => ({
     name: s.name, title: s.title, sub: syn(s.subtitle), fig: fig(s.figure, altOf(s.figure, s.title)), items: s.items.map((it) => Object.assign({}, it, { body: syn(it.body) })), foot: s.foot,
     explore: R((s.actions.find((a) => /Explore/.test(a.text)) || {}).to)
@@ -231,9 +240,9 @@ function compile(model, book) {
   const H0 = model.home, HS = HOME_SHARED;
   C.home = {
     kicker: H0.kicker, title: H0.title, tag: H0.tag, hero: Object.assign(pic(H0.hero), { pos: H0.hero.pos }),
-    points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg),
+    points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg), nat: H0.nat,
     core: Object.assign(pic(HS.core), { points: HS.core.points.map(ans) }),
-    tabs: HS.tabs.map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
+    tabs: HS.tabs.concat(H0.extraTabs || []).map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
       link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
   };
   C.micro = { films: MICRO.films, rules: MICRO.rules, prod: 'https://media.divinedunlop.com/videos/' };
@@ -241,6 +250,27 @@ function compile(model, book) {
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
   JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });
   return { C, media: [...media], routes };
+}
+
+
+/* The owner's own wording (src/content.mjs) replaces the book's questions in place; new questions go to the end of a topic. */
+function applyContent(topics, model) {
+  const dual = /Dual/.test(model.full), fill = (s) => s && s.replace(/\{name\}/g, model.full);
+  const list = [].concat(dual ? [] : SYNCHRONISER, CERTIFICATES, DELIVERY);
+  const keepSetUp = dual ? Object.assign({}, topics[11].qs[2], { label: 'Topper On Top' }) : null;   // Dual Plush: where the two pieces go is its own, so it stays
+  for (const o of list) {
+    const [t, i] = o.at, T = topics[t];
+    if (!T) throw new Error('content: no topic ' + t);
+    const old = o.add ? null : T.qs[i];
+    if (o.add ? i !== T.qs.length : !old) throw new Error(`content: question ${t}/${i} does not fit (${T.qs.length} questions)`);
+    const keep = t === 5;   // the Synchroniser keeps the book's gallery link
+    const q = { label: o.label, title: o.title, lead: fill(o.lead), note: undefined,
+      qa: { fig: null, facts: o.facts, parts: o.parts, closer: null, gallery: keep && old ? old.qa.gallery : null },
+      fe: { fig: null, secs: o.secs.map((s) => ({ h: s.h, b: fill(s.b) })), closer: null, gallery: keep && old ? old.fe.gallery : null } };
+    if (o.add) T.qs.push(q); else T.qs[i] = q;
+  }
+  if (dual) topics[11].qs.push(keepSetUp);
+  if (dual) { const q = topics[DUAL_NOTE.at[0]].qs[DUAL_NOTE.at[1]]; q.fe.secs.push({ h: DUAL_NOTE.sec.h, b: DUAL_NOTE.sec.b }); }
 }
 
 /* ---------- the bundle ---------- */

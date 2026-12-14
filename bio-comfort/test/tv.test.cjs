@@ -49,7 +49,17 @@ function serve(dir) {
 
   for (const model of MODELS) {
     const book = JSON.parse(fs.readFileSync(path.join(ROOT, 'source', model, 'book.json'), 'utf8'));
-    const want = { 'bio-comfort': 64, 'bio-comfort-dual-plush': 66 }[model];
+    /* the owner's own wording (src/content.mjs) replaces or adds questions after the book: the test reads the same list */
+    {
+      const X = await import('../src/content.mjs'), dual = model === 'bio-comfort-dual-plush';
+      const keep = dual ? book.topics[11].questions[2] : null;
+      for (const o of [].concat(dual ? [] : X.SYNCHRONISER, X.CERTIFICATES, X.DELIVERY)) {
+        const q = { qa: { title: o.title }, fe: { title: o.title } };
+        if (o.add) book.topics[o.at[0]].questions.push(q); else book.topics[o.at[0]].questions[o.at[1]] = q;
+      }
+      if (dual) book.topics[11].questions.push(keep);
+    }
+    const want = { 'bio-comfort': 67, 'bio-comfort-dual-plush': 69 }[model];
     const nq = book.topics.reduce((n, t) => n + t.questions.length, 0);
     console.log('\n' + model);
     ok(book.topics.length === 12 && nq === want, `12 topics, ${want} questions in the book (found ${book.topics.length}, ${nq})`);
@@ -96,17 +106,17 @@ function serve(dir) {
     {
       const { ctx, page, R } = await open(model, { k: 'q', t: 1, q: 2, tab: 'qa' });
       await R.locator('.rth').click();
-      ok(clean(await R.locator('.gc p').textContent()).startsWith('1 / 16'), 'View Gallery opens view 1 of 16');
+      ok(clean(await R.locator('.gc p').textContent()).startsWith('1 / 19'), 'View Gallery opens view 1 of 19');
       /* the strip's pictures load lazily: give them up to 8 s before judging */
-      await page.waitForFunction(() => { const r = document.getElementById('ddtv-experience').shadowRoot; const l = [...r.querySelectorAll('.gs img')]; return l.length === 16 && l.every((i) => i.complete && i.naturalWidth > 0); }, null, { timeout: 8000 }).catch(() => {});
+      await page.waitForFunction(() => { const r = document.getElementById('ddtv-experience').shadowRoot; const l = [...r.querySelectorAll('.gs img')]; return l.length === 19 && l.every((i) => i.complete && i.naturalWidth > 0); }, null, { timeout: 8000 }).catch(() => {});
       const imgs = await R.locator('.gs img').evaluateAll((l) => l.map((i) => i.naturalWidth > 0));
-      ok(imgs.length === 16 && imgs.every(Boolean), 'all 16 gallery pictures load');
+      ok(imgs.length === 19 && imgs.every(Boolean), 'all 19 gallery pictures load');
       await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150);
-      ok(clean(await R.locator('.gc p').textContent()).startsWith('2 / 16'), 'ArrowRight moves to view 2');
+      ok(clean(await R.locator('.gc p').textContent()).startsWith('2 / 19'), 'ArrowRight moves to view 2');
       await R.locator('.gc .fb').click(); await page.waitForTimeout(150);
       ok(await R.locator('#ov').isVisible(), 'Enlarge opens the enlarged view');
       await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-      ok(!(await R.locator('#ov').isVisible()) && clean(await R.locator('.gc p').textContent()).startsWith('2 / 16'), 'Escape returns to the same view');
+      ok(!(await R.locator('#ov').isVisible()) && clean(await R.locator('.gc p').textContent()).startsWith('2 / 19'), 'Escape returns to the same view');
       await R.locator('.gh .fb').nth(0).click();
       await R.locator('.gh .fb').nth(1).click();   /* Browse Questions: back to where the reading was */
       ok((await h1(R)) === clean(book.topics[1].questions[2].qa.title), 'Browse Questions returns to the question the gallery was opened from');
@@ -232,7 +242,9 @@ function serve(dir) {
       ok(/150\s*x\s*200/.test(await shop('^\\s*size')), 'the Size dropdown sets the shop\'s SIZE');
       ok(/150\s*×\s*200/.test(clean(await R.locator('label.srow').first().textContent())), 'the row shows the chosen size');
       const roles = model === 'bio-comfort' ? ['depth', 'cover'] : ['cover', 'finish'];
-      for (const r of roles) { await R.locator('select[data-sel="' + r + '"]').selectOption({ index: 1 }); await page.waitForTimeout(400); }
+      for (const r of roles) {   /* the cover is chosen on its swatches (owner, 14 Dec); the others on their dropdowns */
+        if (r === 'cover') await R.locator('.sel .sw[data-pick="cover"]').nth(1).click(); else await R.locator('select[data-sel="' + r + '"]').selectOption({ index: 1 });
+        await page.waitForTimeout(400); }
       ok(await R.locator('.srow.nx').count() === 1 && /firmness/i.test(await R.locator('.srow.nx').textContent()), 'Next points to the one choice still open (Firmness)');
       await R.locator('.sel [data-pick="firmness"]').first().click(); await page.waitForTimeout(400);
       ok(await R.locator('.sel .bag.ok[data-bag="add"]').count() === 1 && await R.locator('.srow.nx').count() === 0, 'with every choice made, Add To Bag turns on beside the product');
@@ -304,7 +316,10 @@ function serve(dir) {
       if (model === 'bio-comfort') {
         const { ctx, page, R } = await open(model, { k: 'q', t: 5, q: 0, tab: 'fe' });
         const t = clean(await R.locator('#ct').innerText());
-        ok(/Synchroniser: seven zones of 100% natural latex/.test(t), 'the Synchroniser page says seven zones of 100% natural latex');
+        ok(/seven zones of 100% natural latex/.test(t)&& /same firmness/.test(t), 'the Synchroniser page says seven zones of 100% natural latex and the same firmness');
+        { const { ctx: c3, R: R3 } = await open(model, { k: 'q', t: 5, q: 2, tab: 'fe' });
+          const t3 = clean(await R3.locator('#ct').innerText());
+          ok(/turn the mattress upside down/i.test(t3) && /unzip/i.test(t3), 'more support: turn the mattress over, no unzipping'); await c3.close(); }
         await ctx.close();
         const { ctx: c2, page: p2, R: R2 } = await open(model, { k: 'study', i: 1 });
         await R2.locator('.stt').first().waitFor();
@@ -380,6 +395,61 @@ function serve(dir) {
         ok(re.test(t), what + ': the words say the channel runs through the whole core', t);
         await o.ctx.close();
       }
+    }
+
+    /* 13. owner's corrections of 14 Dec: the first look says natural latex, Europe, direct, custom; the way into the television; no dead ends;
+       certificates and delivery as Botanic states them; the Synchroniser only in Bio Comfort */
+    {
+      const { ctx, page, R, errors } = await open(model, { k: 'home' });
+      const hm = clean(await R.locator('#hm').innerText());
+      ok(/100% natural latex\. No hybrids\./i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% natural latex, no hybrids, in the first look');
+      ok(/solid latex/i.test(hm) && /made only in europe/i.test(hm) && /uk and eu/i.test(hm), 'Welcome: solid latex, made only in Europe, certified for the UK and EU');
+      ok(/directly from the manufacturer|direct from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
+      ok(await R.locator('.hgo').count() === 1 && /Enter The Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: a button enters the Experience TV');
+      ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
+      const tabs = await R.locator('.htab').allInnerTexts();
+      ok(model === 'bio-comfort' ? tabs.some((t) => /Synchroniser/.test(t)) : !hm.match(/Synchroniser/i), model === 'bio-comfort' ? 'Welcome: Bio Comfort has its Synchroniser tab' : 'Welcome: Dual Plush does not mention a Synchroniser');
+      ok(await R.locator('.xtr').count() === 1, 'Welcome: one capsule is outlined and lifted out of the photo');
+      await R.locator('.hgo').click(); await page.waitForTimeout(300);
+      ok(await R.locator('#ct h1').count() === 1 && await R.locator('.band').isVisible(), 'the button opens the television on its first question');
+      if (model === 'bio-comfort-dual-plush') {
+        const all = JSON.stringify(await page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#bc').innerText));
+        const o5 = await open(model, { k: 'q', t: 5, q: 0, tab: 'fe' });
+        ok(/does not have a Synchroniser/i.test(await o5.R.locator('#ct').innerText()), 'Dual Plush says it has no Synchroniser: the topper does that at a higher level'); await o5.ctx.close();
+      }
+      ok(!errors.length, 'no script errors on the new Welcome', errors.slice(0, 3).join(' | '));
+      await ctx.close();
+      /* no dead ends: the gallery, every enlarged view and the studies all carry a close button that leads back to where the customer came from */
+      for (const at of [{ k: 'gal', i: -1 }, { k: 'gal', i: 13 }, { k: 'big', i: 13 }, { k: 'study', i: 2 }]) {
+        const o = await open(model, at);
+        ok(await o.R.locator('[data-back]').count() >= 1, 'a way out stays on every deep screen: ' + JSON.stringify(at));
+        if (at.k === 'big') {
+          await o.page.waitForFunction(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('.bgl.on'), null, { timeout: 8000 }).catch(() => {});
+          ok(await o.R.locator('.bgl.on').count() === 1 && await o.R.locator('.bgc').count() === 1 && /Read About This Image/.test(await o.R.locator('#ov').innerText()), 'the enlarged view shows its picture, what it shows and the way to the topic');
+        }
+        await o.ctx.close();
+      }
+      { /* the close button leaves the enlarged view and the gallery together, back to the question the customer came from */
+        const o = await open(model, { k: 'q', t: 2, q: 0, tab: 'qa' });
+        const t0 = await h1(o.R);
+        await o.R.locator('.vg').first().click(); await o.page.waitForTimeout(250);
+        await o.R.locator('.gm').click(); await o.page.waitForTimeout(250);
+        ok(await o.R.locator('#ov').isVisible(), 'the enlarged view opens from the gallery');
+        await o.R.locator('#ov [data-back]').click(); await o.page.waitForTimeout(300);
+        ok((await h1(o.R)) === t0 && !(await o.R.locator('#ov').isVisible()), 'the close button returns to the question the customer came from: ' + t0);
+        await o.ctx.close();
+      }
+      /* certificates and delivery, as Botanic states them */
+      const qs = { cert: await open(model, { k: 'q', t: 10, q: 1, tab: 'fe' }), del: await open(model, { k: 'q', t: 11, q: 0, tab: 'qa' }), del2: await open(model, { k: 'q', t: 11, q: 2, tab: 'qa' }) };
+      const ct = clean(await qs.cert.R.locator('#ct').innerText());
+      ok(/OEKO-TEX/.test(ct) && /ECO-Institut/.test(ct) && /Hohenstein/.test(ct) && /Eurogarant/.test(ct) && /Siemens/.test(ct) && /ISO 9001/.test(ct), 'Quality: the certificates are Botanic\'s (OEKO-TEX, ECO-Institut, Hohenstein, Siemens, ISO, Eurogarant)');
+      const qt = clean(await qs.cert.R.locator('.lh, #lt').first().innerText());
+      ok(!/Standards/.test(qt), 'Quality has no "Standards" entry', qt);
+      const dt = clean(await qs.del.R.locator('#ct').innerText()), d2 = clean(await qs.del2.R.locator('#ct').innerText());
+      ok(/20 Days Delivery from your confirmed order/i.test(dt) && /custom made/i.test(dt) && /Delivery (is )?included/i.test(d2) && /directly from the manufacturer|from the manufacturer/i.test(dt), 'Delivery says the same as Botanic: custom made to order, 20 days, delivery included, direct from the manufacturer');
+      const ind = await open(model, { k: 'q', t: 10, q: 6, tab: 'fe' }); const it = clean(await ind.R.locator('#ct').innerText());
+      ok(/Indonesia/.test(it) && /only three/i.test(it) && /Germany/.test(it), 'Made Only In Europe: Indonesia for the latex milk, Germany for the foam');
+      for (const o of [...Object.values(qs), ind]) await o.ctx.close();
     }
 
     /* 7. tablets: the whole frame fits, no sideways scrolling (phones are out of scope: the loader leaves them alone) */
