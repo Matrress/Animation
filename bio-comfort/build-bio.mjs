@@ -77,7 +77,36 @@ function syn(s) {
   return s.slice(0, i) + pre + s.slice(i);
 }
 
+/* Channels (owner correction, 14 Dec): every capsule is a channel with a capsule round it, and the channel runs the full depth of the core,
+   open at the top surface and at the underside, across the whole core, edge to edge. It is the strongest ventilation route of the core.
+   The drawings are redrawn for this (tools/open-channels.py); these are the sentences that said "opening" or left it unsaid.
+   Each change replaces one exact sentence of the book; if a sentence is not there, the build stops, so nothing is changed by accident. */
+const CHANNEL_TEXT = [
+  { t: 2, q: 0, at: 'qa', from: 'gives each **capsule head** room to respond to **pressure**.', to: 'gives each **capsule head** room to respond to **pressure**. A **channel** runs through **every capsule**, from the top surface to the underside.' },
+  { t: 2, q: 1, at: 'qa', from: 'The **circular opening** gives air space within the **natural latex**. It is the most visible part of a much finer network of **pores** and channels.',
+    to: 'The **central channel** runs the **full depth** of the **natural latex** core, from the top surface to the underside, through every capsule. It is the largest part of a much finer network of **pores** and channels.' },
+  { t: 2, q: 1, at: 0, from: 'A moulded channel is large enough to see. The **open cells**', to: 'A moulded channel is large enough to see. It runs **straight through** the core, **open at the top** and **open at the underside**, from edge to edge of the mattress. The **open cells**' },
+  { t: 7, q: 0, at: 'qa', from: 'Air has space inside the **open cells** of the **natural latex**, in the **central channels** and between the **capsule heads**.',
+    to: 'Air has space inside the **open cells** of the **natural latex**, between the **capsule heads** and, above all, in the **central channels**. Each one runs the **full depth** of the core, from the top surface to the underside, edge to edge.' },
+  { t: 7, q: 0, at: 0, from: 'The **central openings** and spaces between heads are visible features of the moulded design.', to: 'The **central channels** run through the whole core and are its strongest ventilation route. The spaces between heads are visible features of the moulded design.' },
+  { t: 7, q: 1, at: 'qa', from: 'The larger openings you can see in the core are **moulded channels**.', to: 'The larger openings you can see in the core are **moulded channels**, running from the top surface right through to the underside.' },
+  { t: 7, q: 1, at: 1, from: 'The larger **central openings** are a second scale of space. Trace one opening to its **rim**, then look for the **gap** beyond it.',
+    to: 'The larger **central channels** are a second scale of space. Follow one from its **rim** down through the core to the underside, then look for the **gap** beside it.' }
+];
+function channelText(book) {
+  for (const c of CHANNEL_TEXT) {
+    const q = book.topics[c.t].questions[c.q];
+    if (c.at === 'qa') { if (!q.qa.lead.includes(c.from)) throw new Error('channel text: sentence not found in ' + q.label); q.qa.lead = q.qa.lead.replace(c.from, c.to); }
+    else { const sec = q.fe.sections[c.at]; if (!sec.body.includes(c.from)) throw new Error('channel text: sentence not found in ' + q.label + ' / ' + sec.heading); sec.body = sec.body.replace(c.from, c.to); }
+  }
+  const it = book.studies[6].items[1];
+  const from = 'It gives air a path into the core as the latex compresses and **recovers**.';
+  if (!it.body.includes(from)) throw new Error('channel text: study sentence not found');
+  it.body = it.body.replace(from, 'The channel runs the **full depth** of the core to the underside, giving air a path right through as the latex compresses and **recovers**.');
+}
+
 function compile(model, book) {
+  channelText(book);
   const routes = new Map();   // book page -> route
   book.topics.forEach((t, ti) => t.questions.forEach((q, qi) => {
     routes.set(q.qa.page, { k: 'q', t: ti, q: qi, tab: 'qa' });
@@ -108,7 +137,13 @@ function compile(model, book) {
   });
   const R = (p) => (p == null ? null : routes.get(p) || null);
   const media = new Set();
-  const src = (n) => { media.add(n); return '__BASE__' + n; };
+  /* The line drawings of the core are used with their channels opened (assets/core, made by tools/open-channels.py): every capsule is
+     a channel with a capsule round it, open at the top and at the underside, not a jar with a bottom. Photographs are used as they are. */
+  const src = (n) => {
+    const fixed = path.join(ASSETS, 'core', n.replace(/\.\w+$/, '.png'));
+    if (fs.existsSync(fixed)) { n = assetName(model.key, 'core/' + n.replace(/\.\w+$/, '.png')); }
+    media.add(n); return '__BASE__' + n;
+  };
   const titleOf = (r) => {
     if (!r) return 'Open';
     if (r.k === 'gal') return r.i < 0 ? 'Open the gallery' : 'View in the gallery: ' + book.gallery[r.i].title;

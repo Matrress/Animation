@@ -348,6 +348,40 @@ function serve(dir) {
       /* the file is the shared one, unchanged: the three local copies of the preview are the files of media.divinedunlop.com/videos/ */
     }
 
+    /* 12. channels: every capsule is a channel with a capsule round it, open the full depth of the core (owner, 14 Dec).
+       The drawing of the core is the opened one, and its channels reach the bottom edge; the words say the same. */
+    {
+      const { ctx, page, R, errors } = await open(model, { k: 'q', t: 2, q: 0, tab: 'qa' });
+      await R.locator('.fig img').first().waitFor();
+      const r = await page.evaluate(async () => {
+        const img = document.getElementById('ddtv-experience').shadowRoot.querySelector('.fig img');
+        await img.decode();
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+        const px = (x, y) => Array.from(g.getImageData(x, y, 1, 1).data);
+        const chan = (p) => p[2] - p[0] >= 14 && p[0] < 235;        // channel blue
+        // the five channels of the book's core drawing stand at these x (2x pixels); the core's bottom edge is at y 534
+        const xs = [256, 408, 560, 710, 862];
+        return { src: img.currentSrc, w: img.naturalWidth,
+          top: xs.map((x) => chan(px(x, 152))), mid: xs.map((x) => chan(px(x, 380))), low: xs.map((x) => chan(px(x, 520))), edge: xs.map((x) => chan(px(x, 534))),
+          base: [330, 484, 636, 788].map((x) => chan(px(x, 470))) };
+      });
+      ok(/\.png$/.test(r.src), 'the core drawing is the opened one', r.src);
+      ok(r.top.every(Boolean) && r.mid.every(Boolean) && r.low.every(Boolean), 'every channel runs the full depth of the core (top, middle, near the bottom)', JSON.stringify(r));
+      ok(r.edge.every(Boolean), 'every channel is open at the underside: no outline across it', JSON.stringify(r));
+      ok(r.base.every((b) => !b), 'the latex between the channels stays solid', JSON.stringify(r));
+      await ctx.close();
+      for (const [at, re, what] of [
+        [{ k: 'q', t: 2, q: 1, tab: 'qa' }, /central channel.*full depth.*top surface to the underside/i, 'Central Channel'],
+        [{ k: 'q', t: 7, q: 0, tab: 'qa' }, /central channels.*full depth.*top surface to the underside/i, 'Ventilation']
+      ]) {
+        const o = await open(model, at);
+        const t = await o.page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('.lead').textContent);
+        ok(re.test(t), what + ': the words say the channel runs through the whole core', t);
+        await o.ctx.close();
+      }
+    }
+
     /* 7. tablets: the whole frame fits, no sideways scrolling (phones are out of scope: the loader leaves them alone) */
     for (const vp of [{ width: 1180, height: 820 }, { width: 1024, height: 768 }, { width: 820, height: 1180 }]) {
       const { ctx, page, R, errors } = await open(model, { k: 'q', t: 0, q: 0, tab: 'qa' }, { viewport: vp });
