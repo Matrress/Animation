@@ -157,6 +157,7 @@
     function go(at, opts) {
       opts = opts || {};
       if (opts.remember !== false && S.at.k !== at.k && /^(gal|study|big)$/.test(at.k) && !/^(gal|study|big)$/.test(S.at.k)) S.ret = S.at;
+      if (at.k === 'q' && (S.at.k !== 'q' || S.at.t !== at.t || S.at.q !== at.q)) S.it = 0;
       S.at = at; keep(); draw();
       var h = $(at.k === 'home' ? '#hm h1' : '#ct h1, #ct h2, #ov h1, #ov h2'); if (h && opts.focus !== false) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } }
       var c = $('#ct'); if (c) c.scrollTop = 0;
@@ -184,7 +185,9 @@
     }
     function band() {
       var cur = S.at.k === 'q' ? S.at.t : -1, h = '<a class="ex" href="#explore" ' + a({ k: 'home' }) + ' aria-label="Explore: the overview">Explore</a>' + btn('tb all' + (S.at.k === 'all' ? ' on' : ''), a({ k: 'all' }) + (S.at.k === 'all' ? ' aria-current="page"' : ''), 'All Topics');
-      C.topics.forEach(function (t, i) { h += btn('tb' + (i === cur ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'qa' }) + (i === cur ? ' aria-current="true"' : ''), esc(t.title)); });
+      var dl = -1;
+      C.topics.forEach(function (t, i) { if (t.title === 'Delivery') { dl = i; return; } h += btn('tb' + (i === cur ? ' on' : ''), a({ k: 'q', t: i, q: 0, tab: 'qa' }) + (i === cur ? ' aria-current="true"' : ''), esc(t.title)); });
+      if (dl >= 0) h += btn('tb dchip' + (dl === cur ? ' on' : ''), a({ k: 'q', t: dl, q: 0, tab: 'qa' }) + (dl === cur ? ' aria-current="true"' : '') + ' aria-label="Delivery: made to order, 20 days"', ic('truck') + '<span>Delivery</span><b>20 days</b>');
       return h;
     }
 
@@ -235,8 +238,44 @@
       if (!f || !f.length) return '';
       return '<ul class="fx n' + f.length + '">' + f.map(function (x) { return '<li><b>' + rich(x.k) + '</b><span>' + rich(x.v) + '</span></li>'; }).join('') + '</ul>';
     }
+    /* ----- Delivery: designed as Botanic presents it (a hero with the 20 days, cards with icons, the seven steps, the installation in two parts) ----- */
+    var DI = {
+      truck: '<path d="M2.5 7.5h11v8h-11zM13.5 10.5h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.7"/><circle cx="17" cy="17" r="1.7"/>',
+      layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
+      cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      pack: '<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M8.5 7V5.2a1.7 1.7 0 011.7-1.7h3.6a1.7 1.7 0 011.7 1.7V7M3.5 12.5h17"/>',
+      home: '<path d="M3.5 11.2L12 4l8.5 7.2M5.6 9.6V20h12.8V9.6"/><path d="M10 20v-5.2h4V20"/>',
+      noroll: '<ellipse cx="7" cy="12" rx="3.2" ry="5.2"/><path d="M7 6.8h11M7 17.2h11M18 6.8a3.2 5.2 0 010 10.4"/><path d="M3 21L21 3"/>',
+      team: '<circle cx="8" cy="7.5" r="2.8"/><circle cx="16.5" cy="8.5" r="2.4"/><path d="M2.8 19c.4-3.7 2.5-5.6 5.2-5.6s4.8 1.9 5.2 5.6M14.2 13.9c2.8-.5 5.6.8 6.4 5.1"/>',
+      bell: '<path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 1.5h-15zM10 20.2a2.2 2.2 0 004 0"/>'
+    };
+    function ic(n) { return '<span class="di" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + DI[n] + '</svg></span>'; }
+    function dlvPage(q) {
+      var d = q.dl, h = '<header class="dh' + (d.kind === 'made' ? ' big' : '') + '"><div class="dt"><p class="dk">Delivery</p><h1 class="dh1">' + rich(d.title) + '</h1>' + (d.sub ? '<p class="ds">' + rich(d.sub) + '</p>' : '') + '</div>' +
+        (d.kind === 'made' ? '<p class="d20"><b>20</b><i>Days</i></p>' : '') + '</header>';
+      if (d.kind === 'made') {
+        h += '<div class="dg"><div class="dcol"><div class="dtile">' + ic('layers') + '<p>' + esc(d.tile) + '</p></div><div class="dband">' + ic('cal') + '<p>' + esc(d.band) + '</p></div>' +
+          '<section class="dlc"><h2>' + esc(d.prep.h) + '</h2><p>' + rich(d.prep.b) + '</p></section></div>' +
+          '<section class="dlc big"><p class="dkk">' + esc(d.kick) + '</p><h2>' + esc(d.head) + '</h2>' + d.secs.map(function (x) { return (x.h ? '<h3>' + esc(x.h) + '</h3>' : '') + '<p>' + rich(x.b) + '</p>'; }).join('') + '</section></div>';
+      } else if (d.kind === 'expect') {
+        h += '<div class="dg2">' + d.cards.map(function (c) { return '<section class="dlc i"><div class="dlh">' + ic(c.i) + '<h2>' + esc(c.h) + '</h2></div><p>' + rich(c.b) + '</p></section>'; }).join('') + '</div>';
+      } else if (d.kind === 'journey') {
+        h += '<div class="dj"><ol class="dsteps">' + d.steps.map(function (x, k) { return '<li><i>' + (k + 1) + '</i><div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>' + ic('bell') + '</li>'; }).join('') + '</ol>' +
+          '<div class="dnotes">' + d.notes.map(function (x, k) { return '<section class="dnote' + (k === 1 ? ' in' : '') + '"><p class="dkk">' + esc(x.k) + '</p><p>' + rich(x.b) + '</p></section>'; }).join('') + '</div></div>';
+      } else if (d.kind === 'install') {
+        var ti = Math.min(S.it || 0, d.tabs.length - 1), T = d.tabs[ti];
+        h += '<div class="di2"><div class="dtabs" role="tablist" aria-label="Installation">' + d.tabs.map(function (x, k) { return btn('dtab' + (k === ti ? ' on' : ''), 'role="tab" aria-selected="' + (k === ti) + '" data-it="' + k + '"', '<i>' + (k + 1) + '</i><span>' + esc(x.name) + '</span>'); }).join('') + '</div>' +
+          '<div class="dpanel" role="tabpanel">' + T.secs.map(function (x) { return '<section><h3>' + esc(x.h) + '</h3><p>' + rich(x.b) + '</p></section>'; }).join('') + '</div></div>';
+      }
+      return h;
+    }
+    function dlvFoot() {
+      var n = QS[flat(S.at) + 1], nx = n ? C.topics[n.t].qs[n.q] : null;
+      return '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + (nx ? btn('fb pri', a({ k: 'q', t: n.t, q: n.q, tab: 'qa' }), 'Next <i>/</i> ' + esc(nx.label) + IC.ch) : btn('fb pri', a({ k: 'home' }), 'Back To Explore' + IC.ch)) + '</div>';
+    }
     function centreQuestion() {
-      var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
+      var q = qOf(S.at); if (q.dl) return dlvPage(q) + dlvFoot();
+      var qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
       if (qa) {
         h += '<p class="lead">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + facts(q.qa.facts) + linkRow(q, 'qa');
         h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
@@ -410,6 +449,8 @@
     }
     function stdCentre() {
       var q = qOf(S.at), t = C.topics[S.at.t];
+      if (q.dl) return '<div class="sdh">' + btn('fb sm', a({ k: 'all' }), 'All Questions') + '</div>' + dlvPage(q) +
+        '<ul class="chips">' + t.qs.map(function (x, i) { return '<li>' + btn('chp' + (i === S.at.q ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'fe' }) + (i === S.at.q ? ' aria-current="true"' : ''), esc(x.label)) + '</li>'; }).join('') + '</ul>';
       var h = '<div class="sdh">' + btn('fb sm', a({ k: 'all' }), 'All Questions') + '</div><p class="tk">' + esc(t.title) + '</p><h1 class="tt">' + esc(q.title) + '</h1><p class="lead">' + rich(q.lead) + '</p>' +
         figure(q.fe.fig, q.title, 'fe') + '<div class="secs' + (q.fe.secs.length > 4 ? ' c2' : '') + '">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
       h += '<div class="lr std">' + (q.fe.closer || q.qa.closer ? btn('cl', a(q.fe.closer || q.qa.closer), 'Take A Closer Look') : '') + (q.fe.gallery || q.qa.gallery ? btn('vg', a(q.fe.gallery || q.qa.gallery), 'View Gallery' + IC.ch) : '') + '</div>';
@@ -467,19 +508,17 @@
         btn('pin' + (on ? ' on' : ''), 'data-hp="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.label) + ': quick answer" style="left:' + p.lx + '%;top:' + p.ly + '%"', esc(p.label) + ' <i>' + (on ? '&minus;' : '+') + '</i>');
     }
     /* one capsule, outlined as the owner drew it (the square tile, the head and its opening) and lifted out of the photo as an excerpt */
-    function extract(src) {
-      var P = '-4,119 74,10 253,87 146,167';
-      return '<svg class="xtr" viewBox="0 0 480 368" aria-hidden="true" focusable="false"><defs><clipPath id="xcp"><polygon points="' + P + '"/></clipPath>' +
-        '<mask id="xmk"><rect width="480" height="368" fill="#fff"/><polygon points="' + P + '" fill="#000" filter="url(#xbl)"/></mask>' +
-        '<filter id="xbl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>' +
-        '<filter id="xgl" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="2.5" flood-color="#2D7DB8" flood-opacity=".55"/></filter>' +
-        '<filter id="xsh" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#0B2A44" flood-opacity=".22"/></filter></defs>' +
-        '<rect width="480" height="368" fill="#E6F0F9" fill-opacity=".55" mask="url(#xmk)"/>' +
-        '<g class="xo" filter="url(#xgl)"><polygon points="' + P + '" class="xf"/></g>' +
-        '<g class="xl"><line x1="253" y1="87" x2="443" y2="247"/><line x1="146" y1="167" x2="336" y2="327"/></g>' +
-        '<g transform="translate(190 160)" filter="url(#xsh)"><polygon points="' + P + '" fill="#F3F8FC"/><g clip-path="url(#xcp)"><image href="' + src + '" x="-36" y="0" width="552" height="368" preserveAspectRatio="xMidYMid slice"/></g>' +
-        '<g class="xo"><polygon points="' + P + '" class="xf"/></g></g>' +
-        '<text x="316" y="352" text-anchor="middle" class="xt">One capsule</text></svg>';
+    function extract(src) {   /* the one capsule of the photograph, coloured with a transparent tint that follows its own shape (head and opening): it shows through, and stands out */
+      var O = 'M148 184a214 141 -5 1 0 428 0a214 141 -5 1 0 -428 0Z', Hh = 'M306 173a77 51 -4 1 0 154 0a77 51 -4 1 0 -154 0Z';
+      return '<svg class="xtr" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
+        '<filter id="xs" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.2"/></filter>' +
+        '<filter id="xg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>' +
+        '<mask id="xm"><rect width="1200" height="800" fill="#fff"/><path d="' + O + '" fill="#000" filter="url(#xs)"/></mask>' +
+        '<mask id="xr"><rect width="1200" height="800" fill="#000"/><path d="' + O + '" fill="#fff" filter="url(#xs)"/><path d="' + Hh + '" fill="#000" filter="url(#xs)"/></mask>' +
+        '<mask id="xn"><rect width="1200" height="800" fill="#fff"/><path d="' + O + '" fill="#000"/></mask></defs>' +
+        '<rect width="1200" height="800" fill="#fff" fill-opacity=".30" mask="url(#xm)"/>' +
+        '<g mask="url(#xn)"><path d="' + O + '" fill="#2D7DB8" fill-opacity=".5" filter="url(#xg)"/></g>' +
+        '<rect width="1200" height="800" fill="#2F86CC" fill-opacity=".40" mask="url(#xr)" style="mix-blend-mode:multiply"/></svg>';
     }
     function homeCard() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
@@ -497,7 +536,7 @@
         btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
-        btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<span>Ready For The Detail?</span><b>Enter The Experience TV ' + IC.ch + '</b>') +
+        btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<b>Explore Deeper ' + IC.ch + '</b>') +
         '<div class="nat" role="note"><div class="l"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + rich(HM.nat.no) + '</p></div><div class="r"><p>' + rich(HM.nat.eu) + '</p><p>' + rich(HM.nat.direct) + '</p><p>' + rich(HM.nat.custom) + '</p></div></div></section>';
       h += '<div class="hbar"><div class="htabs n' + HM.tabs.length + '" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
         var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
@@ -626,6 +665,8 @@
       if (el.hasAttribute('data-hp-stay')) return;
       if (el.hasAttribute('data-mv')) { var mv = $('#mv video'); if (mv) { if (mv.paused) { mv.play(); el.setAttribute('aria-pressed', 'true'); el.setAttribute('aria-label', 'Pause the short film'); el.innerHTML = IC.ps; } else { mv.pause(); el.setAttribute('aria-pressed', 'false'); el.setAttribute('aria-label', 'Play the short film'); el.innerHTML = IC.pl; } } return; }
       if (el.hasAttribute('data-back')) { back(); return; }
+      var it = el.getAttribute('data-it');
+      if (it != null) { S.it = +it; draw(); var f5 = $('[data-it="' + it + '"]'); if (f5) f5.focus({ preventScroll: true }); return; }
       var pk = el.getAttribute('data-pick');
       if (pk) {
         var v2 = valueOf(pk, el.getAttribute('data-v'));

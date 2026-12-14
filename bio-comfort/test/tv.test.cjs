@@ -54,7 +54,7 @@ function serve(dir) {
       const X = await import('../src/content.mjs'), dual = model === 'bio-comfort-dual-plush';
       const keep = dual ? book.topics[11].questions[2] : null;
       for (const o of [].concat(dual ? [] : X.SYNCHRONISER, X.CERTIFICATES, X.DELIVERY)) {
-        const q = { qa: { title: o.title }, fe: { title: o.title } };
+        const T0 = o.dl ? o.dl.title.replace(/\{name\}/g, dual ? 'Bio Comfort Dual Plush' : 'Bio Comfort').replace(/\*\*/g, '') : o.title, q = { qa: { title: T0 }, fe: { title: T0 } };   // the designed Delivery pages carry their own heading
         if (o.add) book.topics[o.at[0]].questions.push(q); else book.topics[o.at[0]].questions[o.at[1]] = q;
       }
       if (dual) book.topics[11].questions.push(keep);
@@ -77,7 +77,7 @@ function serve(dir) {
           await sec.locator('.ab').nth(qi).click();
           const t1 = await h1(R);
           if (t1 !== clean(q.qa.title)) bad.push(`${ti}.${qi} QA "${t1}" ≠ "${clean(q.qa.title)}"`);
-          await R.locator('.tabs .tab').nth(1).click();
+          if (await R.locator('.tabs .tab').count()) await R.locator('.tabs .tab').nth(1).click();   // the designed Delivery pages have one page, no tabs
           const t2 = await h1(R);
           if (t2 !== clean(q.fe.title)) bad.push(`${ti}.${qi} FE "${t2}" ≠ "${clean(q.fe.title)}"`);
         }
@@ -94,7 +94,7 @@ function serve(dir) {
       while (guard++ < 200) {
         const nx = R.locator('#ct .ft .fb.pri');
         const label = clean(await nx.textContent());
-        if (/^All Topics/.test(label)) break;
+        if (/^(All Topics|Back To Explore)/.test(label)) break;
         await nx.click(); n++;
         if (await R.locator('.tabs .tab').count()) { const fe = R.locator('.tabs .tab').nth(1); if ((await fe.getAttribute('aria-selected')) !== 'true') await fe.click(); }
       }
@@ -405,7 +405,7 @@ function serve(dir) {
       ok(/100% Natural Latex/.test(clean(await R.locator('.nat').innerText())) && /No Hybrids/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Natural Latex, no hybrids, in the first look');
       ok(/pure solid latex foam/i.test(hm) && /(no other|only)/i.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: pure solid latex foam, no other materials, EU – UK manufacturing process');
       ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
-      ok(await R.locator('.hgo').count() === 1 && /Enter The Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: a button enters the Experience TV');
+      ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');
       ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
       const tabs = await R.locator('.htab').allInnerTexts();
       ok(model === 'bio-comfort' ? tabs.some((t) => /Synchroniser/.test(t)) : !hm.match(/Synchroniser/i), model === 'bio-comfort' ? 'Welcome: Bio Comfort has its Synchroniser tab' : 'Welcome: Dual Plush does not mention a Synchroniser');
@@ -440,13 +440,21 @@ function serve(dir) {
         await o.ctx.close();
       }
       /* certificates and delivery, as Botanic states them */
-      const qs = { cert: await open(model, { k: 'q', t: 10, q: 1, tab: 'fe' }), del: await open(model, { k: 'q', t: 11, q: 0, tab: 'qa' }), del2: await open(model, { k: 'q', t: 11, q: 2, tab: 'qa' }) };
+      const qs = { cert: await open(model, { k: 'q', t: 10, q: 1, tab: 'fe' }), del: await open(model, { k: 'q', t: 11, q: 0, tab: 'qa' }), del2: await open(model, { k: 'q', t: 11, q: 2, tab: 'qa' }), del1: await open(model, { k: 'q', t: 11, q: 1, tab: 'qa' }), del4: await open(model, { k: 'q', t: 11, q: 4, tab: 'qa' }) };
       const ct = clean(await qs.cert.R.locator('#ct').innerText());
       ok(/OEKO-TEX/.test(ct) && /ECO-Institut/.test(ct) && /Hohenstein/.test(ct) && /Eurogarant/.test(ct) && /Siemens/.test(ct) && /ISO 9001/.test(ct), 'Quality: the certificates are Botanic\'s (OEKO-TEX, ECO-Institut, Hohenstein, Siemens, ISO, Eurogarant)');
       const qt = clean(await qs.cert.R.locator('.lh, #lt').first().innerText());
       ok(!/Standards/.test(qt), 'Quality has no "Standards" entry', qt);
       const dt = clean(await qs.del.R.locator('#ct').innerText()), d2 = clean(await qs.del2.R.locator('#ct').innerText());
-      ok(/20 Days Delivery from your confirmed order/i.test(dt) && /custom made/i.test(dt) && /Delivery (is )?included/i.test(d2) && /directly from the manufacturer|from the manufacturer/i.test(dt), 'Delivery says the same as Botanic: custom made to order, 20 days, delivery included, direct from the manufacturer');
+      const d1 = clean(await qs.del1.R.locator('#ct').innerText()), d4 = clean(await qs.del4.R.locator('#ct').innerText());
+      ok(/20 Days Delivery from your confirmed order/i.test(d2) && /20 days/i.test(dt) && /custom made/i.test(dt) && /Delivery (is )?included/i.test(d2) && /directly from the manufacturer|from the manufacturer/i.test(d1), 'Delivery says the same as Botanic: custom made to order, 20 days, delivery included, direct from the manufacturer');
+      ok(await qs.del.R.locator('.tb.dchip').count() === 1 && /Delivery\s*20 days/.test(clean(await qs.del.R.locator('.tb.dchip').innerText())) && (await qs.del.R.locator('.band .tb').count()) === 13, 'the Explore bar has the Delivery · 20 days chip in the place of the twelfth topic (as Botanic)');
+      ok((await qs.del.R.locator('.d20 b').innerText()) === '20' && (await qs.del.R.locator('.dlc').count()) >= 2 && !(await qs.del.R.locator('.tabs .tab').count()), 'Made To Order: hero with the 20 days, cards, one page without Quick Answer tabs');
+      ok((await qs.del1.R.locator('.dlc.i svg').count()) === 4 && /never rolled/i.test(d1) && /two-person/i.test(d1), 'What To Expect: four cards with icons (packaging, home, never rolled, two-person team)');
+      ok((await qs.del2.R.locator('.dsteps li').count()) === 7 && /Out for delivery/.test(d2), 'Delivery Journey: seven numbered steps');
+      ok((await qs.del4.R.locator('.dtab').count()) === 2 && /Prepare the home/.test(d4), 'Installation: two parts, the first is open');
+      await qs.del4.R.locator('[data-it="1"]').click(); await qs.del4.page.waitForTimeout(150);
+      ok(/Two people, always/.test(clean(await qs.del4.R.locator('#ct').innerText())) && (await qs.del4.R.locator('.dtab.on').getAttribute('data-it')) === '1', 'Installation: the second part opens on its tab');
       const ind = await open(model, { k: 'q', t: 10, q: 6, tab: 'fe' }); const it = clean(await ind.R.locator('#ct').innerText());
       ok(/Indonesia/.test(it) && /only three/i.test(it) && /Germany/.test(it), 'Made Only In Europe: Indonesia for the latex milk, Germany for the foam');
       for (const o of [...Object.values(qs), ind]) await o.ctx.close();
