@@ -35,7 +35,7 @@
 .fb.dk{background:var(--text);color:#fff}
 .fb.dk:hover{background:var(--dark)}
 .fb.sm{height:43u;font-size:16u;padding:0 18u}
-.fb i,.nv i,.ygl i,.ott i{font-style:normal;color:var(--line);padding:0 4u}
+.fb i,.nv i,.ygl i,.ott i,.sth p i{font-style:normal;color:var(--line);padding:0 4u}
 .fb.dk svg{width:18u;height:18u}
 .lk{font-size:18u;font-weight:600;color:var(--dark);display:inline-flex;align-items:center;gap:8u;padding:6u 4u;text-decoration:none}
 .lk:hover{text-decoration:underline;text-underline-offset:5u}
@@ -431,3 +431,4 @@ a.fcd{text-decoration:none;color:inherit}
 .pt .fcd.spec .sp{font-size:15.5u}
 .pt .sgl{font-size:17.5u}
 .pt .zt{font-size:17u}
+.lc .cmo{margin:-16u 7u 12u;font-size:16u}

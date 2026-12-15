@@ -14,7 +14,7 @@ export const MODELS = {
     host: { src: 'botanic-dual-plush/experience/dist/tv2/botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js', sha256: 'f3c9dc7b2d171318b5aa' },
     /* V3 p. 291: background, text, active line, dark accent, selected field; the scene is pure white */
     palette: { bg: '#F8F5F1', text: '#392F2B', line: '#D6BCA7', dark: '#784E3D', sel: '#F3E9DF', ink2: '#6E5E56', mute: '#ECE6E1' },
-    name: ['Botanic', 'Dual Plush'], sub: 'Organic Latex Mattress + Organic Latex Topper',
+    name: ['Botanic', 'Dual Plush'], sub: 'Custom 100% Organic Latex Mattress & Latex Topper',
     steps: [
       { role: 'size', kind: 'size', title: 'Choose Size', hint: 'Width and length' },
       { role: 'depth', kind: 'depth', title: 'Choose Depth', hint: '23 or 28 cm' },
@@ -42,7 +42,7 @@ export const MODELS = {
     host: { src: 'botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js', sha256: '98b1fc000afb7b52177f' },
     /* V3 p. 211 (Original) */
     palette: { bg: '#F4F6F2', text: '#213731', line: '#A6BFA9', dark: '#365F50', sel: '#E6EEE5', ink2: '#56665F', mute: '#E3E8E2' },
-    name: ['Botanic', 'Original'], sub: 'Organic Dunlop Latex Mattress',
+    name: ['Botanic', 'Original'], sub: 'Custom 100% Organic Latex Mattress',
     steps: [
       { role: 'size', kind: 'size', title: 'Choose Size', hint: 'Width and length' },
       { role: 'depth', kind: 'depth', title: 'Choose Depth', hint: '20, 24 or 26 cm' },

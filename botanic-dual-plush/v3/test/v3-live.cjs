@@ -35,7 +35,7 @@ async function run(b, model, mode, vp, deep) {
   const file = mode === 'r19' ? path.join(DIST, tvFile(model)) : path.join(REV18, R18[model]);
   await p.route(new RegExp('media\\.divinedunlop\\.com/ddtv/' + R18[model].replace('.', '\\.')), (r) => r.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(file) }));
   if (mode === 'r19') {
-    await p.route(/media\.divinedunlop\.com\/ddtv\/v3-[pf]-[0-9a-f]{16}[a-z0-9-]*\.webp/, (r) => { const f = path.join(DIST, r.request().url().split('/').pop()); return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'image/webp', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) }) : r.continue(); });
+    await p.route(/media\.divinedunlop\.com\/ddtv\/v3-[a-z0-9-]+-[0-9a-f]{20}\.webp/, (r) => { const f = path.join(DIST, r.request().url().split('/').pop()); return fs.existsSync(f) ? r.fulfill({ status: 200, contentType: 'image/webp', headers: { 'access-control-allow-origin': '*' }, body: fs.readFileSync(f) }) : r.continue(); });
   }
   const t0 = Date.now();
   await p.goto(PAGES[model], { waitUntil: 'domcontentloaded', timeout: 90000 });

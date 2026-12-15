@@ -84,7 +84,9 @@ for (const key of Object.keys(MODELS)) {
   function media(file) {
     if (!file) return null;
     const p = path.join(MEDIA, file); if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
-    const out = 'v3-' + file; usedMedia.add(out);
+    /* published as <stem>-<sha256 first 20 hex>.webp, the name the media publisher of the bridge gives it */
+    const mm = /^([a-z]+)-[0-9a-f]{16}(-[a-z0-9]+)?\.(webp)$/.exec(file); if (!mm) throw new Error('unexpected medium name ' + file);
+    const out = 'v3-' + mm[1] + (mm[2] || '') + '-' + sha(fs.readFileSync(p)).slice(0, 20) + '.' + mm[3]; usedMedia.add(out);
     if (!fs.existsSync(path.join(DIST, out))) fs.copyFileSync(p, path.join(DIST, out));
     return '__BASE__' + out;
   }

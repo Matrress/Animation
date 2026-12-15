@@ -365,7 +365,7 @@
     }
     function reading() {
       var t = C.topics[S.at.t], q = qOf(S.at), dd = S.at.tab === 'dd', p = Math.min(S.at.p || 0, q.dd.length - 1);
-      var h = band() + '<div class="lc"><h2 class="lh">' + esc(t.title) + '</h2><ul class="ql' + (t.qs.length > 7 ? ' dn' : '') + '">';
+      var h = band() + '<div class="lc"><h2 class="lh">' + esc(t.title) + '</h2>' + (S.at.t === 0 ? btn('lk cmo', a({ k: 'step', role: 'size' }), 'Custom Made to Order ' + IC.ch) : '') + '<ul class="ql' + (t.qs.length > 7 ? ' dn' : '') + '">';
       t.qs.forEach(function (x, i) { var on = i === S.at.q; h += '<li>' + btn('qb' + (on ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'qa' }) + (on ? ' aria-current="true"' : ''), '<span>' + esc(x.label) + '</span>' + IC.ch) + '</li>'; });
       h += '</ul>' + btn('fb sm all', a({ k: 'all', p: C.topics[S.at.t].page || 0 }), 'All Topics') + '</div>';
       h += '<div class="cc"><div class="tabs" role="tablist" aria-label="Answer">' + btn('tab' + (!dd ? ' on' : ''), 'role="tab" aria-selected="' + !dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
@@ -477,7 +477,7 @@
     /* ----- Select & Buy: one step at a time, in any order; the shop's own options ----- */
     function stepScreen() {
       var s = stepOf(S.at.role), i = STEPS.indexOf(s), P = C.stepPages[s.kind] || {}, h = '';
-      h += '<div class="sth"><h1>' + esc(s.title) + '</h1><p>Step ' + (i + 1) + ' of ' + STEPS.length + '</p></div><div class="sbody k-' + s.kind + '">';
+      h += '<div class="sth"><h1>' + esc(s.title) + '</h1><p>Custom Made to Order <i>/</i> Step ' + (i + 1) + ' of ' + STEPS.length + '</p></div><div class="sbody k-' + s.kind + '">';
       if (s.kind === 'size') {
         h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2><div class="sz">';
         D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x');
@@ -543,7 +543,7 @@
     }
     function reviewScreen() {
       var m = missing(), first = m[0], p = shopNow();
-      var h = '<div class="sth"><h1>Review Selection</h1><p>' + esc(M.name.join(' ')) + '</p></div><div class="rv">';
+      var h = '<div class="sth"><h1>Review Selection</h1><p>' + esc(M.name.join(' ')) + ' <i>/</i> Custom Made to Order</p></div><div class="rv">';
       STEPS.forEach(function (s) {
         var done = stepDone(s), v = stepValue(s);
         h += '<div class="rr' + (done ? ' done' : '') + (s === first ? ' need' : '') + '"><b>' + esc(s.title) + '</b><span>' + (done ? esc(v) : esc(v || (s.also ? 'Choose both fabric and finish' : 'Choose an option'))) + '</span>' +
@@ -551,7 +551,7 @@
       });
       h += '</div>';
       if (m.length) h += '<div class="rs"><h2>Complete Your Selection to See Your Price</h2><p>Still to choose: ' + esc(m.map(function (s) { return s.title.replace(/^Choose /, ''); }).join(', ')) + '.</p></div>';
-      else h += '<div class="rs ok"><h2>Your Selection Is Complete</h2><p>Check the details above before adding to your bag.</p>' + (p ? '<p class="rp">' + esc(p.cur) + (p.old ? ' <s>' + esc(p.old) + '</s>' : '') + '</p>' : '') + '</div>';
+      else h += '<div class="rs ok"><h2>Your Selection Is Complete</h2><p>Made to order for you, to exactly this specification. Check the details above before adding to your bag.</p>' + (p ? '<p class="rp">' + esc(p.cur) + (p.old ? ' <s>' + esc(p.old) + '</s>' : '') + '</p>' : '') + '</div>';
       h += '<div class="ft">' + btn('fb', a({ k: 'home' }), 'Overview') + btn('fb dk', a(m.length ? { k: 'step', role: m[0].role } : { k: 'step', role: STEPS[0].role }), m.length ? 'Back to Selection' : 'Edit Selection') + '</div>';
       return h;
     }
