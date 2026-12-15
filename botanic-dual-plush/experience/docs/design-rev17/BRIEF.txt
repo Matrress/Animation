@@ -1,0 +1,92 @@
+DIVINE DUNLOPDREAMS  /  EXPERIENCE TV
+Botanic Original and Botanic Dual Plush
+Creative brief for Claude  /  Design review only
+
+01  Design for the question the customer brings
+
+Act as our senior concept designer, creative director and UX designer. Work on both Botanic models in the same assignment. We have an existing, operational Experience TV inside Ecwid Instant Site and a new visual direction we want to develop. Start from that work. Show us a coherent next design in actual, legible desktop and tablet TV screens. Write to Martin in natural Bulgarian. All customer-facing copy and controls must use British English.
+
+A mattress is a tool for healthy sleep. The customer may arrive wanting to understand a material, compare comfort, wash a cover or finish an order. They choose where to begin, how deep to go and when to buy. A customer who knows their size can select it, investigate a detail, inspect a photo and continue from exactly where they left off.
+
+The change we want is a different way of accessing the same depth of knowledge. Make every important answer easy to find, easy to see and easy to leave. Keep the existing product facts, exceptions and commercial choices intact. Avoid a compulsory sequence, a long sales page, a conversation thread or a carousel that makes the customer wait.
+
+This is a design commission. Review the rendered pages with JavaScript enabled if available. Do not inspect source code, create a working prototype, build mobile layouts, edit existing files, change Ecwid, publish or deploy. Finish with the design proposal for our approval.
+
+02  Read the supplied references in this order
+
+First inspect the pictures at a readable scale. In the compact visual brief, the screens follow these instructions. With the complete pack, use Botanic_Review.pdf for Original and Dual_Plush_Review.pdf for Dual Plush. The paired panels in the latter are two states of one TV. Never place two complete TVs side by side for a customer.
+
+Then use Botanic_Explore_Gallery.pdf and Dual_Plush_Explore.pdf as the primary design references. Use the topic map to locate each question and all its detailed parts. Botanic_Explore.pdf and the early Original cover study are supporting explorations. Where controls differ, follow the later gallery-enabled layouts and the behaviour in this brief. Prices, offers, selected sizes, progress and other sample values illustrate states.
+
+Inventory the relevant resources already supplied in our project, including images, films, specifications, option rules, brand assets and earlier decisions. Reuse the best existing material for each job. Approved product information and current valid Ecwid choices govern facts. The supplied brand rules govern colour and type. The visual references govern layout, hierarchy and behaviour. If sources disagree, identify the exact conflict and preserve the unaffected work. Do not invent a resolution, price, certification, medical claim or technical detail.
+
+If a PDF cannot be read in full, work by named section and record the pages inspected. Say exactly what remains unseen. Continue with the accessible material. Do not treat unread sections as permission to remove topics.
+
+Original
+https://divinedunlop.com/products/botanic-original-100-organic-latex-mattress-dunlop
+Dual Plush
+https://divinedunlop.com/products/botanic-dual-plush-100-organic-latex-mattress-organic-latex-topper
+
+03  Keep the TV stable as the customer explores
+
+Preserve the proportions of the working TV. The reference canvas is 1440 by 1120. Use its relationships, not a fixed pixel requirement. Keep the header, two rows of Explore topics and direct access to All topics, Select & Buy and Standard view. All topics is a readable index with direct entry to every subtopic. It must not be a compulsory landing screen.
+
+Left. Show all the parts of the selected topic as distinct, generously spaced buttons. Use a short label, a visible edge, a directional cue and a clear selected state. Show that each row opens content before anyone hovers. No threaded lines. Show the current part and the total. Make touch, keyboard focus and the active item unambiguous without relying on colour alone.
+
+Centre. This is the changing part of the TV. Keep the answer controls in the same place. Change the composition to suit the question. A short answer, a comparison and a care instruction need different visual treatment. Give each a clear reading order and room to breathe.
+
+Right. Keep the product photograph, View gallery, selection, progress, price and purchase route in a stable position while reading. The index and gallery can temporarily use more space. Always preserve the selection. Reading a recommendation never selects a product option. Selecting an option never forces the customer to finish an article.
+
+No long scroll at the intended TV size. If copy grows, divide it by meaning. Preserve readable type and access to all information at zoom.
+
+04  Quick answer and Full explanation are one answer at two depths
+
+Quick answer opens first for a new question. Show a natural question or short heading, an immediate self-contained answer in one or two sentences, a strong relevant visual and only the supporting facts worth remembering. Include any condition that changes the answer. Someone who stops here should understand the point. A teaser fails this test.
+
+Full explanation stays on the same subtopic. Explain the mechanism, how it affects use and any relevant limitation or practical choice. Preserve the substance of the original approved copy. Avoid repeating the short answer as an introduction. A simple answer may fit on one screen. Divide longer material into named, directly selectable parts. Show the active part, its position and local Previous and Next controls. Make it clear when a control goes to another question.
+
+Keep a visual explanation at both depths. In Quick answer it helps recognition. In Full explanation it helps reasoning. A large photograph may become a close-up, a labelled section, a comparison, a short film preview, a measurement or a sequence of steps. For delivery, show the stages. For warranty, show what is measured. For dense material, a precise diagram or table can occupy the visual space. Never keep a decorative photograph at the expense of legibility.
+
+Keep both answer labels visible. Returning from Full explanation to Quick answer and back should restore the previously viewed part of that question. Opening another topic must not alter any order choices. The two depths must agree on every fact.
+
+05  Give each model its own explanation
+
+Botanic Original. Build the story around a single Dunlop latex core. Show how support and elasticity work in the same material. Preserve its 11 topic groups and 46 subtopics, including separate Certifications and Warranty. Its four choices are Size, Depth, Firmness and Cover. The reference gallery contains 12 photographs.
+
+Use Comfort / Latex behaviour as a test. Page 30 gives the short answer. Pages 31 to 34 separate Support, Weight and density, Elasticity and Dunlop process. Show the customer reading Elasticity, opening a related photograph, enlarging it and returning to part 3 of 4 with the same size selected. See pages 2 to 6. Compare the compact care question on pages 108 and 109.
+
+Botanic Dual Plush. Make the supporting mattress and softer comfort topper immediately distinguishable. Use the same visual order everywhere, topper above mattress. Show what each does and how they work together. Keep Why Dual Plush? and Quality, all 11 groups, 63 subtopics and the eight additional selection help topics. Its reference gallery contains 13 photographs.
+
+Use Ventilation, pages 128 to 130. Show a clear short answer with the channels visible. Then explain Open cells and Airing the layers separately. Distinguish airing separately covered components from airing a shared cover. On pages 205 and 206 a photograph of the lifted topper becomes a comparison of the two cover arrangements. Use the same principle wherever a technical choice becomes clearer through a change of visual.
+
+06  Connect reading, photographs and buying
+
+A customer can enter the gallery from the product image above the selector or from a topic illustration. View gallery opens the complete collection. Opening a topic photograph goes directly to that image. Show thumbnails, image position, previous and next, enlargement, a meaningful caption and a related topic. Opening a related topic is a deliberate action. Browsing photographs alone leaves the original reading position untouched.
+
+Distinguish Back to my topic from Explore this topic. The first restores the exact starting question, answer depth, detailed part, selection and focus. The second opens the question related to the current photo. Closing an enlargement returns to that photo. If the customer entered from a choice, offer a return to that choice. Make this visible in the mockups.
+
+Dual Plush has four visible steps and five decisions. Keep Size, Depth, Firmness mix and Covers. Within Covers, distinguish fabric from finish, including separate covers and one shared cover. Show how a customer compares the approved mixes or opens help without committing. A deliberate edit retains compatible choices and identifies any choice that needs reconfirmation. Never silently substitute a combination.
+
+Show an incomplete order, a partially selected order and a review with an edit route. Preserve the existing Ecwid pricing, variations, validation, bag and checkout, plus Standard view. Keep the essential product content as meaningful text in a logical heading structure, available without playing a film or requiring Google to click through the TV. Keep media lightweight. This is a design constraint, not a request for an SEO audit.
+
+07  Preserve the two visual identities
+
+Keep the supplied blue and turquoise spiral D on a light ground, with its proportions intact. Black in the logo reference is only a background. Use the approved clean logo asset if available. Do not redraw it. Keep the model names and the existing quiet spacing. Do not introduce the Bio Comfort palette.
+
+Original uses a warm ivory field, deep botanical green for selected parts, a dark neutral Explore band and fresh yellow-green accents. Dual Plush uses a warmer cream field, dark olive-brown navigation and a softer yellow-olive highlight. The palette page records the colours sampled from the mockups. Where the project contains explicit approved colour values, those values take precedence. Keep each colour in its established role.
+
+Use the supplied Chillax family and approved weights. Keep the brand hierarchy, generous line spacing, deliberate tracking on capitals and sentence case for normal controls. Use the supplied type rules even if a PDF uses substitute fonts. Never copy a font substitution, broken line wrap or accidental capitalisation from a mockup. Do not introduce extra typefaces. Test the longest real labels in the allotted space at tablet size.
+
+Use real model-specific assets. Do not interchange a single core with a mattress and topper, or use a film still as proof of a feature it does not show. Keep soft natural light and faithful materials. If the right asset is absent, mark the gap outside the customer screen and specify the required view. Do not fabricate product photography, badges or engineering.
+
+08  Bring your judgement and show the result
+
+Deliver a faithful design first. You may then propose a refinement if you see a real opportunity. For example, can a customer move from a comparison of two cover arrangements to the correct choice and return without losing their place? Choose your own opportunity. If the existing solution is stronger, keep it.
+
+For any proposed improvement, show the same question, content, viewport and selection before and after. Explain in Bulgarian what difficulty it removes, what it costs in space or attention and why you would keep it. Separate it from the approved baseline. Do not add a feature simply to demonstrate originality.
+
+Show both complete interfaces as static screens. For each model include All topics, a matched Quick answer and Full explanation, a later detailed part, gallery and return, a selection in progress and an editable order review. Use the two journeys in section 05. Show at least one dense practical topic and the different configuration logic. Make the active controls, changed content and preserved choices easy to compare. Reuse screens when one demonstrates several points.
+
+Include a compact coverage map for both models. Account for each existing subtopic, its short answer, detailed parts, supporting asset and relevant selection or gallery link. Distinguish illustrated screens from mapped content and unverified items. Work in sections if needed. Do not confuse the number of reference pages with a request for hundreds of new screens.
+
+Present your recommendation and any genuine open decisions in Bulgarian. Stop for Martin's review. No implementation or publication.

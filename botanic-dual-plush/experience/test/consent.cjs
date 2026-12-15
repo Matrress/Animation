@@ -1,0 +1,21 @@
+const { open } = require('./lib.cjs');
+(async () => {
+  const { browser, page } = await open({});
+  await page.goto('https://divinedunlop.com/products/botanic-dual-plush-tv-test?ddtv=test&ignite=0', { waitUntil: 'domcontentloaded', timeout: 90000 });
+  await page.waitForSelector('#ddtv-experience', { timeout: 60000, state: 'attached' }); await page.waitForTimeout(4000);
+  const count = () => page.evaluate(() => (window.dataLayer || []).filter(e => e && /^ddtv_/.test(e.event || '')).length);
+  const r = {};
+  await page.evaluate(() => { window.__ddtvAnalytics = true; });
+  r.consentBefore = await page.evaluate(() => JSON.stringify(Ecwid.getTrackingConsent()));
+  await page.locator('#chbar [data-ch="why"]').first().click(); await page.waitForTimeout(900);
+  r.pushedWithoutConsent = await count();
+  await page.evaluate(() => Ecwid.setTrackingConsent && Ecwid.setTrackingConsent('ACCEPTED')); await page.waitForTimeout(800);
+  r.consentAfter = await page.evaluate(() => JSON.stringify(Ecwid.getTrackingConsent()));
+  await page.locator('#rail [data-pn]').nth(1).click(); await page.waitForTimeout(900);
+  r.pushedWithConsent = await count();
+  r.sample = await page.evaluate(() => (window.dataLayer || []).filter(e => e && /^ddtv_/.test(e.event || '')).slice(-1));
+  await page.evaluate(() => Ecwid.setTrackingConsent && Ecwid.setTrackingConsent('DECLINED')); await page.waitForTimeout(800);
+  await page.locator('#rail [data-pn]').nth(2).click(); await page.waitForTimeout(900);
+  r.pushedAfterDecline = await count();
+  console.log(JSON.stringify(r, null, 1)); await browser.close();
+})();

@@ -1,0 +1,73 @@
+{
+ "revision": 17,
+ "built": {
+  "dp": {
+   "tv": "botanic-dual-plush-tv-bc156d9517ff9d8e1b66.js",
+   "tvBytes": 365226,
+   "std": "botanic-dual-plush-std-8c5cde34f49b3175b3a7.js",
+   "stdBytes": 597958,
+   "from": "dist/botanic-dual-plush-tv-536fedbc7c2bc4ebaf00.js",
+   "fromSha256": "536fedbc7c2bc4ebaf00307e9618a004c69885949ad3971eea446fef5b3734f8",
+   "groups": 13,
+   "subs": 75,
+   "gallery": 12
+  },
+  "bo": {
+   "tv": "botanic-tv-200069347f3171d8cab5.js",
+   "tvBytes": 308784,
+   "std": "botanic-std-0f188349d10c9abbf753.js",
+   "stdBytes": 515259,
+   "from": "dist/original/botanic-tv-8008c86e63a9bbbd1d58.js",
+   "fromSha256": "8008c86e63a9bbbd1d580d13cdc74cb5d7dc360d26be11a00c6c51778ffbe1e3",
+   "groups": 12,
+   "subs": 49,
+   "gallery": 11
+  }
+ },
+ "files": {
+  "botanic-dual-plush/code/botanic-dual-plush-tv-bc156d9517ff9d8e1b66.js": {
+   "bytes": 365226,
+   "sha256": "bc156d9517ff9d8e1b6676f361fa2aec33d1d3d85b5719b7088239f4484240d7"
+  },
+  "botanic-dual-plush/code/botanic-dual-plush-std-8c5cde34f49b3175b3a7.js": {
+   "bytes": 597958,
+   "sha256": "8c5cde34f49b3175b3a758d21dd5f894764bcb31e18e097da4977465b96cbb71"
+  },
+  "botanic-dual-plush/1-TEST-881185369-product-description.html": {
+   "bytes": 151882,
+   "sha256": "09e5e4d070565a7c0e627712a72b69e693c8e59963e4515f6c5675f84924c108"
+  },
+  "botanic-dual-plush/2-LIVE-775209252-product-description.html": {
+   "bytes": 151882,
+   "sha256": "a9762b8f28f149da1fe17599b32428571dff841509a8d5c4f8aef95be89540c6"
+  },
+  "botanic-dual-plush/README.md": {
+   "bytes": 1220,
+   "sha256": "c4022903d035b6d79ed1c2f7f08dd0fb04813cda2fdd0dbeb5ee46c2f235ddab"
+  },
+  "botanic-original/code/botanic-tv-200069347f3171d8cab5.js": {
+   "bytes": 308784,
+   "sha256": "200069347f3171d8cab5720dfbd12a61b67b06f1c146af20e959a9ab0a58e8c7"
+  },
+  "botanic-original/code/botanic-std-0f188349d10c9abbf753.js": {
+   "bytes": 515259,
+   "sha256": "0f188349d10c9abbf753ba21aa3a370b03fc416cb5603ffea7188cf2bfefcddb"
+  },
+  "botanic-original/1-TEST-876405767-product-description.html": {
+   "bytes": 99721,
+   "sha256": "9e31c832aae33179fda673c635e11289a328c8757b362c3138e338d254abd80d"
+  },
+  "botanic-original/2-LIVE-831592302-product-description.html": {
+   "bytes": 99721,
+   "sha256": "453b511f9c5ba3b6d76f23570866306d512e939b61aa1263a4830051c49f7ba2"
+  },
+  "botanic-original/README.md": {
+   "bytes": 1029,
+   "sha256": "2119156c250d4424505c195514430d60ff257f0022a36dba68452402378a9404"
+  },
+  "README.md": {
+   "bytes": 1272,
+   "sha256": "118aa2ba1d337ef0e2f3325d4f00979269f7ba1f2057037fc4dde63aaa3fb8f0"
+  }
+ }
+}

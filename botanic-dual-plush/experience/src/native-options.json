@@ -1,0 +1,215 @@
+{
+ "product_id": 881185369,
+ "read_at": "2026-12-05",
+ "snapshot_sha256": "85670843a839c299373a5a46048f77814ffd77dbdeaa87cfd499599998259d8c",
+ "base_price": 0,
+ "combinations": 0,
+ "unlimited_stock": true,
+ "options": [
+  {
+   "name": "SIZE",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm.- 30” x 75”",
+     "priceModifier": 800,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Special Single 75x200 cm.",
+     "priceModifier": 803,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 804,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Single: 90 x 190 cm (36 x 75 inches)",
+     "priceModifier": 877,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 999,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Double: 120 x 190 cm (48 x 75 inches)",
+     "priceModifier": 1137,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 1148,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Double: 135 x 190 cm (54 x 75 inches)",
+     "priceModifier": 1277,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Compact Double – 140×190 cm",
+     "priceModifier": 1333,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 1355,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK King 150x200 cm. (60 x 78 inches)",
+     "priceModifier": 1388,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long – 150×210 cm",
+     "priceModifier": 1444,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King 160x200 cm. 63.0” x 78.7”",
+     "priceModifier": 1455,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Long – 160×210 cm",
+     "priceModifier": 1555,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL – 160×220 cm",
+     "priceModifier": 1593,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King 180x200 cm.   70.9” x 78.7”",
+     "priceModifier": 1599,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long – 180×210 cm",
+     "priceModifier": 1639,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL – 180×220 cm",
+     "priceModifier": 1777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor 200x200 cm.  78.7” x 78.7”",
+     "priceModifier": 1788,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long – 200×210 cm",
+     "priceModifier": 1888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL – 200×220 cm",
+     "priceModifier": 1939,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "For More Options CONTACT US",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "DEPTH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "H -23 cm. - 18 cm Latex Mattress + 5 cm. Latex Topper Balanced Plush Depth",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H -28 cm - 20 cm. Latex mattress + 8 cm. Latex topper Deep Plush Comfort",
+     "priceModifier": 200,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "1. MEDIUM - SOFT: Mattress- MEDIUM + Topper - SOFT",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "2.FIRM - MEDIUM: Mattress FIRM + Topper- MEDIUM",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "3. EXTRA FIRM - FIRM: Mattress Extra Firm +Topper  Firm  Recommended for persons over 120 kg. 18.9 st.",
+     "priceModifier": 88,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVER FINISH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Mattress and Topper with Separate Covers",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Mattress and Topper Under One Cover",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}

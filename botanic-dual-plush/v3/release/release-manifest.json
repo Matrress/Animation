@@ -1,0 +1,49 @@
+{
+ "version": 3,
+ "revision": 19,
+ "built": "2026-12-15T14:10:53.399Z",
+ "models": {
+  "botanic-dual-plush": {
+   "product": 775209252,
+   "tv": "botanic-dual-plush-tv-r19-919cc6674289f355745d.js",
+   "tvBytes": 283688,
+   "tvSha256": "919cc6674289f355745d243e597249cf732772e70da192926cbb8e9b727c5cf7",
+   "pictures": 43,
+   "pictureBytes": 1503646,
+   "replaces": "botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",
+   "description": {
+    "live": {
+     "bytes": 151886,
+     "sha256": "47c49f15102a0b1b99526b71c25ff32cc4770e99947cd43c9f3973112e408086"
+    },
+    "rollback": {
+     "bytes": 151882,
+     "sha256": "8e8740bcea6ee283027f214adc3f47047ee2d85885940b4ebd051fa0a419954a"
+    }
+   },
+   "pointerBefore": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">",
+   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-r19-919cc6674289f355745d.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">"
+  },
+  "botanic": {
+   "product": 831592302,
+   "tv": "botanic-tv-r19-0e9187afa3293b08f1e7.js",
+   "tvBytes": 245425,
+   "tvSha256": "0e9187afa3293b08f1e7cbb96163878f8dd19cbdcaa1c9fe55baf01f12a09b9a",
+   "pictures": 43,
+   "pictureBytes": 1203362,
+   "replaces": "botanic-tv-98b1fc000afb7b52177f.js",
+   "description": {
+    "live": {
+     "bytes": 99725,
+     "sha256": "815b29d755b4ff494955adace8d0527329c7bf84cc533e7c804e2ed39292c8d7"
+    },
+    "rollback": {
+     "bytes": 99721,
+     "sha256": "4d04cf22de5593122fc11b4e1a083a67302f812b26336755a102583b69d36413"
+    }
+   },
+   "pointerBefore": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic\" data-ddtv-channel=\"live\" data-ddtv-product=\"831592302\" data-ddtv-tv=\"botanic-tv-98b1fc000afb7b52177f.js botanic-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js botanic-assist-3f5ab7988e7a3cab56fe.js\">",
+   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic\" data-ddtv-channel=\"live\" data-ddtv-product=\"831592302\" data-ddtv-tv=\"botanic-tv-r19-0e9187afa3293b08f1e7.js botanic-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js botanic-assist-3f5ab7988e7a3cab56fe.js\">"
+  }
+ }
+}

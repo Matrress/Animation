@@ -1,0 +1,2319 @@
+<style>
+/* ============================================================
+   ECWID PRODUCT DESCRIPTION
+   ALWAYS FULLY EXPANDED
+   Removes Ecwid Show More / Show Less only.
+   Does not affect internal product-page <details> menus.
+============================================================ */
+/* Ecwid small and tablet layout rule */
+.ec-size.ec-size--s .ec-store .product-details-module__content--collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+/* Full protection across all Ecwid layout sizes */
+.ec-size .ec-store .product-details-module,
+.ec-size .ec-store .product-details-module__content,
+.ec-size .ec-store .product-details-module__content--collapsed,
+.ec-size .ec-store .product-details-module__content-wrapper,
+.ec-size .ec-store .product-details-module__content-container,
+.ec-size .ec-store .product-details-module__content-inner,
+.ec-size .ec-store .product-details__product-description,
+.ec-size .ec-store [class*="product-details-module__content"],
+.ec-size .ec-store [class*="product-details__product-description"] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  content-visibility: visible !important;
+}
+/* Remove Ecwid fade and masking overlays */
+.ec-size .ec-store .product-details-module__content::before,
+.ec-size .ec-store .product-details-module__content::after,
+.ec-size .ec-store .product-details-module__content--collapsed::before,
+.ec-size .ec-store .product-details-module__content--collapsed::after,
+.ec-size .ec-store .product-details-module__content-wrapper::before,
+.ec-size .ec-store .product-details-module__content-wrapper::after,
+.ec-size .ec-store .product-details__product-description::before,
+.ec-size .ec-store .product-details__product-description::after,
+.ec-size .ec-store [class*="product-details-module__content"]::before,
+.ec-size .ec-store [class*="product-details-module__content"]::after {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  pointer-events: none !important;
+}
+/* Remove Ecwid Show More and Show Less controls */
+.ec-size .ec-store .product-details-module__btn-more,
+.ec-size .ec-store .product-details-module__btn-less,
+.ec-size .ec-store [class*="product-details-module__btn-more"],
+.ec-size .ec-store [class*="product-details-module__btn-less"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+/* ============================================================
+   BOTANIC DUAL PLUSH WRAPPER PROTECTION
+   Scoped wrapper: .bdp-root
+============================================================ */
+.ec-size .ec-store .product-details-module__content .bdp-root,
+.ec-size .ec-store .product-details-module__content--collapsed .bdp-root,
+.ec-size .ec-store .product-details__product-description .bdp-root,
+.ec-size .ec-store [class*="product-details-module__content"] .bdp-root {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  content-visibility: visible !important;
+}
+</style><style>
+@import url('https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap');
+.bdp-root {
+  --bdp-bg: #DDEBF1;
+  --bdp-bg-lift: #EDF5F7;
+  --bdp-bg-card: #F6FAFB;
+  --bdp-bg-deep: #C7D5D9;
+  --bdp-ink: #364849;
+  --bdp-ink-mid: #4F6365;
+  --bdp-ink-soft: #797572;
+  --bdp-dark: #2F4547;
+  --bdp-dark-2: #364849;
+  --bdp-accent: #759397;
+  --bdp-accent-light: #B8DDE3;
+  --bdp-white: #FFFFFF;
+  --bdp-line-dark: rgba(54,72,73,.18);
+  --bdp-shadow-sm: 0 2px 10px rgba(54,72,73,.08);
+  --bdp-shadow-md: 0 8px 26px rgba(54,72,73,.12);
+  --bdp-shadow-lg: 0 18px 46px rgba(54,72,73,.18);
+  --bdp-font-head: 'Chillax', 'Helvetica Neue', Arial, sans-serif;
+  --bdp-font-body: 'Chillax', 'Helvetica Neue', Arial, sans-serif;
+  --s1: .375rem;
+  --s2: .75rem;
+  --s3: 1.25rem;
+  --s4: 2rem;
+  --s5: 3rem;
+  --s6: 4rem;
+  --r: 12px;
+  --rl: 18px;
+  font-family: var(--bdp-font-body);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--bdp-ink-mid);
+  background: var(--bdp-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.bdp-root *,
+.bdp-root *::before,
+.bdp-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.bdp-root a {
+  text-decoration: none;
+}
+.bdp-root img,
+.bdp-root video,
+.bdp-root iframe {
+  max-width: 100%;
+}
+.bdp-root .bdp-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+.bdp-root .bdp-section {
+  padding: var(--s6) 0;
+  background: var(--bdp-bg);
+}
+.bdp-root .bdp-section--lift {
+  background: var(--bdp-bg-lift);
+}
+.bdp-root .bdp-over {
+  font-family: var(--bdp-font-head);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bdp-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: var(--s3);
+  font-weight: 700;
+}
+.bdp-root .bdp-over::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: var(--bdp-accent);
+  display: inline-block;
+}
+.bdp-root .bdp-title {
+  font-family: var(--bdp-font-head);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  color: var(--bdp-ink);
+  line-height: 1.12;
+  margin-bottom: var(--s3);
+  letter-spacing: -.015em;
+}
+.bdp-root .bdp-sub {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--bdp-ink-soft);
+  max-width: 720px;
+}
+.bdp-root .bdp-prose {
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: var(--bdp-ink-mid);
+}
+.bdp-root .bdp-prose p {
+  margin-bottom: var(--s3);
+}
+.bdp-root .bdp-prose p:last-child {
+  margin-bottom: 0;
+}
+.bdp-root .bdp-prose strong {
+  color: var(--bdp-ink);
+  font-weight: 700;
+}
+.bdp-root .bdp-prose h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--bdp-ink);
+  margin: var(--s4) 0 var(--s1);
+}
+/* HERO */
+.bdp-root .bdp-hero {
+  background: var(--bdp-bg);
+  padding: 0;
+}
+.bdp-root .bdp-hero-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--s4) var(--s5);
+  background:
+    radial-gradient(circle at 84% 12%, rgba(221,235,241,.16), transparent 36%),
+    linear-gradient(135deg, #364849 0%, #2F4041 58%, #42595B 100%);
+  color: var(--bdp-white);
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+}
+/* NAV */
+.bdp-root .bdp-nav {
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid rgba(255,255,255,.14);
+}
+.bdp-root .bdp-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+}
+.bdp-root .bdp-nav a,
+.bdp-root .bdp-nav a:link,
+.bdp-root .bdp-nav a:visited {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: .72rem .9rem;
+  border-radius: 12px;
+  background: rgba(221,235,241,.08);
+  border: 1px solid rgba(221,235,241,.30);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-family: var(--bdp-font-head);
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.bdp-root .bdp-nav a:hover {
+  background: rgba(117,147,151,.24);
+  border-color: rgba(221,235,241,.62);
+  transform: translateY(-1px);
+}
+/* HERO VIDEO */
+.bdp-root .bdp-hero-video-wide {
+  width: 100%;
+  margin-top: var(--s4);
+  margin-bottom: var(--s4);
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(221,235,241,.24);
+  border-radius: 24px;
+  padding: var(--s3);
+  box-shadow: var(--bdp-shadow-lg);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.bdp-root .bdp-media-label {
+  font-family: var(--bdp-font-head);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+  display: block;
+}
+.bdp-root .bdp-video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #203032;
+  border: 1px solid rgba(221,235,241,.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bdp-root .bdp-video-frame video,
+.bdp-root .bdp-video-frame iframe {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  background: #203032 !important;
+  border: 0 !important;
+}
+.bdp-root .bdp-video-actions {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-top: var(--s3);
+}
+/* FULL VIDEO MODAL */
+.bdp-root .bdp-video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 36px);
+  background: rgba(54,72,73,.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.bdp-root .bdp-video-modal:target {
+  display: flex;
+}
+.bdp-root .bdp-video-modal-box {
+  width: min(1120px, 96vw);
+  background: rgba(54,72,73,.97);
+  border: 1.5px solid rgba(221,235,241,.34);
+  border-radius: 24px;
+  padding: var(--s3);
+  box-shadow: 0 28px 80px rgba(0,0,0,.36);
+}
+.bdp-root .bdp-video-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s2);
+}
+.bdp-root .bdp-video-modal-title {
+  font-family: var(--bdp-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.bdp-root .bdp-video-modal-close,
+.bdp-root .bdp-video-modal-close:link,
+.bdp-root .bdp-video-modal-close:visited {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,.12);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-family: var(--bdp-font-head);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+}
+/* BUTTONS */
+.bdp-root .bdp-btn,
+.bdp-root .bdp-btn:link,
+.bdp-root .bdp-btn:visited {
+  font-family: var(--bdp-font-head);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  padding: .9rem 1.8rem;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  line-height: 1;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  opacity: 1 !important;
+}
+.bdp-root .bdp-btn-p,
+.bdp-root .bdp-btn-p:link,
+.bdp-root .bdp-btn-p:visited {
+  background: var(--bdp-accent-light) !important;
+  color: #243B3D !important;
+  -webkit-text-fill-color: #243B3D !important;
+  box-shadow: 0 8px 22px rgba(184,221,227,.24);
+}
+.bdp-root .bdp-btn-p:hover {
+  background: #FFFFFF !important;
+  color: #243B3D !important;
+  -webkit-text-fill-color: #243B3D !important;
+  transform: translateY(-2px);
+}
+.bdp-root .bdp-btn-o,
+.bdp-root .bdp-btn-o:link,
+.bdp-root .bdp-btn-o:visited {
+  border: 1.5px solid rgba(255,255,255,.55);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: rgba(255,255,255,.04);
+}
+.bdp-root .bdp-btn-o:hover {
+  border-color: rgba(255,255,255,.9);
+  background: rgba(255,255,255,.10);
+  transform: translateY(-2px);
+}
+/* NEW LINEAR HERO STRUCTURE */
+.bdp-root .bdp-hero-main {
+  position: relative;
+  z-index: 2;
+}
+.bdp-root .bdp-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+.bdp-root .bdp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bdp-accent-light);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(184,221,227,.16);
+}
+.bdp-root .bdp-hero-over {
+  font-family: var(--bdp-font-head);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.78);
+  font-weight: 700;
+}
+.bdp-root .bdp-logo-text {
+  font-family: var(--bdp-font-head);
+  font-size: clamp(2.35rem, 6vw, 4.05rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: var(--s3);
+  letter-spacing: -0.045em;
+  display: block;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: visible;
+}
+.bdp-root .bdp-h1 {
+  font-family: var(--bdp-font-head);
+  font-size: clamp(1.45rem, 2.55vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: var(--s3);
+  letter-spacing: -.02em;
+  max-width: 680px;
+}
+.bdp-root .bdp-intro {
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: rgba(255,255,255,.9) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.9) !important;
+  margin-bottom: var(--s4);
+  max-width: 760px;
+}
+.bdp-root .bdp-intro strong {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700;
+}
+.bdp-root .bdp-btns {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  margin-bottom: var(--s4);
+}
+/* INFO PREVIEW */
+.bdp-root .bdp-hero-info-preview {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(221,235,241,.24);
+  border-radius: 22px;
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  box-shadow: var(--bdp-shadow-md);
+}
+.bdp-root .bdp-hero-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.bdp-root .bdp-hero-info-item {
+  display: grid;
+  grid-template-columns: minmax(100px, .36fr) minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  min-height: 74px;
+  padding: .95rem 1rem;
+  border-radius: 14px;
+  background: rgba(221,235,241,.09);
+  border: 1px solid rgba(221,235,241,.18);
+}
+.bdp-root .bdp-hero-info-label {
+  font-family: var(--bdp-font-head);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.68) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.68) !important;
+  font-weight: 700;
+}
+.bdp-root .bdp-hero-info-value {
+  font-family: var(--bdp-font-head);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 750;
+}
+.bdp-root .bdp-hero-info-value small {
+  display: block;
+  margin-top: .18rem;
+  font-size: .78rem;
+  line-height: 1.25;
+  color: rgba(255,255,255,.72) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.72) !important;
+  font-weight: 650;
+}
+/* HERO MIXES */
+.bdp-root .bdp-hero-panel-title {
+  font-family: var(--bdp-font-head);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.72) !important;
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.bdp-root .bdp-hero-mixes {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(221,235,241,.24);
+  border-radius: 22px;
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  box-shadow: var(--bdp-shadow-md);
+}
+.bdp-root .bdp-hero-mixes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.bdp-root .bdp-hero-mix-card {
+  min-height: 128px;
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  gap: .9rem;
+  align-items: stretch;
+  padding: 1rem;
+  border-radius: 15px;
+  background: rgba(221,235,241,.10);
+  border: 1px solid rgba(221,235,241,.20);
+}
+.bdp-root .bdp-hero-mix-line {
+  width: 6px;
+  height: 100%;
+  min-height: 76px;
+  border-radius: 999px;
+  background: var(--bdp-accent-light);
+  box-shadow: 0 0 0 5px rgba(184,221,227,.12);
+}
+.bdp-root .bdp-hero-mix-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .7rem;
+  min-width: 0;
+}
+.bdp-root .bdp-hero-mix-composition {
+  font-family: var(--bdp-font-head);
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  line-height: 1.22;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.bdp-root .bdp-hero-mix-meta {
+  display: grid;
+  gap: .18rem;
+}
+.bdp-root .bdp-hero-mix-name {
+  font-family: var(--bdp-font-head);
+  font-size: .74rem;
+  line-height: 1.1;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(184,221,227,.95) !important;
+  -webkit-text-fill-color: rgba(184,221,227,.95) !important;
+  font-weight: 800;
+}
+.bdp-root .bdp-hero-mix-kg {
+  font-family: var(--bdp-font-head);
+  font-size: .8rem;
+  line-height: 1.18;
+  color: rgba(255,255,255,.72) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.72) !important;
+  font-weight: 650;
+}
+/* HERO COVERS */
+.bdp-root .bdp-hero-covers {
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  border: 1.5px solid rgba(221,235,241,.24);
+  border-radius: 22px;
+  padding: var(--s3);
+  margin-bottom: var(--s3);
+  box-shadow: var(--bdp-shadow-md);
+}
+.bdp-root .bdp-hero-covers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.bdp-root .bdp-hero-cover-item {
+  min-height: 68px;
+  display: grid;
+  grid-template-columns: minmax(115px, .38fr) minmax(0, 1fr);
+  gap: .7rem;
+  align-items: center;
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  background: rgba(221,235,241,.09);
+  border: 1px solid rgba(221,235,241,.18);
+}
+.bdp-root .bdp-hero-cover-name {
+  font-family: var(--bdp-font-head);
+  font-size: .96rem;
+  line-height: 1.25;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800;
+}
+.bdp-root .bdp-hero-cover-desc {
+  font-size: .86rem;
+  line-height: 1.35;
+  color: rgba(255,255,255,.82) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.82) !important;
+  font-weight: 650;
+}
+/* HERO BOTTOM STRIP */
+.bdp-root .bdp-hero-bottom-strip {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.bdp-root .bdp-hero-bottom-item {
+  min-height: 58px;
+  display: grid;
+  grid-template-columns: minmax(92px, .34fr) minmax(0, 1fr);
+  gap: .65rem;
+  align-items: center;
+  padding: .75rem .9rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(221,235,241,.20);
+}
+.bdp-root .bdp-hero-bottom-label {
+  font-family: var(--bdp-font-head);
+  font-size: .58rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.68) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.68) !important;
+  font-weight: 700;
+}
+.bdp-root .bdp-hero-bottom-value {
+  font-family: var(--bdp-font-head);
+  font-size: .92rem;
+  line-height: 1.28;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 750;
+}
+/* KEY BAR */
+.bdp-root .bdp-keybar {
+  background: #FFFFFF;
+  border-top: 1px solid var(--bdp-bg-deep);
+  border-bottom: 1px solid var(--bdp-bg-deep);
+  padding: 1.25rem 0 1.35rem;
+}
+.bdp-root .bdp-keybar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+.bdp-root .bdp-keybar-title {
+  font-family: var(--bdp-font-head);
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--bdp-ink);
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.bdp-root .bdp-keybar-grid {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(225px, 1fr);
+  gap: .65rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: .25rem;
+  scrollbar-width: thin;
+}
+.bdp-root .bdp-keybar-item {
+  scroll-snap-align: start;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-family: var(--bdp-font-head);
+  font-weight: 650;
+  font-size: .9rem;
+  line-height: 1.35;
+  background: var(--bdp-dark) !important;
+  border: 1px solid rgba(54,72,73,.22);
+  border-radius: var(--r);
+  padding: .72rem .9rem;
+  white-space: normal;
+  box-shadow: 0 6px 18px rgba(54,72,73,.14);
+}
+.bdp-root .bdp-keybar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bdp-accent-light);
+  flex: 0 0 auto;
+}
+/* SIDE IMAGE */
+.bdp-root .bdp-side-image-wrap {
+  background: var(--bdp-bg);
+  padding: var(--s4) 0 0;
+}
+.bdp-root .bdp-side-image {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--s4);
+}
+.bdp-root .bdp-side-image img {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+  box-shadow: var(--bdp-shadow-md);
+  background: var(--bdp-dark);
+}
+/* DETAILS */
+.bdp-root details {
+  border-bottom: 1.5px solid var(--bdp-bg-deep);
+  overflow: hidden;
+}
+.bdp-root summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) 0;
+  cursor: pointer;
+  gap: var(--s3);
+  font-family: var(--bdp-font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bdp-ink);
+  line-height: 1.3;
+}
+.bdp-root summary::-webkit-details-marker {
+  display: none;
+}
+.bdp-root summary::marker {
+  display: none;
+}
+.bdp-root .bdp-plus {
+  display: none !important;
+}
+.bdp-root .bdp-arr {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  color: var(--bdp-ink-soft);
+  transition: transform .3s ease;
+  flex-shrink: 0;
+}
+.bdp-root details[open] > summary .bdp-arr {
+  transform: rotate(45deg);
+  color: var(--bdp-ink);
+}
+.bdp-root .bdp-dbody {
+  padding: var(--s2) 0 var(--s4);
+}
+/* CARDS */
+.bdp-root .bdp-mix-cards,
+.bdp-root .bdp-height-row,
+.bdp-root .bdp-row-cards,
+.bdp-root .bdp-zone-grid {
+  display: grid;
+  gap: var(--s2);
+}
+.bdp-root .bdp-mix-cards {
+  grid-template-columns: 1fr;
+  margin: var(--s4) 0;
+}
+.bdp-root .bdp-mix-card {
+  display: grid;
+  grid-template-columns: minmax(160px,.35fr) minmax(0,1fr);
+  gap: var(--s3);
+  align-items: center;
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-left: 4px solid var(--bdp-accent);
+  border-radius: var(--r);
+  padding: var(--s4);
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-mix-card h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1.35rem;
+  color: var(--bdp-ink);
+  line-height: 1.15;
+  margin-bottom: .25rem;
+}
+.bdp-root .bdp-mix-card .bdp-weight {
+  font-size: .95rem;
+  color: var(--bdp-accent);
+  font-weight: 700;
+}
+.bdp-root .bdp-layer-text {
+  font-size: 1.05rem;
+  color: var(--bdp-ink-mid);
+  font-weight: 650;
+  line-height: 1.55;
+}
+.bdp-root .bdp-callout {
+  font-family: var(--bdp-font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--bdp-ink);
+  line-height: 1.7;
+  padding: var(--s4);
+  background: var(--bdp-bg-card);
+  border-left: 4px solid var(--bdp-accent);
+  border-radius: 0 var(--r) var(--r) 0;
+  box-shadow: var(--bdp-shadow-sm);
+  margin: var(--s3) 0;
+}
+.bdp-root .bdp-height-row {
+  grid-template-columns: 1fr 1fr;
+  margin: var(--s4) 0;
+}
+.bdp-root .bdp-height-card {
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-top: 3px solid var(--bdp-ink);
+  border-radius: var(--r);
+  padding: var(--s4);
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-height-card h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1.6rem;
+  color: var(--bdp-ink);
+  margin-bottom: .5rem;
+}
+.bdp-root .bdp-height-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--bdp-ink-soft);
+  font-weight: 500;
+}
+/* COVER MODULE */
+.bdp-root .bdp-cover-micro-wrap {
+  background: rgba(255,255,255,.4);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-radius: 22px;
+  padding: var(--s4);
+  margin: var(--s4) 0;
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-cover-micro {
+  --cms-bg: #162327;
+  --cms-bg-soft: #203238;
+  --cms-text: #F8FCFC;
+  --cms-muted: #D6E6E8;
+  --cms-line: rgba(55,199,242,.46);
+  --cms-line-soft: rgba(255,255,255,.14);
+  --cms-blue: #37C7F2;
+  --cms-active-bg: rgba(55,199,242,.16);
+  width: 100%;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at top right, rgba(55,199,242,.16), transparent 42%),
+    linear-gradient(145deg, var(--cms-bg), #10191C);
+  color: var(--cms-text);
+  border-radius: 22px;
+  padding: 22px;
+  font-family: var(--bdp-font-head);
+  box-shadow: 0 18px 42px rgba(54,72,73,.22);
+  border: 1px solid rgba(55,199,242,.22);
+  overflow: hidden;
+}
+.bdp-root .bdp-cover-micro input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bdp-root .bdp-cover-micro-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .75fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.bdp-root .bdp-cover-micro-main {
+  min-width: 0;
+}
+.bdp-root .bdp-cover-micro-frame {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #11191C;
+  border: 1px solid rgba(255,255,255,.16);
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
+  line-height: 0;
+  font-size: 0;
+}
+.bdp-root .bdp-cover-micro-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  background: #11191C;
+  border-radius: inherit;
+  transition: opacity .35s ease;
+}
+.bdp-root .bdp-cover-micro-slide img {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1.08);
+  border-radius: inherit;
+}
+.bdp-root #bdp-cover-micro-1:checked ~ .bdp-cover-micro-body .bdp-cover-micro-frame .bdp-cover-micro-slide:nth-child(1),
+.bdp-root #bdp-cover-micro-2:checked ~ .bdp-cover-micro-body .bdp-cover-micro-frame .bdp-cover-micro-slide:nth-child(2),
+.bdp-root #bdp-cover-micro-3:checked ~ .bdp-cover-micro-body .bdp-cover-micro-frame .bdp-cover-micro-slide:nth-child(3),
+.bdp-root #bdp-cover-micro-4:checked ~ .bdp-cover-micro-body .bdp-cover-micro-frame .bdp-cover-micro-slide:nth-child(4) {
+  opacity: 1;
+}
+.bdp-root .bdp-cover-micro-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bdp-root .bdp-cover-micro-copy {
+  position: relative;
+  flex: 1;
+  min-height: 170px;
+  background: var(--cms-bg-soft);
+  border: 1px solid var(--cms-line-soft);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bdp-root .bdp-cover-micro-text {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.bdp-root #bdp-cover-micro-1:checked ~ .bdp-cover-micro-body .bdp-cover-micro-copy .bdp-cover-micro-text:nth-child(1),
+.bdp-root #bdp-cover-micro-2:checked ~ .bdp-cover-micro-body .bdp-cover-micro-copy .bdp-cover-micro-text:nth-child(2),
+.bdp-root #bdp-cover-micro-3:checked ~ .bdp-cover-micro-body .bdp-cover-micro-copy .bdp-cover-micro-text:nth-child(3),
+.bdp-root #bdp-cover-micro-4:checked ~ .bdp-cover-micro-body .bdp-cover-micro-copy .bdp-cover-micro-text:nth-child(4) {
+  opacity: 1;
+}
+.bdp-root .bdp-cover-micro-text strong {
+  display: block;
+  color: var(--cms-text);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.22;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.bdp-root .bdp-cover-micro-text span {
+  display: block;
+  color: var(--cms-muted);
+  font-size: clamp(.98rem, 1.45vw, 1.08rem);
+  line-height: 1.5;
+  font-weight: 650;
+}
+.bdp-root .bdp-cover-micro-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+  width: 100%;
+}
+.bdp-root .bdp-cover-micro-tabs label {
+  min-height: 58px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--cms-line);
+  background: rgba(255,255,255,.035);
+  color: var(--cms-muted);
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 9px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.bdp-root .bdp-cover-micro-tabs label:hover {
+  background: rgba(55,199,242,.10);
+  color: var(--cms-text);
+  border-color: rgba(55,199,242,.70);
+  transform: translateY(-1px);
+}
+.bdp-root #bdp-cover-micro-1:checked ~ .bdp-cover-micro-body .bdp-cover-micro-tabs label[for="bdp-cover-micro-1"],
+.bdp-root #bdp-cover-micro-2:checked ~ .bdp-cover-micro-body .bdp-cover-micro-tabs label[for="bdp-cover-micro-2"],
+.bdp-root #bdp-cover-micro-3:checked ~ .bdp-cover-micro-body .bdp-cover-micro-tabs label[for="bdp-cover-micro-3"],
+.bdp-root #bdp-cover-micro-4:checked ~ .bdp-cover-micro-body .bdp-cover-micro-tabs label[for="bdp-cover-micro-4"] {
+  background: var(--cms-active-bg);
+  color: var(--cms-text);
+  border-color: var(--cms-blue);
+  box-shadow: inset 0 0 0 1px rgba(55,199,242,.18);
+}
+.bdp-root .bdp-cover-menus {
+  display: grid;
+  gap: var(--s2);
+}
+.bdp-root .bdp-cover-menu {
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-cover-menu details {
+  border-bottom: none;
+}
+.bdp-root .bdp-cover-menu summary {
+  padding: var(--s3) var(--s4);
+}
+.bdp-root .bdp-cover-menu strong {
+  font-size: 1.05rem;
+  color: var(--bdp-ink);
+}
+.bdp-root .bdp-cover-menu-tag {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--bdp-accent);
+  display: block;
+  margin-top: .2rem;
+}
+.bdp-root .bdp-cover-menu-body {
+  padding: var(--s2) var(--s4) var(--s3);
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--bdp-ink-soft);
+  border-top: 1px solid var(--bdp-bg-deep);
+  font-weight: 500;
+}
+/* HORIZONTAL ROW CARDS */
+.bdp-root .bdp-row-cards {
+  grid-template-columns: 1fr;
+  margin-top: var(--s4);
+}
+.bdp-root .bdp-row-card {
+  display: grid;
+  grid-template-columns: minmax(190px,.35fr) minmax(0,1fr);
+  gap: var(--s4);
+  align-items: start;
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-left: 4px solid var(--bdp-accent);
+  border-radius: var(--r);
+  padding: var(--s4);
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-row-card h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1.2rem;
+  color: var(--bdp-ink);
+  line-height: 1.25;
+}
+.bdp-root .bdp-row-card p {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--bdp-ink-mid);
+  font-weight: 500;
+}
+/* PROOF CARD */
+.bdp-root .bdp-proof-card {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(280px,.72fr);
+  gap: var(--s4);
+  align-items: center;
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-left: 4px solid var(--bdp-accent);
+  border-radius: var(--rl);
+  padding: var(--s4);
+  box-shadow: var(--bdp-shadow-sm);
+  margin-top: var(--s4);
+}
+.bdp-root .bdp-proof-card h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1.35rem;
+  color: var(--bdp-ink);
+  margin-bottom: var(--s2);
+}
+.bdp-root .bdp-proof-card p {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--bdp-ink-mid);
+  font-weight: 500;
+}
+.bdp-root .bdp-proof-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #203032;
+  border: 1px solid var(--bdp-bg-deep);
+}
+.bdp-root .bdp-proof-video video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  background: #203032 !important;
+}
+/* ZONES */
+.bdp-root .bdp-zone-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--s4);
+}
+.bdp-root .bdp-zone-card {
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-top: 3px solid var(--bdp-ink);
+  border-radius: var(--r);
+  padding: var(--s3) var(--s2);
+  text-align: center;
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-zone-card span {
+  font-family: var(--bdp-font-head);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  color: var(--bdp-accent);
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 700;
+}
+.bdp-root .bdp-zone-card h4 {
+  font-family: var(--bdp-font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bdp-ink);
+  margin-bottom: .2rem;
+}
+.bdp-root .bdp-zone-card p {
+  font-size: .9rem;
+  color: var(--bdp-ink-soft);
+  line-height: 1.4;
+  font-weight: 500;
+}
+/* WHO BOX */
+.bdp-root .bdp-who {
+  margin-top: var(--s4);
+  border-bottom: none;
+  border-radius: var(--rl);
+  overflow: hidden;
+  box-shadow: var(--bdp-shadow-md);
+}
+.bdp-root .bdp-who summary {
+  background: var(--bdp-ink);
+  border-radius: var(--rl);
+  padding: var(--s4);
+  margin: 0;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.bdp-root .bdp-who .bdp-arr {
+  color: rgba(255,255,255,.84) !important;
+}
+.bdp-root .bdp-who[open] summary {
+  border-radius: var(--rl) var(--rl) 0 0;
+}
+.bdp-root .bdp-who .bdp-dbody {
+  background: var(--bdp-bg-card);
+  padding: var(--s4);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-top: none;
+  border-radius: 0 0 var(--rl) var(--rl);
+}
+/* WARRANTY AND CTA */
+.bdp-root .bdp-warranty-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+.bdp-root .bdp-warranty-card {
+  background: var(--bdp-bg-card);
+  border: 1.5px solid var(--bdp-bg-deep);
+  border-radius: var(--rl);
+  padding: var(--s5);
+  text-align: center;
+  box-shadow: var(--bdp-shadow-sm);
+}
+.bdp-root .bdp-warranty-card--dark {
+  background: var(--bdp-ink);
+  border-color: var(--bdp-ink);
+  color: #FFFFFF;
+}
+.bdp-root .bdp-warranty-value {
+  font-family: var(--bdp-font-head);
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: var(--bdp-ink);
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.bdp-root .bdp-warranty-card--dark .bdp-warranty-value {
+  color: #FFFFFF;
+}
+.bdp-root .bdp-warranty-label {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--bdp-accent);
+  margin-bottom: var(--s2);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.bdp-root .bdp-warranty-card--dark .bdp-warranty-label,
+.bdp-root .bdp-warranty-card--dark p {
+  color: rgba(255,255,255,.84);
+}
+.bdp-root .bdp-cta {
+  background: linear-gradient(135deg, #364849 0%, #2F4041 60%, #42595B 100%);
+  padding: var(--s6) var(--s4);
+  text-align: center;
+}
+.bdp-root .bdp-cta h3 {
+  font-family: var(--bdp-font-head);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin-bottom: var(--s3);
+}
+.bdp-root .bdp-cta p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,.82);
+  max-width: 520px;
+  margin: 0 auto var(--s4);
+  font-weight: 500;
+}
+.bdp-root .bdp-cta-btns {
+  display: flex;
+  gap: var(--s2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+/* BACK TO TOP */
+.bdp-root .bdp-back-top,
+.bdp-root .bdp-back-top:link,
+.bdp-root .bdp-back-top:visited {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #2F4547 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-family: var(--bdp-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0,0,0,.24);
+  border: 1px solid rgba(255,255,255,.28);
+  opacity: 1 !important;
+}
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .bdp-root .bdp-proof-card {
+    grid-template-columns: 1fr;
+  }
+  .bdp-root .bdp-keybar-grid {
+    grid-auto-columns: minmax(215px, 44vw);
+  }
+  .bdp-root .bdp-cover-micro-body {
+    grid-template-columns: minmax(0,1fr) minmax(210px,.7fr);
+  }
+  .bdp-root .bdp-zone-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .bdp-root .bdp-hero-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .bdp-root .bdp-hero-mixes-grid {
+    grid-template-columns: 1fr;
+  }
+  .bdp-root .bdp-hero-mix-card {
+    min-height: 92px;
+  }
+  .bdp-root .bdp-hero-cover-item {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+  }
+}
+@media (max-width: 680px) {
+  .bdp-root .bdp-height-row,
+  .bdp-root .bdp-warranty-row {
+    grid-template-columns: 1fr;
+  }
+  .bdp-root .bdp-mix-card,
+  .bdp-root .bdp-row-card {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+  .bdp-root .bdp-cover-micro-body {
+    grid-template-columns: 1fr;
+  }
+  .bdp-root .bdp-cover-micro-frame {
+    width: min(100%, 420px);
+  }
+  .bdp-root .bdp-cover-micro-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .bdp-root {
+    font-size: 16px;
+  }
+  .bdp-root .bdp-wrap,
+  .bdp-root .bdp-hero-card,
+  .bdp-root .bdp-keybar-inner,
+  .bdp-root .bdp-side-image {
+    padding-left: var(--s3);
+    padding-right: var(--s3);
+  }
+  .bdp-root .bdp-hero-card {
+    border-radius: 0 0 22px 22px;
+    padding-bottom: var(--s4);
+  }
+  .bdp-root .bdp-hero-video-wide {
+    margin-top: var(--s3);
+    margin-bottom: var(--s3);
+    padding: .85rem;
+    border-radius: 18px;
+  }
+  .bdp-root .bdp-logo-text {
+    white-space: nowrap;
+    font-size: clamp(1.72rem, 8vw, 2.25rem);
+    letter-spacing: -0.055em;
+  }
+  .bdp-root .bdp-h1 {
+    font-size: clamp(1.25rem, 6vw, 1.65rem);
+  }
+  .bdp-root .bdp-intro {
+    font-size: .96rem;
+    line-height: 1.72;
+  }
+  .bdp-root .bdp-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bdp-root .bdp-nav a {
+    min-height: 44px;
+    font-size: .8rem;
+    padding: .65rem .55rem;
+  }
+  .bdp-root .bdp-btn,
+  .bdp-root .bdp-btn:link,
+  .bdp-root .bdp-btn:visited {
+    width: 100%;
+    min-height: 48px;
+  }
+  .bdp-root .bdp-hero-info-item {
+    grid-template-columns: minmax(86px,.35fr) minmax(0,1fr);
+    min-height: 62px;
+    padding: .75rem .8rem;
+  }
+  .bdp-root .bdp-hero-info-value {
+    font-size: .9rem;
+  }
+  .bdp-root .bdp-hero-mix-card {
+    grid-template-columns: 5px minmax(0, 1fr);
+    min-height: 90px;
+    padding: .85rem;
+  }
+  .bdp-root .bdp-hero-mix-line {
+    width: 5px;
+    min-height: 58px;
+  }
+  .bdp-root .bdp-hero-mix-composition {
+    font-size: 1rem;
+    line-height: 1.24;
+  }
+  .bdp-root .bdp-hero-mix-name {
+    font-size: .68rem;
+  }
+  .bdp-root .bdp-hero-mix-kg {
+    font-size: .74rem;
+  }
+  .bdp-root .bdp-hero-covers-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: .55rem;
+  }
+  .bdp-root .bdp-hero-cover-item {
+    min-height: 72px;
+    padding: .7rem;
+  }
+  .bdp-root .bdp-hero-cover-name {
+    font-size: .82rem;
+  }
+  .bdp-root .bdp-hero-cover-desc {
+    font-size: .72rem;
+  }
+  .bdp-root .bdp-hero-bottom-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: .55rem;
+  }
+  .bdp-root .bdp-hero-bottom-item {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+    padding: .65rem .7rem;
+  }
+  .bdp-root .bdp-hero-bottom-label {
+    font-size: .5rem;
+  }
+  .bdp-root .bdp-hero-bottom-value {
+    font-size: .76rem;
+  }
+  .bdp-root .bdp-keybar-grid {
+    grid-auto-columns: minmax(190px, 78vw);
+  }
+  .bdp-root .bdp-zone-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bdp-root .bdp-back-top,
+  .bdp-root .bdp-back-top:link,
+  .bdp-root .bdp-back-top:visited {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .bdp-root .bdp-logo-text {
+    font-size: clamp(1.48rem, 7.2vw, 1.86rem);
+    letter-spacing: -0.06em;
+  }
+  .bdp-root .bdp-hero-covers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style><div id="bdp-top" class="bdp-root">
+	<a href="#bdp-top" class="bdp-back-top">Back to Top</a>
+	<section class="bdp-hero">
+	<div class="bdp-hero-card">
+		<nav class="bdp-nav" aria-label="Botanic Dual Plush section navigation">
+		<div class="bdp-nav-grid">
+			<a href="#bdp-firmness">Firmness</a>
+			<a href="#bdp-covers">Covers</a>
+			<a href="#bdp-benefits">Natural Latex</a>
+			<a href="#bdp-topper">Mattress + Topper</a>
+			<a href="#bdp-zones">7 Zones</a>
+			<a href="#bdp-ventilation">Ventilation</a>
+			<a href="#bdp-certs">Certifications</a>
+			<a href="#bdp-warranty">Warranty</a>
+		</div>
+		</nav>
+		<div class="bdp-hero-video-wide">
+			<span class="bdp-media-label">Botanic Dual Plush Main Video</span>
+			<div class="bdp-video-frame">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="auto" aria-label="Botanic Dual Plush premium loop video">
+				<source src="https://media.divinedunlop.com/videos/botanic-dual-plush-main-loop.mp4" type="video/mp4">
+				</video>
+			</div>
+			<div class="bdp-video-actions">
+				<a class="bdp-btn bdp-btn-p" href="#bdp-full-video">Watch Full Video</a>
+				<a class="bdp-btn bdp-btn-o" href="#bdp-firmness">Choose Mix</a>
+			</div>
+		</div>
+		<div id="bdp-full-video" class="bdp-video-modal" aria-label="Botanic Dual Plush full video viewer">
+			<div class="bdp-video-modal-box">
+				<div class="bdp-video-modal-top">
+					<div class="bdp-video-modal-title">Botanic Dual Plush Premium Main Video
+					</div>
+					<a class="bdp-video-modal-close" href="#bdp-top" aria-label="Close video">×</a>
+				</div>
+				<div class="bdp-video-frame">
+					<iframe src="https://www.youtube.com/embed/FSw83eJfTzc?rel=0&modestbranding=1&playsinline=1" title="Botanic Dual Plush full video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
+					</iframe>
+				</div>
+			</div>
+		</div>
+		<div class="bdp-hero-main">
+			<div class="bdp-eyebrow">
+				<div class="bdp-dot">
+				</div>
+				<span class="bdp-hero-over">Bestseller · Complete Sleep System</span>
+			</div>
+			<div class="bdp-logo-text">Botanic Dual Plush
+			</div>
+			<h2 class="bdp-h1">Organic Latex Mattress + Latex Topper</h2>
+			<p class="bdp-intro">
+				A <strong>100% organic Dunlop latex mattress</strong> paired with a separate Plush latex topper. Engineered as one regulated sleep system. The mattress holds anatomical-orthopaedic support, the topper adds Cloud Comfort and adaptation without sinking. Firmness mix is calibrated to your body weight and proportions, so support and softness arrive together.
+			</p>
+			<div class="bdp-btns">
+				<a href="#bdp-firmness" class="bdp-btn bdp-btn-p">Choose Your Mix</a>
+				<a href="#bdp-topper" class="bdp-btn bdp-btn-o">Mattress + Topper</a>
+			</div>
+			<div class="bdp-hero-info-preview">
+				<div class="bdp-hero-info-grid">
+					<div class="bdp-hero-info-item">
+						<div class="bdp-hero-info-label">System
+						</div>
+						<div class="bdp-hero-info-value">Mattress + separate Plush latex topper
+						</div>
+					</div>
+					<div class="bdp-hero-info-item">
+						<div class="bdp-hero-info-label">Depth
+						</div>
+						<div class="bdp-hero-info-value">
+							23 or 28 cm
+							<small>approx. 9.1 or 11 in</small>
+						</div>
+					</div>
+					<div class="bdp-hero-info-item">
+						<div class="bdp-hero-info-label">Comfort
+						</div>
+						<div class="bdp-hero-info-value">Controlled softness without sinking
+						</div>
+					</div>
+					<div class="bdp-hero-info-item">
+						<div class="bdp-hero-info-label">Support
+						</div>
+						<div class="bdp-hero-info-value">Anatomical-orthopaedic & spinal alignment
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="bdp-hero-mixes">
+				<div class="bdp-hero-panel-title">Comfort Mixes - Composition First
+				</div>
+				<div class="bdp-hero-mixes-grid">
+					<div class="bdp-hero-mix-card">
+						<span class="bdp-hero-mix-line"></span>
+						<div class="bdp-hero-mix-content">
+							<div class="bdp-hero-mix-composition">Medium mattress + Soft topper
+							</div>
+							<div class="bdp-hero-mix-meta">
+								<div class="bdp-hero-mix-name">Light Mix
+								</div>
+								<div class="bdp-hero-mix-kg">recommended under 60 kg
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="bdp-hero-mix-card">
+						<span class="bdp-hero-mix-line"></span>
+						<div class="bdp-hero-mix-content">
+							<div class="bdp-hero-mix-composition">Firm mattress + Medium topper
+							</div>
+							<div class="bdp-hero-mix-meta">
+								<div class="bdp-hero-mix-name">Safe Mix
+								</div>
+								<div class="bdp-hero-mix-kg">recommended 60-95 kg
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="bdp-hero-mix-card">
+						<span class="bdp-hero-mix-line"></span>
+						<div class="bdp-hero-mix-content">
+							<div class="bdp-hero-mix-composition">Extra Firm mattress + Firm topper
+							</div>
+							<div class="bdp-hero-mix-meta">
+								<div class="bdp-hero-mix-name">Power Mix
+								</div>
+								<div class="bdp-hero-mix-kg">recommended 95 kg+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="bdp-hero-covers">
+				<div class="bdp-hero-panel-title">Cover Options
+				</div>
+				<div class="bdp-hero-covers-grid">
+					<div class="bdp-hero-cover-item">
+						<div class="bdp-hero-cover-name">Organic Cotton
+						</div>
+						<div class="bdp-hero-cover-desc">Maximum breathability
+						</div>
+					</div>
+					<div class="bdp-hero-cover-item">
+						<div class="bdp-hero-cover-name">Cotton & Wool
+						</div>
+						<div class="bdp-hero-cover-desc">Seasonal balance
+						</div>
+					</div>
+					<div class="bdp-hero-cover-item">
+						<div class="bdp-hero-cover-name">Aloe Vera
+						</div>
+						<div class="bdp-hero-cover-desc">Elastic soft feel
+						</div>
+					</div>
+					<div class="bdp-hero-cover-item">
+						<div class="bdp-hero-cover-name">Cashmere
+						</div>
+						<div class="bdp-hero-cover-desc">Premium soft finish
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="bdp-hero-bottom-strip">
+				<div class="bdp-hero-bottom-item">
+					<div class="bdp-hero-bottom-label">Support Zones
+					</div>
+					<div class="bdp-hero-bottom-value">7-Zone Anatomical Map
+					</div>
+				</div>
+				<div class="bdp-hero-bottom-item">
+					<div class="bdp-hero-bottom-label">Delivery
+					</div>
+					<div class="bdp-hero-bottom-value">20 Days · Custom Made to Order
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</section>
+	<div class="bdp-keybar">
+		<div class="bdp-keybar-inner">
+			<div class="bdp-keybar-title">Botanic Dual Plush key features
+			</div>
+			<div class="bdp-keybar-grid">
+				<a href="#bdp-benefits" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>100% Organic Dunlop Latex</a>
+				<a href="#bdp-topper" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>Mattress + Topper System</a>
+				<a href="#bdp-certs" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>EU-UK Certification & Production</a>
+				<a href="#bdp-firmness" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>Body-Weight Firmness Mix</a>
+				<a href="#bdp-warranty" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>15-Year Warranty</a>
+				<a href="#bdp-warranty" class="bdp-keybar-item"><span class="bdp-keybar-dot"></span>2 Latex Pillows Included</a>
+			</div>
+		</div>
+	</div>
+	<div class="bdp-side-image-wrap">
+		<div class="bdp-side-image">
+			<img src="https://media.divinedunlop.com/latex-mattresses/botanic-dual-plush/botanic-dual-plush-main-horizontal-side-view.webp.WEBP" alt="Botanic Dual Plush natural latex mattress and topper side view" loading="lazy">
+		</div>
+	</div>
+	<section id="bdp-firmness" class="bdp-section">
+	<div class="bdp-wrap">
+		<span class="bdp-over">01 - Firmness Logic</span>
+		<h3 class="bdp-title">Controlled Anatomical Softness</h3>
+		<p class="bdp-sub">
+			Dual Plush works through controlled anatomical softness, calibrated to body weight and body proportions. The topper adds comfort on the surface while the mattress underneath keeps support stable.
+		</p>
+		<div class="bdp-mix-cards">
+			<div class="bdp-mix-card">
+				<div>
+					<h4>Light Mix</h4>
+					<div class="bdp-weight">Under 60 kg
+					</div>
+				</div>
+				<div class="bdp-layer-text">
+					Medium Mattress + Soft Topper. A lighter comfort direction with more surface adaptation.
+				</div>
+			</div>
+			<div class="bdp-mix-card">
+				<div>
+					<h4>Safe Mix</h4>
+					<div class="bdp-weight">60-95 kg
+					</div>
+				</div>
+				<div class="bdp-layer-text">
+					Firm Mattress + Medium Topper. Balanced support with a more adaptive comfort surface.
+				</div>
+			</div>
+			<div class="bdp-mix-card">
+				<div>
+					<h4>Power Mix</h4>
+					<div class="bdp-weight">95 kg+
+					</div>
+				</div>
+				<div class="bdp-layer-text">
+					Extra Firm Mattress + Firm Topper. Stronger load-bearing base with controlled surface comfort.
+				</div>
+			</div>
+		</div>
+		<div class="bdp-height-row">
+			<div class="bdp-height-card">
+				<h4>23 cm</h4>
+				<p>
+					16 cm support mattress + 7 cm organic latex topper. Balanced Plush depth for a more compact system.
+				</p>
+			</div>
+			<div class="bdp-height-card">
+				<h4>28 cm</h4>
+				<p>
+					20 cm support mattress + 8 cm organic latex topper. Deeper Plush comfort with stronger body regulation.
+				</p>
+			</div>
+		</div>
+		<div class="bdp-callout">
+			Dual Plush provides a safe, regulated system. The correct firmness comes first. The topper then adds the extra softness without taking the body out of alignment.
+		</div>
+		<details>
+		<summary>
+		How The Mix Logic Works - Weight First, Proportions Second, Preference Third
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody bdp-prose">
+			<p>
+				The mix is not chosen only by personal preference. It starts from body weight, then body proportions, then sleeping style and comfort preference.
+			</p>
+			<p>
+				Softness is useful only when the support base is correct. If the base is too soft for the body, the topper cannot repair the loss of balance. This is why Dual Plush always combines a stable support mattress with a softer comfort topper.
+			</p>
+		</div>
+		</section></details>
+		<details>
+		<summary>
+		Firmness Is Not Hardness. It Is Body Regulation.
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody bdp-prose">
+			<p>
+				Firmness is not simply hard or soft. It is the way the mattress regulates your body between anatomical adaptation and orthopaedic support.
+			</p>
+			<p>
+				Support gives the body a stable bearing base. Anatomical adaptation gives pressure relief and body response. Real comfort needs both. If the surface is too soft for your weight, the body starts to deform the structure. If it is too firm, pressure builds on shoulders, hips and joints.
+			</p>
+			<p>
+				Correct firmness is not about choosing a marketing label. It is about choosing the right regulation for your body.
+			</p>
+		</div>
+		</section></details>
+		<details>
+		<summary>
+		Before You Choose
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody bdp-prose">
+			<p>Choose Light Mix if you are lighter and need a softer anatomical surface.
+			</p>
+			<p>Choose Safe Mix if you want the most balanced Dual Plush setup for medium to higher body weight.
+			</p>
+			<p>Choose Power Mix if your body needs a stronger bearing base but you still want a more comfortable surface than a single Extra Firm mattress.
+			</p>
+		</div>
+		</section></details>
+		<details class="bdp-who">
+		<summary>
+		Who Is This Mattress For?
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody">
+			<div class="bdp-prose">
+				<p>
+					Botanic Dual Plush is for sleepers who want a real latex mattress with more comfort on top, but without the sinking feeling of memory foam or the mechanical response of springs.
+				</p>
+				<p>
+					It is especially suitable when you want softness, but you still need the body to remain supported and stable on the surface.
+				</p>
+			</div>
+		</div>
+		</section></details>
+		<details>
+		<summary>
+		Advantages Of This Dual Concept Over Three-Layer And Similar Systems
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody bdp-prose">
+			<h4>Two Functional Components, Not Three Random Firmnesses</h4>
+			<p>
+				This solution is built from two functional components. The individually regulated mattresses provide the correct support below, while the shared topper balances and completes the comfort surface above.
+			</p>
+			<p>
+				There is no unnecessary third layer with a third firmness added only to increase the number of layers or make the construction sound more complicated.
+			</p>
+			<h4>Why Two Closely Related Firmnesses Work Better</h4>
+			<p>
+				The most effective mix uses firmness levels that stay close to the regulation your body actually needs. Firmness is selected according to body weight, body proportions and pressure distribution.
+			</p>
+			<p>
+				For example, when Firm is the correct main regulation for your body, the logical comfort mix is Firm with Medium. Firm remains the stable support base, while Medium adds controlled adaptation.
+			</p>
+			<p>
+				A Soft layer is too far from that support requirement. In this composition it does not add a useful function. It introduces a firmness that is not closely connected to the needs of the sleeper.
+			</p>
+			<h4>Why A Third Firmness Can Reduce Precision</h4>
+			<p>
+				In an equal three-layer construction using Firm, Medium and Soft, only one third of the mattress uses the main Firm regulation. Another third uses the related Medium regulation, while the Soft layer may not correspond to the body's support demand.
+			</p>
+			<p>
+				This means that part of the mattress is built from a firmness the sleeper may not need. You pay for an additional layer, but that layer does not improve the regulation matched to your body weight.
+			</p>
+			<p>
+				The extra Soft layer can also reduce the stability of the full composition. Firm should remain the dominant support regulation, while Medium provides controlled adaptation. Adding Soft only to create a three-firmness story makes the system broader, but not more precise.
+			</p>
+			<h4>Firmness Is Determined By The Body</h4>
+			<p>
+				Our firmness system begins with body weight, body proportions and pressure distribution. It is not based only on marketing labels such as soft, medium or hard.
+			</p>
+			<p>
+				The regulation must be engineered around the body. It should not follow a buy-one-and-receive-three approach when one of those firmness levels may be unnecessary or may weaken the concentration of the support system.
+			</p>
+			<h4>Precision Before Layer Count</h4>
+			<p>
+				More layers do not automatically create a better mattress. A larger number of firmness levels may create more options on paper, but it does not necessarily create a more stable, concentrated or effective sleep system.
+			</p>
+			<p>
+				The correct goal is not to combine as many firmness levels as possible. The goal is to combine only the firmness levels that work properly together for the body.
+			</p>
+			<p>
+				In nature, design, engineering and music, a successful composition comes from precision, not chaos. The concept and the relationship between the components matter more than the number of layers.
+			</p>
+			<p>
+				<strong>Quality or quantity? For correct body regulation, precision is more important than layer count.</strong>
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section id="bdp-covers" class="bdp-section bdp-section--lift">
+	<div class="bdp-wrap">
+		<span class="bdp-over">02 - Premium Covers</span>
+		<h3 class="bdp-title">Premium Cover Options</h3>
+		<p class="bdp-sub">
+			Choose the cover that matches your climate, sensitivity and feel preference. Each cover is engineered to work with the Dual Plush latex system underneath.
+		</p>
+		<div class="bdp-cover-micro-wrap">
+			<div class="bdp-cover-micro">
+				<input type="radio" name="bdp-cover-micro" id="bdp-cover-micro-1" checked="">
+				<input type="radio" name="bdp-cover-micro" id="bdp-cover-micro-2">
+				<input type="radio" name="bdp-cover-micro" id="bdp-cover-micro-3">
+				<input type="radio" name="bdp-cover-micro" id="bdp-cover-micro-4">
+				<div class="bdp-cover-micro-body">
+					<div class="bdp-cover-micro-main">
+						<div class="bdp-cover-micro-frame">
+							<div class="bdp-cover-micro-slide">
+								<img src="https://media.divinedunlop.com/covers/natural-cotton-cover-texture.webp" alt="Organic cotton cover texture" loading="lazy">
+							</div>
+							<div class="bdp-cover-micro-slide">
+								<img src="https://media.divinedunlop.com/covers/cotton-wool-cover-texture.webp" alt="Cotton and wool cover texture" loading="lazy">
+							</div>
+							<div class="bdp-cover-micro-slide">
+								<img src="https://media.divinedunlop.com/covers/aloe-vera-cotton-viscose-cover-texture.webp" alt="Aloe Vera cotton viscose cover texture" loading="lazy">
+							</div>
+							<div class="bdp-cover-micro-slide">
+								<img src="https://media.divinedunlop.com/covers/cashmere-silver-ions-cover-texture.webp" alt="Cashmere and silver ions cover texture" loading="lazy">
+							</div>
+						</div>
+					</div>
+					<div class="bdp-cover-micro-side">
+						<div class="bdp-cover-micro-copy">
+							<div class="bdp-cover-micro-text">
+								<strong>100% Organic Cotton</strong>
+								Best natural ventilation and a clean cotton feel.
+							</div>
+							<div class="bdp-cover-micro-text">
+								<strong>Cotton & Wool</strong>
+								Seasonal balance with wool comfort on one side.
+							</div>
+							<div class="bdp-cover-micro-text">
+								<strong>Aloe Vera + Cotton</strong>
+								Soft elastic textile feel with a fresher touch.
+							</div>
+							<div class="bdp-cover-micro-text">
+								<strong>Cashmere + Silver Ions</strong>
+								Premium soft finish with anti-static comfort.
+							</div>
+						</div>
+						<div class="bdp-cover-micro-tabs">
+							<label for="bdp-cover-micro-1">Organic Cotton</label>
+							<label for="bdp-cover-micro-2">Cotton & Wool</label>
+							<label for="bdp-cover-micro-3">Aloe Vera + Cotton</label>
+							<label for="bdp-cover-micro-4">Cashmere + Silver</label>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="bdp-cover-menus">
+			<div class="bdp-cover-menu">
+				<details>
+				<summary>
+				<strong>Organic Cotton</strong>
+				<span class="bdp-cover-menu-tag">Maximum Breathability</span>
+				<span class="bdp-arr">＋</span>
+				</summary><section>
+				<div class="bdp-cover-menu-body">
+					Organic Cotton is the cleanest cover direction for maximum natural airflow and simple breathable comfort. It is ideal if you prefer a pure textile feel and a fresh sleep surface.
+				</div>
+				</section></details>
+			</div>
+			<div class="bdp-cover-menu">
+				<details>
+				<summary>
+				<strong>Double-Sided Cotton / Wool</strong>
+				<span class="bdp-cover-menu-tag">Summer And Winter Versatility</span>
+				<span class="bdp-arr">＋</span>
+				</summary><section>
+				<div class="bdp-cover-menu-body">
+					Cotton and wool create a more seasonal cover solution. One side feels fresher and lighter, while the wool side adds a warmer natural comfort direction.
+				</div>
+				</section></details>
+			</div>
+			<div class="bdp-cover-menu">
+				<details>
+				<summary>
+				<strong>Aloe Vera + Cotton + Viscose</strong>
+				<span class="bdp-cover-menu-tag">Elastic And Soft Textile Feel</span>
+				<span class="bdp-arr">＋</span>
+				</summary><section>
+				<div class="bdp-cover-menu-body">
+					Aloe Vera blend gives a softer and more elastic surface feeling. It is suitable when you want a slightly smoother textile response above the latex system.
+				</div>
+				</section></details>
+			</div>
+			<div class="bdp-cover-menu">
+				<details>
+				<summary>
+				<strong>Cashmere + Silver Ions</strong>
+				<span class="bdp-cover-menu-tag">Premium Finish</span>
+				<span class="bdp-arr">＋</span>
+				</summary><section>
+				<div class="bdp-cover-menu-body">
+					Cashmere with silver ions is the most premium finish. It gives a softer textile feel, anti-static comfort and a more refined surface touch.
+				</div>
+				</section></details>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-benefits" class="bdp-section">
+	<div class="bdp-wrap">
+		<span class="bdp-over">03 - Why Natural Latex</span>
+		<h3 class="bdp-title">The Magic Of Natural Dunlop Latex</h3>
+		<p class="bdp-sub">
+			Both the support mattress and the Plush topper are made from 100% natural Dunlop latex. Latex is the only material that provides genuine support and genuine adaptation at the same time.
+		</p>
+		<div class="bdp-proof-card">
+			<div>
+				<h4>Elasticity And Surface Response</h4>
+				<p>
+					Natural latex responds instantly to body movement. It adapts without swallowing the body and returns immediately after pressure changes.
+				</p>
+			</div>
+			<div class="bdp-proof-video">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="bdp-row-cards">
+			<div class="bdp-row-card">
+				<h4>High Density = Support</h4>
+				<p>
+					Density gives latex its bearing strength. It holds the body above the surface and keeps the spine aligned. No sinking. No collapse.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>High Elasticity = Adaptation</h4>
+				<p>
+					Elasticity gives latex its contour response. The surface follows shoulders, hips and joints without resistance or pressure build-up.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Both At Once</h4>
+				<p>
+					Latex does what no other mattress material does. It provides support and adaptation simultaneously from the same natural cell structure.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Different From Memory Foam</h4>
+				<p>
+					Memory foam swallows the body, traps heat and responds slowly. Latex keeps you on the surface, stays temperature-neutral and reacts instantly.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-topper" class="bdp-section bdp-section--lift">
+	<div class="bdp-wrap">
+		<span class="bdp-over">04 - Mattress + Topper</span>
+		<h3 class="bdp-title">One System, Two Functional Layers</h3>
+		<p class="bdp-sub">
+			Botanic Dual Plush is not only a mattress with an accessory topper. The mattress and topper are selected together as one comfort system.
+		</p>
+		<div class="bdp-row-cards">
+			<div class="bdp-row-card">
+				<h4>Support Mattress</h4>
+				<p>
+					The base mattress gives the system its stable anatomical-orthopaedic support. It keeps the body aligned and prevents deep sinking.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Plush Latex Topper</h4>
+				<p>
+					The topper adds a softer, more adaptive comfort surface. It improves pressure relief without replacing the support function underneath.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Separate Construction</h4>
+				<p>
+					The topper is separate, breathable and flexible. This gives a more precise comfort layer than simply making one thick mattress softer.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-zones" class="bdp-section">
+	<div class="bdp-wrap">
+		<span class="bdp-over">05 - 7 Zones</span>
+		<h3 class="bdp-title">Advanced 7-Zone Support</h3>
+		<p class="bdp-sub">
+			Each zone has a function. The system supports the body by zone so each area receives more correct individual support for anatomical and orthopaedic balance.
+		</p>
+		<div class="bdp-zone-grid">
+			<div class="bdp-zone-card">
+				01
+				<h4>Head</h4>
+				<p>Stable upper support.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				02
+				<h4>Shoulders</h4>
+				<p>More adaptive pressure response.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				03
+				<h4>Back</h4>
+				<p>Balanced spinal support.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				04
+				<h4>Hips</h4>
+				<p>Controlled load bearing.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				05
+				<h4>Thighs</h4>
+				<p>Stable transition support.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				06
+				<h4>Legs</h4>
+				<p>Even weight distribution.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				07
+				<h4>Feet</h4>
+				<p>Light end support.
+				</p>
+			</div>
+			<div class="bdp-zone-card">
+				Balance
+				<h4>Alignment</h4>
+				<p>Anatomical-orthopaedic balance.
+				</p>
+			</div>
+		</div>
+		<div class="bdp-proof-card">
+			<div>
+				<h4>Individual Support By Zone</h4>
+				<p>
+					The purpose of the zones is not decoration. Each zone changes how the latex responds under different body areas, helping the mattress maintain better alignment and better comfort.
+				</p>
+			</div>
+			<div class="bdp-proof-video">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-ventilation" class="bdp-section bdp-section--lift">
+	<div class="bdp-wrap">
+		<span class="bdp-over">06 - Ventilation</span>
+		<h3 class="bdp-title">Ventilation And Clean Sleep</h3>
+		<p class="bdp-sub">
+			Open-cell latex foam and built-in air channels help the sleep system breathe. Airflow works through the structure itself, not as a surface trick.
+		</p>
+		<div class="bdp-proof-card">
+			<div>
+				<h4>Natural Airflow</h4>
+				<p>
+					The internal latex structure supports airflow through the mattress and topper. This helps reduce trapped heat and supports a cleaner sleep environment.
+				</p>
+			</div>
+			<div class="bdp-proof-video">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="bdp-row-cards">
+			<div class="bdp-row-card">
+				<h4>No Memory Foam Heat Trap</h4>
+				<p>
+					Latex does not behave like memory foam. It responds faster, breathes better and does not create the same wrapped, heat-trapped feeling.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Cleaner Surface Comfort</h4>
+				<p>
+					The breathable latex and washable zipped covers help maintain a cleaner and fresher sleep surface over time.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-certs" class="bdp-section">
+	<div class="bdp-wrap">
+		<span class="bdp-over">07 - Certifications & Manufacturing</span>
+		<h3 class="bdp-title">Certified Natural Latex Foam And European Production</h3>
+		<p class="bdp-sub">
+			Every Botanic Dual Plush latex mattress is made in Europe and passes strict quality control. Each stage from raw material to finished product is monitored with Siemens technologies.
+		</p>
+		<div class="bdp-proof-card">
+			<div>
+				<h4>Natural Latex Origin</h4>
+				<p>
+					The sleep system starts from natural latex milk and becomes a breathable, elastic Dunlop latex foam structure.
+				</p>
+			</div>
+			<div class="bdp-proof-video">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="bdp-row-cards">
+			<div class="bdp-row-card">
+				<h4>OEKO-TEX® Standard 100</h4>
+				<p>
+					Certified toxin-free and safe even for babies. Applies to fabrics and to the latex foam itself.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>ECO-Institut</h4>
+				<p>
+					German laboratory verification for material purity and low emissions.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>Hohenstein</h4>
+				<p>
+					Independent certifier and supply partner for textile testing and quality assurance.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>ISO 9001 / 14001 / OHSAS</h4>
+				<p>
+					Quality management, environmental responsibility and workplace safety standards across production.
+				</p>
+			</div>
+			<div class="bdp-row-card">
+				<h4>European Production</h4>
+				<p>
+					Produced in Europe with German manufacturing capacity and quality control aligned with the UK market and European regulations.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="bdp-warranty" class="bdp-section bdp-section--lift">
+	<div class="bdp-wrap">
+		<span class="bdp-over">08 - Warranty & Gift</span>
+		<h3 class="bdp-title">Long-Term Natural Latex Value</h3>
+		<p class="bdp-sub">
+			Natural Dunlop latex is chosen for support, elasticity, durability and clean comfort over time.
+		</p>
+		<div class="bdp-warranty-row">
+			<div class="bdp-warranty-card">
+				<div class="bdp-warranty-value">15
+				</div>
+				<div class="bdp-warranty-label">Year Warranty
+				</div>
+				<p>
+					Long-term support protection for your natural latex mattress system.
+				</p>
+			</div>
+			<div class="bdp-warranty-card bdp-warranty-card--dark">
+				<div class="bdp-warranty-value">2
+				</div>
+				<div class="bdp-warranty-label">Latex Pillows Included
+				</div>
+				<p>
+					<span style="color: rgb(255, 255, 255);">Classic latex pillows are included as part of the premium sleep system offer.</span>
+				</p>
+			</div>
+		</div>
+		<div class="bdp-proof-card">
+			<div>
+				<h4>Durability By Material Strength</h4>
+				<p>
+					Dunlop latex is dense, elastic and stable. It is designed to support the body for years without the fast fatigue common in spring and foam systems.
+				</p>
+			</div>
+			<div class="bdp-proof-video">
+				<video autoplay="" muted="" loop="" playsinline="" webkit-playsinline="" preload="metadata">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<details>
+		<summary>
+		Delivery, Production And Setup
+		<span class="bdp-arr">＋</span>
+		</summary><section>
+		<div class="bdp-dbody bdp-prose">
+			<p>
+				Each order is prepared individually. Production begins after your configuration is confirmed.
+			</p>
+			<p>
+				Delivery is normally around 20 days. The system is custom made to order according to selected size, depth, firmness mix and cover option.
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section class="bdp-cta">
+	<h3>Botanic Dual Plush</h3>
+	<p>
+		<span style="color: rgb(255, 255, 255);">A custom-made organic latex mattress and topper system, engineered for the way your body actually rests.</span>
+	</p>
+	<div class="bdp-cta-btns">
+		<a href="#bdp-firmness" class="bdp-btn bdp-btn-p">Choose Your Mix</a>
+		<a href="#bdp-covers" class="bdp-btn bdp-btn-o">Explore Covers</a>
+		<a href="#bdp-top" class="bdp-btn bdp-btn-o">Back to Top</a>
+	</div>
+	</section>
+</div>
