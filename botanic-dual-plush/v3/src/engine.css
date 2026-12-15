@@ -506,3 +506,21 @@ a.fcd{text-decoration:none;color:inherit}
 .pt .how svg{width:28u;height:28u}
 .pt .yph:not(.cut){min-height:0;align-self:start}
 .pt .yph:not(.cut) img{height:auto}
+
+/* Revision 19.2: the owner's content revision. A paragraph break inside a text; the Preview card's longer answers in a smaller size so the
+   whole answer and its link stay inside the card (no hidden text) */
+.pbr{display:block;height:.5em}
+.ocard.l1 p{font-size:19.5u;margin-top:12u}
+.ocard.l2{top:64u;height:256u}
+.ocard.l2 p{font-size:17u;margin-top:8u}
+.ocard.l2 h2{font-size:27u}
+.ocard .pbr{height:.35em}
+.body.two{font-size:19.5u}
+.body.two .pbr{height:.3em}
+.ovt .kk.kl{font-size:13.5u;letter-spacing:.4u}
+.otx.l1{font-size:19u;margin-top:18u}
+.otx .pbr{height:.35em}
+.ovt.tight .ott{margin-top:10u}
+.ovt.tight .otx{margin-top:12u}
+.ovt.tight .oac{margin-top:16u}
+.ovt.tight .olk{margin-top:4u}

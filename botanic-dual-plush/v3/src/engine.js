@@ -26,7 +26,7 @@
     function $$(s) { return [].slice.call(R.querySelectorAll(s)); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     /* the book's emphasis: **word** is Chillax 600 */
-    function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>'); }
+    function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<span class="pbr"></span>'); }   /* Revision 19.2: a line break in the copy is a paragraph break */
     function plain(s) { return String(s || '').replace(/\*\*/g, ''); }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -341,9 +341,9 @@
     /* ----- Overview: the first screen ----- */
     function home() {
       var O = C.home, t = O.tabs[S.ht] || O.tabs[0];
-      var h = '<section class="ovm"><div class="ovt" style="width:' + u(O.video.x - 26 - 56) + '"><p class="kk">' + esc(O.kicker) + '</p><h1 class="ott">' + O.title.map(function (l) {
+      var h = '<section class="ovm"><div class="ovt' + (plain(O.text).length > 160 ? ' tight' : '') + '" style="width:' + u(O.video.x - 26 - 56) + '"><p class="kk' + (O.kicker.length > 40 ? ' kl' : '') + '">' + esc(O.kicker) + '</p><h1 class="ott">' + O.title.map(function (l) {
         return '<span style="font-size:' + u(l.size) + ';font-weight:' + (l.bold ? 600 : 400) + '">' + esc(l.t) + '</span>'; }).join('') + '</h1>' +
-        '<p class="otx">' + rich(O.text) + '</p><div class="oac">' + btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film') + btn('fb', a(O.deeper), 'Explore Deeper') + '</div>' +
+        '<p class="otx' + (plain(O.text).length > 160 ? ' l1' : '') + '">' + rich(O.text) + '</p><div class="oac">' + btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film') + btn('fb', a(O.deeper), 'Explore Deeper') + '</div>' +
         btn('olk', a({ k: 'fit' }), esc(O.fitLabel) + ' ' + IC.ch) + '</div>' +
         '<div class="pvw" style="left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '">' + preview(O.video) + '</div></section>';
       h += '<nav class="oband" aria-label="About ' + esc(M.name.join(' ')) + '">' + O.band.map(function (b, i) {
@@ -353,7 +353,7 @@
         var on = i === S.ht; return btn('otab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="omode">' + btn('om on', 'aria-pressed="true"', 'Quick Answer') + btn('om', a(t.depth), 'In Depth') + '</div>' +
         '<div class="olim">' + btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">') + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
-        '<div class="ocard" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
+        '<div class="ocard' + (plain(t.body).length > 300 ? ' l2' : plain(t.body).length > 210 ? ' l1' : '') + '" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
       return h;
     }
 
@@ -384,7 +384,7 @@
         h += '<div class="ft">' + (q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: 0 }), 'Read the Full Answer ' + IC.ch) : '<span></span>') + btn('fb', a({ k: 'fit' }), 'Is It for Me?') + '</div>';
       } else {
         var part = q.dd[p];
-        h += '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body">' + rich(part.b) + '</p>';
+        h += '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body' + (/\n/.test(part.b) ? ' two' : '') + '">' + rich(part.b) + '</p>';
         h += '<div class="ft">' + (p > 0 ? btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p - 1 }), 'Previous') : btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer')) +
           (p + 1 < q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p + 1 }), 'Next <i>/</i> ' + esc(q.dd[p + 1].h)) : btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Back to ' + esc(q.label))) + '</div>';
       }

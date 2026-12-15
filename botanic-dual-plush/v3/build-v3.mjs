@@ -15,6 +15,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, FABRICS, CLIPS, PREVIEW_POSTERS } from './src/models.mjs';
+import { applyContent } from './src/content-r192.mjs';
+const SUPPLIED = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'source', 'rev192', 'content.json'), 'utf8'));
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');            // /home/user/Animation
@@ -50,6 +52,8 @@ for (const key of Object.keys(MODELS)) {
   const dump = JSON.parse(fs.readFileSync(path.join(HERE, 'source', key, 'dump.json'), 'utf8'));
   const PG = {}; dump.pages.forEach((p) => { PG[p.page] = p; });
   const special = book.special;
+  /* Revision 19.2: the owner's content revision (source/rev192/content.json + his Preview corrections), checked entry by entry */
+  const crep = applyContent(key, book, M.live, SUPPLIED);
 
   /* ---------- the parent bundle (Revision 18) ---------- */
   const hostBuf = fs.readFileSync(path.join(ROOT, M.host.src));
@@ -67,7 +71,7 @@ for (const key of Object.keys(MODELS)) {
   const D18all = JSON.parse(JSON.parse(engine18.slice(dJ, dK + 1)));
   const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product', 'specialist'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
 
-  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19.1 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day and the select-module corrections from his iPad). Built by v3/build-v3.mjs from the published Revision 18
+  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19.2 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day, the select-module corrections from his iPad and his content revision of the Preview and topic copy). Built by v3/build-v3.mjs from the published Revision 18
    start and host (${path.basename(M.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the V3 engine. Ecwid stays the executor: options, price,
    bag and checkout are the shop's own; the Classic View is the shop page with its Standard Module, unchanged. Never on phones. ?ddtv=off switches it off. */\n`, 'header');
 
@@ -191,7 +195,7 @@ for (const key of Object.keys(MODELS)) {
     tabs: O.map((o, i) => ({
       name: o.tabs[i].text, title: o.q.title, body: o.q.body,
       img: { src: media(o.q.img.src), alt: o.q.title }, imgTo: R(o.q.imgLink[0].to), imgLabel: o.q.imgLink[0].text,
-      explore: { text: o.q.more[0].text, to: R(o.q.more[0].to) }, depth: R(o.tabs[4].to)
+      explore: { text: o.q.more[0].text, to: R(crep.reuse[i] != null ? crep.reuse[i] : o.q.more[0].to) }, depth: R(o.tabs[4].to)
     }))
   };
   if (!b0.sub) throw new Error('the band\'s first entry has no second line');
@@ -272,7 +276,7 @@ for (const key of Object.keys(MODELS)) {
   fs.readdirSync(DIST).filter((f) => (f.startsWith(key + '-tv-v3-') || f.startsWith(key + '-tv-r19-')) && f.endsWith('.js')).forEach((f) => fs.unlinkSync(path.join(DIST, f)));
   fs.writeFileSync(path.join(DIST, name), bundle);
   fs.writeFileSync(path.join(DIST, `${key}-c.json`), JSON.stringify(C, null, 1));
-  manifest.models[key] = { file: name, bytes: bundle.length, parent: path.basename(M.host.src), stdUrl: (start.match(/stdUrl: base \+ "([^"]+)"/) || [])[1] || null,
+  manifest.models[key] = { content: crep, file: name, bytes: bundle.length, parent: path.basename(M.host.src), stdUrl: (start.match(/stdUrl: base \+ "([^"]+)"/) || [])[1] || null,
     topics: topics.length, entries: topics.reduce((n, t) => n + t.qs.length, 0), gallery: gallery.length, studies: studies.length, lostPages: [...lost].sort((a, b) => a - b) };
   console.log(`${key}: ${name} (${(bundle.length / 1024).toFixed(1)} KB), ${topics.length} topics, ${manifest.models[key].entries} entries, ${gallery.length} photos`);
 }
