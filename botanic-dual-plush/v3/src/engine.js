@@ -30,11 +30,26 @@
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
     /* ---------- the stage: the 1560 x 960 frame of the book, scaled to the width the page gives it ---------- */
+    /* Revision 19: a tablet held upright gets its own composition, 1166 units wide (the menu on a second row, Your Selection under the
+       screen, A Closer Look stacked), so its text is about a third larger than the 1560 frame scaled down; the phone has its own file */
+    var PW = 1166;
+    function portrait(w) { return w < 1100 && (window.innerHeight || 0) > (window.innerWidth || 0) * 1.05; }
+    function stageHeight(pt) {
+      if (!pt) return BH;
+      var k = S && S.at ? S.at.k : 'home';
+      return k === 'study' ? 1520 : (k === 'all' || k === 'research') ? 1040 : 1346;
+    }
     function fit() {
-      var w = W.clientWidth || (R.host && R.host.clientWidth) || BW;
-      var u = Math.max(0.42, Math.min(1, w / BW));
+      var w = W.clientWidth || (R.host && R.host.clientWidth) || BW, pt = portrait(w), bw = pt ? PW : BW;
+      W.classList.toggle('pt', pt);
+      var u = Math.max(0.42, Math.min(1, w / bw));
       W.style.setProperty('--u', u.toFixed(4) + 'px');
-      ST.style.width = Math.round(BW * u) + 'px'; ST.style.height = Math.round(BH * u) + 'px';
+      ST.style.width = Math.round(bw * u) + 'px'; ST.style.height = Math.round(stageHeight(pt) * u) + 'px';
+      if (pt) {   /* upright: the stage ends under the lowest card of this screen */
+        var top = ST.getBoundingClientRect().top, low = 0;
+        [].slice.call(R.querySelectorAll('#mn > *, #rt')).forEach(function (e) { if (e.hidden) return; var b = e.getBoundingClientRect(); if (b.height) low = Math.max(low, b.bottom - top); });
+        if (low) ST.style.height = Math.round(Math.max(low + 26 * u, (S.at.k === 'research' ? 1040 : 960) * u)) + 'px';
+      }
     }
     if (window.ResizeObserver) { try { new ResizeObserver(fit).observe(W); } catch (e) { /* the resize event does it */ } }
     window.addEventListener('resize', fit);
@@ -233,11 +248,22 @@
           if (e.isIntersecting && e.intersectionRatio > 0.5) {
             /* muted start in place, when visible; never after the customer paused it, never with reduced motion or data saving */
             /* back in view after the page paused it (not the customer): it carries on from where it stopped */
-            if (((PV.state === 'idle' && !PV.user) || (PV.state === 'paused' && PV.auto)) && !REDUCED && !SAVE) { if (!v.getAttribute('src')) v.src = C.film.preview; PV.auto = false; safePlay(v); }
+            if (((PV.state === 'idle' && !PV.user) || (PV.state === 'paused' && PV.auto)) && !REDUCED && !SAVE) uiReady(function () {
+              if (!v.isConnected || !((PV.state === 'idle' && !PV.user) || (PV.state === 'paused' && PV.auto))) return;
+              if (!v.getAttribute('src')) v.src = C.film.preview; PV.auto = false; safePlay(v);
+            });
           } else if (PV.state === 'playing') { try { v.pause(); } catch (er) { /* stopped */ } setPV('paused'); PV.auto = true; }
         });
       }, { threshold: [0, 0.5, 1] });
       IO.observe(v);
+    }
+    /* Revision 19: the pictures of the first screen come first; the preview film starts after them (at most 2.5 s later) */
+    function uiReady(cb) {
+      var imgs = $$('#mn img, #rt img').filter(function (i) { return !i.complete; }), n = imgs.length, done = false;
+      function go() { if (!done) { done = true; cb(); } }
+      if (!n) return go();
+      imgs.forEach(function (i) { var f = function () { if (--n <= 0) go(); }; i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); });
+      setTimeout(go, 2500);
     }
     function safePlay(v) {
       v.muted = true;
@@ -282,7 +308,7 @@
     function right() {
       var onStep = S.at.k === 'step' ? stepOf(S.at.role) : null, n = STEPS.length - missing().length, light = S.at.k === 'q';
       var h = '<div class="ysh' + (light ? ' lt' : '') + '"><h2>Your Selection</h2>' + (light ? '' : '<p>' + (n ? n + ' of ' + STEPS.length + ' Chosen' : 'Start with Any Step') + '</p>') + '</div>';
-      h += btn('yph', a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false">') +
+      h += btn('yph', a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false" fetchpriority="high">') +
         (light ? '' : btn('ygl', a({ k: 'gal', i: -1 }), 'View Gallery <i>/</i> ' + C.gallery.length + ' Photos'));
       h += '<ol class="ys">';
       STEPS.forEach(function (s, i) {
@@ -324,7 +350,7 @@
       h += '<section class="olow"><div class="otabs" role="tablist" aria-label="Comfort, Adaptation and Support">' + O.tabs.map(function (x, i) {
         var on = i === S.ht; return btn('otab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="omode">' + btn('om on', 'aria-pressed="true"', 'Quick Answer') + btn('om', a(t.depth), 'In Depth') + '</div>' +
-        '<div class="olim">' + btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false">') + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
+        '<div class="olim">' + btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">') + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
         '<div class="ocard" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
       return h;
     }
