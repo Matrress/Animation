@@ -11,7 +11,8 @@
     'use strict';
     var CSS = __CSS__;
     var C = JSON.parse(__DATA__.split('__BASE__').join(window.__DDTVX_CONFIG.base));
-    var D18 = __D18__;   /* the Revision 18 product data, used only to hand the Classic View's own drawings the objects they know */
+    var D18 = __D18__;
+    var FIN = __FIN__;   /* Revision 19.1: the Dual Plush finish drawings of Revision 18 (Two covers / One cover), as published there */   /* the Revision 18 product data, used only to hand the Classic View's own drawings the objects they know */
     var M = C.model, STEPS = M.steps, ROLES = STEPS.reduce(function (a, s) { a.push(s.role); if (s.also) a.push(s.also); return a; }, []);
     var KEY = 'ddtv-v3:' + M.key, DP = M.key === 'botanic-dual-plush';
     var BW = 1560, BH = 960;
@@ -59,7 +60,8 @@
       bk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       pl: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>',
-      x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      tap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V5.2a1.7 1.7 0 013.4 0v5.3m0-1.3a1.7 1.7 0 013.4 0v1.6m0-.6a1.7 1.7 0 013.2.8v4.2c0 3.6-2.5 6.3-6 6.3h-.6c-2.1 0-3.6-.9-4.8-2.6L4.6 15a1.6 1.6 0 012.5-2l1.9 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 4.6l-1.6-1M3.6 7.6H1.8M14.6 4.6l1.6-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
     };
 
     /* ---------- the shop's options -> the television's data (D). The host maps both sides with the same keys. ---------- */
@@ -308,7 +310,7 @@
     function right() {
       var onStep = S.at.k === 'step' ? stepOf(S.at.role) : null, n = STEPS.length - missing().length, light = S.at.k === 'q';
       var h = '<div class="ysh' + (light ? ' lt' : '') + '"><h2>Your Selection</h2>' + (light ? '' : '<p>' + (n ? n + ' of ' + STEPS.length + ' Chosen' : 'Start with Any Step') + '</p>') + '</div>';
-      h += btn('yph', a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false" fetchpriority="high">') +
+      h += btn('yph' + (C.selCut ? ' cut' : ''), a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false" fetchpriority="high">') +
         (light ? '' : btn('ygl', a({ k: 'gal', i: -1 }), 'View Gallery <i>/</i> ' + C.gallery.length + ' Photos'));
       h += '<ol class="ys">';
       STEPS.forEach(function (s, i) {
@@ -479,42 +481,46 @@
       var s = stepOf(S.at.role), i = STEPS.indexOf(s), P = C.stepPages[s.kind] || {}, h = '';
       h += '<div class="sth"><h1>' + esc(s.title) + '</h1><p>Custom Made to Order <i>/</i> Step ' + (i + 1) + ' of ' + STEPS.length + '</p></div><div class="sbody k-' + s.kind + '">';
       if (s.kind === 'size') {
-        h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2><div class="sz">';
+        h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2>' +
+          how('<b>Tap a size to select it.</b> Your size is ticked, added to Your Selection, and the shop\'s price appears.') + '<div class="sz">';
         D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x');
-          h += btn('zt' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '"', '<span>' + esc(z.name || 'Size') + '</span><b>' + z.dims[0] + ' × ' + z.dims[1] + '</b>' + (on ? IC.ok : '')); });
-        h += '<a class="zt cu" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener"><span>Contact Us</span><b>More Sizes</b></a></div>';
+          h += btn('zt' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '"', '<i class="rd">' + (on ? IC.ok : '') + '</i><span>' + esc(z.name || 'Size') + '</span><b>' + z.dims[0] + ' × ' + z.dims[1] + '</b>'); });
+        h += '<a class="zt cu" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener"><i class="rd"></i><span>Contact Us</span><b>More Sizes</b></a></div>';
         if (!D.sizes.length) h += '<p class="note">The sizes appear as soon as the shop has loaded its options.</p>';
       } else if (s.kind === 'depth') {
-        h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">';
-        D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
-          h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch) + '<em class="pr">' + delta(d.mod) + '</em>'); });
+        h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">' + how('<b>Tap a depth to select it.</b>');
+        D.depths.forEach(function (d, n) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
+          h += btn('dc kc d' + n + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch) + '<em class="pr">' + delta(d.mod) + '</em>'); });
         h += (P.syn ? btn('lk', a(P.syn.to), esc(P.syn.text) + ' ' + IC.ch) : '') + '</div></div>';
         h += '<div class="dn"><h2>' + esc(P.head || '') + '</h2>' + (P.compare ? btn('fb', a(P.compare.to), esc(P.compare.text)) : '') + '<p>' + rich(P.text || '') + '</p></div>';
       } else if (s.kind === 'mix' || s.kind === 'firmness') {
         var sg = suggestion(), B = M.firmness.bands, mix = s.kind === 'mix';
         h += '<h2 class="s2">' + (mix ? 'Find Your Mix' : 'Find Your Firmness') + '</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="' + esc(S.kg) + '"></label>' +
           (mix ? '' : '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="120" max="230" id="cm" value="' + esc(S.cm) + '"></label>') + '<p class="sgl" aria-live="polite">' + sugLine(sg) + '</p></div>';
-        h += '<h3 class="s3">' + (mix ? 'Latex Mattress First <i>/</i> Latex Topper Second' : 'Compare Firmness Options') + '</h3><div class="fc n' + B.length + '">';
+        h += '<h3 class="s3">' + (mix ? 'Latex Mattress First <i>/</i> Latex Topper Second' : 'Compare Firmness Options') + '</h3>' +
+          how('<b>Tap a ' + (mix ? 'mix' : 'firmness') + ' to select it.</b> Or type your details above: the recommended one is selected for you, and you can still choose any other.') + '<div class="fc n' + B.length + '">';
         B.forEach(function (b, k) {
           var on = S.firmness === b.key, rec = sg && !sg.outside && sg.i === k, spec = !mix && b.key === 'Extra Firm' && D18.specialist;
           var body = '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + '<span class="rg">' + esc(b.label) + '</span>';
-          if (spec) { h += '<a class="fcd spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended' : 'Specialist') + '</em></a>'; return; }
+          if (spec) { h += '<a class="fcd kc f' + k + ' spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended' : 'Specialist') + '</em></a>'; return; }
           var md = mix ? D.firmMod[b.key] : null;
-          h += btn('fcd' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
+          h += btn('fcd kc f' + k + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
             '<span class="pr">' + (mix ? delta(md) : '<span class="dl0">Included</span> <small>same price</small>') + '</span>' +
             (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended' : sg && !sg.outside ? ' Your Own Choice' : ' Chosen') + '</em>' : rec ? '<em class="tag">Recommended</em>' : ''));
         });
-        h += '</div><p class="gd">' + (mix ? 'Type your weight: the mix recommended for your body is selected for you. You can still choose any other mix.' : 'Type your weight and height: the firmness recommended for your body is selected for you. You can still choose any other firmness.') + '</p>';
+        h += '</div>';   /* Revision 19.1: the instruction line above the buttons says it; the paragraph that repeated it is gone */
         h += '<div class="gl2">' + (P.order ? btn('lk', a(P.order.to), esc(P.order.text) + ' ' + IC.ch) : '') + (sg && (sg.outside || sg.specialist) ? '<a class="lk" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener">Outside the Guide? Ask Us ' + IC.ch + '</a>' : '') + '</div>';
       } else if (s.kind === 'covers' || s.kind === 'cover') {
-        h += '<h2 class="s2">Choose Your Fabric</h2><div class="cv">';
-        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i;
-          h += btn('cc' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', '<b>' + esc(c.name) + '</b><span>' + delta(c.mod) + '</span>' + (on ? IC.ok : IC.ch)); });
+        h += '<h2 class="s2">Choose Your Fabric</h2>' + how('<b>Tap a fabric to select it.</b>' + (s.also ? ' Then choose the finish below.' : '')) + '<div class="cv">';
+        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i, f18 = (D18.covers || [])[c.i] || {};
+          h += btn('cc fab' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"',
+            '<i class="sw"' + (f18.img ? ' style="background-image:url(\'' + esc(f18.img) + '\')"' : '') + '></i><b>' + esc(c.name) + '</b><span>' + delta(c.mod) + '</span>' + (on ? IC.ok : IC.ch)); });
         h += '</div>';
         if (s.also) {
           h += '<h2 class="s2">Choose Your Finish</h2><div class="cv">';
           D.finishes.forEach(function (f) { if (!f) return; var on = S.finish && S.finish.i === f.i;
-            h += btn('cc fin' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + (f.mod ? ' ' + delta(f.mod) : '') + '</span>' + (on ? IC.ok : IC.ch)); });
+            var fg = FIN && FIN[f.i ? 'one' : 'sep'];
+            h += btn('cc fin' + (fg ? ' fdr' : '') + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', (fg ? '<i class="fd"><em>' + (f.i ? 'One cover' : 'Two covers') + '</em><svg viewBox="' + fg.vb + '" role="img" aria-label="' + esc(f.name) + ' drawing">' + fg.body + '</svg></i>' : '') + '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + (f.mod ? ' ' + delta(f.mod) : '') + '</span>' + (on ? IC.ok : IC.ch)); });
           h += '</div>';
         }
       }
@@ -523,6 +529,8 @@
       h += '<div class="ft">' + btn('fb', a({ k: 'home' }), 'Overview') + btn('fb dk', a(nx), i + 1 < STEPS.length ? 'Next <i>/</i> ' + esc(STEPS[i + 1].title) : 'Review Selection') + '</div>';
       return h;
     }
+    /* Revision 19.1: every choice step says plainly that its buttons are chosen by a tap (the owner, 15 Dec: "not just a table of sizes") */
+    function how(t) { return '<p class="how">' + IC.tap + '<span>' + t + '</span></p>'; }
     function recName(i) { var b = M.firmness.bands[i]; return b.title + (b.show ? ' / ' + b.show : ''); }
     function sugLine(sg) {
       var mix = M.firmness.rule === 'dual';

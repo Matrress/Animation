@@ -4,7 +4,9 @@
      L2  nothing lies outside the stage
      L3  no words spill out of their own button or card
      L4  in portrait the text is larger than the 1560 frame scaled to the same width (the reading size of a topic's lead)
-     L5  in portrait Your Selection sits under the screen, with all its steps, the price and Add to Bag in view of the stage */
+     L5  in portrait Your Selection sits under the screen, with all its steps, the price and Add to Bag in view of the stage
+   Revision 19.1: L6 every choice step says how to choose (sizes as tick tiles), L7/L8 depth and firmness are dark buttons, each of its own colour and edge,
+     white words, rounded corners; L9 the fabrics show their texture tiles and the Dual Plush finish its two drawings; L10 the Your Selection photo is whole */
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const [PREV, SHOTS] = process.argv.slice(2);
@@ -55,6 +57,32 @@ function ok(name, cond, note) { results.push({ name, ok: !!cond, note: note || '
         if (size === 'tablet-portrait' && r.rt) ok(tag + ' ' + name + ' L5 Your Selection under the screen, complete', r.rt.below && r.rt.steps === 4 && r.rt.bag && r.rt.inside, JSON.stringify(r.rt));
         if (size === 'tablet-portrait' || name === 'cover') await (await p.$('#ddtv-experience')).screenshot({ path: path.join(SHOTS, model + '-' + size + '-' + name + '.png') });
       }
+      /* Revision 19.1 (the owner, 15 Dec): the choice steps read as buttons to tap */
+      const steps = {};
+      for (const role of ['size', 'depth', 'firmness', 'cover']) {
+        await p.evaluate((r) => window.__ddtvApp.go({ k: 'step', role: r }), role); await p.waitForTimeout(400);
+        steps[role] = await p.evaluate(() => {
+          const R = document.querySelector('#ddtv-experience').shadowRoot, bg = (e) => getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor;
+          const lum = (c) => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c) || [0, 255, 255, 255]; return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255; };
+          const kc = [...R.querySelectorAll('.kc')];
+          return { how: !!R.querySelector('.how') && R.querySelector('.how').textContent.includes('Tap'),
+            kc: kc.length, kcBg: new Set(kc.map(bg)).size, kcWhite: kc.every((e) => lum(getComputedStyle(e.querySelector('b')).color) > 0.9),
+            kcEdge: new Set(kc.map((e) => getComputedStyle(e).borderLeftColor)).size, kcRadius: kc.every((e) => { const r = parseFloat(getComputedStyle(e).borderTopLeftRadius); return r > 4 && r < e.getBoundingClientRect().height / 3; }),
+            sw: [...R.querySelectorAll('.cc.fab .sw')].filter((e) => /covers\/[a-z-]+-cover-texture\.webp/.test(getComputedStyle(e).backgroundImage)).length,
+            fdr: [...R.querySelectorAll('.cc.fdr .fd svg')].filter((e) => e.querySelector('path')).length,
+            zt: R.querySelectorAll('.zt .rd').length };
+        });
+      }
+      const ph = await p.evaluate(() => { const i = document.querySelector('#ddtv-experience').shadowRoot.querySelector('.yph img'); if (!i) return null; const q = i.getBoundingClientRect(), f = getComputedStyle(i).objectFit, nat = i.naturalWidth / i.naturalHeight, box = q.width / q.height;
+        return { f, nat, box, whole: f === 'contain' || Math.abs(nat - box) / nat < 0.08 }; });
+      ok(tag + ' L6 every choice step says how to choose', ['size', 'depth', 'firmness', 'cover'].every((r) => steps[r].how), JSON.stringify(Object.keys(steps).map((r) => r + ':' + steps[r].how)));
+      ok(tag + ' L6 the sizes are tiles with a tick mark', steps.size.zt >= 10, String(steps.size.zt));
+      const nD = model === 'botanic' ? 3 : 2, nF = model === 'botanic' ? 4 : 3;
+      ok(tag + ' L7 each depth is a dark button of its own colour, white words, its own edge, rounded (not a pill)', steps.depth.kc === nD && steps.depth.kcBg === nD && steps.depth.kcEdge === nD && steps.depth.kcWhite && steps.depth.kcRadius, JSON.stringify(steps.depth));
+      ok(tag + ' L8 each firmness is a dark button of its own colour, white words, its own edge, rounded', steps.firmness.kc === nF && steps.firmness.kcBg === nF && steps.firmness.kcEdge === nF && steps.firmness.kcWhite && steps.firmness.kcRadius, JSON.stringify(steps.firmness));
+      ok(tag + ' L9 every fabric shows its own texture tile (Revision 18 pictures)', steps.cover.sw === 4, String(steps.cover.sw));
+      if (model === 'botanic-dual-plush') ok(tag + ' L9 the finish shows the two Revision 18 drawings', steps.cover.fdr === 2, String(steps.cover.fdr));
+      ok(tag + ' L10 the photo of Your Selection is whole, not cropped', ph && ph.whole, JSON.stringify(ph));
       ok(tag + ' Z no page errors', !errs.length, errs.slice(0, 3).join(' | '));
       await ctx.close();
     }

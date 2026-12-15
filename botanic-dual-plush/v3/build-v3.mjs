@@ -23,6 +23,18 @@ const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 function once(s, a, b, what) { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + 1) >= 0) throw new Error('host patch "' + what + '": expected exactly one match'); return s.slice(0, i) + b + s.slice(i + a.length); }
 function onceRe(s, re, b, what) { const m = s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')); if (!m || m.length !== 1) throw new Error('patch "' + what + '": expected exactly one match, found ' + (m ? m.length : 0)); return s.replace(re, b); }
 
+/* Revision 19.1: the finish drawings exactly as the published Revision 18 bundle carries them (FIN = {sep, one}); null where it has none */
+function fin18(src) {
+  const i = src.indexOf(' FIN = {'); if (i < 0) return null;
+  let k = src.indexOf('{', i), d = 0, q = false;
+  for (let j = k; j < src.length; j++) {
+    const c = src[j];
+    if (q) { if (c === '\\') j++; else if (c === '"') q = false; continue; }
+    if (c === '"') q = true; else if (c === '{') d++; else if (c === '}' && --d === 0) { const f = JSON.parse(src.slice(k, j + 1)); if (!Object.keys(f).length) return null; if (!f.sep || !f.one) throw new Error('finish drawings incomplete'); return f; }
+  }
+  throw new Error('finish drawings not closed');
+}
+
 /* "Nu" -> calc(var(--u)*N): every length of the stage is in units of the book's 1560 x 960 frame */
 function css(src) {
   return src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s:(,\-])(-?\d*\.?\d+)u\b/g, (m, p, n) => p + 'calc(var(--u)*' + n + ')').replace(/\s*\n\s*/g, '').replace(/\s{2,}/g, ' ');
@@ -55,7 +67,7 @@ for (const key of Object.keys(MODELS)) {
   const D18all = JSON.parse(JSON.parse(engine18.slice(dJ, dK + 1)));
   const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product', 'specialist'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
 
-  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day). Built by v3/build-v3.mjs from the published Revision 18
+  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19.1 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day and the select-module corrections from his iPad). Built by v3/build-v3.mjs from the published Revision 18
    start and host (${path.basename(M.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the V3 engine. Ecwid stays the executor: options, price,
    bag and checkout are the shop's own; the Classic View is the shop page with its Standard Module, unchanged. Never on phones. ?ddtv=off switches it off. */\n`, 'header');
 
@@ -240,6 +252,8 @@ for (const key of Object.keys(MODELS)) {
   const C = {
     model: { key, name: M.name, sub: M.sub, palette: M.palette, steps: M.steps, depths: M.depths, firmness: M.firmness, finishes: M.finishes || [], film: { youtube: M.film.youtube }, contactUrl: M.contactUrl },
     topics, band, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
+    /* Revision 19.1: a cut-out that is taller than the rail's photo band is shown whole (contained), never cropped */
+    selCut: book.selection.photo.pw / book.selection.photo.ph < 2.5,
     film: { poster, preview: M.film.preview, secs: M.film.secs }, clips, fabrics: FABRICS, stepPages, research
   };
   if (lost.size) console.warn(`  ${key}: book pages with no screen of their own (links to them are left out): ${[...lost].sort((a, b) => a - b).join(', ')}`);
@@ -250,6 +264,7 @@ for (const key of Object.keys(MODELS)) {
   eng = once(eng, '__CSS__', JSON.stringify(cssText), 'css');
   eng = once(eng, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
   eng = once(eng, '__D18__', JSON.stringify(D18), 'd18');
+  eng = once(eng, '__FIN__', JSON.stringify(fin18(src)), 'fin');
   if (!/\}\)\(\);\s*$/.test(engine18)) throw new Error('unexpected end of the Revision 18 engine part');
   const bundle = start + '\n' + eng + '})();\n' + host;   /* the start opens the wrapper that the Revision 18 engine part closed */
   const hash = sha(bundle).slice(0, 20);

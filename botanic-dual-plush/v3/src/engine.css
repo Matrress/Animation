@@ -432,3 +432,77 @@ a.fcd{text-decoration:none;color:inherit}
 .pt .sgl{font-size:17.5u}
 .pt .zt{font-size:17u}
 .lc .cmo{margin:-16u 7u 12u;font-size:16u}
+
+/* ===== Revision 19.1 (the owner, 15 Dec, iPad): the choice steps read as buttons to tap ===== */
+/* 1  a plain instruction on every step */
+.how{display:flex;align-items:center;gap:10u;font-size:17u;line-height:1.3;color:var(--text);background:var(--sel);border-radius:10u;padding:8u 16u 8u 12u;margin:0 0 14u;width:max-content;max-width:1032u}
+.how svg{width:26u;height:26u;color:var(--dark)}
+.how b{font-weight:600}
+.dr .how{width:auto;margin:0}
+/* the size tiles: white keys with a radio mark, lifted on hover, ticked and dark-edged when chosen */
+.sz{grid-auto-rows:52u;gap:8u 18u}
+.zt{justify-content:flex-start;gap:12u;border:1.5u solid var(--line);box-shadow:0 3u 0 var(--sel);transition:transform .12s ease,box-shadow .12s ease,background .12s ease;cursor:pointer}
+.zt span{flex:1;min-width:0}
+.zt .rd{width:20u;height:20u;border-radius:50%;border:2u solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;background:var(--w)}
+.zt .rd svg{width:22u;height:22u;color:var(--dark)}
+.zt:hover{transform:translateY(-2u);border-color:var(--dark);background:var(--w);box-shadow:0 8u 14u -8u rgba(0,0,0,.35),0 3u 0 var(--line)}
+.zt:hover .rd{border-color:var(--dark)}
+.zt.on,.zt.on:hover{background:var(--sel);border:2.5u solid var(--dark);box-shadow:0 3u 0 var(--dark)}
+.zt.on .rd{border:0;background:none}
+.zt.cu .rd{display:none}
+.zt.cu{box-shadow:none;border-style:dashed}
+/* 3, 4  depth and firmness: dark buttons, each with its own colour, white words and a coloured edge that lights on hover and when chosen */
+.v3 .kc{--c:#2C4A38;--c2:#3F6A52;--g:#A4DDB2;--gs:rgba(164,221,178,.38);background:linear-gradient(155deg,var(--c2),var(--c) 70%);color:#fff;border:1.5u solid var(--gs);border-left:8u solid var(--g);border-radius:14u;
+  box-shadow:0 6u 14u -8u rgba(0,0,0,.55);transition:transform .14s ease,box-shadow .14s ease,filter .14s ease;cursor:pointer}
+.v3 .kc b{color:#fff}
+.v3 .kc span,.v3 .kc .rg{color:rgba(255,255,255,.84)}
+.v3 .kc .sh2{color:var(--g)}
+.v3 .kc .pr,.v3 .kc .pr .dl0,.v3 .kc .pr .dl1,.v3 .kc .dl0,.v3 .kc .dl1{color:var(--g)}
+.v3 .kc .pr small,.v3 .kc .dl1 small{color:rgba(255,255,255,.75)}
+.v3 .kc svg{color:#fff}
+.v3 .kc:hover{transform:translateY(-3u);filter:brightness(1.1);background:linear-gradient(155deg,var(--c2),var(--c) 70%);box-shadow:0 0 0 3u var(--gs),0 14u 24u -10u rgba(0,0,0,.6)}
+.v3 .kc.on,.v3 .kc.on:hover{background:linear-gradient(155deg,var(--c2),var(--c) 70%);border:2u solid var(--g);border-left:8u solid var(--g);box-shadow:0 0 0 4u var(--gs),0 0 26u var(--gs),0 14u 24u -10u rgba(0,0,0,.6)}
+.v3 .kc.on svg{color:var(--g)}
+.v3 .kc .tag{background:#fff;color:var(--c);border-color:#fff}
+.v3 .kc .tag.on{background:var(--g);color:var(--c);border-color:var(--g)}
+.v3 .kc .tag.on svg{color:var(--c)}
+.v3 .kc.sug{border:2u dashed var(--g);border-left:8u solid var(--g)}
+.v3 .kc.on.sug{border-style:solid}
+.d0{--c:#24402F!important;--c2:#3A6650!important;--g:#A4DDB2!important;--gs:rgba(164,221,178,.38)!important}
+.d1{--c:#4E2F1C!important;--c2:#7C5032!important;--g:#F2B47E!important;--gs:rgba(242,180,126,.38)!important}
+.d2{--c:#35264A!important;--c2:#5A4178!important;--g:#CFA9F2!important;--gs:rgba(207,169,242,.38)!important}
+.f0{--c:#17454B!important;--c2:#2A6F77!important;--g:#86E3D5!important;--gs:rgba(134,227,213,.38)!important}
+.f1{--c:#5C390C!important;--c2:#8F5F1C!important;--g:#FFC96B!important;--gs:rgba(255,201,107,.4)!important}
+.f2{--c:#222C55!important;--c2:#3A4B8C!important;--g:#A3B6FF!important;--gs:rgba(163,182,255,.4)!important}
+.f3{--c:#2B2926!important;--c2:#4C4741!important;--g:#E6D3A6!important;--gs:rgba(230,211,166,.38)!important}
+.v3 .kc.spec .sp{color:var(--g)}
+.v3 a.kc{color:#fff}
+.dc.kc{min-height:92u;padding:14u 20u}
+.dc.kc b{font-size:24u}
+.fcd.kc{min-height:118u;padding:14u 18u 14u 18u}
+.fcd.kc b{font-size:23u}
+/* 2  the covers: each fabric shown as its own texture tile, as in Revision 18 */
+.cv{grid-auto-rows:auto}
+.cv .cc.fab{height:96u;grid-template-columns:76u 1fr 24u;grid-template-rows:auto auto;column-gap:18u;padding:0 22u 0 10u;border:1.5u solid var(--line);box-shadow:0 3u 0 var(--sel);transition:transform .12s ease,box-shadow .12s ease}
+.cv .cc.fab .sw{grid-row:1/3;grid-column:1;width:76u;height:76u;border-radius:10u;background:var(--sel) center/cover no-repeat;box-shadow:inset 0 0 0 1.5u rgba(0,0,0,.08)}
+.cv .cc.fab b{grid-column:2;align-self:end}
+.cv .cc.fab span{grid-column:2;align-self:start}
+.cv .cc.fab svg{grid-column:3}
+.cv .cc.fab:hover,.cv .cc.fdr:hover{transform:translateY(-2u);border-color:var(--dark);box-shadow:0 8u 14u -8u rgba(0,0,0,.35),0 3u 0 var(--line)}
+.cv .cc.fab.on,.cv .cc.fdr.on{border:2.5u solid var(--dark);box-shadow:0 3u 0 var(--dark)}
+/* 5  the Dual Plush finish: the two drawings of Revision 18 */
+.cv .cc.fdr{height:132u;grid-template-columns:210u 1fr 24u;grid-template-rows:auto auto;column-gap:18u;padding:0 22u 0 10u;border:1.5u solid var(--line);box-shadow:0 3u 0 var(--sel);transition:transform .12s ease,box-shadow .12s ease}
+.cv .cc.fdr .fd{grid-row:1/3;grid-column:1;height:112u;border-radius:10u;background:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;padding:22u 10u 8u}
+.cv .cc.fdr .fd svg{width:100%;height:100%;color:var(--text)}
+.cv .cc.fdr .fd em{position:absolute;left:8u;top:6u;font-style:normal;font-size:12.5u;font-weight:600;background:var(--w);border-radius:6u;padding:1u 8u}
+.cv .cc.fdr b{grid-column:2;align-self:end}
+.cv .cc.fdr span{grid-column:2;align-self:start}
+.cv .cc.fdr>svg{grid-column:3;grid-row:1/3}
+/* 6  the photo of Your Selection: a cut-out is shown whole on a soft ground, never cropped */
+.yph.cut{height:128u;background:var(--bg);padding:8u 14u}
+.yph.cut img{object-fit:contain}
+.pt .yph.cut{height:112u;min-height:0;padding:6u 10u}
+.pt .how{font-size:19.5u}
+.pt .how svg{width:28u;height:28u}
+.pt .yph:not(.cut){min-height:0;align-self:start}
+.pt .yph:not(.cut) img{height:auto}
