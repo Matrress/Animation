@@ -1,0 +1,352 @@
+[
+ {
+  "name": "botanic-dual-plush prod P0 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod P1 the pointer names botanic-dual-plush-tv-r19-919cc6674289f355745d.js, loaded from the media host, the published bytes",
+  "ok": true,
+  "note": "botanic-dual-plush-tv-r19-919cc6674289f355745d.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js / 200 / 919cc6674289f355745d243e597249cf732772e70da192926cbb8e9b727c5cf7"
+ },
+ {
+  "name": "botanic-dual-plush prod P2 the product subtitle: Custom 100% Organic Latex Mattress & Latex Topper",
+  "ok": true,
+  "note": "Custom 100% Organic Latex Mattress & Latex Topper"
+ },
+ {
+  "name": "botanic-dual-plush prod P3 every picture of the first screen loaded, no media file failed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4\",\"paused\":true,\"ended\":true,\"dur\":5.033333,\"t\":5.033333,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic-dual-plush prod P5 Benefits / Origin: the clip natural-latex-milk-to-foam-origin.mp4 plays, shown whole",
+  "ok": true,
+  "note": "{\"src\":\"natural-latex-milk-to-foam-origin.mp4\",\"paused\":false,\"ended\":false,\"dur\":21.5,\"t\":3.1431,\"muted\":true,\"rs\":4,\"fit\":\"contain\"}"
+ },
+ {
+  "name": "botanic-dual-plush prod P6 Watch the Full Film: this model's YouTube film",
+  "ok": true,
+  "note": "https://www.youtube-nocookie.com/embed/FSw83eJfTzc?autoplay=1&rel=0&playsinline=1&cc_load_policy=1"
+ },
+ {
+  "name": "botanic-dual-plush prod P6b Close Film returns to the Overview",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod P7 the gallery's photos load",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod P7b Research & Sources: 3 sources, each a full https address, opening in a new tab",
+  "ok": true,
+  "note": "https://pubmed.ncbi.nlm.nih.gov/31290311/ https://pubmed.ncbi.nlm.nih.gov/35588879/ https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality"
+ },
+ {
+  "name": "botanic-dual-plush prod R4 22 sizes, Custom Made to Order in view",
+  "ok": true,
+  "note": "22"
+ },
+ {
+  "name": "botanic-dual-plush prod R5 the shop's own price on the television",
+  "ok": true,
+  "note": "£975.80 £1 148 / £975.80"
+ },
+ {
+  "name": "botanic-dual-plush prod R6 each depth shows the shop's own price step",
+  "ok": true,
+  "note": "[\"Included\",\"+ £200.00\"]"
+ },
+ {
+  "name": "botanic-dual-plush prod R7 72 kg: Firm + Medium chosen automatically, and in the shop's option",
+  "ok": true,
+  "note": "Firm + Medium / 2.FIRM - MEDIUM: Mattress FIRM + Topper- MEDIUM"
+ },
+ {
+  "name": "botanic-dual-plush prod P8 the customer's own choice is kept and set in the shop",
+  "ok": true,
+  "note": "Medium + Soft / 1. MEDIUM - SOFT: Mattress- MEDIUM + Topper - SOFT"
+ },
+ {
+  "name": "botanic-dual-plush prod R8 every shop option carries the choice",
+  "ok": true,
+  "note": "[\"Special Small Double 120x200 cm. (+£1 148)\",\"H -23 cm. - 18 cm Latex Mattress + 5 cm. Latex Topper Balanced Plush Depth\",\"1. MEDIUM - SOFT: Mattress- MEDIUM + Topper - SOFT\",\"100% Natural Cotton\",\"Mattress and Topper with Separate Covers\"]"
+ },
+ {
+  "name": "botanic-dual-plush prod R9 the review shows the shop's final price, Custom Made to Order",
+  "ok": true,
+  "note": "£975.80 £1 148 / £975.80"
+ },
+ {
+  "name": "botanic-dual-plush prod R10 the Classic View: the shop page with the same choices",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod R11 back in the Interactive View, the selection kept",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod B1 Add to Bag: this product, quantity 1, exactly the chosen options",
+  "ok": true,
+  "note": "{\"before\":0,\"cart\":1,\"item\":{\"id\":775209252,\"q\":1,\"opts\":[\"Special Small Double 120x200 cm.\",\"H -23 cm. - 18 cm Latex Mattress + 5 cm. Latex Topper Balanced Plush Depth\",\"1. MEDIUM - SOFT: Mattress- MEDIUM + Topper - SOFT\",\"100% Natural Cotton\",\"Mattress and Topper with Separate Covers\"],\"price\":975.8},\"sel\":[\"Special Small Double 120x200 cm. (+£1 148)\",\"H -23 cm. - 18 cm Latex Mattress + 5 cm. Latex Topper Balanced Plush Depth\",\"1. MEDIUM - SOFT: Mattress- MEDIUM + Topper - SOFT\",\"100% Natural Cotton\",\"Mattress and Topper with Separate Covers\"]}"
+ },
+ {
+  "name": "botanic-dual-plush prod B2 Go to Checkout opens the shop's bag with the item, a promo code field and the total in £ (nothing submitted)",
+  "ok": true,
+  "note": "https://divinedunlop.com/products/cart"
+ },
+ {
+  "name": "botanic-dual-plush prod B3 the bag is empty again",
+  "ok": true,
+  "note": "{\"n\":0,\"items\":[]}"
+ },
+ {
+  "name": "botanic-dual-plush prod Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic-dual-plush prod portrait T1 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod portrait T2 its own upright composition",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod portrait T3 the preview film plays by itself, muted (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4\",\"paused\":true,\"ended\":true,\"dur\":5.033333,\"t\":5.033333,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic-dual-plush prod portrait T4 the subtitle in the header",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod portrait Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic-dual-plush prod landscape T1 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod landscape T2 the wide composition",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod landscape T3 the preview film plays by itself, muted (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"dual-plush-main-loop-faststart-73957f6bc0b92a0e8cda.mp4\",\"paused\":true,\"ended\":true,\"dur\":5.033333,\"t\":5.033333,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic-dual-plush prod landscape T4 the subtitle in the header",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic-dual-plush prod landscape Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic-dual-plush prod phone F1 the phone version (unchanged) loads, not the television",
+  "ok": true,
+  "note": "dual-plush-g-cutaway-0d887bdd1fefce271c59.webp dual-plush-g-layers-0c18cb702f9c9e1937d0.webp dual-plush-g-hands-4f51a066a9a92b9515ea.webp dual-plush-g-bedframe-fe2006119f421fb8e6d5.webp dual-plush-g-bare-cores-52b6a9d43109f67635f0.webp dual-plush-g-lake-ea8185e3dc9528bc7c7f.webp botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js botanic-dual-plush-phone-c3aaa932da7d9d126aec.js"
+ },
+ {
+  "name": "botanic-dual-plush prod phone Z no page errors from the experience",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic prod P0 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod P1 the pointer names botanic-tv-r19-0e9187afa3293b08f1e7.js, loaded from the media host, the published bytes",
+  "ok": true,
+  "note": "botanic-tv-r19-0e9187afa3293b08f1e7.js botanic-assist-3f5ab7988e7a3cab56fe.js / 200 / 0e9187afa3293b08f1e7cbb96163878f8dd19cbdcaa1c9fe55baf01f12a09b9a"
+ },
+ {
+  "name": "botanic prod P2 the product subtitle: Custom 100% Organic Latex Mattress",
+  "ok": true,
+  "note": "Custom 100% Organic Latex Mattress"
+ },
+ {
+  "name": "botanic prod P3 every picture of the first screen loaded, no media file failed",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"botanic-natural-latex-mattress-premium-presentation-loop.mp4\",\"paused\":false,\"ended\":false,\"dur\":12,\"t\":5.8666,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic prod P5 Benefits / Origin: the clip natural-latex-milk-to-foam-origin.mp4 plays, shown whole",
+  "ok": true,
+  "note": "{\"src\":\"natural-latex-milk-to-foam-origin.mp4\",\"paused\":false,\"ended\":false,\"dur\":21.5,\"t\":3.1409,\"muted\":true,\"rs\":4,\"fit\":\"contain\"}"
+ },
+ {
+  "name": "botanic prod P6 Watch the Full Film: this model's YouTube film",
+  "ok": true,
+  "note": "https://www.youtube-nocookie.com/embed/j-cXNcRgJ-A?autoplay=1&rel=0&playsinline=1&cc_load_policy=1"
+ },
+ {
+  "name": "botanic prod P6b Close Film returns to the Overview",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod P7 the gallery's photos load",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod P7b Research & Sources: 3 sources, each a full https address, opening in a new tab",
+  "ok": true,
+  "note": "https://pubmed.ncbi.nlm.nih.gov/31290311/ https://pubmed.ncbi.nlm.nih.gov/35588879/ https://www.epa.gov/indoor-air-quality-iaq/care-your-air-guide-indoor-air-quality"
+ },
+ {
+  "name": "botanic prod R4 22 sizes, Custom Made to Order in view",
+  "ok": true,
+  "note": "22"
+ },
+ {
+  "name": "botanic prod R5 the shop's own price on the television",
+  "ok": true,
+  "note": "£935 £1 100 / £935"
+ },
+ {
+  "name": "botanic prod R6 each depth shows the shop's own price step",
+  "ok": true,
+  "note": "[\"Included\",\"+ £156.00\",\"+ £190.00\"]"
+ },
+ {
+  "name": "botanic prod R7 72 kg / 176 cm: Medium chosen automatically, and in the shop's option",
+  "ok": true,
+  "note": "Medium / 48–85 kg / 7.6–13.4 st body weight – MEDIUM"
+ },
+ {
+  "name": "botanic prod P8 the customer's own choice is kept and set in the shop",
+  "ok": true,
+  "note": "Soft / Up to 47 kg / up to 7.4 st body weight – SOFT"
+ },
+ {
+  "name": "botanic prod R8 every shop option carries the choice",
+  "ok": true,
+  "note": "[\"Special Small Double 120x200 cm. (+£1 100)\",\"H- 20 cm (8”) Balanced Comfort\",\"Up to 47 kg / up to 7.4 st body weight – SOFT\",\"100% Natural Cotton\"]"
+ },
+ {
+  "name": "botanic prod R9 the review shows the shop's final price, Custom Made to Order",
+  "ok": true,
+  "note": "£935 £1 100 / £935"
+ },
+ {
+  "name": "botanic prod R10 the Classic View: the shop page with the same choices",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod R11 back in the Interactive View, the selection kept",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod B1 Add to Bag: this product, quantity 1, exactly the chosen options",
+  "ok": true,
+  "note": "{\"before\":0,\"cart\":1,\"item\":{\"id\":831592302,\"q\":1,\"opts\":[\"Special Small Double 120x200 cm.\",\"H- 20 cm (8”)  Balanced Comfort\",\"Up to 47 kg / up to 7.4 st body weight – SOFT\",\"100% Natural Cotton\"],\"price\":935},\"sel\":[\"Special Small Double 120x200 cm. (+£1 100)\",\"H- 20 cm (8”) Balanced Comfort\",\"Up to 47 kg / up to 7.4 st body weight – SOFT\",\"100% Natural Cotton\"]}"
+ },
+ {
+  "name": "botanic prod B2 Go to Checkout opens the shop's bag with the item, a promo code field and the total in £ (nothing submitted)",
+  "ok": true,
+  "note": "https://divinedunlop.com/products/cart"
+ },
+ {
+  "name": "botanic prod B3 the bag is empty again",
+  "ok": true,
+  "note": "{\"n\":0,\"items\":[]}"
+ },
+ {
+  "name": "botanic prod Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic prod portrait T1 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod portrait T2 its own upright composition",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod portrait T3 the preview film plays by itself, muted (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"botanic-natural-latex-mattress-premium-presentation-loop.mp4\",\"paused\":false,\"ended\":false,\"dur\":12,\"t\":6.0635,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic prod portrait T4 the subtitle in the header",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod portrait Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic prod landscape T1 the television is on the page",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod landscape T2 the wide composition",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod landscape T3 the preview film plays by itself, muted (a short film ends on Replay)",
+  "ok": true,
+  "note": "{\"src\":\"botanic-natural-latex-mattress-premium-presentation-loop.mp4\",\"paused\":false,\"ended\":false,\"dur\":12,\"t\":6.503,\"muted\":true,\"rs\":4,\"fit\":\"cover\"}"
+ },
+ {
+  "name": "botanic prod landscape T4 the subtitle in the header",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "name": "botanic prod landscape Z no page errors from the television",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ },
+ {
+  "name": "botanic prod phone F1 the phone version (unchanged) loads, not the television",
+  "ok": true,
+  "note": "botanic-film-poster-80b9f7612d35f0228ee6.webp botanic-mattress-bc53798ed58e4c6ba38e.webp botanic-hands-core-482a3635808f7d9b16c9.webp botanic-g3-adaptation-a60d9f6afb47c19c7690.webp botanic-g2-comfort-ff03768f1029921bbb3c.webp botanic-g3-adjustable-5d6809f67d053f53c841.webp botanic-g4-interior-746301e2d83b6f736dfb.webp botanic-assist-3f5ab7988e7a3cab56fe.js botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js"
+ },
+ {
+  "name": "botanic prod phone Z no page errors from the experience",
+  "ok": true,
+  "note": "Uncaught (in promise) #<Object>"
+ }
+]
