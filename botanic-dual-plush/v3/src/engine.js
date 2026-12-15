@@ -352,7 +352,7 @@
       h += '<section class="olow"><div class="otabs" role="tablist" aria-label="Comfort, Adaptation and Support">' + O.tabs.map(function (x, i) {
         var on = i === S.ht; return btn('otab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="omode">' + btn('om on', 'aria-pressed="true"', 'Quick Answer') + btn('om', a(t.depth), 'In Depth') + '</div>' +
-        '<div class="olim">' + btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">') + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
+        '<div class="olim">' + (t.clip && C.clips[t.clip] ? '<div class="oim fig clip" data-clip="' + esc(t.clip) + '"><img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">' + btn('cpl', 'data-clipplay aria-label="Play the short film: ' + esc(C.clips[t.clip].cap) + '"', IC.pl + '<span>Play Clip <i>/</i> ' + esc(C.clips[t.clip].cap) + '</span>') + '</div>' : btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">')) + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
         '<div class="ocard' + (plain(t.body).length > 300 ? ' l2' : plain(t.body).length > 210 ? ' l1' : '') + '" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
       return h;
     }
@@ -490,7 +490,7 @@
       } else if (s.kind === 'depth') {
         h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">' + how('<b>Tap a depth to select it.</b>');
         D.depths.forEach(function (d, n) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
-          h += btn('dc kc d' + n + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch) + '<em class="pr">' + delta(d.mod) + '</em>'); });
+          h += btn('lv ld' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<span class="lvg">' + lvDots(n) + lvBar(n, D.depths.length) + '</span><span class="lvx"><b>' + d.cm + ' cm</b><span class="rg">' + esc(w.line || '') + '</span></span><span class="lvr"><em class="pr">' + delta(d.mod) + '</em>' + (on ? IC.ok : '') + '</span>'); });
         h += (P.syn ? btn('lk', a(P.syn.to), esc(P.syn.text) + ' ' + IC.ch) : '') + '</div></div>';
         h += '<div class="dn"><h2>' + esc(P.head || '') + '</h2>' + (P.compare ? btn('fb', a(P.compare.to), esc(P.compare.text)) : '') + '<p>' + rich(P.text || '') + '</p></div>';
       } else if (s.kind === 'mix' || s.kind === 'firmness') {
@@ -501,12 +501,12 @@
           how('<b>Tap a ' + (mix ? 'mix' : 'firmness') + ' to select it.</b> Or type your details above: the recommended one is selected for you, and you can still choose any other.') + '<div class="fc n' + B.length + '">';
         B.forEach(function (b, k) {
           var on = S.firmness === b.key, rec = sg && !sg.outside && sg.i === k, spec = !mix && b.key === 'Extra Firm' && D18.specialist;
-          var body = '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + '<span class="rg">' + esc(b.label) + '</span>';
-          if (spec) { h += '<a class="fcd kc f' + k + ' spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended' : 'Specialist') + '</em></a>'; return; }
+          var body = lvDots(k) + '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + lvBar(k, B.length) + '<span class="rg">' + esc(b.label) + '</span>';
+          if (spec) { h += '<a class="lv lf spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended for You' : 'Specialist') + '</em></a>'; return; }
           var md = mix ? D.firmMod[b.key] : null;
-          h += btn('fcd kc f' + k + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
+          h += btn('lv lf' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
             '<span class="pr">' + (mix ? delta(md) : '<span class="dl0">Included</span> <small>same price</small>') + '</span>' +
-            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended' : sg && !sg.outside ? ' Your Own Choice' : ' Chosen') + '</em>' : rec ? '<em class="tag">Recommended</em>' : ''));
+            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended for You' : sg && !sg.outside ? ' Your Own Choice' : ' Selected') + '</em>' : rec ? '<em class="tag">Recommended for You</em>' : ''));
         });
         h += '</div>';   /* Revision 19.1: the instruction line above the buttons says it; the paragraph that repeated it is gone */
         h += '<div class="gl2">' + (P.order ? btn('lk', a(P.order.to), esc(P.order.text) + ' ' + IC.ch) : '') + (sg && (sg.outside || sg.specialist) ? '<a class="lk" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener">Outside the Guide? Ask Us ' + IC.ch + '</a>' : '') + '</div>';
@@ -530,7 +530,11 @@
       return h;
     }
     /* Revision 19.1: every choice step says plainly that its buttons are chosen by a tap (the owner, 15 Dec: "not just a table of sizes") */
-    function how(t) { return '<p class="how">' + IC.tap + '<span>' + t + '</span></p>'; }
+    /* Revision 19.2: the level tiles of the owner's reference (light tile, dots, the name, a segmented bar, the range; dark with white words when chosen).
+   The dots and the bar count the position among the options the shop offers: nothing is typed here. */
+  function lvDots(i) { var h = '<i class="dots" aria-hidden="true">'; for (var k = 0; k <= i; k++) h += '<s></s>'; return h + '</i>'; }
+  function lvBar(i, n) { var h = '<i class="lvb" aria-hidden="true">'; for (var k = 0; k < n; k++) h += '<s' + (k <= i ? ' class="f"' : '') + '></s>'; return h + '</i>'; }
+  function how(t) { return '<p class="how">' + IC.tap + '<span>' + t + '</span></p>'; }
     function recName(i) { var b = M.firmness.bands[i]; return b.title + (b.show ? ' / ' + b.show : ''); }
     function sugLine(sg) {
       var mix = M.firmness.rule === 'dual';

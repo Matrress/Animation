@@ -108,7 +108,7 @@ async function desktop(b, model) {
   const priceTv = await ev(p, 'return (r.querySelector(".yp .p0") || {}).textContent || "";');
   const priceShop = await p.evaluate(() => (document.querySelector('.details-product-price__value') || {}).textContent || '');
   ok(tag + ' R5 the shop\'s own price on the television', !!priceShop.trim() && priceTv.indexOf(priceShop.trim()) === 0, priceTv + ' / ' + priceShop.trim());
-  const dl = await ev(p, 'return [...r.querySelectorAll(".dc .pr")].map((e) => e.textContent.trim());');
+  const dl = await ev(p, 'return [...r.querySelectorAll(".ld .pr")].map((e) => e.textContent.trim());');
   ok(tag + ' R6 each depth shows the shop\'s own price step', dl.length >= 2 && dl[0] === 'Included' && dl.slice(1).every((x) => /^\+ £\d/.test(x)), JSON.stringify(dl));
   await ev(p, 'r.querySelectorAll("[data-pick=depth]")[0].click();'); await p.waitForTimeout(2500);
   await p.evaluate((orig) => { const r = document.getElementById('ddtv-experience').shadowRoot; const t = (id, v) => { const e = r.querySelector('#' + id); e.focus(); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }; t('kg', '72'); if (orig) t('cm', '176'); }, model === 'botanic');

@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, FABRICS, CLIPS, PREVIEW_POSTERS } from './src/models.mjs';
 import { applyContent } from './src/content-r192.mjs';
+import { applyVideos, TAB_VIDEO } from './src/video-map.mjs';
 const SUPPLIED = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'source', 'rev192', 'content.json'), 'utf8'));
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -32,7 +33,10 @@ function fin18(src) {
   for (let j = k; j < src.length; j++) {
     const c = src[j];
     if (q) { if (c === '\\') j++; else if (c === '"') q = false; continue; }
-    if (c === '"') q = true; else if (c === '{') d++; else if (c === '}' && --d === 0) { const f = JSON.parse(src.slice(k, j + 1)); if (!Object.keys(f).length) return null; if (!f.sep || !f.one) throw new Error('finish drawings incomplete'); return f; }
+    if (c === '"') q = true; else if (c === '{') d++; else if (c === '}' && --d === 0) { const f = JSON.parse(src.slice(k, j + 1)); if (!Object.keys(f).length) return null; if (!f.sep || !f.one) throw new Error('finish drawings incomplete');
+      /* Revision 19.2 (owner): the drawings are outlines only, no fill */
+      ['sep', 'one'].forEach((n) => { f[n].body = f[n].body.replace(/ fill=\\"#[0-9A-Fa-f]{3,8}\\"/g, ' fill=\\"none\\"').replace(/ fill="#[0-9A-Fa-f]{3,8}"/g, ' fill="none"'); });
+      return f; }
   }
   throw new Error('finish drawings not closed');
 }
@@ -172,6 +176,8 @@ for (const key of Object.keys(MODELS)) {
       dd: (q.dd || []).map((d) => ({ h: d.h, b: d.b, fig: fig(d.fig) }))
     }))
   }));
+  /* Revision 19.2: the short films in every topic whose subject they show */
+  const vkey = applyVideos(topics, CLIPS, crep);
   /* All Topics: the book's two index pages, rows of four */
   const index = [special['Topic Index 1'], special['Topic Index 2']].map((pn, p) => {
     const heads = PG[pn].lines.filter((l) => l.size >= 21 && l.y > 150).sort((a, b) => a.y - b.y || a.x - b.x);
@@ -194,7 +200,7 @@ for (const key of Object.keys(MODELS)) {
     bandPhoto: media(o0.bandPhoto.src),
     tabs: O.map((o, i) => ({
       name: o.tabs[i].text, title: o.q.title, body: o.q.body,
-      img: { src: media(o.q.img.src), alt: o.q.title }, imgTo: R(o.q.imgLink[0].to), imgLabel: o.q.imgLink[0].text,
+      img: { src: media(o.q.img.src), alt: o.q.title }, clip: TAB_VIDEO[i] ? vkey[TAB_VIDEO[i]] : null, imgTo: R(o.q.imgLink[0].to), imgLabel: o.q.imgLink[0].text,
       explore: { text: o.q.more[0].text, to: R(crep.reuse[i] != null ? crep.reuse[i] : o.q.more[0].to) }, depth: R(o.tabs[4].to)
     }))
   };
