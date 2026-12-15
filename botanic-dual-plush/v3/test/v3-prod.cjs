@@ -38,11 +38,12 @@ async function open(b, model, opts) {
   const p = await ctx.newPage();
   const errs = [], net = [];
   p.on('pageerror', (e) => errs.push(e.message));
-  p.on('response', (rs) => { const u = rs.url(); if (/media\.divinedunlop\.com/.test(u)) net.push({ u: u.split('?')[0], s: rs.status() }); });
+  const bodies = {};
+  p.on('response', (rs) => { const u = rs.url(); if (/media\.divinedunlop\.com/.test(u)) { net.push({ u: u.split('?')[0], s: rs.status() }); if (/-tv-r19-[0-9a-f]{20}\.js/.test(u)) bodies.tv = rs.body().catch((e) => null); } });
   p.on('requestfailed', (rq) => { const u = rq.url(); if (/media\.divinedunlop\.com/.test(u) && !/\.mp4/.test(u)) net.push({ u: u.split('?')[0], s: 'failed ' + (rq.failure() || {}).errorText }); });
   await p.goto(PAGES[model], { waitUntil: 'domcontentloaded', timeout: 90000 });
   for (const t of ['Decline', 'Accept']) { try { await p.click('text=' + t, { timeout: 2500 }); break; } catch (e) { /* no banner */ } }
-  return { ctx, p, errs, net };
+  return { ctx, p, errs, net, bodies };
 }
 async function mounted(p, sel) {
   for (let i = 0; i < 160; i++) { if (await p.evaluate((s) => { const h = document.getElementById('ddtv-experience'); return !!(h && h.shadowRoot && h.shadowRoot.querySelector(s)); }, sel)) return true; await p.waitForTimeout(250); }
@@ -52,14 +53,14 @@ const vinfo = (p, sel) => ev(p, 'const v = r.querySelector(' + JSON.stringify(se
 
 async function desktop(b, model) {
   const tag = model + ' prod';
-  const { ctx, p, errs, net } = await open(b, model, { viewport: { width: 1440, height: 1000 } });
+  const { ctx, p, errs, net, bodies } = await open(b, model, { viewport: { width: 1440, height: 1000 } });
   const shot = (n) => p.locator('#ddtv-experience').screenshot({ path: path.join(OUT, model + '-prod-' + n + '.png') });
   ok(tag + ' P0 the television is on the page', await mounted(p, '.v3 .ovm'));
   const ptr = await p.evaluate(() => (document.getElementById('ddtv-pointer') || {}).getAttribute ? document.getElementById('ddtv-pointer').getAttribute('data-ddtv-tv') : null);
   const tv = tvFile(model), local = crypto.createHash('sha256').update(fs.readFileSync(path.join(DIST, tv))).digest('hex');
   const got = net.find((x) => x.u.endsWith('/ddtv/' + tv));
-  /* read through the page itself (a direct API request is met by the host's bot check with a 202 page) */
-  let remote = null; try { remote = await p.evaluate(async (u) => { const r = await fetch(u, { cache: 'no-store' }); const d = await crypto.subtle.digest('SHA-256', await r.arrayBuffer()); return [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, '0')).join(''); }, 'https://media.divinedunlop.com/ddtv/' + tv); } catch (e) { remote = String(e); }
+  /* the bytes of the response the browser itself received for the script */
+  let remote = null; try { const bb = await bodies.tv; remote = bb ? crypto.createHash('sha256').update(bb).digest('hex') : 'no body'; } catch (e) { remote = String(e); }
   ok(tag + ' P1 the pointer names ' + tv + ', loaded from the media host, the published bytes', !!ptr && ptr.indexOf(tv) === 0 && got && got.s === 200 && remote === local, ptr + ' / ' + (got && got.s) + ' / ' + String(remote).slice(0, 80));
   await ev(p, 'document.getElementById("ddtv-experience").scrollIntoView({ block: "start" });');
   const sub = await ev(p, 'const e = r.querySelector(".sig .n2"); return e ? e.textContent : null;');
