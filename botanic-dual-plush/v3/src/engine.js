@@ -212,7 +212,8 @@
       if (!f) return '';
       opts = opts || {};
       var clip = f.clip ? C.clips[f.clip] : null;
-      var h = '<div class="fig ' + (cls || '') + (clip ? ' clip' : '') + '" style="width:' + u(f.w) + ';height:' + u(f.h) + '"' + (clip ? ' data-clip="' + esc(f.clip) + '"' : '') + '>';
+      if (clip) return filmBox(f.clip, cls, 'width:' + u(f.w) + ';height:' + u(f.h));   /* Revision 19.3: the film is the figure, playing in its place */
+      var h = '<div class="fig ' + (cls || '') + '" style="width:' + u(f.w) + ';height:' + u(f.h) + '">';
       h += '<img src="' + f.src + '" alt="' + esc(alt || '') + '" draggable="false"' + (opts.lazy ? ' loading="lazy"' : '') + '>';
       (f.labels || []).forEach(function (l, i) {
         var mk = /^0\d$/.test(plain(l.text));
@@ -220,8 +221,15 @@
         else h += '<span class="lb' + (l.light ? ' w' : '') + '"' + (/^0\d\s/.test(plain(l.text)) ? ' data-lg="' + plain(l.text).slice(0, 2) + '"' : '') + ' style="left:' + u(l.x) + ';top:' + u(l.y) + ';font-size:' + u(l.size) + '">' + rich(l.text) + '</span>';
       });
       (f.links || []).forEach(function (l) { if (l.to) h += '<button type="button" class="hot" ' + a(l.to) + ' aria-label="Open" style="left:' + u(l.x) + ';top:' + u(l.y) + ';width:' + u(l.w) + ';height:' + u(l.h) + '"></button>'; });
-      if (clip) h += btn('cpl', 'data-clipplay aria-label="Play the short film: ' + esc(clip.cap) + '"', IC.pl + '<span>Play Clip <i>/</i> ' + esc(clip.cap) + '</span>');
       return h + '</div>';
+    }
+    /* Revision 19.3 (owner): a topic's film is shown, playing, where its picture was: no Play Clip button, no loading. The box holds the film's first frame
+       (a poster of a few KB) until the player, warmed in the background, is in it; one transparent control over it pauses and resumes (and plays it
+       where the browser holds back an autoplay), so the film can always be stopped */
+    function filmBox(id, cls, st) {
+      var c = C.clips[id];
+      return '<div class="fig clip ' + (cls || '') + (c.fit === 'contain' ? ' ct' : '') + '" data-clip="' + esc(id) + '" style="' + st + '"><img class="fp" src="' + c.poster + '" alt="" draggable="false">' +
+        '<span class="fcap">' + esc(c.cap) + '</span>' + btn('cpl', 'data-cliptoggle aria-label="Pause or play the short film: ' + esc(c.cap) + '"', '<i>' + IC.pl + '</i>') + '</div>';
     }
 
     /* ---------- the preview film (V1 / V0): one active player, muted, in place, while it is visible ---------- */
@@ -231,7 +239,7 @@
     function preview(box) {   /* box: the place in frame units; the same player for the Overview and Discover */
       var st = PV.state === 'idle' && (REDUCED || SAVE) ? 'poster' : PV.state;
       var lab = st === 'playing' ? 'Pause Preview' : st === 'paused' ? 'Resume Preview' : st === 'ended' ? 'Replay Preview' : st === 'error' ? 'Try Again' : 'Play Preview';
-      return '<div class="pv" style="width:' + u(box.w) + ';height:' + u(box.h) + '"><video id="pvv" muted playsinline preload="none" poster="' + C.film.poster + '" aria-label="' + esc(M.name.join(' ')) + ': a short preview without sound"></video>' +
+      return '<div class="pv" style="width:' + u(box.w) + ';height:' + u(box.h) + '"><video id="pvv" muted playsinline preload="' + (REDUCED || SAVE ? 'none' : 'auto') + '"' + (REDUCED || SAVE || st === 'error' ? '' : ' src="' + C.film.preview + '"') + ' poster="' + C.film.poster + '" aria-label="' + esc(M.name.join(' ')) + ': a short preview without sound"></video>' +
         (st === 'error' ? '<p class="pve">The preview could not load. The picture and the text stay here.</p>' : '') + '</div>' +
         '<div class="pvb" style="width:' + u(box.w) + '">' + btn('pvc', 'data-pv aria-pressed="' + (st === 'playing') + '"', esc(lab)) + '<span>' + pad(C.film.secs) + ' sec <i>/</i> Sound Off</span></div>';
     }
@@ -265,7 +273,7 @@
       function go() { if (!done) { done = true; cb(); } }
       if (!n) return go();
       imgs.forEach(function (i) { var f = function () { if (--n <= 0) go(); }; i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); });
-      setTimeout(go, 2500);
+      setTimeout(go, 500);   /* Revision 19.3: the preview film is not held back for long: it is on screen almost at once */
     }
     function safePlay(v) {
       v.muted = true;
@@ -289,21 +297,69 @@
       if (PV.state === 'ended') { try { v.currentTime = 0; } catch (e) { /* reload */ } }
       if (PV.state === 'error') { v.removeAttribute('src'); v.load(); }
       if (!v.getAttribute('src')) v.src = C.film.preview;
-      stopClips(); safePlay(v);
+      safePlay(v);
     }
-    /* a topic clip loads only when asked for; one player at a time */
-    function stopClips(except) { $$('.fig.clip video').forEach(function (x) { if (x !== except) { try { x.pause(); } catch (e) { /* stopped */ } } }); }
-    function playClip(fig) {
-      var c = C.clips[fig.getAttribute('data-clip')]; if (!c) return;
-      var v = fig.querySelector('video');
-      var pv = $('#pvv'); if (pv && PV.state === 'playing') { pv.pause(); setPV('paused'); PV.user = true; }
+    /* ---------- the topic films (Revision 19.3): muted, looping, in place, from the first moment ---------- */
+    var CV = {}, FIO = null, WARM = false;
+    function filmPlayer(id) {   /* one warm player per film, kept for the whole visit: a screen that shows it again gets it already loaded */
+      var c = C.clips[id], v = CV[id];
+      if (v && v.error) { delete CV[id]; v = null; }   /* a player that failed is not kept: the next screen asks the network again */
+      if (v && v.isConnected) v = null;   /* already on this screen (the same film twice): a second player, not kept */
       if (!v) {
-        v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.controls = true; v.preload = 'auto';
-        v.setAttribute('aria-label', c.alt); v.poster = fig.querySelector('img').src; v.src = c.file;
-        v.addEventListener('error', function () { fig.classList.add('err'); var b = fig.querySelector('.cpl span'); if (b) b.innerHTML = 'Try Again'; v.remove(); }, true);
-        fig.appendChild(v); fig.classList.add('on');
+        v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute('muted', ''); v.setAttribute('loop', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-label', c.alt);
+        v.preload = REDUCED || SAVE ? 'none' : 'auto'; v.poster = c.poster; v.src = c.file;
+        if (c.t0) v.addEventListener('loadedmetadata', function () { try { if (!v.__go && v.currentTime < c.t0) v.currentTime = c.t0; } catch (e) { /* from the start */ } }, { once: true });
+        v.addEventListener('playing', function () { v.__go = true; if (v.__fig) v.__fig.classList.remove('hold', 'err'); });
+        v.addEventListener('error', function () { if (v.__fig) v.__fig.classList.add('hold', 'err'); }, true);
+        if (!CV[id]) CV[id] = v;
       }
-      stopClips(v); var p = v.play(); if (p && p.catch) p.catch(function () { /* the controls are there */ });
+      return v;
+    }
+    function filmPlay(v) {
+      v.muted = true;
+      var p; try { p = v.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function (e) { if (e && e.name !== 'AbortError' && v.__fig) v.__fig.classList.add('hold'); });   /* the browser held the start back: the play sign, one touch */
+    }
+    function mountFilms() {
+      var figs = $$('.fig.clip[data-clip]');
+      if (FIO) { FIO.disconnect(); FIO = null; }
+      figs.forEach(function (fig) {
+        var id = fig.getAttribute('data-clip'); if (!C.clips[id] || fig.querySelector('video')) return;
+        var v = filmPlayer(id); v.__fig = fig; v.__user = false; fig.insertBefore(v, fig.querySelector('.fcap'));
+        if (REDUCED || SAVE) { fig.classList.add('hold'); return; }   /* reduced motion or data saving: the first frame, and one touch to play */
+        fig.classList.remove('hold', 'err'); filmPlay(v);
+      });
+      if (!figs.length || !window.IntersectionObserver) return;
+      FIO = new IntersectionObserver(function (es) {   /* a film out of sight rests (battery); back in sight it carries on, unless the customer stopped it */
+        es.forEach(function (e) {
+          var v = e.target.querySelector('video'); if (!v) return;
+          if (e.isIntersecting) { if (!v.__user && !REDUCED && !SAVE && v.paused) filmPlay(v); } else if (!v.paused) { try { v.pause(); } catch (er) { /* stopped */ } }
+        });
+      }, { threshold: [0, 0.25] });
+      figs.forEach(function (fig) { FIO.observe(fig); });
+    }
+    function toggleFilm(fig) {
+      var v = fig && fig.querySelector('video'); if (!v) return;
+      if (v.paused || v.error) { v.__user = false; fig.classList.remove('hold', 'err'); if (v.error) v.load(); filmPlay(v); }
+      else { v.__user = true; try { v.pause(); } catch (e) { /* stopped */ } fig.classList.add('hold'); }
+    }
+    /* warm-up: after the first screen is on, the posters and then each film are fetched in the background, one at a time, so a screen's film starts at once */
+    function warmFilms() {
+      if (WARM || REDUCED || SAVE) return; WARM = true;
+      var net = navigator.connection && navigator.connection.effectiveType; if (net && /(^|-)2g$/.test(net)) return;
+      var ids = Object.keys(C.clips).sort(function (x, y) { return C.clips[x].id < C.clips[y].id ? -1 : 1; });
+      ids.forEach(function (id) { var im = new Image(); im.src = C.clips[id].poster; });
+      var i = 0;
+      function next() {
+        if (i >= ids.length) return;
+        var id = ids[i++], v = filmPlayer(id);
+        var go = function () { setTimeout(next, 120); }, to = setTimeout(go, 6000);
+        v.addEventListener('canplaythrough', function () { clearTimeout(to); go(); }, { once: true });
+        v.addEventListener('error', function () { clearTimeout(to); go(); }, { once: true });
+        try { v.load(); } catch (e) { go(); }
+      }
+      next();
     }
 
     /* ----- the right column: Your Selection, on every screen but All Topics and A Closer Look ----- */
@@ -352,7 +408,7 @@
       h += '<section class="olow"><div class="otabs" role="tablist" aria-label="Comfort, Adaptation and Support">' + O.tabs.map(function (x, i) {
         var on = i === S.ht; return btn('otab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="omode">' + btn('om on', 'aria-pressed="true"', 'Quick Answer') + btn('om', a(t.depth), 'In Depth') + '</div>' +
-        '<div class="olim">' + (t.clip && C.clips[t.clip] ? '<div class="oim fig clip" data-clip="' + esc(t.clip) + '"><img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">' + btn('cpl', 'data-clipplay aria-label="Play the short film: ' + esc(C.clips[t.clip].cap) + '"', IC.pl + '<span>Play Clip <i>/</i> ' + esc(C.clips[t.clip].cap) + '</span>') + '</div>' : btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">')) + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
+        '<div class="olim">' + (t.clip && C.clips[t.clip] ? filmBox(t.clip, 'oim', '') : btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">')) + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
         '<div class="ocard' + (plain(t.body).length > 300 ? ' l2' : plain(t.body).length > 210 ? ' l1' : '') + '" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
       return h;
     }
@@ -580,7 +636,7 @@
       k = S.at.k;
       if (k === 'research' && !C.research) S.at = { k: 'home' }, k = 'home';
       var full = k === 'all' || k === 'study' || k === 'research';
-      W.className = 'v3 k-' + k + (full ? ' full' : '');
+      W.className = 'v3 k-' + k + (full ? ' full' : '') + (M.palette.dsel ? ' dsel' : '');
       var pv0 = $('#pvv'); if (pv0 && pv0.getAttribute('src')) PV.t = pv0.currentTime || PV.t || 0;   /* where the preview was, before the screen changes */
       $('#hd').innerHTML = header();
       var html = k === 'home' ? home() : k === 'q' ? reading() : k === 'all' ? allTopics() : (k === 'gal' || k === 'big') ? gallery() : k === 'study' ? study() :
@@ -591,6 +647,7 @@
       $('#rt').innerHTML = full ? '' : right();
       $('#rt').hidden = full;
       wirePreview();
+      mountFilms();
       fit();
     }
     function drawPrice() {   /* the shop's price changed (an offer arrived or ended): only what shows a price follows */
@@ -608,11 +665,11 @@
       if (el.hasAttribute('data-film')) { go({ k: 'film' }); return; }
       if (el.hasAttribute('data-filmplay')) { var pv = $('#pvv'); if (pv) pv.pause(); S.at.play = 1; draw(); return; }
       if (el.hasAttribute('data-pv')) { pvButton(); return; }
-      if (el.hasAttribute('data-clipplay')) { playClip(el.closest('.fig')); return; }
+      if (el.hasAttribute('data-cliptoggle')) { toggleFilm(el.closest('.fig')); return; }
       if (el.hasAttribute('data-back')) { back(); return; }
       if (el.hasAttribute('data-close')) { go({ k: 'gal', i: S.at.i }, { remember: false }); return; }
       var ht = el.getAttribute('data-ht');
-      if (ht != null) { S.ht = +ht; keep(); var mn = $('#mn'), lo = mn.querySelector('.olow'), tmp = document.createElement('div'); tmp.innerHTML = home(); lo.parentNode.replaceChild(tmp.querySelector('.olow'), lo); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
+      if (ht != null) { S.ht = +ht; keep(); var mn = $('#mn'), lo = mn.querySelector('.olow'), tmp = document.createElement('div'); tmp.innerHTML = home(); lo.parentNode.replaceChild(tmp.querySelector('.olow'), lo); mountFilms(); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
       var mk = el.getAttribute('data-mk');
       if (mk) { markers(mk, true); return; }
       var pk = el.getAttribute('data-pick');
@@ -695,6 +752,12 @@
     })();
     draw();
     H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D, art: art, pick: pick });
+    /* Revision 19.3: the preview film comes first; once it is loaded (or after 3.5 s) the topic films are fetched in the background, one by one */
+    setTimeout(function () {
+      var pv = $('#pvv');
+      if (pv && pv.readyState < 4 && !pv.error && !REDUCED && !SAVE) { var t = setTimeout(warmFilms, 3500); pv.addEventListener('canplaythrough', function () { clearTimeout(t); setTimeout(warmFilms, 300); }, { once: true }); }
+      else warmFilms();
+    }, 600);
     var app = { S: S, draw: draw, go: go, C: C, PV: PV };
     window.__ddtvApp = app;   /* for the checks and for support: read the state, open a screen (no shop data is changed through it) */
     return app;

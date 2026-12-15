@@ -1,6 +1,7 @@
 /* Revision 19.2: the short films as the working support of the whole concept.
    Each topic film plays in every topic whose subject it shows (not only in its first one): the figure of a screen gets the film's
-   "Play Clip" button, and the picture of the screen is the film's poster. The map is by section and button label, for both models.
+   film in place of its picture (Revision 19.3: playing by itself, no button; its first frame is the poster). The map is by section and button label, for both models.
+   A figure that carries explanatory labels is a diagram: it is kept (the film would hide its words) and listed in the report as skipped.
    V2 origin (milk to foam) · V3 elasticity on an adjustable base · V4 the seven zones · V5 air through latex · V6 under load, recovering */
 export const VIDEO_MAP = {
   V2: ['Benefits|Why Latex', 'Certifications|Certifications', 'Certifications|Three Plants in Europe', 'Quality|Certificates & Standards'],
@@ -24,6 +25,7 @@ export function applyVideos(topics, CLIPS, rep) {
     const f = q.fig, name = t.title + ' / ' + q.label;
     if (!f) { rep.videos.skipped.push(name + ': no figure'); return; }
     if (f.clip || f.preview) { rep.videos.already.push(name); return; }
+    if ((f.labels || []).length) { rep.videos.skipped.push(name + ': a labelled diagram is kept'); return; }
     if ((f.links || []).length) { rep.videos.skipped.push(name + ': the figure carries links'); return; }
     f.clip = key[id]; rep.videos.added.push(name + ' = ' + id);
   }));

@@ -5,7 +5,7 @@
      P2  the permanent product subtitle in the header
      P3  no file from media.divinedunlop.com fails; every picture of the first screen is loaded
      P4  the Overview plays the model's own preview film, muted, by itself
-     P5  a topic clip plays on Play Clip, the right film for the topic
+     P5  a topic clip plays by itself in its place (no Play Clip button), the right film for the topic
      P6  Watch the Full Film: this model's YouTube film; Close Film returns
      P7  the gallery's photos load; Research & Sources lists its sources with working addresses
      R4-R9  sizes, the shop's prices and price steps (with the live promotion), automatic choice, every shop option set, review price
@@ -77,10 +77,10 @@ async function desktop(b, model) {
   const C = JSON.parse(fs.readFileSync(path.join(DIST, model + '-c.json'), 'utf8'));
   let clip = null;
   C.topics.some((t, ti) => t.qs.some((q, qi) => { if (q.fig && q.fig.clip) { clip = { ti, qi, file: C.clips[q.fig.clip].file.split('/').pop(), title: t.title + ' / ' + q.label }; return true; } return false; }));
-  await go(p, { k: 'q', t: clip.ti, q: clip.qi, tab: 'qa' }); await p.waitForTimeout(900);
-  await ev(p, 'r.querySelector("[data-clipplay]").click();'); await p.waitForTimeout(3500);
+  await go(p, { k: 'q', t: clip.ti, q: clip.qi, tab: 'qa' }); await p.waitForTimeout(4000);
   const c = await vinfo(p, '.fig.clip video');
-  ok(tag + ' P5 ' + clip.title + ': the clip ' + clip.file + ' plays, shown whole', c && c.src === clip.file && !c.paused && c.t > 0.5 && c.fit === 'contain', JSON.stringify(c));
+  const nb = await ev(p, 'return !r.querySelector("[data-clipplay]") && !/Play Clip/i.test(r.textContent);');
+  ok(tag + ' P5 ' + clip.title + ': the clip ' + clip.file + ' plays by itself in its place, no Play Clip button', c && c.src === clip.file && !c.paused && c.t > 0.5 && nb, JSON.stringify(c));
   await shot('2-topic-clip');
   /* the full film */
   await go(p, { k: 'home' }); await p.waitForTimeout(900);

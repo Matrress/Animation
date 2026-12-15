@@ -27,7 +27,7 @@ export const PREVIEW = {
   'botanic-dual-plush': {
     /* the headline verbatim, broken so both lines fit the column beside the film (one size for both lines) */
     title: [{ t: 'Adaptive Latex Topper and', size: 39.1 }, { t: 'Supportive Latex Mattress', size: 39.1 }],
-    text: 'The function of the **Organic Latex Topper** is to provide **greater adaptation.** The function of the **Organic Latex Mattress** is to provide **support.**\nTogether, they create a natural **Cloud Comfort** system for **healthy, quality sleep.**',
+    text: 'The function of the **Organic Latex Topper** is to provide **greater adaptation.** The function of the **Organic Latex Mattress** is to provide **support.**',   /* Revision 19.3 (owner, 15 Dec): the line "Together, they create a natural Cloud Comfort system for healthy, quality sleep." is taken out of the start */
     tabs: null
   }
 };

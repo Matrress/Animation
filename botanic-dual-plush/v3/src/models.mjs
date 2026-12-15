@@ -41,7 +41,9 @@ export const MODELS = {
     pdf: 'Botanic_Original_v3.pdf',
     host: { src: 'botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js', sha256: '98b1fc000afb7b52177f' },
     /* V3 p. 211 (Original) */
-    palette: { bg: '#F4F6F2', text: '#213731', line: '#A6BFA9', dark: '#365F50', sel: '#E6EEE5', ink2: '#56665F', mute: '#E3E8E2' },
+    /* Revision 19.3 (owner, 15 Dec, after his reference image of the Botanic custom-made hero: olive-brown #42423A, cream #FBFBEF, lime #AFC153):
+       the page is cream and olive-brown; the green is an accent only (the name, one button, small marks), at most a tenth of any screen; the selection is dark */
+    palette: { bg: '#F1EFE2', w: '#FBFBEF', text: '#42423A', dark: '#58584A', line: '#CFCDBB', sel: '#E9E7D8', ink2: '#6D6D5E', mute: '#E5E3D4', acc: '#AFC153', acc2: '#5F7021', acct: '#2B2B24', uline: '#42423A', fbl: '#D3D1BF', dsel: 1 },
     name: ['Botanic', 'Original'], sub: 'Custom 100% Organic Latex Mattress',
     steps: [
       { role: 'size', kind: 'size', title: 'Choose Size', hint: 'Width and length' },
@@ -67,9 +69,9 @@ export const FABRICS = ['Natural Cotton', 'Double-Sided Cotton / Wool', 'Aloe Ve
 /* V3 p. 292: the topic clips, each only in its own topic. The book shows each clip as its poster (the picture with this content hash);
    the clip itself loads only when asked for. V6 makes no prediction of years of life. */
 export const CLIPS = {
-  '69628a40c697b549': { id: 'V2', file: MEDIA + 'videos/natural-latex-milk-to-foam-origin.mp4', cap: 'Natural Origin', alt: 'Short film, no sound: latex collected from the rubber tree and made into natural Dunlop latex foam' },
-  '21c46a55504574f6': { id: 'V3', file: MEDIA + 'videos/natural-latex-elasticity-adjustable-bed.mp4', cap: 'On an Adjustable Base', alt: 'Short film, no sound: a natural latex mattress bending with an adjustable bed base' },
-  '4a2b21677d2e8623': { id: 'V4', file: MEDIA + 'videos/natural-latex-7-zone-spinal-alignment.mp4', cap: 'The Seven Zones', alt: 'Short film, no sound: seven support zones from head to ankle beneath a sleeper' },
+  '69628a40c697b549': { id: 'V2', t0: 0.8, file: MEDIA + 'videos/natural-latex-milk-to-foam-origin.mp4', cap: 'Natural Origin', alt: 'Short film, no sound: latex collected from the rubber tree and made into natural Dunlop latex foam' },
+  '21c46a55504574f6': { id: 'V3', fit: 'contain', file: MEDIA + 'videos/natural-latex-elasticity-adjustable-bed.mp4', cap: 'On an Adjustable Base', alt: 'Short film, no sound: a natural latex mattress bending with an adjustable bed base' },
+  '4a2b21677d2e8623': { id: 'V4', t0: 0.5, file: MEDIA + 'videos/natural-latex-7-zone-spinal-alignment.mp4', cap: 'The Seven Zones', alt: 'Short film, no sound: seven support zones from head to ankle beneath a sleeper' },
   '6c423922a08a738d': { id: 'V5', file: MEDIA + 'videos/natural-latex-airflow-ventilation-channels.mp4', cap: 'Air Through Latex', alt: 'Short film, no sound: a fine cloth lifts above open-cell natural latex to show how air moves' },
   '01f4660ca711fa30': { id: 'V6', file: MEDIA + 'videos/natural-latex-durability-pressure-test.mp4', cap: 'Under Load', alt: 'Short film, no sound: natural latex compressed under load and recovering' }
 };

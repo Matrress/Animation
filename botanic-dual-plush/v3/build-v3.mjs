@@ -101,12 +101,21 @@ for (const key of Object.keys(MODELS)) {
 
   /* ---------- media: the book's pictures, content-addressed, flat beside the bundle ---------- */
   const MEDIA = path.join(HERE, 'source', key, 'media');
+  const MEDIA193 = path.join(HERE, 'source', key, 'media-r193');   /* Revision 19.3: the drawings with their old green fills moved to the owner's palette (tools/recolor-r193.py); the sources stay as they are */
   function media(file) {
     if (!file) return null;
-    const p = path.join(MEDIA, file); if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
+    let p = path.join(MEDIA193, file); if (!fs.existsSync(p)) p = path.join(MEDIA, file);
+    if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
     /* published as <stem>-<sha256 first 20 hex>.webp, the name the media publisher of the bridge gives it */
     const mm = /^([a-z]+)-[0-9a-f]{16}(-[a-z0-9]+)?\.(webp)$/.exec(file); if (!mm) throw new Error('unexpected medium name ' + file);
     const out = 'v3-' + mm[1] + (mm[2] || '') + '-' + sha(fs.readFileSync(p)).slice(0, 20) + '.' + mm[3]; usedMedia.add(out);
+    if (!fs.existsSync(path.join(DIST, out))) fs.copyFileSync(p, path.join(DIST, out));
+    return '__BASE__' + out;
+  }
+
+  function posterOf(id) {
+    const p = path.join(HERE, 'source', 'rev193', 'posters', id + '.webp'); if (!fs.existsSync(p)) throw new Error('missing film poster ' + id);
+    const out = 'v3-p-' + sha(fs.readFileSync(p)).slice(0, 20) + '.webp'; usedMedia.add(out);
     if (!fs.existsSync(path.join(DIST, out))) fs.copyFileSync(p, path.join(DIST, out));
     return '__BASE__' + out;
   }
@@ -257,7 +266,8 @@ for (const key of Object.keys(MODELS)) {
     if (items.length < 1 || !note) throw new Error('the evidence page did not read: ' + JSON.stringify(research));
   }
 
-  const clips = {}; Object.keys(CLIPS).forEach((h) => { clips[h] = CLIPS[h]; });
+  /* Revision 19.3: every topic film plays in its place from the start, so each carries its first frame as a poster (source/rev193/posters/<V#>.webp, published like the book's pictures) */
+  const clips = {}; Object.keys(CLIPS).forEach((h) => { clips[h] = Object.assign({}, CLIPS[h], { poster: posterOf(CLIPS[h].id) }); });
   const poster = media(o0.video.poster.src);
   const C = {
     model: { key, name: M.name, sub: M.sub, palette: M.palette, steps: M.steps, depths: M.depths, firmness: M.firmness, finishes: M.finishes || [], film: { youtube: M.film.youtube }, contactUrl: M.contactUrl },
