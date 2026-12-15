@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Botanic Experience, Version 3: the build.
-   node v3/build-v3.mjs            -> v3/dist/<model>-tv-v3-<sha20>.js + v3/dist/v3-<media> + v3/dist/manifest.json
+   node v3/build-v3.mjs            -> v3/dist/<model>-tv-r19-<sha20>.js + v3/dist/v3-<media> + v3/dist/manifest.json
    For each model:
    - START (configuration, the firmness core, the selection rules) and HOST (the Ecwid binding: options, price, bag, checkout, the Classic
      View with its Standard Module) are taken from the published Revision 18 bundle, hash-checked, and changed only where listed below.
@@ -55,7 +55,7 @@ for (const key of Object.keys(MODELS)) {
   const D18all = JSON.parse(JSON.parse(engine18.slice(dJ, dK + 1)));
   const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product', 'specialist'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
 
-  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Version 3 (the owner's V3 book, 15 Dec 2026). Built by v3/build-v3.mjs from the published Revision 18
+  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day). Built by v3/build-v3.mjs from the published Revision 18
    start and host (${path.basename(M.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the V3 engine. Ecwid stays the executor: options, price,
    bag and checkout are the shop's own; the Classic View is the shop page with its Standard Module, unchanged. Never on phones. ?ddtv=off switches it off. */\n`, 'header');
 
@@ -251,8 +251,8 @@ for (const key of Object.keys(MODELS)) {
   if (!/\}\)\(\);\s*$/.test(engine18)) throw new Error('unexpected end of the Revision 18 engine part');
   const bundle = start + '\n' + eng + '})();\n' + host;   /* the start opens the wrapper that the Revision 18 engine part closed */
   const hash = sha(bundle).slice(0, 20);
-  const name = `${key}-tv-v3-${hash}.js`;
-  fs.readdirSync(DIST).filter((f) => f.startsWith(key + '-tv-v3-') && f.endsWith('.js')).forEach((f) => fs.unlinkSync(path.join(DIST, f)));
+  const name = `${key}-tv-r19-${hash}.js`;   /* Revision 19 (the V3 book with the owner's 15 Dec corrections); the site loader v2.6 takes this name as it is */
+  fs.readdirSync(DIST).filter((f) => (f.startsWith(key + '-tv-v3-') || f.startsWith(key + '-tv-r19-')) && f.endsWith('.js')).forEach((f) => fs.unlinkSync(path.join(DIST, f)));
   fs.writeFileSync(path.join(DIST, name), bundle);
   fs.writeFileSync(path.join(DIST, `${key}-c.json`), JSON.stringify(C, null, 1));
   manifest.models[key] = { file: name, bytes: bundle.length, parent: path.basename(M.host.src), stdUrl: (start.match(/stdUrl: base \+ "([^"]+)"/) || [])[1] || null,

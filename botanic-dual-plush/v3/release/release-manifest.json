@@ -1,19 +1,20 @@
 {
  "version": 3,
- "built": "2026-12-15T09:36:45.088Z",
+ "revision": 19,
+ "built": "2026-12-15T11:40:07.808Z",
  "models": {
   "botanic-dual-plush": {
    "product": 775209252,
-   "tv": "botanic-dual-plush-tv-v3-cb95f17d78e1c34b6c88.js",
-   "tvBytes": 266937,
-   "tvSha256": "cb95f17d78e1c34b6c88d2ea49d529d23277bc59524de52e390ce30e07b5ca48",
+   "tv": "botanic-dual-plush-tv-r19-23f4457cc9c5a5eb3b36.js",
+   "tvBytes": 282887,
+   "tvSha256": "23f4457cc9c5a5eb3b36cd70817a23326d98dc95fc75e166746ec4d7e4339986",
    "pictures": 43,
    "pictureBytes": 1503646,
    "replaces": "botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",
    "description": {
     "live": {
-     "bytes": 151885,
-     "sha256": "d150f8e04f38b2ff1f26334c673ef789fa9576bbff9e5996d1d41f42f5c0ed04"
+     "bytes": 151886,
+     "sha256": "4ce0565c45d84d67f622edd8f78742daeb4d275489d0515c36da8fd7f2813c47"
     },
     "rollback": {
      "bytes": 151882,
@@ -21,20 +22,20 @@
     }
    },
    "pointerBefore": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">",
-   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-v3-cb95f17d78e1c34b6c88.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">"
+   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-r19-23f4457cc9c5a5eb3b36.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">"
   },
   "botanic": {
    "product": 831592302,
-   "tv": "botanic-tv-v3-ea67e8609ee99e338aa1.js",
-   "tvBytes": 228785,
-   "tvSha256": "ea67e8609ee99e338aa1731aa009f433da56e0e43673e7984247a90a22ff3d4c",
+   "tv": "botanic-tv-r19-82db0bf65c10af8568b0.js",
+   "tvBytes": 244735,
+   "tvSha256": "82db0bf65c10af8568b0c4e2342c0d2390ce303ab0baf7e93ebf0b7ec72cb3eb",
    "pictures": 43,
    "pictureBytes": 1203362,
    "replaces": "botanic-tv-98b1fc000afb7b52177f.js",
    "description": {
     "live": {
-     "bytes": 99724,
-     "sha256": "2ce18785845f7356218cbdd93455c57d2b9763f174b9bcca8f6c3148cf253cf0"
+     "bytes": 99725,
+     "sha256": "ace67db5f827d69bccc9f196472b75196fb1732253a6441caa8bc0c009dad241"
     },
     "rollback": {
      "bytes": 99721,
@@ -42,7 +43,7 @@
     }
    },
    "pointerBefore": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic\" data-ddtv-channel=\"live\" data-ddtv-product=\"831592302\" data-ddtv-tv=\"botanic-tv-98b1fc000afb7b52177f.js botanic-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js botanic-assist-3f5ab7988e7a3cab56fe.js\">",
-   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic\" data-ddtv-channel=\"live\" data-ddtv-product=\"831592302\" data-ddtv-tv=\"botanic-tv-v3-ea67e8609ee99e338aa1.js botanic-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js botanic-assist-3f5ab7988e7a3cab56fe.js\">"
+   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic\" data-ddtv-channel=\"live\" data-ddtv-product=\"831592302\" data-ddtv-tv=\"botanic-tv-r19-82db0bf65c10af8568b0.js botanic-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js botanic-assist-3f5ab7988e7a3cab56fe.js\">"
   }
  }
 }

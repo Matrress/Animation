@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Version 3: the release kit (nothing is published by this script).
+/* Revision 19 (Version 3 book): the release kit (nothing is published by this script).
    For each model: v3/release/<model>/code/ (the V3 television file and every picture it names, to go to media.divinedunlop.com/ddtv/),
    2-LIVE-<id>-product-description.html (the live description of the backup, with ONE change: the pointer's television file is the V3 file;
    the phone files, the assist file, the Standard Module and every word of the description are unchanged) and
@@ -22,7 +22,7 @@ function findDesc(o) {
   return null;
 }
 Object.keys(man.models).forEach((k) => fs.rmSync(path.join(OUT, k), { recursive: true, force: true }));   /* README.md stays */
-const rel = { version: 3, built: new Date().toISOString(), models: {} };
+const rel = { version: 3, revision: 19, built: new Date().toISOString(), models: {} };
 for (const key of Object.keys(man.models)) {
   const M = MODELS[key], m = man.models[key], dir = path.join(OUT, key), code = path.join(dir, 'code');
   fs.mkdirSync(code, { recursive: true });
