@@ -54,20 +54,21 @@
       D.sizes = H.options('size').map(function (o) {
         var m = /(\d{2,3})\s*[x×]\s*(\d{2,3})/.exec(o.text); if (!m) return null;
         var name = o.text.slice(0, m.index).replace(/[\s:–-]+$/, '').trim();
-        return { dims: [+m[1], +m[2]], name: name, text: o.text };
+        return { dims: [+m[1], +m[2]], name: name, text: o.text, mod: o.mod };
       }).filter(Boolean);
-      D.depths = H.options('depth').map(function (o) { var m = /(\d{2})\s*cm/i.exec(o.text); return m ? { cm: +m[1], text: o.text } : null; }).filter(Boolean);
+      D.depths = H.options('depth').map(function (o) { var m = /(\d{2})\s*cm/i.exec(o.text); return m ? { cm: +m[1], text: o.text, mod: o.mod } : null; }).filter(Boolean);
       D.covers = [];
       H.options('cover').forEach(function (o) {
         var t = o.text, k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1;
-        if (k >= 0) D.covers[k] = { i: k, name: C.fabrics[k], text: t };
+        if (k >= 0) D.covers[k] = { i: k, name: C.fabrics[k], text: t, mod: o.mod };
       });
       D.finishes = [];
       if (DP) H.options('finish').forEach(function (o) {   /* the host keys it 0 = separate covers, 1 = one shared cover */
         var t = o.text, k = /under\s+one|one\s+cover|shared/i.test(t) ? 1 : /separate/i.test(t) ? 0 : -1;
-        if (k >= 0) D.finishes[k] = { i: k, name: M.finishes[k].name, text: t };
+        if (k >= 0) D.finishes[k] = { i: k, name: M.finishes[k].name, text: t, mod: o.mod };
       });
-      D.firms = H.options('firmness').map(function (o) { return o.text; });
+      D.firmMod = {};   /* the shop's modifier of each firmness, by the host's own key (Revision 18: the Power Mix +£88) */
+      H.options('firmness').forEach(function (o) { if (o.key) D.firmMod[o.key] = o.mod; });
       return D.sizes.length > 0;
     }
     readOptions();
@@ -109,12 +110,14 @@
     function stepDone(s) { return keyOf(s.role) != null && (!s.also || keyOf(s.also) != null); }
     function missing() { return STEPS.filter(function (s) { return !stepDone(s); }); }
     function signature() { return missing().length ? '' : ROLES.map(function (r) { return r + '=' + keyOf(r); }).join('|'); }
-    function choose(role, v) {
+    function choose(role, v, opts) {
+      opts = opts || {};
       S[role] = v;
       try { H.after(); } catch (e) { /* the shop catches up on its next look */ }
       draw();
       var s = stepOf(role);
-      toast(s.title.replace(/^Choose /, '') + ': ' + valueText(role) + (missing().length ? '' : ' / Your selection is complete'));
+      toast(opts.toast || (s.title.replace(/^Choose /, '') + ': ' + valueText(role) + (missing().length ? '' : ' / Your selection is complete')));
+      if (opts.stay) return;
       /* a choice on a step leads to the next open step (or the review when all are made); the order stays free */
       if (S.at.k === 'step' && stepDone(s) && stepOf(S.at.role) === s) {
         clearTimeout(choose.t);
@@ -147,8 +150,20 @@
     /* ---------- the shop's price: its own texts, nothing calculated here ---------- */
     function shopNow() { var p = null; try { p = H.shop ? H.shop(S) : null; } catch (e) { p = null; } return p && p.cur && p.cur !== '…' ? p : null; }
 
+    /* a choice's price on its card, as in Revision 18: the shop's own modifier of that option; while the shop shows an offer (an earlier
+       price struck through), the same share is taken off, as the shop does on the total. Nothing else is calculated here. */
+    function moneyNum(t) { var n = parseFloat(String(t || '').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; }
+    function factor() { var p = shopNow(); if (!p || !p.old) return null; var a = moneyNum(p.old), b = moneyNum(p.cur); return a > 0 && b > 0 && b < a ? b / a : null; }
+    function curSym() { var p = shopNow(), m = p && String(p.cur).match(/^[^\d]*/); return m && m[0].trim() ? m[0].trim() : '£'; }
+    function money(v) { var t = Math.abs(v).toFixed(2).split('.'); return curSym() + t[0].replace(/\B(?=(\d{3})+$)/g, ',') + '.' + t[1]; }
+    function delta(mod) {
+      if (mod == null) return '';
+      if (!mod) return '<span class="dl0">Included</span>';
+      var f = factor(); return '<span class="dl1">' + (mod > 0 ? '+ ' : '− ') + money(mod * (f || 1)) + (f ? ' <small>' + Math.round((1 - f) * 100) + '% off included</small>' : '') + '</span>';
+    }
+
     /* ---------- navigation ---------- */
-    var AWAY = /^(gal|big|study|film|fit)$/;
+    var AWAY = /^(gal|big|study|film|fit|research)$/;
     function go(at, opts) {
       opts = opts || {};
       if (at.k === 'classic') { if (H.classic) H.classic(); return; }   /* the book's Classic View page is the shop page itself */
@@ -168,7 +183,7 @@
     function link(b, cls, extra) { return b && b.to ? btn(cls, a(b.to), esc(b.text) + (extra || '')) : ''; }
 
     function header() {
-      var k = S.at.k, nav = [['Explore', { k: 'home' }, k === 'home'], ['Gallery', { k: 'gal', i: -1 }, k === 'gal' || k === 'big'], ['All Topics', { k: 'all', p: 0 }, k === 'all' || k === 'q' || k === 'study' || k === 'fit'],
+      var k = S.at.k, nav = [['Explore', { k: 'home' }, k === 'home'], ['Gallery', { k: 'gal', i: -1 }, k === 'gal' || k === 'big'], ['All Topics', { k: 'all', p: 0 }, k === 'all' || k === 'q' || k === 'study' || k === 'fit' || k === 'research'],
         ['Select & Buy', firstOpenStep(), k === 'step' || k === 'review']];
       return btn('sig', a({ k: 'home' }) + ' aria-label="' + esc(M.name.join(' ')) + ': back to the Overview"', '<span class="n1">' + esc(M.name[0]) + ' <em>' + esc(M.name[1]) + '</em></span><span class="n2">' + esc(M.sub) + '</span>') +
         '<nav class="nav" aria-label="Experience">' + nav.map(function (n) { return btn('nv' + (n[2] ? ' on' : ''), a(n[1]) + (n[2] ? ' aria-current="page"' : ''), esc(n[0])); }).join('') + '</nav>' +
@@ -207,7 +222,7 @@
     function wirePreview() {
       var v = $('#pvv'); if (!v) { if (IO) { IO.disconnect(); IO = null; } return; }
       v.addEventListener('playing', function () { setPV('playing'); });
-      v.addEventListener('pause', function () { if (!v.ended && PV.state === 'playing') setPV('paused'); });
+      v.addEventListener('pause', function () { if (!v.ended && v.isConnected && PV.state === 'playing') setPV('paused'); });   /* a player taken off the screen by a move keeps its state */
       v.addEventListener('ended', function () { setPV('ended'); });
       v.addEventListener('error', function () { setPV('error'); }, true);
       if (PV.state === 'playing' || (PV.state === 'paused' && PV.t)) { v.src = C.film.preview; try { v.currentTime = PV.t || 0; } catch (e) { /* from the start */ } if (PV.state === 'playing') safePlay(v); }
@@ -217,8 +232,9 @@
         es.forEach(function (e) {
           if (e.isIntersecting && e.intersectionRatio > 0.5) {
             /* muted start in place, when visible; never after the customer paused it, never with reduced motion or data saving */
-            if (PV.state === 'idle' && !REDUCED && !SAVE && !PV.user) { v.src = C.film.preview; safePlay(v); }
-          } else if (PV.state === 'playing') { try { v.pause(); } catch (er) { /* stopped */ } PV.state = 'paused'; PV.auto = true; }
+            /* back in view after the page paused it (not the customer): it carries on from where it stopped */
+            if (((PV.state === 'idle' && !PV.user) || (PV.state === 'paused' && PV.auto)) && !REDUCED && !SAVE) { if (!v.getAttribute('src')) v.src = C.film.preview; PV.auto = false; safePlay(v); }
+          } else if (PV.state === 'playing') { try { v.pause(); } catch (er) { /* stopped */ } setPV('paused'); PV.auto = true; }
         });
       }, { threshold: [0, 0.5, 1] });
       IO.observe(v);
@@ -226,7 +242,7 @@
     function safePlay(v) {
       v.muted = true;
       var p; try { p = v.play(); } catch (e) { p = null; }
-      if (p && p.catch) p.catch(function () { if (PV.state !== 'playing') setPV('poster'); });   /* the browser held back the start: the poster and Play Preview */
+      if (p && p.catch) p.catch(function () { if (PV.state !== 'playing' && PV.state !== 'error' && !v.error) setPV('poster'); });   /* the browser held back the start: the poster and Play Preview (a film that could not load keeps Try Again) */
     }
     function setPV(s) {
       PV.state = s; var v = $('#pvv'); if (v) PV.t = v.currentTime || 0;
@@ -234,10 +250,13 @@
       b.textContent = s === 'playing' ? 'Pause Preview' : s === 'paused' ? 'Resume Preview' : s === 'ended' ? 'Replay Preview' : s === 'error' ? 'Try Again' : 'Play Preview';
       b.setAttribute('aria-pressed', String(s === 'playing'));
       var box = b.closest('.pvw'); if (box) box.classList.toggle('err', s === 'error');
+      var pvb = v && v.parentNode, msg = pvb && pvb.querySelector('.pve');   /* the note under a film that could not load, in place */
+      if (s === 'error' && pvb && !msg) { msg = document.createElement('p'); msg.className = 'pve'; msg.textContent = 'The preview could not load. The picture and the text stay here.'; pvb.appendChild(msg); }
+      if (s !== 'error' && msg) msg.remove();
     }
     function pvButton() {
       var v = $('#pvv'); if (!v) return;
-      PV.user = true;
+      PV.user = true; PV.auto = false;
       if (PV.state === 'playing') { v.pause(); setPV('paused'); return; }
       if (PV.state === 'ended') { try { v.currentTime = 0; } catch (e) { /* reload */ } }
       if (PV.state === 'error') { v.removeAttribute('src'); v.load(); }
@@ -404,6 +423,20 @@
       return h;
     }
 
+    /* ----- Research & Sources: the book's evidence page; each source opens on its own site, the limit of the claim stays in view ----- */
+    function research() {
+      var E = C.research, h = '<div class="rsh"><p class="kk2">Research &amp; Sources</p><h1>' + esc(E.title) + '</h1></div><ol class="rsl">';
+      E.items.forEach(function (it) {
+        h += '<li><div><h2>' + esc(it.h) + '</h2><p>' + rich(it.text) + '</p></div><a class="fb rsa" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Read Source: ' + esc(it.h) + ' (opens a new tab)">Read Source ' + IC.ch + '</a></li>';
+      });
+      h += '</ol><p class="rsn">' + rich(E.note) + '</p><div class="ft">';
+      E.buttons.forEach(function (b, i) {
+        var mine = i === 0 && S.ret && S.ret.k === 'q' && b.to.k === 'q' && S.ret.t === b.to.t && S.ret.q === b.to.q;   /* back to the very part the customer came from */
+        h += mine ? btn('fb', 'data-back', esc(b.text)) : link(b, 'fb' + (i ? ' dk' : ''));
+      });
+      return h + '</div>';
+    }
+
     /* ----- the full film: the model's own film, loaded only when asked for; Close Film returns to the place ----- */
     function film() {
       var where = S.ret && S.ret.k === 'q' ? C.topics[S.ret.t].title : S.ret && S.ret.k === 'study' ? 'A Closer Look' : 'Overview';
@@ -420,7 +453,7 @@
       var s = stepOf(S.at.role), i = STEPS.indexOf(s), P = C.stepPages[s.kind] || {}, h = '';
       h += '<div class="sth"><h1>' + esc(s.title) + '</h1><p>Step ' + (i + 1) + ' of ' + STEPS.length + '</p></div><div class="sbody k-' + s.kind + '">';
       if (s.kind === 'size') {
-        h += '<h2 class="s2">Width × Length in cm</h2><div class="sz">';
+        h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2><div class="sz">';
         D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x');
           h += btn('zt' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '"', '<span>' + esc(z.name || 'Size') + '</span><b>' + z.dims[0] + ' × ' + z.dims[1] + '</b>' + (on ? IC.ok : '')); });
         h += '<a class="zt cu" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener"><span>Contact Us</span><b>More Sizes</b></a></div>';
@@ -428,7 +461,7 @@
       } else if (s.kind === 'depth') {
         h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">';
         D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
-          h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch)); });
+          h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch) + '<em class="pr">' + delta(d.mod) + '</em>'); });
         h += (P.syn ? btn('lk', a(P.syn.to), esc(P.syn.text) + ' ' + IC.ch) : '') + '</div></div>';
         h += '<div class="dn"><h2>' + esc(P.head || '') + '</h2>' + (P.compare ? btn('fb', a(P.compare.to), esc(P.compare.text)) : '') + '<p>' + rich(P.text || '') + '</p></div>';
       } else if (s.kind === 'mix' || s.kind === 'firmness') {
@@ -437,22 +470,25 @@
           (mix ? '' : '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="120" max="230" id="cm" value="' + esc(S.cm) + '"></label>') + '<p class="sgl" aria-live="polite">' + sugLine(sg) + '</p></div>';
         h += '<h3 class="s3">' + (mix ? 'Latex Mattress First <i>/</i> Latex Topper Second' : 'Compare Firmness Options') + '</h3><div class="fc n' + B.length + '">';
         B.forEach(function (b, k) {
-          var on = S.firmness === b.key, sug = sg && !sg.outside && sg.i === k;
-          h += btn('fcd' + (on ? ' on' : '') + (sug ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"',
-            '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + '<span class="rg">' + esc(b.label) + '</span>' +
-            (on ? '<em class="tag on">' + IC.ok + ' Chosen</em>' : sug ? '<em class="tag">' + (sg.specialist ? 'Suggested / Ask Us' : 'Suggested for You') + '</em>' : ''));
+          var on = S.firmness === b.key, rec = sg && !sg.outside && sg.i === k, spec = !mix && b.key === 'Extra Firm' && D18.specialist;
+          var body = '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + '<span class="rg">' + esc(b.label) + '</span>';
+          if (spec) { h += '<a class="fcd spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended' : 'Specialist') + '</em></a>'; return; }
+          var md = mix ? D.firmMod[b.key] : null;
+          h += btn('fcd' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
+            '<span class="pr">' + (mix ? delta(md) : '<span class="dl0">Included</span> <small>same price</small>') + '</span>' +
+            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended' : sg && !sg.outside ? ' Your Own Choice' : ' Chosen') + '</em>' : rec ? '<em class="tag">Recommended</em>' : ''));
         });
-        h += '</div><p class="gd">Your guide suggests a starting point. Select the option you want to add to your order.</p>';
+        h += '</div><p class="gd">' + (mix ? 'Type your weight: the mix recommended for your body is selected for you. You can still choose any other mix.' : 'Type your weight and height: the firmness recommended for your body is selected for you. You can still choose any other firmness.') + '</p>';
         h += '<div class="gl2">' + (P.order ? btn('lk', a(P.order.to), esc(P.order.text) + ' ' + IC.ch) : '') + (sg && (sg.outside || sg.specialist) ? '<a class="lk" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener">Outside the Guide? Ask Us ' + IC.ch + '</a>' : '') + '</div>';
       } else if (s.kind === 'covers' || s.kind === 'cover') {
         h += '<h2 class="s2">Choose Your Fabric</h2><div class="cv">';
         D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i;
-          h += btn('cc' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', '<b>' + esc(c.name) + '</b>' + (on ? IC.ok : IC.ch)); });
+          h += btn('cc' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', '<b>' + esc(c.name) + '</b><span>' + delta(c.mod) + '</span>' + (on ? IC.ok : IC.ch)); });
         h += '</div>';
         if (s.also) {
           h += '<h2 class="s2">Choose Your Finish</h2><div class="cv">';
           D.finishes.forEach(function (f) { if (!f) return; var on = S.finish && S.finish.i === f.i;
-            h += btn('cc fin' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + '</span>' + (on ? IC.ok : IC.ch)); });
+            h += btn('cc fin' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + (f.mod ? ' ' + delta(f.mod) : '') + '</span>' + (on ? IC.ok : IC.ch)); });
           h += '</div>';
         }
       }
@@ -461,11 +497,23 @@
       h += '<div class="ft">' + btn('fb', a({ k: 'home' }), 'Overview') + btn('fb dk', a(nx), i + 1 < STEPS.length ? 'Next <i>/</i> ' + esc(STEPS[i + 1].title) : 'Review Selection') + '</div>';
       return h;
     }
+    function recName(i) { var b = M.firmness.bands[i]; return b.title + (b.show ? ' / ' + b.show : ''); }
     function sugLine(sg) {
-      if (!sg) return M.firmness.rule === 'dual' ? 'Enter your weight to see a suggested mix.' : 'Enter your weight and height to see a suggested firmness.';
+      var mix = M.firmness.rule === 'dual';
+      if (!sg) return mix ? 'Type your weight: the recommended mix is selected for you.' : 'Type your weight and height: the recommended firmness is selected for you.';
       if (sg.outside) return 'Your details are outside the guide. Choose by hand, or ask us for personal guidance.';
-      var b = M.firmness.bands[sg.i];
-      return 'Suggested for You: <b>' + esc(b.title) + (b.show ? ' / ' + esc(b.show) : '') + '</b>' + (sg.specialist ? '. Please check Extra Firm with us before ordering.' : '. Nothing is chosen until you select it.');
+      var who = Math.round(num(S.kg)) + ' kg' + (mix ? '' : ' / ' + Math.round(num(S.cm)) + ' cm'), b = M.firmness.bands[sg.i], mine = S.firmness === b.key;
+      if (sg.specialist) return '<b>Recommended by the Dunlop regulation for ' + who + ': Extra Firm.</b> Extra Firm is our specialist model; open it from its card, or choose another firmness outside the regulation.';
+      return '<b>Recommended by the Dunlop regulation for ' + who + ': ' + esc(recName(sg.i)) + '.</b> ' + (mine ? 'It is selected for you. ' : !S.firmness ? 'It is being selected for you now. ' : 'You chose ' + esc(valueText('firmness')) + ', outside the regulation for your body. ') + 'You can choose any other ' + (mix ? 'mix' : 'firmness') + '.';
+    }
+    /* Revision 18 autoRec: 0.9 s after typing, the recommendation becomes the selection (never the Original's Extra Firm, the specialist
+       model); the field keeps its focus and the screen stays on the step. The customer can choose any other card afterwards. */
+    function autoRec(fid) {
+      var sg = suggestion(); if (!sg || sg.outside || sg.specialist || S.at.k !== 'step' || stepOf(S.at.role).role !== 'firmness') return;
+      var b = M.firmness.bands[sg.i]; if (!b || S.firmness === b.key) return;
+      var f = $('#' + fid), at = f ? f.selectionStart : null;
+      choose('firmness', b.key, { stay: true, toast: (M.firmness.rule === 'dual' ? 'Firmness Mix' : 'Firmness') + ': ' + recName(sg.i) + ', recommended by the Dunlop regulation. The shop\'s option is set.' });
+      var g = $('#' + fid); if (g) { try { g.focus({ preventScroll: true }); if (at != null) g.setSelectionRange(at, at); } catch (e) { /* number inputs */ } }
     }
     function reviewScreen() {
       var m = missing(), first = m[0], p = shopNow();
@@ -492,11 +540,13 @@
       if (k === 'study' && !C.studies[S.at.i]) S.at = { k: 'study', i: 0 };
       if (k === 'step' && !stepOf(S.at.role)) S.at = { k: 'step', role: STEPS[0].role };
       k = S.at.k;
-      var full = k === 'all' || k === 'study';
+      if (k === 'research' && !C.research) S.at = { k: 'home' }, k = 'home';
+      var full = k === 'all' || k === 'study' || k === 'research';
       W.className = 'v3 k-' + k + (full ? ' full' : '');
+      var pv0 = $('#pvv'); if (pv0 && pv0.getAttribute('src')) PV.t = pv0.currentTime || PV.t || 0;   /* where the preview was, before the screen changes */
       $('#hd').innerHTML = header();
       var html = k === 'home' ? home() : k === 'q' ? reading() : k === 'all' ? allTopics() : (k === 'gal' || k === 'big') ? gallery() : k === 'study' ? study() :
-        k === 'fit' ? fitScreen() : k === 'film' ? film() : k === 'step' ? stepScreen() : k === 'review' ? reviewScreen() : home();
+        k === 'fit' ? fitScreen() : k === 'research' ? research() : k === 'film' ? film() : k === 'step' ? stepScreen() : k === 'review' ? reviewScreen() : home();
       var mn = $('#mn'); mn.className = 'mn m-' + k; mn.innerHTML = html;
       var ov = $('#ov'); ov.hidden = k !== 'big'; ov.innerHTML = k === 'big' ? enlarged() : '';
       if (k === 'big') { ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Enlarged photo'); }
@@ -553,10 +603,11 @@
     R.addEventListener('input', function (e) {
       var t = e.target; if (!t || (t.id !== 'kg' && t.id !== 'cm')) return;
       S[t.id] = t.value; keep();
-      clearTimeout(R.__t); R.__t = setTimeout(function () {   /* the suggestion and the cards follow; the field keeps the finger and nothing is chosen */
+      clearTimeout(R.__t); R.__t = setTimeout(function () {   /* the recommendation and the cards follow; the field keeps the finger */
         var pos = t.selectionStart, id = t.id, mn = $('#mn'); mn.innerHTML = stepScreen();
         var n = $('#' + id); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (er) { /* number inputs */ } }
       }, 350);
+      clearTimeout(autoRec.t); autoRec.t = setTimeout(function () { autoRec(t.id); }, 900);
     });
     /* keys on the document, only while the television is shown and never while the customer types in a field */
     document.addEventListener('keydown', function (e) {

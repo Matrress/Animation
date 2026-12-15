@@ -53,7 +53,7 @@ for (const key of Object.keys(MODELS)) {
   let dJ = dI + 19, dK = dJ + 1; while (dK < engine18.length && engine18[dK] !== '"') dK += engine18[dK] === '\\' ? 2 : 1;
   /* the Revision 18 data names its pictures with __BASE__; the standard drawings take them as they are (they never load them here) */
   const D18all = JSON.parse(JSON.parse(engine18.slice(dJ, dK + 1)));
-  const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
+  const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product', 'specialist'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
 
   start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Version 3 (the owner's V3 book, 15 Dec 2026). Built by v3/build-v3.mjs from the published Revision 18
    start and host (${path.basename(M.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the V3 engine. Ecwid stays the executor: options, price,
@@ -61,7 +61,7 @@ for (const key of Object.keys(MODELS)) {
 
   /* HOST 1: the shop's own choices of an option, read only */
   host = once(host, 'shop: shop, addToBag: addToBag, checkout: checkout,',
-    "options: function (role) { var s = ROLE[role] ? selectFor(role) : null; if (!s) return []; var o = [], i, t; for (i = 0; i < s.options.length; i++) { t = txt(s.options[i]); if (!t || s.options[i].disabled || /^please\\s+choose/i.test(t) || /contact\\s+us/i.test(t)) continue; o.push({ text: t.replace(/\\s*\\([+−-][^)]*\\)\\s*$/, '') }); } return o; },\n      shop: shop, addToBag: addToBag, checkout: checkout,", 'options');
+    "options: function (role) { var s = ROLE[role] ? selectFor(role) : null; if (!s) return []; var o = [], i, t; for (i = 0; i < s.options.length; i++) { t = txt(s.options[i]); if (!t || s.options[i].disabled || /^please\\s+choose/i.test(t) || /contact\\s+us/i.test(t)) continue; var b = t.replace(/\\s*\\([+−-][^)]*\\)\\s*$/, ''), m = /\\(\\s*([+−-])\\s*([^)]*)\\)\\s*$/.exec(t), v = m && !/%/.test(m[2]) ? ddNum(m[2]) : NaN; o.push({ text: b, mod: m && v === v ? (m[1] === '+' ? v : -v) : (m ? null : 0), key: role === 'firmness' ? shopKey('firmness', b) : null }); } return o; },\n      shop: shop, addToBag: addToBag, checkout: checkout,", 'options');
   /* HOST 2: no start-up animation */
   host = onceRe(host, /if \(!ignited && !\(global\.navigator && global\.navigator\.webdriver\)[^\n]*__ignite\(\);[^\n]*\n/,
     '/* Version 3: the start-up animation is not played; the Overview with its preview film is the start */\n', 'no ignition');
@@ -113,6 +113,9 @@ for (const key of Object.keys(MODELS)) {
     route[q.page] = { k: 'q', t: ti, q: qi, tab: 'qa' };
     (q.dd || []).forEach((d, di) => { if (!route[d.page]) route[d.page] = { k: 'q', t: ti, q: qi, tab: 'dd', p: di }; });
   }));
+  /* Revision 19: the book's evidence page (Research & Sources) gets a screen of its own, reached by the topic's own "Read the Studies" */
+  const evPage = dump.pages.find((pg) => pg.lines.some((l) => l.size >= 36 && /Read the Evidence/.test(l.plain)));
+  if (evPage) route[evPage.page] = { k: 'research' };
   const lost = new Set();
   const R = (to) => { if (to == null) return null; const r = route[to]; if (!r) lost.add(to); return r || null; };
 
@@ -213,12 +216,29 @@ for (const key of Object.keys(MODELS)) {
     stepPages[s.kind] = P;
   });
 
+  /* the evidence page: each source with its year and subject, what it found, its address; the limit of the claim; the page's own buttons */
+  let research = null;
+  if (evPage) {
+    const pn = evPage.page, L = evPage.lines;
+    const heads = L.filter((l) => l.size >= 23 && l.size < 30 && l.y > 200 && l.y < 740).sort((a, b) => a.y - b.y);
+    const items = heads.map((h) => {
+      const text = L.filter((l) => l.size >= 19 && l.size < 23 && l.x < 1100 && l.y > h.y + 20 && l.y < h.y + 120).sort((a, b) => a.y - b.y).map((l) => l.text).join(' ');
+      const ln = (evPage.links || []).find((l) => l.uri && Math.abs(l.y - (h.y + 29)) < 40);
+      if (!ln || !/^https:\/\//.test(ln.uri)) throw new Error('evidence entry without a source address: ' + h.plain);
+      return { h: h.plain, text, url: ln.uri };
+    });
+    const note = L.filter((l) => l.size >= 20 && l.size < 23 && l.y > 740 && l.y < 820).map((l) => l.text).join(' ');
+    const buttons = (evPage.links || []).filter((l) => l.y > 800 && l.to != null).map((l) => ({ text: linkText(pn, l), to: R(l.to) })).filter((b) => b.text && b.to);
+    research = { title: L.find((l) => l.size >= 36).plain, items, note, buttons };
+    if (items.length < 1 || !note) throw new Error('the evidence page did not read: ' + JSON.stringify(research));
+  }
+
   const clips = {}; Object.keys(CLIPS).forEach((h) => { clips[h] = CLIPS[h]; });
   const poster = media(o0.video.poster.src);
   const C = {
     model: { key, name: M.name, sub: M.sub, palette: M.palette, steps: M.steps, depths: M.depths, firmness: M.firmness, finishes: M.finishes || [], film: { youtube: M.film.youtube }, contactUrl: M.contactUrl },
     topics, band, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
-    film: { poster, preview: M.film.preview, secs: M.film.secs }, clips, fabrics: FABRICS, stepPages
+    film: { poster, preview: M.film.preview, secs: M.film.secs }, clips, fabrics: FABRICS, stepPages, research
   };
   if (lost.size) console.warn(`  ${key}: book pages with no screen of their own (links to them are left out): ${[...lost].sort((a, b) => a - b).join(', ')}`);
 

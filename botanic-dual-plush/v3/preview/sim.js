@@ -57,7 +57,7 @@
   /* PREVIEW ONLY. Safari plays a film only from a host that answers HTTP range requests; the preview's file host may not. So here each film is
      fetched once and played from memory. The shop's own media host (media.divinedunlop.com) is a normal web server and needs none of this. */
   function pv(v) {
-    if (v.__pv || !w.fetch || !w.URL) return;
+    if (v.__pv || !w.fetch || !w.URL || /[?&]nopv=1/.test(w.location.search)) return;   // ?nopv=1: the films stay on their own address (the media checks)
     var rc = v.getBoundingClientRect(); if (rc.bottom < -w.innerHeight || rc.top > w.innerHeight * 2.5) return;   // only films near the screen
     var u = v.currentSrc || v.getAttribute('src') || (v.querySelector('source') || {}).src; if (!u || /^(blob|data):/.test(u) || !/\.mp4(\?|#|$)/.test(u)) return; v.__pv = 1;
     fetch(u).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {

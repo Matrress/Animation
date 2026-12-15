@@ -165,7 +165,7 @@
 /* a figure: picture + live words */
 .fig{position:relative;flex:none}
 .fig>img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none}
-.fig video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;background:#211b18;z-index:2}
+.fig video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;background:#211b18;z-index:2}
 .fig .lb{position:absolute;white-space:nowrap;line-height:1.1;font-weight:400}
 .fig .lb b{font-weight:600}
 .fig .lb.w{color:#fff}
@@ -350,3 +350,34 @@
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .full .mn{height:960u}
 @media (prefers-reduced-motion:reduce){.v3 *{transition:none!important;animation:none!important}}
+
+/* Revision 19: each choice's price on its card (the shop's own modifier), the specialist route */
+.dl0{color:var(--ink2);font-weight:600}
+.dl1{color:var(--dark);font-weight:600}
+.dl1 small,.pr small{font-weight:400;color:var(--ink2);font-size:.86em}
+.dc{height:auto;min-height:83u;padding:12u 20u}
+.dc .pr{grid-column:1;font-style:normal;font-size:15u;margin-top:2u}
+.fcd .pr{font-size:15u;margin-top:4u}
+.cv .cc span .dl0,.cv .cc span .dl1{font-size:15u}
+a.fcd{text-decoration:none;color:inherit}
+.fcd.spec{background:var(--bg)}
+.fcd.spec .sp{font-size:14u;font-weight:600;color:var(--dark);padding-right:90u}
+
+/* Revision 19: Custom Made to Order, always in view on the size step */
+.s2.szh{display:flex;justify-content:space-between;align-items:baseline;width:1032u}
+.s2.szh span{font-size:15u;font-weight:600;letter-spacing:.02em;padding:5u 12u;border-radius:8u;background:var(--sel)}
+.s2.szh span i{font-style:normal;opacity:.5}
+
+/* Revision 19: Research & Sources (the book's evidence page) */
+.m-research::before{content:'';position:absolute;left:26u;top:96u;width:1508u;height:851u;background:var(--w);border-radius:20u}
+.m-research .rsh{left:60u;top:118u;width:1400u}
+.m-research .rsh .kk2{position:static;font-size:18u;font-weight:600;color:var(--dark);margin-bottom:6u}
+.m-research .rsh h1{font-size:39u;font-weight:600}
+.m-research .rsl{left:60u;top:222u;width:1440u;list-style:none;display:flex;flex-direction:column;gap:22u}
+.rsl li{display:flex;align-items:center;justify-content:space-between;gap:40u;min-height:150u;padding:20u 24u;border-radius:16u;background:var(--bg)}
+.rsl h2{font-size:24u;font-weight:600;margin-bottom:10u}
+.rsl p{font-size:20u;max-width:1000u}
+.rsl .rsa{flex:none;width:277u;height:56u;display:flex;align-items:center;justify-content:center;gap:8u;text-decoration:none}
+.m-research .rsn{left:60u;top:768u;width:1440u;font-size:21u;font-weight:600;padding:14u 20u;border-left:4u solid var(--dark);background:var(--sel);border-radius:0 12u 12u 0}
+.m-research .ft{left:58u;top:862u;display:flex;gap:20u}
+.m-research .ft .fb{height:57u;min-width:324u}
