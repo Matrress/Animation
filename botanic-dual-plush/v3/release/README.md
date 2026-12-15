@@ -1,19 +1,21 @@
-# Botanic — Ревизия 19, пакет за публикуване (НЕ е публикуван)
+# Botanic — Ревизия 19, пакет (ПУБЛИКУВАН на 15 дек 2026)
 
-Всеки файл е цял и готов. Loader-ът на сайта (v2.6) не се сменя: приема новите имена `…-tv-r19-<hash>.js` без промяна.
-Телефонната версия и assist файлът не се сменят. Ecwid опциите, цените и размерите не се сменят.
+Всеки файл е цял и готов. Loader-ът на сайта (v2.6) не е сменян. Телефонната версия и assist файловете не са сменяни.
+Ecwid опциите, цените и размерите не са сменяни.
 
-## Ред на работа (само след „Публикувай“)
-1. Качване на всичко от `botanic-dual-plush/code/` и `botanic/code/` на media.divinedunlop.com/ddtv/ (TV файл + картинки `v3-*.webp`).
-2. Проверка, че всеки файл отговаря с размера и sha256 от `release-manifest.json`.
-3. Проверка, че сегашното описание на продукта е още `ROLLBACK-*` (на 15 дек е проверено: съвпада байт по байт и за двата).
-4. `2-LIVE-775209252-product-description.html` → Dual Plush (775209252); `2-LIVE-831592302-product-description.html` → Original (831592302).
-   Единствената промяна спрямо сегашното описание е името на TV файла в pointer-а (`pointerBefore` → `pointerAfter` в манифеста):
-   - Dual Plush: `botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js` → `botanic-dual-plush-tv-r19-<hash>.js`
-   - Original: `botanic-tv-98b1fc000afb7b52177f.js` → `botanic-tv-r19-<hash>.js`
-5. Проверка на живата страница: десктоп, iPad вертикално и хоризонтално, Safari (Overview с видео, една тема с клип, избор, Classic View).
-   Add to Bag/checkout само с тестова поръчка, ако собственикът реши.
+## Какво е публикувано
+- `botanic-dual-plush/code/` → media.divinedunlop.com/ddtv/ (мост PR #132): `botanic-dual-plush-tv-r19-919cc6674289f355745d.js` + 43 снимки.
+- `botanic/code/` → media.divinedunlop.com/ddtv/ (мост PR #133): `botanic-tv-r19-0e9187afa3293b08f1e7.js` + 43 снимки (7 общи).
+- Всеки файл е проверен на сървъра по sha256 (`release-manifest.json`).
+- `2-LIVE-775209252-product-description.html` → Dual Plush; `2-LIVE-831592302-product-description.html` → Original; и двете
+  проверени байт по байт. Единствената промяна спрямо Ревизия 18 е името на TV файла в pointer-а.
 
 ## Връщане назад (за минута)
-`ROLLBACK-*-product-description.html` е сегашното описание (Ревизия 18) байт по байт. Файловете на Ревизия 18 остават на сървъра,
-така че връщането е само поставяне на ROLLBACK описанието.
+`ROLLBACK-*-product-description.html` е описанието на Ревизия 18 байт по байт. Файловете на Ревизия 18 остават на сървъра,
+така че връщането е само поставяне на ROLLBACK описанието през моста: upload ticket → curl качване → verify → preview с
+`snapshot_sha256` от `ecwid_get_product` → apply с `APPLY_PRODUCT_<id>`. Мостът пази и свое резервно копие при всеки запис:
+`product-775209252-13acf3413a00c115b0d4ef1b.json`, `product-831592302-ac375951513820eecf118649.json`.
+
+## Поддръжка
+Промяна → `node v3/build-v3.mjs` → `node v3/tools/release-v3.mjs` → тестовете (`v3/test/*.cjs`) → нови медийни задачи в моста
+(имената са `<stem>-<sha20>`, нищо не се презаписва) → ново описание само с новия pointer.
