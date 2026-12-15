@@ -1,0 +1,17 @@
+{
+  "id": "demo-selftest",
+  "title": "Self-test: a harmless comment line in each model's own stylesheet",
+  "why": "Shows the bridge end to end on the three real models. Changes no behaviour and no look.",
+  "bump": "patch",
+  "models": "all",
+  "ops": [
+    { "models": ["botanic"], "file": "tools/standard-live.css", "op": "append", "text": "\n/* bridge self-test */\n" },
+    { "models": ["dual-plush"], "file": "src/theme.css", "op": "append", "text": "\n/* bridge self-test */\n" },
+    { "models": ["baby-junior"], "file": "src/dbj.css", "op": "append", "text": "\n/* bridge self-test */\n" }
+  ],
+  "verify": [
+    { "models": ["botanic"], "file": "tools/standard-live.css", "contains": "bridge self-test" },
+    { "models": ["dual-plush"], "file": "src/theme.css", "contains": "bridge self-test" },
+    { "models": ["baby-junior"], "file": "src/dbj.css", "contains": "bridge self-test" }
+  ]
+}
