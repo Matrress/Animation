@@ -1,0 +1,182 @@
+[
+ {
+  "name": "SIZE",
+  "choices": [
+   {
+    "text": "Small Single 75x190 cm. 29.5” x 74.8”",
+    "mod": 861,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Small Special Single 75x200",
+    "mod": 1039,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Euro Special Single 80x200 cm.",
+    "mod": 1050,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "UK Single 90x190 cm 35.4” x 74.8”",
+    "mod": 1108,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Special Single 90x200 cm.",
+    "mod": 1340,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Large Single 100x200 cm.",
+    "mod": 1533,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Small Double 120x190 cm. 47.2” x 74.8”",
+    "mod": 1980,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Special Small Double 120x200 cm.",
+    "mod": 2017,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "UK Double 135x190 cm.  53.1” x 74.8”",
+    "mod": 2111,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Euro Double 140x200 cm.",
+    "mod": 2117,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Compact Double – 140×190 cm",
+    "mod": 2150,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "UK King 150x200 cm.  59.1” x 78.7”",
+    "mod": 2157,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "King Long – 150×210 cm",
+    "mod": 2150,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Euro King 160x200 cm. 63.0” x 78.7”",
+    "mod": 2170,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Euro King Long – 160×210 cm",
+    "mod": 2155,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Euro King XL – 160×220 cm",
+    "mod": 2231,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Super King 180x200 cm.  70.9” x 78.7”",
+    "mod": 2233,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Super King Long – 180×210 cm",
+    "mod": 2355,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Super King XL – 180×220 cm",
+    "mod": 2777,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Emperor 200x200 cm.  78.7” x 78.7”",
+    "mod": 2777,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Emperor Long – 200×210 cm",
+    "mod": 2835,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Emperor XL – 200×220 cm",
+    "mod": 2888,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "For Custom Size  CONTACT US",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   }
+  ]
+ },
+ {
+  "name": "DEPTH",
+  "choices": [
+   {
+    "text": "H - 23 cm./ 9” Deep adaptive comfort",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "H - 26 cm./10\"  Premium deep comfort",
+    "mod": 230,
+    "type": "ABSOLUTE"
+   }
+  ]
+ },
+ {
+  "name": "FIRMNESS BY BODY WEIGHT",
+  "choices": [
+   {
+    "text": "Up to 47 kg / up to 7.4 st body weight – SOFT",
+    "mod": 0,
+    "type": "PERCENT"
+   },
+   {
+    "text": "48–85 kg / 7.6–13.4 st body weight – MEDIUM",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "85–110 kg / 13.4–17.3 st body weight – FIRM",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   }
+  ]
+ },
+ {
+  "name": "COVERS",
+  "choices": [
+   {
+    "text": "100% Natural Cotton",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "100% Natural Cotton Other Side 100% Natural Wool",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Combination Aloe Vera &Cotton & Viscose",
+    "mod": 0,
+    "type": "ABSOLUTE"
+   },
+   {
+    "text": "Cashmere with Silver Ions",
+    "mod": 77,
+    "type": "ABSOLUTE"
+   }
+  ]
+ }
+]

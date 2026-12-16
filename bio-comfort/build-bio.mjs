@@ -344,10 +344,15 @@ function bundle(model, C) {
      the television carries its own gallery of the same pictures */
   host = once(host, 'html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share{', 'html.ddtv-on .product-details__gallery,html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share{', 'gallery');
   /* the page around the television in the BC06 colours (the host's rules themselves are unchanged) */
-  const PAL = [['#6E8601', '#006591'], ['#566901', '#004F72'], ['#FBFBED', '#F4F9FC'], ['#D6CFBC', '#CFE0EC'], ['#FEFEF6', '#FFFFFF'], ['#384442', '#112B40'], ['#2E3633', '#112B40'], ['rgba(24,29,27,.96)', 'rgba(17,43,64,.96)'], ['rgba(251,251,237,.88)', 'rgba(255,255,255,.88)'], ['rgba(46,54,51,.86)', 'rgba(17,43,64,.86)']];
+  const PAL = [['#6E8601', '#006591'], ['#566901', '#004F72'], ['#FBFBED', '#F4F9FC'], ['#D6CFBC', '#CFE0EC'], ['#FEFEF6', '#FFFFFF'], ['#384442', '#112B40'], ['#2E3633', '#112B40'], ['rgba(24,29,27,.96)', 'rgba(17,43,64,.96)'], ['rgba(251,251,237,.88)', 'rgba(255,255,255,.88)'], ['rgba(46,54,51,.86)', 'rgba(17,43,64,.86)'],
+    /* the Dual Plush host's own page colours (its olive back-box button, dark text and hover; seen live on 16 Dec) and the two cream veils */
+    ['#A7A93B', '#006591'], ['#4B4732', '#004F72'], ['#2C2A1E', '#112B40'], ['#383626', '#112B40'], ['rgba(254,254,246,.42)', 'rgba(255,255,255,.42)'], ['rgba(251,251,237,.5)', 'rgba(244,249,252,.5)']];
   const iCss = host.indexOf('var PAGE_CSS ='), jCss = host.indexOf('function pageStyle()');
   let pageCss = host.slice(iCss, jCss);
   for (const [a, b] of PAL) pageCss = pageCss.split(a).join(b);
+  { const BIO = new Set(['#CFE0EC', '#006591', '#F4F9FC', '#112B40', '#FFFFFF', '#004F72']);   /* only approved Bio tokens may remain */
+    const left = (pageCss.match(/#[0-9A-Fa-f]{6}\b/g) || []).filter((c) => !BIO.has(c.toUpperCase()));
+    if (left.length) throw new Error('page colours not mapped to Bio: ' + [...new Set(left)].join(' ')); }
   host = host.slice(0, iCss) + pageCss + host.slice(jCss);
   /* the words of the box between the television and the shop's own page, in the BC06 names (Experience TV / Standard View are both inside the television) */
   host = onceRe(host, /function infoHtml\(inStd\) \{[\s\S]*?\n  \}\n/, `function infoHtml(inStd) {
@@ -357,10 +362,22 @@ function bundle(model, C) {
   /* the two parent hosts name these buttons differently (Botanic: Standard Product View / Optimised Preview; Dual: Standard / Compact Module) */
   host = onceRe(host, /to\.textContent = 'Open the Standard (Product View|Module)';/, "to.textContent = 'Open the shop page';", 'button 1');
   host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Interactive View';", 'button 2');
+  /* the Classic View's order card and "ready" bag button (the host's DDO_CSS, Botanic green): the approved Bio tokens instead (16 Dec) */
+  for (const NAME of ['DDO_CSS = ', 'DDG_CSS = ']) { const i = host.indexOf(NAME), j = host.indexOf("';\n", i); if (NAME === 'DDG_CSS = ' && i < 0) continue; if (i < 0 || j < 0) throw new Error(NAME + 'not found');
+    const DDO = { '#3E6B1F': '#165ECA', '#2F5416': '#1645A0', 'rgba(62,107,31,.28)': 'rgba(22,94,202,.28)', '#26331A': '#10283D', 'rgba(38,51,26,.10)': 'rgba(16,40,61,.10)',
+      '#33412A': '#26445B', '#D5DCC8': '#D8E9F4', '#4B5440': '#3D5A70', '#5A5A44': '#5C7A91', '#8A9477': '#9CC7E2', '#4B4732': '#3D5A70', '#C9DDA8': '#C9DFEE' };
+    let blk = host.slice(i, j); for (const [f, t] of Object.entries(DDO)) blk = blk.split(f).join(t);
+    if (/#(3E6B1F|2F5416|26331A|33412A|4B5440|4B4732|C9DDA8)|rgba\((62,107,31|38,51,26)/.test(blk)) throw new Error('a Botanic colour is left in ' + NAME);
+    host = host.slice(0, i) + blk + host.slice(j); }
+  /* the Classic View (16 Dec, the owner's Standard View instruction): Bio Comfort Dual Plush has a fixed depth (28 cm) and no depth selector in
+     the shop, so the Botanic Dual Plush guided order skips the depth step */
+  host = host.split("' of 5 chosen").join("' of ' + STD_ORDER.length + ' chosen");   // the guided selection counts the model's own steps (Bio Dual: four)
+  if (/STD_ORDER = \['size', 'depth', 'firmness', 'cover', 'finish'\];/.test(host)) host = once(host, "STD_ORDER = ['size', 'depth', 'firmness', 'cover', 'finish'];", "STD_ORDER = ['size', 'firmness', 'cover', 'finish'];", 'dual std order');
   host = onceRe(host, /\/\* Botanic (Dual Plush )?Experience: the host of the television/, `/* ${model.full} Experience: the host of the television (Botanic Revision 18 host, reused; see build-bio.mjs for every change)`, 'host header');
 
   let engine = fs.readFileSync(path.join(HERE, 'src/engine.js'), 'utf8');
   const logo = 'data:image/webp;base64,' + fs.readFileSync(path.join(HERE, 'src/logo.webp')).toString('base64');
+  engine = once(engine, '/*__STANDARD_VIEW__*/', fs.readFileSync(path.join(HERE, 'src/standard-view.js'), 'utf8'), 'standard view');
   engine = once(engine, '__CSS__', JSON.stringify(css()), 'css');
   engine = once(engine, '__LOGO__', JSON.stringify(logo), 'logo');
   engine = once(engine, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
@@ -386,6 +403,9 @@ for (const key of want) {
     pub.set(m, { to: `${key}-${sha(buf).slice(0, 20)}${path.extname(m)}`, from: assetPaths.get(m) || path.join(HERE, 'source', key, 'media', m) });
   }
   for (const [m, v] of pub) js = js.split(m).join(v.to);
+  { /* the Classic View's description generator (standard/build-standard.mjs) reads the same content, under the published picture names */
+    let cj = JSON.stringify(C); for (const [m, v] of pub) cj = cj.split(m).join(v.to);
+    fs.mkdirSync(path.join(HERE, 'standard', 'data'), { recursive: true }); fs.writeFileSync(path.join(HERE, 'standard', 'data', key + '.C.json'), cj); }
   const name = `${key}-tv-${sha(js).slice(0, 20)}.js`;
   for (const f of fs.readdirSync(DIST)) if (new RegExp('^' + key + '-tv-[0-9a-f]{20}\\.js$').test(f)) fs.unlinkSync(path.join(DIST, f));
   fs.writeFileSync(path.join(DIST, name), js);

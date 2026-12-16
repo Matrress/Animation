@@ -659,7 +659,7 @@
       var el = e.target.closest ? e.target.closest('button,a') : null; if (!el || !R.contains(el)) return;
       var g = el.getAttribute('data-go');
       if (g) { e.preventDefault(); var at = route(JSON.parse(g)); if (at.k === 'gal' && at.i == null) at.i = -1; go(at); return; }
-      if (el.hasAttribute('data-view')) { var v = el.getAttribute('data-view'); if (v !== S.view) { S.view = v; if (S.at.k === 'home') S.at = { k: 'q', t: 0, q: 0, tab: 'fe' }; if (S.at.k === 'q') S.at.tab = v === 'std' ? 'fe' : S.at.tab; keep(); draw(); } return; }
+      if (el.hasAttribute('data-view')) { var v = el.getAttribute('data-view'); if (v === 'std' && toClassic()) return; if (v !== S.view) { S.view = v; if (S.at.k === 'home') S.at = { k: 'q', t: 0, q: 0, tab: 'fe' }; if (S.at.k === 'q') S.at.tab = v === 'std' ? 'fe' : S.at.tab; keep(); draw(); } return; }
       var hp = el.getAttribute('data-hp');
       if (hp) { S.hp = S.hp === hp ? null : hp; keep(); draw(); var f = $('[data-hp="' + hp + '"]'); if (f) f.focus({ preventScroll: true }); return; }
       if (el.hasAttribute('data-hp-close')) { S.hp = null; keep(); draw(); var f2 = $('.htab.on'); if (f2) f2.focus({ preventScroll: true }); return; }
@@ -722,6 +722,7 @@
       if (q('ddat')) { try { S.at = JSON.parse(q('ddat')); } catch (e) { /* keep */ } }
     })();
     draw();
-    H.attach({ S: S, D: D, draw: draw, drawPrice: drawPrice });
+/*__STANDARD_VIEW__*/
+    H.attach({ S: S, D: D, draw: draw, drawPrice: drawPrice, art: stdArt, pick: stdPick, calc: stdCalc });
     return { S: S, draw: draw, go: go, C: C };
   };

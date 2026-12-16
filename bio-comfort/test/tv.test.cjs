@@ -143,10 +143,12 @@ function serve(dir) {
     {
       const { ctx, R } = await open(model, { k: 'q', t: 3, q: 1, tab: 'qa' });
       const t = clean(book.topics[3].questions[1].qa.title);
-      await R.locator('[data-view="std"]').first().click();
-      const inStd = await h1(R);
-      await R.locator('[data-view="tv"]').first().click();
-      ok((await h1(R)) === t && inStd === clean(book.topics[3].questions[1].fe.title), 'Standard View and back keep the question');
+      /* 16 Dec (the owner's Standard View instruction): Classic View is the product page in the Botanic Standard View structure, as on Botanic */
+      const page = R.page();
+      await R.locator('[data-view="std"]:visible').first().click(); await page.waitForTimeout(600);
+      const inStd = await page.evaluate(() => document.documentElement.classList.contains('ddtv-classic') && !!document.getElementById('ddtv-backbox'));
+      await page.click('#ddtv-back'); await page.waitForTimeout(600);
+      ok(inStd && (await h1(R)) === t, 'Classic View opens the product page, and the Interactive View comes back at the same question');
       await ctx.close();
     }
 
@@ -264,7 +266,7 @@ function serve(dir) {
       ok(await R.locator('.sr.done').count() === 4, 'the same four choices are kept in the television (All Topics)');
       await R.locator('a.ex').click(); await page.waitForTimeout(300);
       await R.locator('.ov1').nth(1).click(); await page.waitForTimeout(400);
-      ok(await page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#bc').classList.contains('v-std')) && await R.locator('#hm h1').count() === 0, 'Standard View from the Welcome screen opens the standard page');
+      ok(await page.evaluate(() => document.documentElement.classList.contains('ddtv-classic') && !!document.getElementById('ddtv-backbox')), 'Standard View from the Welcome screen opens the Classic View (the product page, as on Botanic)');
       ok(!errors.length, 'no script errors on the Welcome screen', errors.slice(0, 3).join(' | '));
       await ctx.close();
       for (const vp of [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 1180, height: 820 }, { width: 1024, height: 768 }]) {
