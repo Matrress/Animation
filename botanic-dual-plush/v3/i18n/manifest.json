@@ -1,0 +1,440 @@
+{
+ "master": "en",
+ "public": [
+  "en"
+ ],
+ "excluded": [
+  "bg",
+  "ro"
+ ],
+ "languages": [
+  {
+   "code": "de",
+   "name": "German",
+   "status": "private, not activated"
+  },
+  {
+   "code": "sv",
+   "name": "Swedish",
+   "status": "private, not activated"
+  },
+  {
+   "code": "da",
+   "name": "Danish",
+   "status": "private, not activated"
+  },
+  {
+   "code": "no",
+   "name": "Norwegian (Bokmål)",
+   "status": "private, not activated"
+  },
+  {
+   "code": "fi",
+   "name": "Finnish",
+   "status": "private, not activated"
+  },
+  {
+   "code": "it",
+   "name": "Italian",
+   "status": "private, not activated"
+  },
+  {
+   "code": "fr",
+   "name": "French",
+   "status": "private, not activated"
+  },
+  {
+   "code": "es",
+   "name": "Spanish",
+   "status": "private, not activated"
+  },
+  {
+   "code": "nl",
+   "name": "Dutch",
+   "status": "private, not activated"
+  },
+  {
+   "code": "pl",
+   "name": "Polish",
+   "status": "private, not activated"
+  },
+  {
+   "code": "el",
+   "name": "Greek",
+   "status": "private, not activated"
+  },
+  {
+   "code": "pt",
+   "name": "Portuguese",
+   "status": "private, not activated"
+  },
+  {
+   "code": "cs",
+   "name": "Czech",
+   "status": "private, not activated"
+  }
+ ],
+ "fallback": "en",
+ "loading": "one language resource per page view, English when a key is missing or stale",
+ "source": {
+  "built": "2026-12-16T11:32:49.907Z",
+  "bundles": [
+   "botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js",
+   "botanic-tv-r19-7b84ede6d08890b9be79.js"
+  ]
+ },
+ "totals": {
+  "botanic-dual-plush": {
+   "strings": 1027,
+   "words": 9664
+  },
+  "botanic": {
+   "strings": 761,
+   "words": 6263
+  },
+  "ui": {
+   "strings": 72,
+   "words": 219
+  }
+ },
+ "coverage": {
+  "de": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "sv": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "da": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "no": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "fi": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "it": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "fr": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "es": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "nl": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "pl": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "el": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "pt": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  },
+  "cs": {
+   "botanic-dual-plush": {
+    "strings": 1027,
+    "current": 0,
+    "stale": 0,
+    "missing": 1027,
+    "words": 9664,
+    "pct": 0
+   },
+   "botanic": {
+    "strings": 761,
+    "current": 0,
+    "stale": 0,
+    "missing": 761,
+    "words": 6263,
+    "pct": 0
+   },
+   "ui": {
+    "strings": 72,
+    "current": 0,
+    "stale": 0,
+    "missing": 72,
+    "words": 219,
+    "pct": 0
+   }
+  }
+ }
+}

@@ -1,3 +1,4 @@
 dist/
 source/*/raw-media/
 preview-out/
+i18n/locales/

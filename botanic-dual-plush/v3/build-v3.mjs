@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, FABRICS, CLIPS, PREVIEW_POSTERS } from './src/models.mjs';
 import { applyContent } from './src/content-r192.mjs';
+import { applyAmendments } from './src/content-r194.mjs';
 import { applyVideos, TAB_VIDEO } from './src/video-map.mjs';
 const SUPPLIED = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'source', 'rev192', 'content.json'), 'utf8'));
 
@@ -58,6 +59,8 @@ for (const key of Object.keys(MODELS)) {
   const special = book.special;
   /* Revision 19.2: the owner's content revision (source/rev192/content.json + his Preview corrections), checked entry by entry */
   const crep = applyContent(key, book, M.live, SUPPLIED);
+  /* Revision 19.4: the owner's Review V3 (Dual Plush), targeted route amendments on top of Revision 19.2/19.3 */
+  crep.amend = applyAmendments(key, book);
 
   /* ---------- the parent bundle (Revision 18) ---------- */
   const hostBuf = fs.readFileSync(path.join(ROOT, M.host.src));

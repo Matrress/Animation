@@ -1,20 +1,20 @@
 {
  "version": 3,
  "revision": 19,
- "built": "2026-12-16T01:15:43.243Z",
+ "built": "2026-12-16T11:43:49.302Z",
  "models": {
   "botanic-dual-plush": {
    "product": 775209252,
-   "tv": "botanic-dual-plush-tv-r19-00fd25f65f5392679bbc.js",
-   "tvBytes": 300985,
-   "tvSha256": "00fd25f65f5392679bbc4e58bdc9507f392eb4226c19a324e71eb7dfda24c15d",
+   "tv": "botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js",
+   "tvBytes": 306438,
+   "tvSha256": "1bde06c82d14362fec1d5259f502e0c66ae71e2e181a4e914a73202df04f60b7",
    "pictures": 48,
    "pictureBytes": 1556712,
    "replaces": "botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js",
    "description": {
     "live": {
      "bytes": 151886,
-     "sha256": "f8a5c6fdbb3a847efe7b3cf781cd2006d3acdd6328b7d1f82e2b9e0916119488"
+     "sha256": "6bbfa508fbbf893e595b811f25e016cffe9c83d9ed78ae8e28a04b8d8629786c"
     },
     "rollback": {
      "bytes": 151882,
@@ -22,7 +22,7 @@
     }
    },
    "pointerBefore": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-f3c9dc7b2d171318b5aa.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">",
-   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-r19-00fd25f65f5392679bbc.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">"
+   "pointerAfter": "<div id=\"ddtv-pointer\" hidden=\"\" aria-label=\"ddtv-pointer-live\" data-ddtv-v=\"1\" data-ddtv-model=\"botanic-dual-plush\" data-ddtv-channel=\"live\" data-ddtv-product=\"775209252\" data-ddtv-tv=\"botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\" data-ddtv-phone=\"botanic-dual-plush-phone-c3aaa932da7d9d126aec.js botanic-dual-plush-assist-3f5ab7988e7a3cab56fe.js\">"
   },
   "botanic": {
    "product": 831592302,
