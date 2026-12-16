@@ -14,7 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
-import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY, DUAL_WHY, WHO } from './src/content.mjs';
+import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY, DUAL_WHY, WHO, OPENING } from './src/content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -55,7 +55,7 @@ function depthFigure(cm, other) {
   const px = 350 / 23, d = (cm - 23) * px / 1.109, y = (c) => (820 + (c - 23) * px).toFixed(1);
   s = s.replace(/<svg width="100%" height="100%" /, '<svg class="dsvg" role="img" aria-label="' + cm + ' cm mattress depth under a sleeping body" ');
   s = once(s, 'L294.282,1275.41L2489.8,1285.48', `L294.282,${(1275.41 + d).toFixed(2)}L2489.8,${(1285.48 + d).toFixed(2)}`, 'depth bottom');
-  s = once(s, 'fill:rgb(57,57,57);', 'fill:#10283D;', 'depth background');
+  s = once(s, 'fill:rgb(57,57,57);', 'fill:#154963;', 'depth background');
   s = once(s, 'viewBox="0 0 2732 918"', 'viewBox="40 60 2692 858"', 'depth frame');
   const mark = `<g aria-hidden="true"><line x1="106" y1="${y(other)}" x2="2606" y2="${y(other)}" style="stroke:#9EC6F2;stroke-width:5;stroke-dasharray:22 18;opacity:.55"/>` +
     `<line x1="2680" y1="508" x2="2680" y2="${y(cm)}" style="stroke:#9EC6F2;stroke-width:7"/><line x1="2650" y1="508" x2="2710" y2="508" style="stroke:#9EC6F2;stroke-width:7"/>` +
@@ -250,10 +250,33 @@ function compile(model, book) {
   if (!/Dual/.test(model.full)) moveSynchroniser(C);   // Bio Comfort: the Synchroniser is part of the product, not a menu topic (owner, 14 Dec)
   C.coverTex = HS.covers.map((f) => '__BASE__' + assetName(model.key, f));
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
+  /* owner, 16 Dec: the opening text, and "Organic" instead of "Natural" in every title */
+  C.home.opening = OPENING[/Dual/.test(model.full) ? 'dual' : 'bio']; C.topics[0].qs[0].lead = C.home.opening;
+  organicTitles(C);
   JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });
   return { C, media: [...media], routes };
 }
 
+
+/* "Natural" -> "Organic" in titles (owner, 16 Dec): the product's own titles, subtitles, kickers and labels, not the sentences of the answers.
+   Whole-word, both cases only where the field is a product line (sub, kicker, selLine, review line); only the capitalised word in a heading. */
+function organicTitles(C) {
+  const HEAD = new Set(['title', 'name', 'label', 'aboutTitle', 'h', 'hint', 'done', 'reviewTitle', 'full', 'text', 'alt']), LINE = new Set(['sub', 'kicker', 'selLine', 'reviewLine', 'head']);
+  const log = [];
+  const walk = (o, key) => {
+    if (Array.isArray(o)) { o.forEach((v, i) => { if (typeof v === 'string' && key === 'title') o[i] = fix(v, true); else walk(v, key); }); return; }
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string') { if (HEAD.has(k)) o[k] = fix(v, true); else if (LINE.has(k)) o[k] = fix(v, false); }
+      else walk(v, k);
+    }
+  };
+  /* kept as they are: the raw-material steps of the origin diagram (Natural Rubber, Natural Dunlop), the two origin questions that explain natural latex, and "Natural Sleep" */
+  const KEEP = /^Natural (Rubber|Dunlop)$|(Where Does|What Does) Natural Latex|Natural Sleep/;
+  const fix = (v, headOnly) => { if (KEEP.test(v) || (!headOnly && /\.$/.test(v))) return v; const n = v.replace(headOnly ? /\bNatural\b/g : /\bNatural\b/g, 'Organic').replace(headOnly ? /(?!)/g : /\bnatural\b/g, 'organic'); if (n !== v) log.push(v + '  =>  ' + n); return n; };
+  walk(C, '');
+  if (process.env.ORGANIC_LOG) fs.writeFileSync(process.env.ORGANIC_LOG, (fs.existsSync(process.env.ORGANIC_LOG) ? fs.readFileSync(process.env.ORGANIC_LOG, 'utf8') : '') + '== ' + C.model.key + '\n' + [...new Set(log)].join('\n') + '\n');
+}
 
 /* The Synchroniser is not a topic of the menu (owner, 14 Dec). Its four questions go where it belongs: the construction with the capsules (Capsule Core),
    the adaptation of the mattress to the body (Cloud Comfort) and the ventilation. The topic is taken out and every link that pointed into it or past it follows. */
@@ -344,13 +367,13 @@ function bundle(model, C) {
      the television carries its own gallery of the same pictures */
   host = once(host, 'html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share{', 'html.ddtv-on .product-details__gallery,html.ddtv-on .product-details__sidebar,html.ddtv-on .details-product-share{', 'gallery');
   /* the page around the television in the BC06 colours (the host's rules themselves are unchanged) */
-  const PAL = [['#6E8601', '#006591'], ['#566901', '#004F72'], ['#FBFBED', '#F4F9FC'], ['#D6CFBC', '#CFE0EC'], ['#FEFEF6', '#FFFFFF'], ['#384442', '#112B40'], ['#2E3633', '#112B40'], ['rgba(24,29,27,.96)', 'rgba(17,43,64,.96)'], ['rgba(251,251,237,.88)', 'rgba(255,255,255,.88)'], ['rgba(46,54,51,.86)', 'rgba(17,43,64,.86)'],
+  const PAL = [['#6E8601', '#006591'], ['#566901', '#004F72'], ['#FBFBED', '#F4F9FC'], ['#D6CFBC', '#CFE0EC'], ['#FEFEF6', '#FFFFFF'], ['#384442', '#154963'], ['#2E3633', '#154963'], ['rgba(24,29,27,.96)', 'rgba(21,73,99,.96)'], ['rgba(251,251,237,.88)', 'rgba(255,255,255,.88)'], ['rgba(46,54,51,.86)', 'rgba(21,73,99,.86)'],
     /* the Dual Plush host's own page colours (its olive back-box button, dark text and hover; seen live on 16 Dec) and the two cream veils */
-    ['#A7A93B', '#006591'], ['#4B4732', '#004F72'], ['#2C2A1E', '#112B40'], ['#383626', '#112B40'], ['rgba(254,254,246,.42)', 'rgba(255,255,255,.42)'], ['rgba(251,251,237,.5)', 'rgba(244,249,252,.5)']];
+    ['#A7A93B', '#006591'], ['#4B4732', '#004F72'], ['#2C2A1E', '#154963'], ['#383626', '#154963'], ['rgba(254,254,246,.42)', 'rgba(255,255,255,.42)'], ['rgba(251,251,237,.5)', 'rgba(244,249,252,.5)']];
   const iCss = host.indexOf('var PAGE_CSS ='), jCss = host.indexOf('function pageStyle()');
   let pageCss = host.slice(iCss, jCss);
   for (const [a, b] of PAL) pageCss = pageCss.split(a).join(b);
-  { const BIO = new Set(['#CFE0EC', '#006591', '#F4F9FC', '#112B40', '#FFFFFF', '#004F72']);   /* only approved Bio tokens may remain */
+  { const BIO = new Set(['#CFE0EC', '#006591', '#F4F9FC', '#154963', '#FFFFFF', '#004F72']);   /* only approved Bio tokens may remain */
     const left = (pageCss.match(/#[0-9A-Fa-f]{6}\b/g) || []).filter((c) => !BIO.has(c.toUpperCase()));
     if (left.length) throw new Error('page colours not mapped to Bio: ' + [...new Set(left)].join(' ')); }
   host = host.slice(0, iCss) + pageCss + host.slice(jCss);
@@ -364,7 +387,7 @@ function bundle(model, C) {
   host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Interactive View';", 'button 2');
   /* the Classic View's order card and "ready" bag button (the host's DDO_CSS, Botanic green): the approved Bio tokens instead (16 Dec) */
   for (const NAME of ['DDO_CSS = ', 'DDG_CSS = ']) { const i = host.indexOf(NAME), j = host.indexOf("';\n", i); if (NAME === 'DDG_CSS = ' && i < 0) continue; if (i < 0 || j < 0) throw new Error(NAME + 'not found');
-    const DDO = { '#3E6B1F': '#165ECA', '#2F5416': '#1645A0', 'rgba(62,107,31,.28)': 'rgba(22,94,202,.28)', '#26331A': '#10283D', 'rgba(38,51,26,.10)': 'rgba(16,40,61,.10)',
+    const DDO = { '#3E6B1F': '#165ECA', '#2F5416': '#1645A0', 'rgba(62,107,31,.28)': 'rgba(22,94,202,.28)', '#26331A': '#154963', 'rgba(38,51,26,.10)': 'rgba(21,73,99,.10)',
       '#33412A': '#26445B', '#D5DCC8': '#D8E9F4', '#4B5440': '#3D5A70', '#5A5A44': '#5C7A91', '#8A9477': '#9CC7E2', '#4B4732': '#3D5A70', '#C9DDA8': '#C9DFEE' };
     let blk = host.slice(i, j); for (const [f, t] of Object.entries(DDO)) blk = blk.split(f).join(t);
     if (/#(3E6B1F|2F5416|26331A|33412A|4B5440|4B4732|C9DDA8)|rgba\((62,107,31|38,51,26)/.test(blk)) throw new Error('a Botanic colour is left in ' + NAME);

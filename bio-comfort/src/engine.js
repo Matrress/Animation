@@ -261,7 +261,7 @@
     function centreQuestion() {
       var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
       if (qa) {
-        h += '<p class="lead">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + facts(q.qa.facts) + linkRow(q, 'qa');
+        h += '<p class="lead' + (q.lead.replace(/\*/g, '').length > 280 ? ' lg' : '') + '">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + facts(q.qa.facts) + linkRow(q, 'qa');
         h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
         h += '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + btn('fb pri', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + IC.ch) + '</div>';
       } else {

@@ -59,6 +59,11 @@ function serve(dir) {
         backBg: (() => { const b = document.querySelector('#ddtv-backbox a, #ddtv-backbox button'); return b ? getComputedStyle(b).backgroundColor : ''; })(),
         gal: [...document.querySelectorAll('#' + P + '-top .dd-gal img')].map((i) => (i.getAttribute('src') || '').split('/').pop()) }), P);
       ok(st.backBg === 'rgb(0, 101, 145)', 'the back box button is in the Bio blue, not Botanic olive', st.backBg);
+      { const hd = await page.evaluate((P) => { const c = document.querySelector('#' + P + '-top .dd-hd__t'); return c ? { bg: getComputedStyle(c).backgroundColor, text: c.innerText.replace(/\s+/g, ' '), eyebrow: (c.querySelector('.dd-eyebrow') || {}).innerText || '', title: (c.querySelector('.dd-title') || {}).innerText || '', kids: [...c.children].map((e) => e.className || e.tagName) } : null; }, P);
+        ok(hd && hd.bg === 'rgb(21, 73, 99)', 'the title card is the Bio teal #154963 (owner, 16 Dec)', hd && hd.bg);
+        ok(hd && (dual ? /^100% Organic Dunlop Latex Mattress \+ Topper/i : /^100% Organic Dunlop Latex Mattress/i).test(hd.eyebrow) && /Organic Latex|Dual Plush Latex/.test(hd.title) && !/Natural/.test(hd.eyebrow + hd.title), 'the eyebrow and title say Organic, not Natural', hd && (hd.eyebrow + ' | ' + hd.title));
+        ok(hd && (dual ? /^Latest-generation Dunlop Organic Latex mattress with an innovative core design/ : /^Latest-generation, innovative-design latex mattress with a solid organic latex core/).test(hd.text.replace(/^.*?(Latest-generation)/, '$1')) && !/Each person chooses|Dual Plush is for you|Dual Plush may be/.test(hd.text), 'the card holds the opening text only (no rule or specifications)');
+        ok(hd && hd.kids.every((k) => /dd-eyebrow|dd-title|dd-intro/.test(k)), 'nothing else sits in the title card', hd && hd.kids.join(' ')); }
       { const BLANK = require(path.join(__dirname, '..', 'standard', 'data', 'media-blank.json')); const blank = st.gal.filter((n) => BLANK[n]);
         ok(st.gal.length > 10 && !blank.length, 'no gallery picture is a blank (transparent) layer (' + st.gal.length + ' pictures)', blank.join(' ')); }
       ok(st.classic && st.back, 'Classic View opens the product page (html.ddtv-classic, back box with the Interactive View button)');

@@ -112,3 +112,30 @@ with backup and byte-for-byte readback).
 Rollback: `release/rollback-bio-sv/ROLLBACK-<id>-product-description.html` is the description that was live before (its pointer names
 the earlier TV file, still on the media host). Applying it with the same staged flow restores the earlier page exactly; the bridge
 also keeps its own backup of each applied product.
+
+## Second release of 16 Dec 2026 (owner's edits, published)
+
+The owner reviewed the first release on his iPad and asked for: one teal for every dark Bio surface (`#154963`, from his photo),
+the new opening texts, "Organic" instead of "Natural" in the Bio titles, and the specifications lower on the page.
+
+| | Bio Comfort (644897086) | Bio Comfort Dual Plush (775209253) |
+|---|---|---|
+| TV file | `bio-comfort-tv-6b87ca74fe8947199098.js` | `bio-comfort-dual-plush-tv-4fb1b950cab8d06bc58c.js` |
+| Description (byte-for-byte readback) | sha256 `e5a40441…`, 248,432 characters | sha256 `bfd4879d…`, 235,267 characters |
+| Release copy | `release/bio-sv-2026-12-16b/LIVE-644897086-…html` | `release/bio-sv-2026-12-16b/LIVE-775209253-…html` |
+| Rollback = first release | `release/rollback-bio-sv-first-release/ROLLBACK-644897086-…html` (sha `add8f9d5…`, TV `7483ef4b…`) | `…/ROLLBACK-775209253-…html` (sha `2cb38108…`, TV `2a7e3203…`) |
+
+- The card under the title holds only the opening text (`OPENING` in `src/content.mjs`); the key facts, rule line, how-to-buy line
+  and the configuration at a glance sit below the first photo.
+- `organicTitles()` in `build-bio.mjs` turns "Natural" into "Organic" in titles and labels (topic "Organic Support"). It keeps the
+  factual "Natural Rubber / Natural Dunlop" diagram steps, "Natural Sleep" and the two origin questions.
+- The first TV screen (Welcome hero) is unchanged: the 60-word text does not fit its fixed hero. The opening is used in the Classic
+  card and in the first Discover question.
+- Per model: `node build-bio.mjs bio-comfort` or `... bio-comfort-dual-plush`, then `node standard/build-standard.mjs <dir> <model>`;
+  the other model's files are not touched.
+- Media: bridge PR #140. The push workflow failed once on the second job (`MEDIA_JOB_NOT_COMPLETED`, the first file of the push was
+  written); a manual re-run (workflow_dispatch) of the same job succeeded. Both files read back by sha256 prefix.
+- Tests: Classic View 150/150, TV regression 298/298 (fast mode), live check on divinedunlop.com all passed on desktop, iPad
+  landscape, iPad portrait and phone for both products. HawkScan not run (no app or key here). No order or payment was made.
+- Rollback: apply the first-release copy with the staged flow; its TV files are in `release/rollback-bio-sv-first-release/` and
+  still on the media host.

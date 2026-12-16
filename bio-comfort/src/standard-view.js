@@ -19,7 +19,7 @@
     }
     function stdDepthIcon(cm) {   /* the Botanic edge drawing of the mattress at its real thickness, in the Bio colours */
       var hi = Math.max.apply(null, D.depths.map(function (d) { return d.cm; }).concat([cm])), t = cm * 0.95, T = hi * 0.95, L = [24, 40], F = [100, 60], R = [176, 40], B = [100, 20];
-      var ink = '#10283D', top = '#F6FBFE', sl = '#D8E9F4', sr = '#C9DFEE', sw = 'stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
+      var ink = '#154963', top = '#F6FBFE', sl = '#D8E9F4', sr = '#C9DFEE', sw = 'stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
       var pt = function (q, dy) { return q[0] + ' ' + (q[1] + (dy || 0)); };
       return '<svg viewBox="0 0 200 ' + Math.round(70 + T) + '" role="img" aria-label="Mattress edge, ' + cm + ' cm thick"><title>Mattress edge, ' + cm + ' cm thick</title>' +
         (cm < hi ? '<path d="M' + pt(L, T) + 'L' + pt(F, T) + 'L' + pt(R, T) + 'M' + pt(L, t) + 'V' + (L[1] + T) + 'M' + pt(F, t) + 'V' + (F[1] + T) + 'M' + pt(R, t) + 'V' + (R[1] + T) + '" fill="none" stroke="#83B8DC" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>' : '') +

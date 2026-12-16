@@ -232,7 +232,7 @@ function serve(dir) {
 
     /* 8. Welcome (BC08): the first screen, its points, In Depth into the television and back, the dropdowns as the shop's own choices */
     {
-      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Natural Support', link: 'how' },
+      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Organic Support', link: 'how' },
         'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both' } }[model];
       const { ctx, page, R, errors } = await open(model, null);
       ok(clean(await R.locator('#hm h1').textContent()) === W.title, 'the television opens on the Welcome screen (' + W.title + ')');
@@ -316,13 +316,13 @@ function serve(dir) {
       for (const [at, name] of screens) {
         const { ctx, page, R } = await open(model, at);
         const t = await R.locator('#st').innerText();
-        if (!/100% natural (dunlop )?latex/i.test(t)) miss.push(name);
+        if (!/100% (natural|organic) (dunlop )?latex/i.test(t)) miss.push(name);
         await ctx.close();
       }
       ok(!miss.length, 'every screen says 100% natural latex mattress (' + screens.length + ' screens)', miss.join(', '));
       {
         const { ctx, page, R } = await open(model, { k: 'q', t: 2, q: 0, tab: 'qa' }, { std: true });
-        ok(/100% natural (dunlop )?latex/i.test(await R.locator('#st').innerText()), 'Standard View says 100% natural latex mattress');
+        ok(/100% (natural|organic) (dunlop )?latex/i.test(await R.locator('#st').innerText()), 'Standard View says 100% natural latex mattress');
         await ctx.close();
       }
       /* the Synchroniser is never named without what it is: every book text that names it also says natural latex and seven zones within the same text (Bio) */
@@ -415,7 +415,7 @@ function serve(dir) {
     {
       const { ctx, page, R, errors } = await open(model, { k: 'home' });
       const hm = clean(await R.locator('#hm').innerText());
-      ok(/100% Natural Latex/.test(clean(await R.locator('.nat').innerText())) && /No Hybrids/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Natural Latex, no hybrids, in the first look');
+      ok(/100% (Natural|Organic) Latex/.test(clean(await R.locator('.nat').innerText())) && /No Hybrids/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Natural Latex, no hybrids, in the first look');
       ok(/pure solid latex foam/i.test(hm) && /(no other|only)/i.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: pure solid latex foam, no other materials, EU – UK manufacturing process');
       ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
       ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');

@@ -235,3 +235,11 @@ export const WHO = {
       { h: 'If One Firmness Is Enough', b: 'If **one firmness** already feels exactly right and you prefer the surface **built into one mattress**, look at **Bio Comfort**.' }
     ] }
 };
+
+
+/* Owner, 16 Dec 2026: the opening text of each model. It is the first text under the title in every place where the model is introduced
+   (the Classic View card, the television's Welcome screen and the first question of "Discover"); no frames or specifications beside it. */
+export const OPENING = {
+  bio: 'Latest-generation, innovative-design latex mattress with a **solid organic latex core** and a **capsule design** engineered to give a high level of **adaptation** and **support**. A high level of **Cloud Comfort**: support without pressure, with an adaptation that creates **lightness**. Top-class adaptation and top-class **ventilation** in a **100% Dunlop Organic Latex** mattress.',
+  dual: 'Latest-generation **Dunlop Organic Latex** mattress with an innovative core design: a **seven-zone capsule structure** for more **adaptivity** and **ventilation**. It is combined with an **organic latex topper** of a different firmness, so you can mix firmness levels and fine-tune the feel for even more adaptivity.'
+};
