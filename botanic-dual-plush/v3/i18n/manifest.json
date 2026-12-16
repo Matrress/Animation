@@ -77,16 +77,16 @@
  "fallback": "en",
  "loading": "one language resource per page view, English when a key is missing or stale",
  "source": {
-  "built": "2026-12-16T11:32:49.907Z",
+  "built": "2026-12-16T20:15:36.781Z",
   "bundles": [
-   "botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js",
-   "botanic-tv-r19-7b84ede6d08890b9be79.js"
+   "botanic-dual-plush-tv-r19-b469a5fa01609ed0f887.js",
+   "botanic-tv-r19-3b77caf39ec405d79b82.js"
   ]
  },
  "totals": {
   "botanic-dual-plush": {
-   "strings": 1027,
-   "words": 9664
+   "strings": 1051,
+   "words": 9857
   },
   "botanic": {
    "strings": 761,
@@ -100,11 +100,11 @@
  "coverage": {
   "de": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -126,11 +126,11 @@
   },
   "sv": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -152,11 +152,11 @@
   },
   "da": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -178,11 +178,11 @@
   },
   "no": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -204,11 +204,11 @@
   },
   "fi": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -230,11 +230,11 @@
   },
   "it": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -256,11 +256,11 @@
   },
   "fr": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -282,11 +282,11 @@
   },
   "es": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -308,11 +308,11 @@
   },
   "nl": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -334,11 +334,11 @@
   },
   "pl": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -360,11 +360,11 @@
   },
   "el": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -386,11 +386,11 @@
   },
   "pt": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {
@@ -412,11 +412,11 @@
   },
   "cs": {
    "botanic-dual-plush": {
-    "strings": 1027,
+    "strings": 1051,
     "current": 0,
     "stale": 0,
-    "missing": 1027,
-    "words": 9664,
+    "missing": 1051,
+    "words": 9857,
     "pct": 0
    },
    "botanic": {

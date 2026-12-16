@@ -468,7 +468,7 @@
     function gallery() {
       var i = S.at.i, G = C.gallery, h;
       if (i < 0) {
-        h = '<div class="gh"><h1>Gallery</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div><ul class="gg">';
+        h = '<div class="gh"><h1>Gallery</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div><ul class="gg' + (G.length > 12 ? ' dg' : '') + '">';
         G.forEach(function (g, k) { h += '<li>' + btn('gt', a({ k: 'gal', i: k }), '<span class="im"><img src="' + g.thumb + '" alt="" loading="lazy" draggable="false"></span><span class="cp">' + esc(g.caption) + '</span>') + '</li>'; });
         return h + '</ul>';
       }
@@ -485,11 +485,35 @@
         '<div class="bgi"><img src="' + g.img + '" alt="' + esc(g.alt) + '" draggable="false"></div>';
     }
 
+    /* ----- A Closer Look 08, the exploded view (Revision 19.5): the picture has no words in it; the numbers, the two group names, the six layer bands and the
+       five chips are live text. A number, a band and its point in the list light together (hover, focus, touch); the 888 x 642 card is laid out in frame units */
+    function layerBoard(s) {
+      var L = s.layers, f = s.fig, PX = 120, PY = 12, PW = 744, K = PW / f.w, PH = f.h * K;   /* the picture sits right of a 120-unit gutter that holds the bracket, the group names and the numbers */
+      var h = '<div class="lyb" style="width:' + u(888) + ';height:' + u(642) + '"><img class="lyp" src="' + f.src + '" alt="' + esc(s.alt) + '" draggable="false" style="left:' + u(PX) + ';top:' + u(PY) + ';width:' + u(PW) + ';height:' + u(PH) + '">';
+      var mid = {}, top = {}, bot = {};
+      L.bands.forEach(function (b) {
+        var y0 = PY + b.y0 * K, y1 = PY + b.y1 * K; top[b.num] = y0; bot[b.num] = y1; mid[b.num] = (y0 + y1) / 2;
+        h += '<button type="button" class="bd" data-mk="' + b.num + '" tabindex="-1" aria-hidden="true" style="left:' + u(PX + 10) + ';top:' + u(y0) + ';width:' + u(PW - 20) + ';height:' + u(y1 - y0) + '"></button>';
+      });
+      L.groups.forEach(function (g) {
+        var y0 = top[pad(g.from)] + 4, y1 = bot[pad(g.to)] - 4;
+        h += '<div class="gb" style="top:' + u(y0) + ';height:' + u(y1 - y0) + '"></div><p class="gl" style="top:' + u(y0) + ';height:' + u(y1 - y0) + '">' + esc(g.label) + '</p>';
+      });
+      L.bands.forEach(function (b, i) {
+        var it = s.items[i];
+        h += '<i class="ld" style="top:' + u(mid[b.num]) + ';left:' + u(88) + ';width:' + u(PX + 14 - 88) + '"></i>' +
+          btn('mk', 'data-mk="' + b.num + '" aria-label="Layer ' + b.num + ': ' + esc(it.h) + '" style="left:' + u(58) + ';top:' + u(mid[b.num] - 15) + '"', esc(b.num));
+      });
+      h += '<ul class="chs" aria-label="' + esc(L.pill) + '" style="top:' + u(PY + PH + 14) + '">' + L.chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+      return h;
+    }
+
     /* ----- A Closer Look ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh"><p class="kk">' + esc(s.kicker) + '</p><h1>' + esc(s.title) + '</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div>';
-      h += '<div class="sfig">' + figure(s.fig, s.alt, 'sf') + '</div><div class="sic"><ol class="si">' + s.items.map(function (it) {
+      var L = s.layers;
+      var h = '<div class="sh' + (s.sub ? ' hs' : '') + '"><p class="kk">' + esc(s.kicker) + '</p><h1>' + esc(s.title) + '</h1>' + (s.sub ? '<p class="sb">' + rich(s.sub) + '</p>' : '') + btn('fb', 'data-back', esc(backLabel())) + '</div>';
+      h += '<div class="sfig' + (L ? ' lay' : '') + '">' + (L ? layerBoard(s) : figure(s.fig, s.alt, 'sf')) + '</div><div class="sic"><ol class="si' + (L ? ' six' : '') + '">' + s.items.map(function (it) {
         return '<li data-it="' + esc(it.num) + '"><p class="no">' + esc(it.num) + '</p><h2>' + esc(it.h) + '</h2><p>' + rich(it.b) + '</p></li>'; }).join('') + '</ol>';
       if (s.cta) h += (s.cta.film ? btn('fb dk cta', 'data-film', IC.pl + esc(s.cta.text)) : btn('fb dk cta', a(s.cta.to), esc(s.cta.text) + ' ' + IC.ch));
       h += '</div><div class="sn">' + btn('lk', a({ k: 'gal', i: -1 }), 'View Gallery ' + IC.ch) + '<nav aria-label="A Closer Look">' + C.studies.map(function (x, k) {
@@ -684,8 +708,10 @@
       if (!on) return;
       $$('[data-lg="' + n + '"],[data-it="' + n + '"],[data-mk="' + n + '"]').forEach(function (x) { x.classList.add('hi'); });
     }
+    R.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.six [data-it]'); if (t) markers(t.getAttribute('data-it'), true); });   /* a touch on a point lights its layer */
     R.addEventListener('focusin', function (e) { var m = e.target.getAttribute && e.target.getAttribute('data-mk'); if (m) markers(m, true); });
-    R.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-mk]'); if (t) markers(t.getAttribute('data-mk'), true); });
+    R.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-mk],.six [data-it]'); if (t) markers(t.getAttribute('data-mk') || t.getAttribute('data-it'), true); });
+    R.addEventListener('mouseout', function (e) { var t = e.target.closest && e.target.closest('.lyb [data-mk],.six [data-it]'); if (t && !(e.relatedTarget && t.contains && t.contains(e.relatedTarget))) markers('', false); });
     function valueOf(pk, val) {
       var i;
       if (pk === 'size') for (i = 0; i < D.sizes.length; i++) { if (D.sizes[i].dims.join('x') === val) return D.sizes[i]; }

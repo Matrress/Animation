@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { MODELS, FABRICS, CLIPS, PREVIEW_POSTERS } from './src/models.mjs';
 import { applyContent } from './src/content-r192.mjs';
 import { applyAmendments } from './src/content-r194.mjs';
+import { LAYERS, PICTURE, DP as LAYERS_MODEL } from './src/layers-r195.mjs';
 import { applyVideos, TAB_VIDEO } from './src/video-map.mjs';
 const SUPPLIED = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'source', 'rev192', 'content.json'), 'utf8'));
 
@@ -104,10 +105,11 @@ for (const key of Object.keys(MODELS)) {
 
   /* ---------- media: the book's pictures, content-addressed, flat beside the bundle ---------- */
   const MEDIA = path.join(HERE, 'source', key, 'media');
+  const MEDIA195 = path.join(HERE, 'source', key, 'media-r195');   /* Revision 19.5: the cleaned exploded view of Dual Plush (src/layers-r195.mjs) */
   const MEDIA193 = path.join(HERE, 'source', key, 'media-r193');   /* Revision 19.3: the drawings with their old green fills moved to the owner's palette (tools/recolor-r193.py); the sources stay as they are */
   function media(file) {
     if (!file) return null;
-    let p = path.join(MEDIA193, file); if (!fs.existsSync(p)) p = path.join(MEDIA, file);
+    let p = path.join(MEDIA195, file); if (!fs.existsSync(p)) p = path.join(MEDIA193, file); if (!fs.existsSync(p)) p = path.join(MEDIA, file);
     if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
     /* published as <stem>-<sha256 first 20 hex>.webp, the name the media publisher of the bridge gives it */
     const mm = /^([a-z]+)-[0-9a-f]{16}(-[a-z0-9]+)?\.(webp)$/.exec(file); if (!mm) throw new Error('unexpected medium name ' + file);
@@ -221,6 +223,22 @@ for (const key of Object.keys(MODELS)) {
   /* ---------- gallery, A Closer Look, Is It for Me? ---------- */
   const gallery = book.gallery.map((g) => ({ caption: g.caption, title: g.title, img: media(g.img.src), thumb: media(g.thumb.src), alt: g.title, about: R(g.about) }));
   const studies = book.closer.map((c) => ({ kicker: c.kicker, title: c.title, fig: fig(c.fig), alt: c.title, items: c.items, cta: button(c.cta) }));
+  /* Revision 19.5 (Botanic Dual Plush only): the exploded view as A Closer Look 08, one more photo at the end of the gallery (so no gallery number moves),
+     and a link to it on the row of "What Goes into Your Latex Mattress?" */
+  if (key === LAYERS_MODEL) {
+    if (studies.length !== 7 || gallery.length !== 12) throw new Error('the layers (Revision 19.5) expect 7 studies and 12 photos, found ' + studies.length + ' / ' + gallery.length);
+    studies.push({
+      kicker: LAYERS.kicker, title: LAYERS.title, sub: LAYERS.sub, alt: LAYERS.alt,
+      fig: { src: media(PICTURE.src), w: PICTURE.w, h: PICTURE.h, labels: [], links: [] },
+      layers: { pill: LAYERS.pill, groups: LAYERS.groups.map((g) => Object.assign({}, g)), bands: LAYERS.items.map((it) => ({ num: it.num, y0: it.y0, y1: it.y1 })), chips: LAYERS.chips.slice() },
+      items: LAYERS.items.map((it) => ({ num: it.num, h: it.h, b: it.b })),
+      cta: { text: LAYERS.cta.text, to: LAYERS.cta.to }
+    });
+    gallery.push({ caption: LAYERS.gallery.caption, title: LAYERS.gallery.caption, img: media(PICTURE.src), thumb: media(PICTURE.thumb), alt: LAYERS.alt, about: LAYERS.gallery.about });
+    const qrow = topics[0].qs[1].row;
+    if (qrow.length !== 2 || qrow[1].to.k !== 'study') throw new Error('the row of topic 0, question 1 is not the expected two links');
+    qrow.push({ text: LAYERS.link.text, to: LAYERS.link.to });
+  }
   const F = book.fit;
   const fit = { kicker: F.kicker, title: F.title, img: fig(F.img), alt: F.title, items: F.items, how: button(F.buttons[1]), choose: button(F.buttons[2]) };
 

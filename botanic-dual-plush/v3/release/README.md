@@ -28,3 +28,6 @@ Ecwid опциите, цените и размерите не са сменян�
 - `botanic-dual-plush/code/` съдържа новия `botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js`; снимките са същите. Original: без промяна.
 - `botanic-dual-plush/2-LIVE-775209252-product-description.html` сочи новия файл; `botanic/2-LIVE-831592302-…` е живото описание.
 - Живото сега (19.3): `rollback-r193/ROLLBACK-R193-*` (sha f8a5c6fd…, e2a2218e…) — и резервно копие, и връщане.
+
+## Ревизия 19.5 (Dual Plush, картинката със слоевете)
+Пакет в `release/botanic-dual-plush-r195/` (виж `docs/STATE.md`). Обновява само TV файла и описанието на 775209252; Original не е докоснат. Връщане: `ROLLBACK-775209252-product-description.html` там.
