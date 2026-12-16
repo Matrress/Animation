@@ -38,7 +38,7 @@ const MODELS = {
 
 /* ---------- the palette: Botanic's colours -> the approved Bio tokens (engine.css), by role ---------- */
 const BIO_DARK = ['#154963', '#154963', '#154963', '#154963', '#154963', '#26445B', '#3D5A70', '#5C7A91'];
-const BIO_ACC = ['#154963', '#004F72', '#1645A0', '#165ECA', '#006591', '#156399', '#1A5A86'];
+const BIO_ACC = ['#154963', '#004F72', '#004F72', '#006591', '#006591', '#156399', '#1A5A86'];
 const BIO_LINE = ['#83B8DC', '#9CC7E2', '#C9DFEE', '#D8E9F4'];
 const BIO_LIGHT = ['#E6F1FB', '#EEF5FC', '#F1F8FD', '#F4F9FC', '#F6FBFE', '#FFFFFF'];
 function rgbOf(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map((c) => c + c).join(''); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); }
@@ -48,6 +48,7 @@ function hsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g
 const L = (h) => hsl(rgbOf(h))[2];
 const near = (set, l) => set.reduce((a, b) => (Math.abs(L(b) - l) < Math.abs(L(a) - l) ? b : a));
 function bioColour(hex) {
+  if (['#A9C23A', '#CACA4A'].includes(hex.toUpperCase())) return '#00FFFD';   // Botanic's light olive on its dark cards: the owner's cyan lettering on the Bio teal cards (16 Dec)
   const [r, g, b] = rgbOf(hex), [h, s, l] = hsl([r, g, b]);
   if (l >= 0.995) return '#FFFFFF'; if (l <= 0.01) return '#000000';
   const green = s > 0.28 && h >= 40 && h <= 150;          // Botanic olive, lime, green: Bio's blue accents
@@ -69,15 +70,15 @@ function recolour(css) {
 /* the supplement: only what Botanic's sheet has no rule for (Bio's labelled illustrations, the closer looks, the written guide) */
 function extraCss(P) {
   const T = `#${P}-top.dd-std`;
-  return `${T} .dd-fx{margin:14px 0 6px}${T} .dd-fx__c{position:relative;container-type:inline-size;width:100%;background:#FFFFFF;border:1px solid #D8E9F4;border-radius:10px;overflow:hidden}` +
+  return `${T} .dd-dk .dd-title__b .dd-title__cm,${T} .dd-dk .dd-title__b span.dd-title__cm{color:#00FFFD!important}${T} .dd-fx{margin:14px 0 6px}${T} .dd-fx__c{position:relative;container-type:inline-size;width:100%;background:#FFFFFF;border:1px solid #D8E9F4;border-radius:10px;overflow:hidden}` +
     `${T} .dd-fx__c img{position:absolute;display:block;max-width:none;height:auto}${T} .dd-fx__l{position:absolute;white-space:nowrap;line-height:1.2;color:#154963;font-weight:500}` +
     `${T} .dd-fx__l.b,${T} .dd-fx__l strong{font-weight:600}${T} .dd-fx figcaption{margin-top:6px;font-size:13px;color:#3D5A70}` +
     `${T} .dd-cl{display:grid;gap:10px;margin:10px 0 0}${T} .dd-cl>div{background:#F6FBFE;border:1px solid #D8E9F4;border-radius:10px;padding:12px 14px}` +
-    `${T} .dd-cl b{display:block;color:#165ECA;font-size:12px;letter-spacing:.04em;text-transform:uppercase}${T} .dd-cl strong.h{display:block;margin:2px 0 4px;color:#154963}` +
+    `${T} .dd-cl b{display:block;color:#006591;font-size:12px;letter-spacing:.04em;text-transform:uppercase}${T} .dd-cl strong.h{display:block;margin:2px 0 4px;color:#154963}` +
     `@media(min-width:760px){${T} .dd-cl{grid-template-columns:repeat(3,1fr)}}` +
     `${T} .dd-wg h3{margin:18px 0 6px}${T} .dd-wg h4{margin:14px 0 4px}${T} .dd-wg img{max-width:100%;height:auto;border-radius:10px}${T} .dd-wg table{border-collapse:collapse;width:100%}${T} .dd-wg td,${T} .dd-wg th{border:1px solid #D8E9F4;padding:6px 8px;text-align:left}` +
-    `${T} .pk-for{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:6px;background:#165ECA;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}` +
-    `${T} .dd-rule--lo{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ol);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:500;color:var(--ink)}${T} .dd-rule--lo a{color:var(--ol2)!important;text-decoration:underline}${T} .pk-c.pk-rec{box-shadow:0 0 0 2px #165ECA}${T} .pk-xf{text-decoration:none}html:not(.ddtv-classic) ${T} .${P}-cmp{display:none}`;
+    `${T} .pk-for{display:inline-block;margin:0 0 6px;padding:2px 8px;border-radius:6px;background:#006591;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}` +
+    `${T} .dd-rule--lo{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ol);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:500;color:var(--ink)}${T} .dd-rule--lo a{color:var(--ol2)!important;text-decoration:underline}${T} .pk-c.pk-rec{box-shadow:0 0 0 2px #006591}${T} .pk-xf{text-decoration:none}html:not(.ddtv-classic) ${T} .${P}-cmp{display:none}`;
 }
 
 /* ---------- pictures ---------- */
@@ -190,7 +191,7 @@ function build(key) {
     ['Cover Options', COV.map((c) => esc(c[0])).join(' · ')], ['Cover Finish', 'Separate Covers · One Shared Cover'], ['Delivery', '20 Days · Custom Made to Order']]
     : [['Material', '100% Organic Dunlop Latex'], ['Depths', depths.map((d) => d.cm).join(' / ') + ' cm'], ['Firmness — by body weight', bands.map((b) => esc(b.name)).join(' · ') + '<small>One firmness per person — use your individual weight only</small>'],
       ['Cover Options', COV.map((c) => esc(c[0])).join(' · ')], ['Support Zones', 'Seven-Zone Capsule Core + Synchroniser'], ['Delivery', '20 Days · Custom Made to Order']];
-  const heroFig = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div class="dd-v__f"><img src="${esc(heroImg)}" alt="${esc(C.home.hero.alt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:${esc(C.home.hero.pos || '50% 50%')}"></div><figcaption>${BIO}${dual ? ' Dual Plush' : ''} · ${esc(C.home.tag.join(' '))}</figcaption></figure></div>`;
+  const heroFig = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div class="dd-v__f"><img src="${esc(heroImg)}" alt="${esc(C.home.hero.alt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:${esc(C.home.hero.pos || '50% 50%')}"></div><figcaption>${BIO}${dual ? ' Dual Plush' : ''} · 100% organic Dunlop latex ${dual ? 'mattress + topper' : 'mattress'}, custom made to order</figcaption></figure></div>`;
   const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">${esc(C.home.kicker.replace(/ Mattress( \+ Topper)?$/, (m) => m))} · 20 Days Delivery</p><h2 class="dd-title">${title}</h2>` +
     `<p class="dd-intro">${rich(C.home.opening)}</p></div>${gallery}` + heroFig +
     `<ul class="dd-key dd-n6">${key6.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` +

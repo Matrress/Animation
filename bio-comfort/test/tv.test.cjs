@@ -236,6 +236,10 @@ function serve(dir) {
         'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both' } }[model];
       const { ctx, page, R, errors } = await open(model, null);
       ok(clean(await R.locator('#hm h1').textContent()) === W.title, 'the television opens on the Welcome screen (' + W.title + ')');
+      { const op = clean(await R.locator('#hm .htg').textContent());
+        ok(/^Latest-generation/.test(op) && /Organic Latex|organic latex/.test(op) && !/Room for your shoulder|softer first touch/.test(op), 'the Welcome screen shows the model\'s opening text under its name (owner, 16 Dec)', op.slice(0, 80));
+        const box = await R.locator('#hm .htg').boundingBox(), lk = await R.locator('#hm .hlink').boundingBox();
+        ok(box && lk && box.y + box.height <= lk.y + 1, 'the opening text ends above the See Inside / Explore link', box && lk && Math.round(box.y + box.height) + ' vs ' + Math.round(lk.y)); }
       ok(await R.locator('#hm .pin').count() === 4 && await R.locator('#hm [data-hp="' + W.pts[0] + '"]').count() === 1 && await R.locator('#hm [data-hp="' + W.pts[1] + '"]').count() === 1, 'two points on the photo and two on the core');
       const imgs = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('#hm img')].map((i) => i.complete && i.naturalWidth > 0));
       ok(imgs.length >= 4 && imgs.every(Boolean), 'every Welcome picture loads (' + imgs.length + ')');

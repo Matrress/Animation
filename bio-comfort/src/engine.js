@@ -531,7 +531,7 @@
       var h = '<header class="oh"><img class="ologo" src="' + LOGO + '" alt=""><p class="obr">Divine DunlopDreams</p>' +
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Interactive View') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Classic View') + '</div></header>';
-      h += '<section class="hero"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg">' + HM.tag.map(esc).join(' <br>') + '</p>' +
+      h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>' +
         btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +

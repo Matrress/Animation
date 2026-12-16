@@ -1,7 +1,7 @@
 /* BC06 Experience TV. Every length is written in frame units of the 1440 x 1120 book page ("262u"); the build turns them into
    calc(var(--u) * 262), and the engine sets --u from the width the page gives the television. Colours are the book's own. */
 :host{all:initial;display:block}
-.bc{--u:1px;--ink:#154963;--ink2:#26445B;--blue:#006591;--blue2:#156399;--qa:#164E77;--line:#83B8DC;--soft:#E6F1FB;--dark:#154963;--bag:#1645A0;
+.bc{--u:1px;--ink:#154963;--ink2:#26445B;--blue:#006591;--blue2:#156399;--qa:#164E77;--line:#83B8DC;--soft:#E6F1FB;--dark:#154963;--bag:#004F72;
   --f:Chillax,"Chillax-Variable","Helvetica Neue",Arial,sans-serif;display:flex;justify-content:center;width:100%;color:var(--ink);font-family:var(--f);
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :where(.bc) *{box-sizing:border-box}
@@ -119,8 +119,8 @@
 .rs:hover{background:#F6FBFE}
 .bag{display:flex;flex-direction:column;align-items:center;justify-content:center;width:297u;height:74u;margin:10u 0 0 6u;border-radius:13u;background:#D8E6F3;color:#AFC2D4;cursor:default}
 .bag b{font-size:23u;font-weight:600}.bag span{font-size:15u;font-weight:400;margin-top:2u}
-.bag.ok{background:var(--bag);color:#fff;cursor:pointer;box-shadow:0 6u 18u rgba(22,69,160,.25)}
-.bag.ok:hover{background:#103A88}.bag.ok span{opacity:.9}
+.bag.ok{background:var(--bag);color:#fff;cursor:pointer;box-shadow:0 6u 18u rgba(0,79,114,.25)}
+.bag.ok:hover{background:#004F72}.bag.ok span{opacity:.9}
 
 /* ---------- All Topics / All Questions ---------- */
 .k-all .lt,.k-all .rt{display:none}
@@ -227,7 +227,7 @@
 .fcard{height:116u;border-radius:14u;padding:18u 20u;position:relative;display:block;text-align:left}
 .fcard span{display:block}.fcard:hover{filter:brightness(.97)}
 .fcard.on{box-shadow:inset 0 0 0 3u var(--blue2)}.fcard .fn{display:flex;align-items:center;gap:8u}.fcard .fn svg,.ccard .fn svg{color:var(--blue2);width:20u;height:20u}
-.fcard.f0{background:#F6F4FC}.fcard.f1{background:#ECF8FD}.fcard.f2{background:#F0FAF8}
+.fcard.f0{background:#EAF2FA}.fcard.f1{background:#ECF8FD}.fcard.f2{background:#F0FAF8}
 .fcard.sug{box-shadow:inset 0 0 0 2u var(--blue2)}
 .fn{font-size:23u;font-weight:600}.fr{font-size:19u;font-weight:600;margin-top:10u}
 .fs{position:absolute;left:20u;bottom:9u;font-size:13u;font-weight:600;color:var(--blue2)}
@@ -238,7 +238,7 @@
 .mc>span{display:block}.mc .dh{font-size:21u;font-weight:600;text-align:center;margin-bottom:14u}
 .lay{display:flex;flex-direction:column;gap:6u}
 .ly{display:grid;place-items:center;border-radius:6u;font-size:17u;font-weight:600}
-.ly.t{height:60u;background:#F6F4FC}.ly.m{height:94u;background:#ECF8FD}
+.ly.t{height:60u;background:#EAF2FA}.ly.m{height:94u;background:#ECF8FD}
 .mc .fr{font-size:17u;font-weight:600;margin-top:18u}
 .mc.sug .ly{box-shadow:inset 0 0 0 1.5u #9CC7E2}
 .fin .ly.t{height:83u}.fin .ly.m{height:125u}
@@ -252,7 +252,7 @@
 .ccard{display:flex;flex-direction:column;border-radius:16u;background:#F4F9FC;padding:10u 10u 16u;box-shadow:inset 0 0 0 1.5u #C9DFEE}
 .ccard:hover{filter:brightness(.97)}.ccard>span{display:block}
 .ctx{aspect-ratio:1/1;border-radius:10u;overflow:hidden;margin-bottom:12u;box-shadow:0 2u 8u rgba(21,73,99,.18)}.ctx img{display:block;width:100%;height:100%;object-fit:cover}
-.cv .ccard:nth-child(1){background:#F6F4FC}.cv .ccard:nth-child(2){background:#ECF8FD}.cv .ccard:nth-child(3){background:#F0FAF8}.cv .ccard:nth-child(4){background:#F7F3FA}
+.cv .ccard:nth-child(1){background:#EAF2FA}.cv .ccard:nth-child(2){background:#ECF8FD}.cv .ccard:nth-child(3){background:#F0FAF8}.cv .ccard:nth-child(4){background:#F0F6FB}
 .ccard.on{box-shadow:inset 0 0 0 3u var(--blue2);background:#E2F0FA}
 .ccard .fn{font-size:19u;display:flex;align-items:center;gap:6u;padding:0 6u}.ccard .fr{font-size:15u;font-weight:400;margin-top:6u;padding:0 6u}
 .cbtn{grid-template-columns:repeat(2,1fr);gap:16u 30u;margin-top:30u}
@@ -293,10 +293,10 @@
 /* Explore in the band leads back to the Welcome screen */
 a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bottom:2u solid transparent}a.ex:hover{border-bottom-color:var(--blue2);color:var(--blue2)}
 
-/* ---------- Welcome (BC08): the 1560 x 930 frame. Graphite #154963, sky #EEF5FC / #F4F9FC, blue #165ECA only for what responds ---------- */
+/* ---------- Welcome (BC08): the 1560 x 930 frame. Graphite #154963, sky #EEF5FC / #F4F9FC, blue #006591 only for what responds ---------- */
 .k-home :is(.hd,.band,.lt,.ct,.rt,.sv){display:none}
 .k-home .st{background:#fff}
-.hm{position:absolute;inset:0;--g:#154963;--b:#165ECA;color:var(--g)}
+.hm{position:absolute;inset:0;--g:#154963;--b:#006591;color:var(--g)}
 .hm[hidden]{display:none}
 .oh{position:absolute;left:0;top:0;width:1560u;height:78u;border-bottom:1u solid #DCE6EE;background:#fff}
 .ologo{position:absolute;left:36u;top:20u;width:36u;height:38u;object-fit:contain}
@@ -313,6 +313,10 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .hkk{font-size:15u;line-height:20u;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:#1A5A86}
 .ht1{font-size:56u;line-height:58u;font-weight:600;margin-top:16u;letter-spacing:-.01em}
 .htg{font-size:28u;line-height:37u;font-weight:400;margin-top:26u}
+/* the model's opening text under its name (owner, 16 Dec): the same words as the Classic card; the picture side is untouched */
+.htx{top:30u;width:410u}.ht1{margin-top:10u}.hero.two .ht1{font-size:42u;line-height:44u}
+.htg.op{font-size:14u;line-height:19u;margin-top:9u;color:var(--ink)}.htg.op b,.htg.op strong{font-weight:600}
+.hero .hlink{top:262u}
 .hlink{position:absolute;left:0;top:288u;font-size:19u;line-height:26u;font-weight:600;padding-bottom:4u;border-bottom:2u solid var(--b)}
 .hdn{position:absolute;left:0;top:326u;width:430u;font-size:14u;line-height:19u;color:#26445B}.hdn b{font-weight:600}
 .hlink i,.pin i,.hm1 i,.hlk i,.srev i{color:var(--b);margin-left:6u}
@@ -324,7 +328,7 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .ld{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 .ld line{stroke:var(--b);stroke-width:2;vector-effect:non-scaling-stroke}
 .dot{position:absolute;width:15u;height:15u;margin:-7.5u 0 0 -7.5u;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5u var(--b);z-index:2;pointer-events:none}
-.dot.on{background:var(--b);box-shadow:0 0 0 4u rgba(22,94,202,.22)}
+.dot.on{background:var(--b);box-shadow:0 0 0 4u rgba(0,101,145,.22)}
 .pin{position:absolute;z-index:3;transform:translate(-50%,-50%);min-height:44u;padding:0 20u;border-radius:22u;background:#fff;display:flex;align-items:center;font-size:17u;font-weight:600;white-space:nowrap;box-shadow:0 2u 10u rgba(21,73,99,.12)}
 .pin:hover{color:var(--b)}
 .pin.on{background:var(--b);color:#fff}.pin.on i{color:#fff}
@@ -380,7 +384,7 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .sel .bag{margin-top:auto;margin-bottom:30u;width:100%;min-height:70u;border-radius:9u;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--b);color:#fff;font-size:22u;font-weight:600;flex:none}
 .sel .bag span{font-size:13u;font-weight:500;opacity:.85;margin-top:2u}
 .sel .bag[disabled]{background:#AFC6DE;cursor:not-allowed}
-.sel .bag.ok:hover{background:#0F4FAD}
+.sel .bag.ok:hover{background:#00577F}
 
 .fcard .fr{margin-top:6u}
 .k-home .toast{left:1327u;top:96u;z-index:5}
@@ -425,7 +429,7 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .fx{list-style:none;margin:26u 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14u;flex:none}
 .fx.n2,.fx.n4{grid-template-columns:repeat(2,1fr)}
 .fx li{border-radius:12u;padding:22u 24u;display:flex;flex-direction:column;gap:6u;min-height:112u;justify-content:center;background:#EEF5FC}
-.fx li:nth-child(4n+2){background:#F0FAF8}.fx li:nth-child(4n+3){background:#F6F4FC}.fx li:nth-child(4n+4){background:#F7F3FA}
+.fx li:nth-child(4n+2){background:#F0FAF8}.fx li:nth-child(4n+3){background:#EAF2FA}.fx li:nth-child(4n+4){background:#F0F6FB}
 .fx b{font-size:23u;line-height:28u;font-weight:600}.fx span{font-size:16u;line-height:22u;color:#26445B}
 
 .secs.c2{display:grid;grid-template-columns:1fr 1fr;column-gap:30u;align-content:start}

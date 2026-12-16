@@ -139,3 +139,27 @@ the new opening texts, "Organic" instead of "Natural" in the Bio titles, and the
   landscape, iPad portrait and phone for both products. HawkScan not run (no app or key here). No order or payment was made.
 - Rollback: apply the first-release copy with the staged flow; its TV files are in `release/rollback-bio-sv-first-release/` and
   still on the media host.
+
+## Third release of 16 Dec 2026 (owner's corrections, published)
+
+The owner asked again for: the opening text under the model's name and model line **everywhere** (Classic card, Classic description,
+Interactive View first screen), the cyan lettering on the teal cards and one blue-green instead of the royal / violet blue.
+
+| | Bio Comfort (644897086) | Bio Comfort Dual Plush (775209253) |
+|---|---|---|
+| TV file | `bio-comfort-tv-c39da1faee483cc0fa83.js` | `bio-comfort-dual-plush-tv-dabb0fed6e4ba8caa5a1.js` |
+| Description (byte-for-byte readback) | sha256 `e15bb3fa…`, 248,567 characters | sha256 `9cf492e5…`, 235,291 characters |
+| Release copy | `release/bio-sv-2026-12-16c/LIVE-644897086-…html` | `release/bio-sv-2026-12-16c/LIVE-775209253-…html` |
+| Rollback = second release | `release/rollback-bio-sv-second-release/ROLLBACK-644897086-…html` (sha `e5a40441…`, TV `6b87ca74…`) | `…/ROLLBACK-775209253-…html` (sha `bfd4879d…`, TV `4fb1b950…`) |
+
+- First screen of the Interactive View: the opening text replaces the old two-line tagline (`.htg.op`, 14u on a 410u column; two-line
+  names are 42u); the link under it moved up to 262u. The picture side is untouched. A test checks the text and that it ends above the link.
+- Colours: `#165ECA / #1645A0 / #103A88 / #0F4FAD` (royal blue) -> `#006591 / #004F72 / #00577F` (Bio blue-green); lilac tints -> pale blue.
+  On the dark cards Botanic's light olive (`#A9C23A`, `#CACA4A`) -> cyan `#00FFFD` (title, "custom made", marks, links). The description
+  test fails if any royal / violet text colour is left, and checks the cyan title.
+- The photo caption under the Classic hero picture no longer repeats the old tagline.
+- Media: bridge PR #141, workflow green on the first run, both files read back by hash.
+- Tests: Classic View 162/162, TV regression 302/302 (fast mode), live check on divinedunlop.com all passed (desktop, iPad landscape and
+  portrait, phone) plus the live first-screen text on three sizes. HawkScan not run (no app or key here).
+- If a visitor still sees the previous page: Safari kept the old page; a reload (or closing the tab) loads the new one. The server already
+  returns the new description.

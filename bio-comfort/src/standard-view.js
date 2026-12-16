@@ -7,7 +7,7 @@
        sets a price or an option by itself. */
     var STD_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var STD_FAM = [   /* the Botanic size families (same widths), in the Bio blues */
-      { id: 'single', name: 'Single', c: '#165ECA', lo: 0, hi: 100 }, { id: 'smalldouble', name: 'Small Double', c: '#1A5A86', lo: 101, hi: 129 },
+      { id: 'single', name: 'Single', c: '#006591', lo: 0, hi: 100 }, { id: 'smalldouble', name: 'Small Double', c: '#1A5A86', lo: 101, hi: 129 },
       { id: 'double', name: 'Double', c: '#154963', lo: 130, hi: 149 }, { id: 'king', name: 'King', c: '#26445B', lo: 150, hi: 179 },
       { id: 'superking', name: 'Super King', c: '#3D5A70', lo: 180, hi: 199 }, { id: 'emperor', name: 'Emperor', c: '#5C7A91', lo: 200, hi: 9999 }];
     function stdFamOf(z) { for (var k = 0; k < STD_FAM.length; k++) if (z.dims[0] >= STD_FAM[k].lo && z.dims[0] <= STD_FAM[k].hi) return STD_FAM[k]; return STD_FAM[STD_FAM.length - 1]; }

@@ -387,7 +387,7 @@ function bundle(model, C) {
   host = onceRe(host, /bk\.textContent = 'Open the (Optimised Preview|Compact Module)';/, "bk.textContent = 'Open the Interactive View';", 'button 2');
   /* the Classic View's order card and "ready" bag button (the host's DDO_CSS, Botanic green): the approved Bio tokens instead (16 Dec) */
   for (const NAME of ['DDO_CSS = ', 'DDG_CSS = ']) { const i = host.indexOf(NAME), j = host.indexOf("';\n", i); if (NAME === 'DDG_CSS = ' && i < 0) continue; if (i < 0 || j < 0) throw new Error(NAME + 'not found');
-    const DDO = { '#3E6B1F': '#165ECA', '#2F5416': '#1645A0', 'rgba(62,107,31,.28)': 'rgba(22,94,202,.28)', '#26331A': '#154963', 'rgba(38,51,26,.10)': 'rgba(21,73,99,.10)',
+    const DDO = { '#3E6B1F': '#006591', '#2F5416': '#004F72', 'rgba(62,107,31,.28)': 'rgba(0,101,145,.28)', '#26331A': '#154963', 'rgba(38,51,26,.10)': 'rgba(21,73,99,.10)',
       '#33412A': '#26445B', '#D5DCC8': '#D8E9F4', '#4B5440': '#3D5A70', '#5A5A44': '#5C7A91', '#8A9477': '#9CC7E2', '#4B4732': '#3D5A70', '#C9DDA8': '#C9DFEE' };
     let blk = host.slice(i, j); for (const [f, t] of Object.entries(DDO)) blk = blk.split(f).join(t);
     if (/#(3E6B1F|2F5416|26331A|33412A|4B5440|4B4732|C9DDA8)|rgba\((62,107,31|38,51,26)/.test(blk)) throw new Error('a Botanic colour is left in ' + NAME);
