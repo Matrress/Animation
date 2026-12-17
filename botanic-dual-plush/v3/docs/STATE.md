@@ -83,3 +83,17 @@ Owner Review V3 на Dual Plush: 17 маршрута в `src/content-r194.mjs` (
 - Тестове: `test/v3-layers.cjs` 91/91 (TV на 3 размера, галерия, ред, Classic View на 1000/700/390 px), `v3-layout.cjs` 391/391, `v3-prod.cjs` 35/35 на живо, 9/9 на живо за новото.
   `v3-preview.cjs`: 9 проверки A3-A5 (филмът на превюто) не минават в тази среда и за двата модела, без връзка с промяната (филмите не се зареждат от пясъчника).
   HawkScan не е пускан (няма ключ).
+
+## Ревизия 19.6 (ПУБЛИКУВАНА 17 дек 2026: Botanic Dual Plush, Botanic Original, Bio Comfort, Bio Comfort Dual Plush)
+Искане на собственика (осем точки, 17 дек). Общият двигател `src/engine.js` е един за DP и Original, затова UI промените са и в двата файла; съдържанието на Original НЕ е променено (английско заключено), описанието му се сменя само по pointer.
+- **Галерия (всички модели)**: единична снимка със странични Prev/Next, лента с миниатюри (текущата с `on`/`aria-current`), Enlarge Photo, Read About It и „Continue Your Selection ›“. Клик върху снимка в ред/фигура (`.fig[data-gi]`, чип „Gallery“) отваря галерията; в Bio фигурите отварят галерията на собствения си въпрос (`q.qa.gallery`).
+- **DP**: „Custom Made to Order“ махнато от Discover (Original го запазва). **Dual Plush Concept**: нов раздел (study 7) със 4 избора - Topper Cover (слоеве 1+3), Latex Topper Core, Mattress Cover (4+6), Latex Mattress Core; същата картина в Combined Comfort (компактна, `layerCompact()`), `src/layers-r195.mjs` е единственият източник на думите.
+- **Бутон към превю модула**: Classic View на DP „Compact Module“ -> „Interactive View“ (Bio вече го има; Original не е пипан - заключен).
+- **Botanic**: „Explore Deeper“ е контурен бутон с тъмен диск (`.fb.ed`).
+- **Bio Comfort / Bio Comfort Dual Plush**: логото е махнато от TV (шапка, study, Overview), на негово място е името на модела (`NAME` от заглавието на hero), с място за горния текст.
+- **Точка 4 (превю филмът горе)**: в Overview филмът вече е горната картина, Discover „Meet the Botanic Dual Plush“ ползва същия плейър - без промяна. Долната лява снимка е на раздел Comfort.
+- **Не е направено**: стрелки/лента в Classic каруселта (изисква скрипт или hash връзки - съзнателно избегнато).
+- Файлове: DP `botanic-dual-plush-tv-r19-cb17e7ff4fefecbff09d.js`, Original `botanic-tv-r19-b9a0584311b6209d4f76.js`, Bio Comfort `bio-comfort-tv-9d94784d6b88765c6ff9.js`, Bio Dual `bio-comfort-dual-plush-tv-6bf0d1a5c5877501e96b.js`. Мост PR #143.
+- Описания (изцяло байт-по-байт проверени): DP `d531179f…` (163 966 знака; връщане `release/botanic-dual-plush-r196/ROLLBACK-*` = 19.5), Original `2f7c18ca…` (само pointer; връщане `release/botanic-r196/ROLLBACK-831592302-*`), Bio Comfort `2aecbb6a…` и Bio Dual `40c13e81…` (само pointer; връщане `bio-comfort/release/bio-r1217/ROLLBACK-*`).
+- Тестове: `v3-layout` 391/391, `v3-r196` 196/196 (`v3-layers.cjs` е заместен от него), `v3-walk` 1209 екрана без проблем, `v3-clips` 134/0, Bio `tv.test` 151/151 за всеки модел + `tv-r1217` 28/28, на живо `v3-prod` (DP и Original) всичко ok и количката празна; Bio pointer-ите са на живо. `v3-preview`: A3-A5 (филмът на превюто) не минават в тази среда (филми не се зареждат) - без връзка. HawkScan не е пускан (няма ключ).
+- i18n: DP 1048 низа / 9836 думи, Original 761 / 6263, UI 71; 13 езика на 0%, без остарели низове; преводите са частни.

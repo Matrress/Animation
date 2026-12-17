@@ -40,6 +40,7 @@
 
     /* ---------- icons ---------- */
     var IC = {
+      cam: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h2l1-1.5h5L13.5 5h2A1.5 1.5 0 0117 6.5v8A1.5 1.5 0 0115.5 16h-11A1.5 1.5 0 013 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
       ch: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       bk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -198,8 +199,7 @@
 
     function header() {
       var tv = S.view === 'tv';
-      return '<img class="logo" src="' + LOGO + '" alt="Divine DunlopDreams">' +
-        '<div class="nm"><p class="n1">' + esc(M.name) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
+      return '<div class="nm"><p class="n1">' + esc(NAME) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
         btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
         '<div class="vw" role="group" aria-label="View">' +
         btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Interactive View') +
@@ -212,9 +212,9 @@
     }
 
     /* the figure of an answer: the drawing from the book (no words in it) with its words as live text, and its links */
-    function figure(f, title, cls) {
+    function figure(f, title, cls, gal) {   /* gal: the gallery view that belongs to this answer (its own View Gallery link): the picture opens it */
       if (!f) return '';
-      var h = '<div class="fig ' + (cls || '') + '" style="width:calc(var(--u)*' + f.w + ');height:calc(var(--u)*' + f.h + ')">';
+      var h = '<div class="fig ' + (cls || '') + '"' + (gal ? ' data-gal=\'' + esc(JSON.stringify(gal)) + '\'' : '') + ' style="width:calc(var(--u)*' + f.w + ');height:calc(var(--u)*' + f.h + ')">';
       h += '<img src="' + f.src + '" alt="' + esc(f.alt || ('Illustration: ' + plain(title))) + '" draggable="false" style="left:calc(var(--u)*' + f.img.x + ');top:calc(var(--u)*' + f.img.y + ');width:calc(var(--u)*' + f.img.w + ');height:calc(var(--u)*' + f.img.h + ')">';
       (f.links || []).forEach(function (l) {
         if (!l.to) return;
@@ -223,6 +223,7 @@
       (f.labels || []).forEach(function (l) {
         h += '<span class="lb' + (l.bold ? ' b' : '') + '" style="left:calc(var(--u)*' + l.x + ');top:calc(var(--u)*' + l.y + ');font-size:calc(var(--u)*' + l.size + ')">' + rich(l.text) + '</span>';
       });
+      if (gal && !(f.links || []).length) h += btn('gz', a(gal) + ' aria-label="Open this picture in the Gallery"', IC.cam + 'Gallery');
       return h + '</div>';
     }
 
@@ -261,11 +262,11 @@
     function centreQuestion() {
       var q = qOf(S.at), qa = S.at.tab !== 'fe', h = tabs(qa) + '<h1 class="tt">' + esc(q.title) + '</h1>';
       if (qa) {
-        h += '<p class="lead' + (q.lead.replace(/\*/g, '').length > 280 ? ' lg' : '') + '">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title) + facts(q.qa.facts) + linkRow(q, 'qa');
+        h += '<p class="lead' + (q.lead.replace(/\*/g, '').length > 280 ? ' lg' : '') + '">' + rich(q.lead) + '</p>' + (q.note && !/Synchroniser/.test(q.lead) ? '<p class="lead nt">' + rich(q.note) + '</p>' : '') + figure(q.qa.fig, q.title, '', q.qa.gallery) + facts(q.qa.facts) + linkRow(q, 'qa');
         h += '<div class="parts">' + q.qa.parts.map(function (p) { return btn('pt', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), esc(p)); }).join('') + '</div>';
         h += '<div class="ft">' + btn('fb', a({ k: 'all' }), 'All Topics') + btn('fb pri', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'fe' }), 'Full Explanation' + IC.ch) + '</div>';
       } else {
-        h += (q.note ? '<p class="lead">' + rich(q.note) + '</p>' : '') + figure(q.fe.fig, q.title, 'fe') + linkRow(q, 'fe');
+        h += (q.note ? '<p class="lead">' + rich(q.note) + '</p>' : '') + figure(q.fe.fig, q.title, 'fe', q.fe.gallery) + linkRow(q, 'fe');
         h += '<div class="secs' + (q.fe.secs.length > 4 ? ' c2' : '') + '">' + q.fe.secs.map(function (s) { return '<section><h3>' + esc(s.h) + '</h3><p>' + rich(s.b) + '</p></section>'; }).join('') + '</div>';
         var n = QS[flat(S.at) + 1], nx = n ? C.topics[n.t].qs[n.q] : null;
         h += '<div class="ft">' + btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
@@ -320,7 +321,7 @@
     /* ----- A Closer Look: the nine studies ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh"><img class="logo" src="' + LOGO + '" alt=""><p class="n1">' + esc(M.name) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
+      var h = '<div class="sh"><p class="n1">' + esc(NAME) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
         btn('cx', 'data-back aria-label="Close A Closer Look"', IC.x) + '</div>';
       h += '<h1 class="stt">' + esc(s.title) + '</h1><p class="ssub">' + rich(s.sub) + '</p>' + figure(s.fig, s.title, 'sf');
       h += '<div class="si n' + s.items.length + '">' + s.items.map(function (it) { return '<section><p class="kk"><i>' + esc(it.num) + '</i>' + esc(it.kicker) + '</p><h3>' + esc(it.heading) + '</h3><p>' + rich(it.body) + '</p></section>'; }).join('') + '</div>';
@@ -494,6 +495,7 @@
        Support) and Your Selection with the shop's own choices, all at once. A point answers here (Quick Answer); In Depth opens the
        same question in the television; Explore brings the customer back with the point still open. ----- */
     var HM = C.home;
+    var NAME = HM.title.join(' ');   /* the model's name as the first screen titles it: Bio Comfort, Bio Comfort Dual Plush (it stands where the company logo was) */
     function hpOf(id) {
       var all = HM.points.concat(HM.core.points, [HM.link]);
       for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
@@ -528,7 +530,7 @@
     }
     function home() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0], img = p && p.img;
-      var h = '<header class="oh"><img class="ologo" src="' + LOGO + '" alt=""><p class="obr">Divine DunlopDreams</p>' +
+      var h = '<header class="oh"><p class="obr">' + esc(NAME) + '</p>' +
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Interactive View') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Classic View') + '</div></header>';
       h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>' +
@@ -656,6 +658,7 @@
 
     /* ---------- input ---------- */
     R.addEventListener('click', function (e) {
+      var gp = e.target.closest && e.target.closest('.fig[data-gal]'); if (gp && !e.target.closest('button,a')) { var ga = route(JSON.parse(gp.getAttribute('data-gal'))); if (ga.k === 'gal' && ga.i == null) ga.i = -1; go(ga); return; }   /* the picture itself, not a control on it */
       var el = e.target.closest ? e.target.closest('button,a') : null; if (!el || !R.contains(el)) return;
       var g = el.getAttribute('data-go');
       if (g) { e.preventDefault(); var at = route(JSON.parse(g)); if (at.k === 'gal' && at.i == null) at.i = -1; go(at); return; }

@@ -31,3 +31,6 @@ Ecwid опциите, цените и размерите не са сменян�
 
 ## Ревизия 19.5 (Dual Plush, картинката със слоевете)
 Пакет в `release/botanic-dual-plush-r195/` (виж `docs/STATE.md`). Обновява само TV файла и описанието на 775209252; Original не е докоснат. Връщане: `ROLLBACK-775209252-product-description.html` там.
+
+## Ревизия 19.6 (17 дек 2026, четири продукта)
+Пакети: `botanic-dual-plush-r196/` (код + 2-LIVE + ROLLBACK = 19.5), `botanic-r196/` (код, 2-LIVE 831592302 само с нов pointer, ROLLBACK = предишното живо), `bio-comfort/release/bio-r1217/` (2-LIVE + ROLLBACK за 644897086 и 775209253). Всичко е приложено през моста (ticket -> verify -> preview -> apply, readback байт по байт). Виж `docs/STATE.md`.

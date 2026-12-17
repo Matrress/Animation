@@ -221,6 +221,7 @@ for (const key of Object.keys(MODELS)) {
   if (!b0.sub) throw new Error('the band\'s first entry has no second line');
 
   /* ---------- gallery, A Closer Look, Is It for Me? ---------- */
+  const bandExtra = [];
   const gallery = book.gallery.map((g) => ({ caption: g.caption, title: g.title, img: media(g.img.src), thumb: media(g.thumb.src), alt: g.title, about: R(g.about) }));
   const studies = book.closer.map((c) => ({ kicker: c.kicker, title: c.title, fig: fig(c.fig), alt: c.title, items: c.items, cta: button(c.cta) }));
   /* Revision 19.5 (Botanic Dual Plush only): the exploded view as A Closer Look 08, one more photo at the end of the gallery (so no gallery number moves),
@@ -230,7 +231,7 @@ for (const key of Object.keys(MODELS)) {
     studies.push({
       kicker: LAYERS.kicker, title: LAYERS.title, sub: LAYERS.sub, alt: LAYERS.alt,
       fig: { src: media(PICTURE.src), w: PICTURE.w, h: PICTURE.h, labels: [], links: [] },
-      layers: { pill: LAYERS.pill, groups: LAYERS.groups.map((g) => Object.assign({}, g)), bands: LAYERS.items.map((it) => ({ num: it.num, y0: it.y0, y1: it.y1 })), chips: LAYERS.chips.slice() },
+      layers: { pill: LAYERS.pill, groups: LAYERS.groups.map((g) => Object.assign({}, g)), bands: LAYERS.items.reduce((a, it) => a.concat(it.bands.map((b) => ({ num: it.num, y0: b[0], y1: b[1] }))), []), chips: LAYERS.chips.slice() },
       items: LAYERS.items.map((it) => ({ num: it.num, h: it.h, b: it.b })),
       cta: { text: LAYERS.cta.text, to: LAYERS.cta.to }
     });
@@ -238,6 +239,10 @@ for (const key of Object.keys(MODELS)) {
     const qrow = topics[0].qs[1].row;
     if (qrow.length !== 2 || qrow[1].to.k !== 'study') throw new Error('the row of topic 0, question 1 is not the expected two links');
     qrow.push({ text: LAYERS.link.text, to: LAYERS.link.to });
+    /* Revision 19.6: Combined Comfort (Why Dual Plush?, and its mirror under What to Expect) shows the same picture as a compact board with its four buttons;
+       and the topic bar gets one more section, Dual Plush Concept, after Why Dual Plush?, which opens the screen */
+    [[1, 2], [7, 1]].forEach(([ti, qi]) => { const q = topics[ti].qs[qi]; if (q.label !== 'Combined Comfort') throw new Error('expected Combined Comfort at ' + ti + '.' + qi + ', found ' + q.label); q.lay = 1; });
+    bandExtra.push({ after: tIndex('Why Dual Plush?'), text: LAYERS.concept.text, to: LAYERS.concept.to });
   }
   const F = book.fit;
   const fit = { kicker: F.kicker, title: F.title, img: fig(F.img), alt: F.title, items: F.items, how: button(F.buttons[1]), choose: button(F.buttons[2]) };
@@ -292,7 +297,7 @@ for (const key of Object.keys(MODELS)) {
   const poster = media(o0.video.poster.src);
   const C = {
     model: { key, name: M.name, sub: M.sub, palette: M.palette, steps: M.steps, depths: M.depths, firmness: M.firmness, finishes: M.finishes || [], film: { youtube: M.film.youtube }, contactUrl: M.contactUrl },
-    topics, band, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
+    topics, band, bandExtra, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
     /* Revision 19.1: a cut-out that is taller than the rail's photo band is shown whole (contained), never cropped */
     selCut: book.selection.photo.pw / book.selection.photo.ph < 2.5,
     film: { poster, preview: M.film.preview, secs: M.film.secs }, clips, fabrics: FABRICS, stepPages, research

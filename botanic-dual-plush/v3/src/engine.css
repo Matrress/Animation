@@ -201,10 +201,21 @@
 .gt .im{height:106u;width:100%;display:flex;align-items:center;justify-content:center}
 .gt img{max-width:100%;max-height:100%;object-fit:contain}
 .gt .cp{font-size:16u;font-weight:600;margin-top:7u;text-align:center;line-height:1.15}
-.m-gal .gm,.m-big .gm{left:26u;top:184u;width:1114u;height:651u;background:var(--w);display:flex;align-items:center;justify-content:center;padding:10u 17u;cursor:zoom-in}
+.m-gal .gm,.m-big .gm{left:110u;top:184u;width:946u;height:560u;background:var(--w);display:flex;align-items:center;justify-content:center;padding:8u 6u;cursor:zoom-in}
+.m-gal .gx,.m-big .gx{top:184u;width:84u;height:560u;background:var(--w);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8u;font-size:17u;font-weight:600;color:var(--dark)}
+.gx.pr{left:26u}.gx.nx{left:1056u;flex-direction:column-reverse}
+.gx svg{width:34u;height:34u;padding:7u;border-radius:50%;background:var(--sel);box-sizing:border-box;transition:background .15s}
+.gx:hover svg,.gx:focus-visible svg{background:var(--text);color:#fff}
+.m-gal .gs,.m-big .gs{left:26u;top:744u;width:1114u;height:91u;background:var(--w);list-style:none;display:flex;gap:7u;align-items:center;padding:0 20u;border-top:1.5u solid var(--sel)}
+.gs li{flex:1 1 0;min-width:0;max-width:92u}
+.gsb{width:100%;height:66u;border-radius:9u;padding:3u;display:flex;align-items:center;justify-content:center;border:2.5u solid transparent;background:var(--bg);opacity:.78}
+.gsb:hover{opacity:1;border-color:var(--line)}
+.gsb.on{opacity:1;border-color:var(--dark);background:var(--w)}
+.gsb img{max-width:100%;max-height:100%;object-fit:contain}
+
 .gm img{max-width:100%;max-height:100%;object-fit:contain}
-.m-gal .gn,.m-big .gn{left:26u;top:835u;width:1114u;height:100u;background:var(--w);border-radius:0 0 20u 20u;display:flex;align-items:center;gap:14u;padding:0 14u}
-.gn p{font-size:20u;font-weight:600;margin:0 auto}
+.m-gal .gn,.m-big .gn{left:26u;top:835u;width:1114u;height:100u;background:var(--w);border-radius:0 0 20u 20u;display:flex;align-items:center;gap:14u;padding:0 20u}
+.gn p{font-size:20u;font-weight:600;margin:0 auto 0 6u}
 .ov{left:0;top:0;width:1560u;height:960u;background:rgba(33,27,24,.94);z-index:20}
 .bgh{position:absolute;left:30u;top:20u;width:1500u;display:flex;align-items:center;gap:14u;color:#fff}
 .bgh h1{font-size:26u;font-weight:600;margin-right:auto}
@@ -235,18 +246,18 @@
 .lyb .mk:hover,.lyb .mk.hi{background:var(--dark);box-shadow:0 0 0 3u var(--w),0 0 0 6u var(--dark)}
 .lyb .chs{position:absolute;left:24u;right:24u;list-style:none;display:flex;gap:8u;height:46u}
 .lyb .chs li{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8u;border-radius:10u;background:var(--sel);color:var(--text);font-size:13u;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
-.si.six{display:grid;grid-template-rows:repeat(6,1fr);height:calc(100% - 4u)}
-.si.six li{margin:0;padding:8u 8u 6u 54u;min-height:0;overflow:hidden}
-.si.six .no{top:10u;font-size:18u;left:6u}
-.si.six h2{font-size:20u;line-height:1.2}
-.si.six p{font-size:15u;margin-top:3u;line-height:1.28}
+.si.six{display:grid;grid-template-rows:repeat(4,1fr);height:calc(100% - 4u)}
+.si.six li{margin:0;padding:12u 8u 8u 54u;min-height:0;overflow:hidden}
+.si.six .no{top:14u;font-size:20u;left:6u}
+.si.six h2{font-size:23u;line-height:1.2}
+.si.six p{font-size:17u;margin-top:4u;line-height:1.3}
 .si.six .no{margin-top:0}
 .m-study .sic:has(.si.six){padding:14u 26u 0}
 .m-study .sic:has(.si.six) .cta{height:54u;bottom:22u}
 .m-study .sic:has(.si.six) .si.six{height:calc(100% - 82u)}
 .si.six li.hi{background:var(--sel)}
-.pt .m-study .sic:has(.si.six) .si.six{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-auto-flow:column;column-gap:30u;height:calc(100% - 92u)}
-.pt .si.six p{font-size:17u}
+.pt .m-study .sic:has(.si.six) .si.six{grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,1fr);grid-auto-flow:column;column-gap:30u;height:calc(100% - 92u)}
+.pt .si.six p{font-size:19u}
 .si{list-style:none}
 .si li{position:relative;padding:12u 8u 26u 58u;border-bottom:1.5u solid var(--sel);margin-bottom:12u;border-radius:10u}
 .si li:last-child{border-bottom:0}
@@ -579,3 +590,34 @@
 .dsel .zt.on .rd svg path{stroke:var(--text)}
 .dsel .lv.sug .tag,.dsel .lv .tag{background:var(--acc);border-color:var(--acc);color:var(--acct)}
 .dsel .lv.on .tag{background:var(--acc);border-color:var(--acc);color:var(--acct)}
+
+/* Revision 19.6: a picture that is also a gallery photo says so, and opens the gallery at that photo */
+.fig[data-gi]>img{cursor:zoom-in}
+.fig .gz{position:absolute;right:8u;bottom:8u;height:34u;padding:0 14u 0 11u;border-radius:9u;background:rgba(255,255,255,.93);color:var(--dark);font-size:14.5u;font-weight:600;display:flex;align-items:center;gap:7u;z-index:4;box-shadow:0 1u 6u rgba(0,0,0,.18)}
+.fig .gz svg{width:17u;height:17u}
+.fig .gz:hover,.fig .gz:focus-visible{background:var(--text);color:#fff}
+
+/* Revision 19.6 (Botanic family): Explore Deeper is the second main action of the Overview: outlined, with a dark arrow disc, easy to tell from every other button */
+.oac .fb.ed{height:56u;padding:0 8u 0 26u;gap:16u;border-radius:28u;background:var(--w);color:var(--text);border:2.5u solid var(--text);font-size:19u;font-weight:700;box-shadow:0 3u 10u rgba(56,54,38,.16)}
+.oac .fb.ed .ec{width:38u;height:38u;border-radius:50%;background:var(--text);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .18s}
+.oac .fb.ed .ec svg{width:19u;height:19u}
+.oac .fb.ed:hover,.oac .fb.ed:focus-visible{background:var(--text);color:#fff;box-shadow:0 5u 14u rgba(56,54,38,.28)}
+.oac .fb.ed:hover .ec,.oac .fb.ed:focus-visible .ec{background:#fff;color:var(--text);transform:translateX(3u)}
+
+/* Revision 19.6: the echo of a selection's second band, the compact board of Combined Comfort, and the topic bar with its extra section */
+.lyb .mk.ek{cursor:default;opacity:.92}
+.lyb .mk.ek.hi{background:var(--dark);box-shadow:0 0 0 3u var(--w),0 0 0 6u var(--dark)}
+.qf.lq{left:30u;width:700u;align-items:flex-start;justify-content:flex-start}
+.lyc .mk{width:20u;height:20u;font-size:10u}
+.lyc .ld{border-top-width:1.5u}
+.lyc .bd{border-radius:8u}
+.lyc .lyl{position:absolute;top:0;height:100%;list-style:none;display:grid;grid-template-rows:repeat(4,1fr);gap:8u}
+.lyc .lyl li{min-height:0}
+.lyc .lyi{width:100%;height:100%;display:flex;align-items:center;gap:12u;padding:0 14u;border-radius:11u;background:var(--sel);color:var(--text);font-size:18u;font-weight:600;text-align:left;line-height:1.2;border:2u solid transparent;transition:background .15s,border-color .15s}
+.lyc .lyi b{flex:none;width:30u;height:30u;border-radius:50%;background:var(--text);color:#fff;font-size:13u;display:flex;align-items:center;justify-content:center}
+.lyc .lyi:hover,.lyc .lyi:focus-visible,.lyc .lyi.hi{background:var(--w);border-color:var(--dark)}
+.lyc .lyi:hover b,.lyc .lyi.hi b,.lyc .lyi:focus-visible b{background:var(--dark)}
+.band.b7{grid-template-columns:repeat(7,1fr)}
+.pt .band.b7{grid-template-columns:repeat(7,1fr)}
+.band.b7 .tb{font-size:15.5u;padding:0 4u}
+.tb.ex{color:var(--dark);border-bottom:2u solid var(--line)}
