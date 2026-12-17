@@ -1,0 +1,2301 @@
+{
+ "instructions": [
+  "Apply the supplied British English copy to the latest working local versions of the two named products. Check product ID before editing. Use the same content in the existing TV and standard views. Do not publish.",
+  "Match by product, section and current button. Plan numbers and q references belong to the supplied documents. Verify the match in the active project and retain its internal keys. If a match is ambiguous, leave that entry untouched and report it.",
+  "Use the display label for the button and any existing topic heading. Replace the summary with Quick Answer and each existing detail title and body with the corresponding Deep Dive text in order. Never display reference codes or editorial notes.",
+  "Keep the existing navigation, media, links, fonts, text emphasis and layout. Leave all purchasing, selection, guidance calculations and product data untouched. Keep the existing location of 7-Zone under Support. Reuse shared answers in What to Expect.",
+  "Make no new claims or copy changes. If a supplied measurement, commercial term or care instruction conflicts with the active product record, retain the active value and flag the difference. Check both views for missing text, overflow and incorrect links. Return a brief exception list and a local preview."
+ ],
+ "exception": "Dual Plush, Support, How Support Feels (plan 29, q28) has two paragraphs in the plan and one detail screen in the route table. Keep both paragraphs together in q28p0. If the working version already separates them, retain its split. Apply the same rule to q44.",
+ "models": [
+  {
+   "model": "Botanic Original",
+   "product_id": 831592302,
+   "opening": {
+    "line": "Original Dunlop Solution for Healthy Sleep",
+    "material": "100% Natural Dunlop Latex Mattress",
+    "summary": "Stay close to the surface as the latex adapts to your shape and supports your weight.",
+    "tabs": [
+     {
+      "ref": "home",
+      "button": "Comfort",
+      "title": "Support You Can Relax Into",
+      "quick_answer": "Your shoulders settle, your waist stays supported and you can turn freely. That balance is what makes natural latex feel comfortable.",
+      "reuse_deep_dive": "q5"
+     },
+     {
+      "ref": "ha",
+      "button": "Adaptation",
+      "title": "As You Turn",
+      "quick_answer": "The latex gives beneath your shoulder and springs back where your weight has lifted. You feel the change straight away.",
+      "reuse_deep_dive": "q23"
+     },
+     {
+      "ref": "hs",
+      "button": "Support",
+      "title": "Close to the Surface",
+      "quick_answer": "The core carries your weight and limits deeper sinking. The pattern of openings gives your shoulder room while supporting your pelvis.",
+      "reuse_deep_dive": "q15"
+     }
+    ]
+   },
+   "what_to_expect": {
+    "q28": "q5",
+    "q29": "q26",
+    "q30": "q16"
+   },
+   "topics": [
+    {
+     "plan": 1,
+     "section": "Discover",
+     "current_button": "Introduction",
+     "button": "Introduction",
+     "ref": "q0",
+     "quick_answer": "Botanic Original gives you the springy, supported feel of 100% natural Dunlop latex. Your shoulders and hips can settle while you stay close to the surface.",
+     "deep_dive": [
+      {
+       "ref": "q0p0",
+       "title": "The Original Dunlop Design",
+       "text": "We have worked with this classic construction for years. A pattern of openings lets the latex give more beneath your shoulders and offer more resistance beneath your pelvis."
+      },
+      {
+       "ref": "q0p1",
+       "title": "In the Film",
+       "text": "Watch the Botanic Original film for an overall view. The cutaway in the gallery shows the channels inside the latex in closer detail."
+      }
+     ]
+    },
+    {
+     "plan": 2,
+     "section": "Discover",
+     "current_button": "Custom made",
+     "button": "Custom Made",
+     "ref": "q1",
+     "quick_answer": "Choose the depth, firmness and cover of your organic latex mattress. We make it to fit your bed.",
+     "deep_dive": [
+      {
+       "ref": "q1p0",
+       "title": "Made for You",
+       "text": "Start with the dimensions of your bed base. Check the finished height you want alongside your bed frame. Use your weight and height to find a suitable firmness, then choose the fabric you prefer against your bedding."
+      }
+     ]
+    },
+    {
+     "plan": 3,
+     "section": "Discover",
+     "current_button": "At a glance",
+     "button": "At a Glance",
+     "ref": "q2",
+     "quick_answer": "One overall firmness, seven support zones and a choice of four removable covers. The finished depths are 20, 24 and 26 cm.",
+     "deep_dive": [
+      {
+       "ref": "q2p0",
+       "title": "Inside Each Depth",
+       "text": "The stated depth includes the cover. The 24 cm and 26 cm versions also have an internal seven-zone latex Synchroniser. It works with the core to support you across the surface. The 20 cm version has no Synchroniser."
+      }
+     ]
+    },
+    {
+     "plan": 4,
+     "section": "Discover",
+     "current_button": "Who it is for",
+     "button": "Who It Is For",
+     "ref": "q3",
+     "quick_answer": "If you already know and like the feel of a natural latex mattress, Botanic Original brings you that familiar resilience. It also suits anyone who values the quality and origin of organic latex.",
+     "deep_dive": [
+      {
+       "ref": "q3p0",
+       "title": "A Familiar Feel",
+       "text": "You can settle into the surface, then turn without waiting for the impression of your last position to fade. That quick return gives Dunlop latex its familiar spring."
+      },
+      {
+       "ref": "q3p1",
+       "title": "A Classic Construction",
+       "text": "The core carries your weight across the bed. The pattern of perforations gives your shoulders room to settle and helps keep your pelvis supported within the same overall firmness."
+      },
+      {
+       "ref": "q3p2",
+       "title": "Ventilation Through the Core",
+       "text": "The channels you can see in the latex work alongside tiny connected cells within it. Together they give air a path through the material you sleep on."
+      }
+     ]
+    },
+    {
+     "plan": 5,
+     "section": "Discover",
+     "current_button": "Honest promise",
+     "button": "Honest Promise",
+     "ref": "q4",
+     "quick_answer": "Expect steady support and a surface that adapts as soon as you move. The right firmness for your proportions brings those two qualities into balance.",
+     "deep_dive": [
+      {
+       "ref": "q4p0",
+       "title": "What to Look for",
+       "text": "Lie in your usual position. Your shoulders should have room to settle, your waist should feel supported and you should be able to turn comfortably. These are more useful signs of a good fit than how the edge feels when you sit down."
+      }
+     ]
+    },
+    {
+     "plan": 6,
+     "section": "Comfort",
+     "current_button": "What to expect",
+     "button": "What to Expect",
+     "ref": "q5",
+     "quick_answer": "Comfort is the balance between support and adaptation. Your natural latex mattress carries your weight while the surface follows the shape of your body.",
+     "deep_dive": [
+      {
+       "ref": "q5p0",
+       "title": "Sitting and Lying Down",
+       "text": "Sitting concentrates your weight in a small area. Lie down and the same weight spreads across your shoulders, back, pelvis and legs. The latex can feel quite different once you stretch out."
+      },
+      {
+       "ref": "q5p1",
+       "title": "Support and Adaptation",
+       "text": "On your side, your shoulder needs room while your waist needs contact. With a firmness suited to your weight and height, the latex can meet both needs at once."
+      }
+     ]
+    },
+    {
+     "plan": 7,
+     "section": "Comfort",
+     "current_button": "Who it is for",
+     "button": "Who It Is For",
+     "ref": "q6",
+     "quick_answer": "If you like to feel supported close to the surface and change position freely, this is the kind of comfort to look for.",
+     "deep_dive": [
+      {
+       "ref": "q6p0",
+       "title": "Your Sleeping Position",
+       "text": "If you sleep on your side, notice how your shoulder settles. On your back, pay attention to the support beneath your pelvis. If you often turn between the two, the quick recovery of latex is particularly noticeable."
+      }
+     ]
+    },
+    {
+     "plan": 8,
+     "section": "Comfort",
+     "current_button": "Your first ten days",
+     "button": "Your First Ten Days",
+     "ref": "q7",
+     "quick_answer": "Allow yourself at least ten nights to get used to the feel of natural latex, especially if you have slept on a different material for years.",
+     "deep_dive": [
+      {
+       "ref": "q7p0",
+       "title": "Settling In",
+       "text": "Use your usual pillow and bedding. Over the first few mornings, notice where you felt comfortable, where you felt pressure and how easily you changed position during the night."
+      }
+     ]
+    },
+    {
+     "plan": 9,
+     "section": "Comfort",
+     "current_button": "Keeps you on the surface",
+     "button": "Keeps You on the Surface",
+     "ref": "q8",
+     "quick_answer": "Your shoulders and hips settle into the latex while the rest of your body stays supported near the surface.",
+     "deep_dive": [
+      {
+       "ref": "q8p0",
+       "title": "How You Settle",
+       "text": "The surface gives most where your body presses into it. As your waist comes into contact with the latex, a wider area shares your weight."
+      },
+      {
+       "ref": "q8p1",
+       "title": "How You Move",
+       "text": "Roll from your back onto one side. The area you leave regains its shape while the latex under your shoulder and hip begins to give."
+      }
+     ]
+    },
+    {
+     "plan": 10,
+     "section": "Comfort",
+     "current_button": "Latex behaviour",
+     "button": "Latex Behaviour",
+     "ref": "q9",
+     "quick_answer": "Press the latex and it gives under your hand. Lift your hand and it springs back. You feel that same immediate response each time you turn.",
+     "deep_dive": [
+      {
+       "ref": "q9p0",
+       "title": "Support",
+       "text": "Press with one hand, then rest your whole forearm on the bed. Spreading the load changes how far the surface gives."
+      },
+      {
+       "ref": "q9p1",
+       "title": "Weight and Density",
+       "text": "Your weight tells us how much load the core needs to carry. Density tells us how much latex foam there is in a given volume."
+      },
+      {
+       "ref": "q9p2",
+       "title": "Elasticity",
+       "text": "When you roll over, the latex recovers where you lift away. It is ready to support you again as soon as you move back."
+      },
+      {
+       "ref": "q9p3",
+       "title": "The Dunlop Process",
+       "text": "Liquid latex from rubber trees becomes resilient foam in a mould. The mould also forms the channels visible in the core."
+      }
+     ]
+    },
+    {
+     "plan": 11,
+     "section": "Comfort",
+     "current_button": "How density works",
+     "button": "How Density Works",
+     "ref": "q10",
+     "quick_answer": "Dense Dunlop latex can feel yielding at the surface and still give substantial support. Density alone cannot tell you how firm it will feel.",
+     "deep_dive": [
+      {
+       "ref": "q10p0",
+       "title": "Density, Firmness and Recovery",
+       "text": "Take two equal-sized pieces of foam. The heavier one is denser. How much force it takes to compress each piece tells you about firmness. How it springs back tells you about elasticity. You feel all three qualities when you lie down."
+      }
+     ]
+    },
+    {
+     "plan": 12,
+     "section": "Benefits",
+     "current_button": "Origin",
+     "button": "Origin",
+     "ref": "q11",
+     "quick_answer": "Natural latex starts as a milky liquid tapped from the rubber tree, Hevea brasiliensis.",
+     "deep_dive": [
+      {
+       "ref": "q11p0",
+       "title": "Natural Bio Origin",
+       "text": "Look at the cup beneath the cut in the bark. The white liquid collected there is the raw material for the latex in Botanic Original."
+      },
+      {
+       "ref": "q11p1",
+       "title": "From Liquid to Latex Foam",
+       "text": "The Dunlop process turns this liquid into a resilient, porous material. Its structure allows it to flex under your weight and recover when you move."
+      }
+     ]
+    },
+    {
+     "plan": 13,
+     "section": "Benefits",
+     "current_button": "Proven benefits",
+     "button": "Proven Benefits",
+     "ref": "q12",
+     "quick_answer": "Your shoulder can settle into the surface while your waist stays supported. That local response is one of the most useful qualities of natural latex.",
+     "deep_dive": [
+      {
+       "ref": "q12p0",
+       "title": "Close Contact",
+       "text": "Lie on your side and draw one arm forwards. As the shape of your shoulder changes, the latex adjusts around it. The rest of the core continues to carry your weight."
+      },
+      {
+       "ref": "q12p1",
+       "title": "Everyday Use",
+       "text": "The latex flexes and recovers each time you turn. An even, supportive base and the care routine supplied with your organic latex mattress help it perform as intended."
+      }
+     ]
+    },
+    {
+     "plan": 14,
+     "section": "Benefits",
+     "current_button": "Why latex",
+     "button": "Why Latex?",
+     "ref": "q13",
+     "quick_answer": "We use latex from rubber trees for the way it supports you, springs back as you turn and lets air move through the bed while you sleep.",
+     "deep_dive": [
+      {
+       "ref": "q13p0",
+       "title": "Response",
+       "text": "Some memory foams hold an impression for a while. With Dunlop latex, the spot you have just moved away from springs back promptly."
+      },
+      {
+       "ref": "q13p1",
+       "title": "Natural Latex",
+       "text": "The rubber tree supplies the latex. Once moulded, the same material can support your hips and flex around the curve of your waist."
+      },
+      {
+       "ref": "q13p2",
+       "title": "Airflow",
+       "text": "Look at one of the larger openings. The channel runs into the core, where much finer connected cells also let air pass."
+      },
+      {
+       "ref": "q13p3",
+       "title": "Comparing Value",
+       "text": "Compare organic latex mattresses of the same size and depth. Check what supports you inside each one, which cover is included and how the surface responds when you move."
+      }
+     ]
+    },
+    {
+     "plan": 15,
+     "section": "Benefits",
+     "current_button": "Custom made",
+     "button": "Custom Made",
+     "ref": "q14",
+     "quick_answer": "Two people with the same size bed can need quite different support. We match the firmness to your build, independently of the size of your bed.",
+     "deep_dive": [
+      {
+       "ref": "q14p0",
+       "title": "What Each Choice Changes",
+       "text": "Depth sets the finished height. Firmness affects how the core carries your weight. The cover determines which fabric surrounds the latex. Each choice answers a different need."
+      }
+     ]
+    },
+    {
+     "plan": 16,
+     "section": "Support",
+     "current_button": "Bearing force",
+     "button": "Bearing Force",
+     "ref": "q15",
+     "quick_answer": "Support is the way the dense latex core carries your weight. You feel it beneath your pelvis and in the gentle contact along your waist.",
+     "deep_dive": [
+      {
+       "ref": "q15p0",
+       "title": "Carrying Your Weight",
+       "text": "On your back, your pelvis loads a wider area than the curve above it. The core resists deeper compression beneath your pelvis while the surface follows your lower back."
+      },
+      {
+       "ref": "q15p1",
+       "title": "Support for Your Build",
+       "text": "Two people of the same weight can load the surface differently. Height and body proportions help explain why the same firmness can feel different to each person."
+      }
+     ]
+    },
+    {
+     "plan": 17,
+     "section": "Support",
+     "current_button": "How support feels",
+     "button": "How Support Feels",
+     "ref": "q16",
+     "quick_answer": "Good support can feel gentle. Your hip should have room to settle while your waist still feels held.",
+     "deep_dive": [
+      {
+       "ref": "q16p0",
+       "title": "In Your Usual Position",
+       "text": "Lie with your usual pillow. Let your shoulders relax, then notice whether you can rest comfortably without bracing yourself or shifting to find support."
+      }
+     ]
+    },
+    {
+     "plan": 18,
+     "section": "Support",
+     "current_button": "Keeps you on the surface",
+     "button": "Keeps You on the Surface",
+     "ref": "q17",
+     "quick_answer": "You can feel the latex give beneath you without feeling sunk into the bed. The core supports you as soon as your weight settles.",
+     "deep_dive": [
+      {
+       "ref": "q17p0",
+       "title": "Where You Settle",
+       "text": "The latex compresses beneath your hips. As it resists further compression, you feel the support that keeps you close to the surface."
+      },
+      {
+       "ref": "q17p1",
+       "title": "When You Turn",
+       "text": "Your shoulder starts to take more weight as you roll onto your side. The latex responds straight away, so the support moves with you."
+      }
+     ]
+    },
+    {
+     "plan": 19,
+     "section": "Support",
+     "current_button": "Support + adaptation",
+     "button": "Support + Adaptation",
+     "ref": "q18",
+     "quick_answer": "Support carries your weight. Adaptation follows your contours. Your choice of firmness affects how the two feel together.",
+     "deep_dive": [
+      {
+       "ref": "q18p0",
+       "title": "Density and Elasticity",
+       "text": "Dense latex forms the supporting structure. Its elasticity lets individual areas give and recover as the load changes."
+      },
+      {
+       "ref": "q18p1",
+       "title": "Finding the Balance",
+       "text": "Notice your shoulder and pelvis together. You want room for the shoulder to settle and enough resistance under the pelvis to keep your body comfortably aligned."
+      }
+     ]
+    },
+    {
+     "plan": 20,
+     "section": "Support",
+     "current_button": "How density works",
+     "button": "How Density Works",
+     "ref": "q19",
+     "quick_answer": "Density describes the mass of latex foam in a given volume. Your body also feels how strongly the core resists compression.",
+     "deep_dive": [
+      {
+       "ref": "q19p0",
+       "title": "What Supports You",
+       "text": "A dense piece of latex can still flex easily. Its firmness and the way the channels are arranged determine how far each area gives under load. That is why the support at the pelvis can differ from the feel at the shoulder."
+      }
+     ]
+    },
+    {
+     "plan": 21,
+     "section": "Adaptation",
+     "current_button": "Elasticity",
+     "button": "Elasticity",
+     "ref": "q23",
+     "quick_answer": "Elasticity is the immediate give and return of the latex. The surface changes shape with you as you roll from your back onto your side.",
+     "deep_dive": [
+      {
+       "ref": "q23p0",
+       "title": "Instant Response",
+       "text": "As your back lifts away, the latex beneath it regains its shape. At the same time the area under your shoulder starts to compress."
+      },
+      {
+       "ref": "q23p1",
+       "title": "Shoulders and Pelvis",
+       "text": "Your shoulder and hip now press into a smaller area. The latex yields at those points while maintaining contact beneath your waist."
+      },
+      {
+       "ref": "q23p2",
+       "title": "Adjustable Bases",
+       "text": "Flexible latex can follow the movement of a compatible base. Check the suitability of your particular construction before using an adjustable bed."
+      }
+     ]
+    },
+    {
+     "plan": 22,
+     "section": "Adaptation",
+     "current_button": "Why it matters",
+     "button": "Why It Matters",
+     "ref": "q24",
+     "quick_answer": "A shoulder, a waist and a hip make three very different shapes. Local adaptation lets more of your body rest against the surface.",
+     "deep_dive": [
+      {
+       "ref": "q24p0",
+       "title": "How Contact Changes",
+       "text": "Imagine lying on your side with a gap beneath your waist. As the shoulder and hip settle and the latex meets the waist, more of the surface shares the load."
+      }
+     ]
+    },
+    {
+     "plan": 23,
+     "section": "Adaptation",
+     "current_button": "Support + adaptation",
+     "button": "Support + Adaptation",
+     "ref": "q25",
+     "quick_answer": "Your body changes shape against the bed each time you turn. The latex adjusts at the points of contact while the core continues to support you.",
+     "deep_dive": [
+      {
+       "ref": "q25p0",
+       "title": "The Shape You Leave",
+       "text": "As you turn away from one shoulder, the latex beneath it recovers. You can move back onto a level surface."
+      },
+      {
+       "ref": "q25p1",
+       "title": "The Shape You Make",
+       "text": "The other shoulder now needs room. The latex gives there while continuing to support your waist and pelvis."
+      }
+     ]
+    },
+    {
+     "plan": 24,
+     "section": "Adaptation",
+     "current_button": "How it feels",
+     "button": "How It Feels",
+     "ref": "q26",
+     "quick_answer": "The first thing you may notice is the give beneath your shoulder. The next is how closely the latex follows the curve of your side.",
+     "deep_dive": [
+      {
+       "ref": "q26p0",
+       "title": "First Impression",
+       "text": "Press with your palm to feel the local response. Lie down to feel how it works along the full length of your body."
+      },
+      {
+       "ref": "q26p1",
+       "title": "Shoulders and Hips",
+       "text": "Give yourself time to settle on your side. Notice the difference between the wider points at your shoulder and hip and the narrower area at your waist."
+      },
+      {
+       "ref": "q26p2",
+       "title": "Movement",
+       "text": "Bring a knee forwards or roll onto your back. The pressure shifts and the surface changes shape with you."
+      }
+     ]
+    },
+    {
+     "plan": 25,
+     "section": "Adaptation",
+     "current_button": "Adjustable beds",
+     "button": "Adjustable Beds",
+     "ref": "q27",
+     "quick_answer": "The flexible latex core can follow the head and leg sections of a compatible adjustable bed.",
+     "deep_dive": [
+      {
+       "ref": "q27p0",
+       "title": "Sleeping Positions",
+       "text": "Compare the position you use for sleep with the raised position you use for reading. The latex needs to follow the base through its range of movement."
+      },
+      {
+       "ref": "q27p1",
+       "title": "As the Base Moves",
+       "text": "Check the compatibility of the base and your chosen construction together. Please ask us about Extra Firm before ordering for an adjustable bed."
+      }
+     ]
+    },
+    {
+     "plan": 26,
+     "section": "7-Zone",
+     "current_button": "Zone map",
+     "button": "Zone Map",
+     "ref": "q20",
+     "quick_answer": "Follow the seven zones from head to foot. Compare the openings beneath your shoulders with those beneath your pelvis.",
+     "deep_dive": [
+      {
+       "ref": "q20p0",
+       "title": "Reading the Map",
+       "text": "The shoulder area has more room to compress. The pelvic area leaves more latex to carry the load. This difference is designed to help your spine rest in a natural line."
+      }
+     ]
+    },
+    {
+     "plan": 27,
+     "section": "7-Zone",
+     "current_button": "How 7 zones work",
+     "button": "How 7 Zones Work",
+     "ref": "q21",
+     "quick_answer": "You choose one overall firmness. The size and spacing of the perforations allow seven areas of the same latex core to respond differently.",
+     "deep_dive": [
+      {
+       "ref": "q21p0",
+       "title": "One Core",
+       "text": "The zones are moulded into the latex. The material continues from one zone to the next."
+      },
+      {
+       "ref": "q21p1",
+       "title": "The Perforations",
+       "text": "A more open pattern gives the shoulder room to settle. Where more latex remains between openings, the core offers greater resistance beneath the pelvis."
+      },
+      {
+       "ref": "q21p2",
+       "title": "Your Alignment",
+       "text": "On your side, this difference helps your shoulders and pelvis settle in proportion. The aim is a natural spinal alignment. Your height and position affect where you meet each zone."
+      }
+     ]
+    },
+    {
+     "plan": 28,
+     "section": "7-Zone",
+     "current_button": "Zone by zone",
+     "button": "Zone by Zone",
+     "ref": "q22",
+     "quick_answer": "The seven zones follow the shape of your body from your head to your ankles. Each area shares the load with the next.",
+     "deep_dive": [
+      {
+       "ref": "q22p0",
+       "title": "Head to Pelvis",
+       "text": "Trace the support from the head and neck to the shoulders, lower back and pelvis. The shoulder area gives more, the waist stays in contact and the pelvis receives steadier support."
+      },
+      {
+       "ref": "q22p1",
+       "title": "Thighs to Ankles",
+       "text": "The remaining areas follow your thighs, calves and ankles. The shape and weight of your legs change along that length."
+      },
+      {
+       "ref": "q22p2",
+       "title": "Air Channels",
+       "text": "The same openings that shape the local response also provide routes for air within the core."
+      }
+     ]
+    },
+    {
+     "plan": 29,
+     "section": "Ventilation",
+     "current_button": "Airflow",
+     "button": "Airflow",
+     "ref": "q31",
+     "quick_answer": "Natural latex is porous. The larger channels you can see and the tiny connected cells within the latex both allow air to move.",
+     "deep_dive": [
+      {
+       "ref": "q31p0",
+       "title": "Warmth",
+       "text": "Air moving through the latex helps disperse warmth near your body. Your duvet and the temperature of your room also affect how warm you feel."
+      },
+      {
+       "ref": "q31p1",
+       "title": "Moisture",
+       "text": "Moisture can collect in the fabric closest to you overnight. Air passing around the cover and through the core helps it disperse."
+      },
+      {
+       "ref": "q31p2",
+       "title": "Two Scales of Airflow",
+       "text": "The texture of latex may remind you of the fine pores in skin. Inside the foam, tiny connected cells form paths for air between the larger moulded channels."
+      }
+     ]
+    },
+    {
+     "plan": 30,
+     "section": "Ventilation",
+     "current_button": "Why it matters",
+     "button": "Why It Matters",
+     "ref": "q32",
+     "quick_answer": "You spend hours in contact with the same surface. Airflow gives warmth and moisture a way to disperse while you rest.",
+     "deep_dive": [
+      {
+       "ref": "q32p0",
+       "title": "Before Bed",
+       "text": "Let the room air and check that your bedding is dry. A heavy duvet can hold warmth close to you even when air moves freely through the latex."
+      },
+      {
+       "ref": "q32p1",
+       "title": "In the Morning",
+       "text": "Fold the duvet back so the surface can air. Leave space for air to circulate beneath your organic latex mattress as well."
+      }
+     ]
+    },
+    {
+     "plan": 31,
+     "section": "Hypoallergenic",
+     "current_button": "What we claim",
+     "button": "What We Claim",
+     "ref": "q33",
+     "quick_answer": "Botanic Original has a breathable natural latex core and a washable cover. These features help you care for the surface you sleep on.",
+     "deep_dive": [
+      {
+       "ref": "q33p0",
+       "title": "What This Means",
+       "text": "The core contains natural rubber latex. A washable cover can help you keep the surface clean, but no cover can guarantee a reaction-free night."
+      },
+      {
+       "ref": "q33p1",
+       "title": "In Daily Use",
+       "text": "Let the bedding air before making the bed. The zip lets you remove the fabric closest to your sheets for washing."
+      }
+     ]
+    },
+    {
+     "plan": 32,
+     "section": "Hypoallergenic",
+     "current_button": "Why it works",
+     "button": "Why It Works",
+     "ref": "q34",
+     "quick_answer": "Air can circulate inside the latex. The removable fabric around it lets you clean the outside separately.",
+     "deep_dive": [
+      {
+       "ref": "q34p0",
+       "title": "Materials and Airflow",
+       "text": "Connected cells let air move within the core. Keeping the space under the bed clear helps air circulate around it too."
+      },
+      {
+       "ref": "q34p1",
+       "title": "Dust and Mites",
+       "text": "Dust can settle on bedding and the outer cover. Include both in your cleaning routine, even when the latex beneath is well ventilated."
+      }
+     ]
+    },
+    {
+     "plan": 33,
+     "section": "Hypoallergenic",
+     "current_button": "Hygiene and allergies",
+     "button": "Hygiene and Allergies",
+     "ref": "q35",
+     "quick_answer": "Check the natural rubber latex in the core and the fibres in your chosen cover separately, especially if you know you react to a particular material.",
+     "deep_dive": [
+      {
+       "ref": "q35p0",
+       "title": "Hygiene",
+       "text": "Unzip the cover and take it off the latex before washing. Let it dry completely before putting it back."
+      },
+      {
+       "ref": "q35p1",
+       "title": "Allergies and Asthma",
+       "text": "The fabric is the outer surface. The natural rubber latex remains inside with every cover option. Check the full material specification against your sensitivities."
+      }
+     ]
+    },
+    {
+     "plan": 34,
+     "section": "Hypoallergenic",
+     "current_button": "Cleaner sleep",
+     "button": "Cleaner Sleep",
+     "ref": "q36",
+     "quick_answer": "Airing and washing do different jobs. Air helps moisture disperse, while washing removes dust from the fabric closest to you.",
+     "deep_dive": [
+      {
+       "ref": "q36p0",
+       "title": "Moisture and Mites",
+       "text": "Fold back the bedding in the morning. Let the surface dry before making the bed, particularly after a warm night."
+      },
+      {
+       "ref": "q36p1",
+       "title": "Dust and Ventilation",
+       "text": "Include both the bedding and the outer cover in your cleaning routine. Leave room for air to move beneath your organic latex mattress."
+      }
+     ]
+    },
+    {
+     "plan": 35,
+     "section": "Hypoallergenic",
+     "current_button": "Zip and washing",
+     "button": "Zip and Washing",
+     "ref": "q37",
+     "quick_answer": "All four Botanic cover fabrics unzip for washing. The latex core stays out of the washing machine.",
+     "deep_dive": [
+      {
+       "ref": "q37p0",
+       "title": "Care Label",
+       "text": "Remove the fabric and follow the sewn-in instructions. The maximum wash temperature is 40°C. Allow the cover to dry completely before refitting it."
+      }
+     ]
+    },
+    {
+     "plan": 36,
+     "section": "Hypoallergenic",
+     "current_button": "Realistic picture",
+     "button": "Realistic Picture",
+     "ref": "q38",
+     "quick_answer": "Your pillow, bedding and room all affect the surface you sleep on. A washable cover is one part of that wider routine.",
+     "deep_dive": [
+      {
+       "ref": "q38p0",
+       "title": "What You Can Control",
+       "text": "Choose a fabric you can care for regularly. Air the bedding, wash the removable fabric according to its label and keep the space around the bed ventilated."
+      }
+     ]
+    },
+    {
+     "plan": 37,
+     "section": "Certifications",
+     "current_button": "Certifications",
+     "button": "Certifications",
+     "ref": "q39",
+     "quick_answer": "Each certificate has a specific scope. Look for the material tested, the test performed or the production process covered.",
+     "deep_dive": [
+      {
+       "ref": "q39p0",
+       "title": "Materials",
+       "text": "A document can apply to the latex foam or to the cover textile. Check the name of the material against the part you want to know about."
+      },
+      {
+       "ref": "q39p1",
+       "title": "Testing",
+       "text": "For an emissions result, look for the tested sample, the standard and the result in the relevant report. A material test may answer a different question."
+      },
+      {
+       "ref": "q39p2",
+       "title": "Factory",
+       "text": "Production controls follow materials through processing and packing. Factory management standards describe how the plant manages these processes."
+      },
+      {
+       "ref": "q39p3",
+       "title": "Eurogarant",
+       "text": "The Eurogarant information brings together European origin, production and guarantees. The structural warranty sets out the terms for the latex core."
+      }
+     ]
+    },
+    {
+     "plan": 38,
+     "section": "Certifications",
+     "current_button": "Three plants in Europe",
+     "button": "Three Plants in Europe",
+     "ref": "q40",
+     "quick_answer": "The Botanic production network includes latex manufacturing facilities in Germany, Belgium and Italy.",
+     "deep_dive": [
+      {
+       "ref": "q40p0",
+       "title": "European Factories",
+       "text": "The network overview shows where production takes place across Europe. For the origin of your own organic latex mattress, refer to the manufacturing information supplied with your order."
+      }
+     ]
+    },
+    {
+     "plan": 39,
+     "section": "Certifications",
+     "current_button": "Where it is made",
+     "button": "Where It Is Made",
+     "ref": "q41",
+     "quick_answer": "Botanic Original lists Germany as its manufacturing location. You can trace the specification of your own organic latex mattress through the product label and order details.",
+     "deep_dive": [
+      {
+       "ref": "q41p0",
+       "title": "OEKO-TEX®",
+       "text": "Look for the product class and named material on the relevant certificate. These tell you which part of the product the test covers."
+      },
+      {
+       "ref": "q41p1",
+       "title": "Oversight",
+       "text": "Production checks follow the material from processing through to packing. The factory standards describe how that work is managed."
+      },
+      {
+       "ref": "q41p2",
+       "title": "Origin",
+       "text": "The rubber tree gives us the raw material. The manufacturing location tells you where the liquid latex becomes the resilient core you sleep on."
+      },
+      {
+       "ref": "q41p3",
+       "title": "Traceability",
+       "text": "Keep your order confirmation and the product label together. They help us identify the exact specification if you contact us later."
+      }
+     ]
+    },
+    {
+     "plan": 40,
+     "section": "Warranty",
+     "current_button": "Warranty + gift",
+     "button": "Warranty + Gift",
+     "ref": "q42",
+     "quick_answer": "The latex core carries a 15-year structural warranty. The Botanic Original offer includes two Classic natural latex pillows.",
+     "deep_dive": [
+      {
+       "ref": "q42p0",
+       "title": "Structural Warranty",
+       "text": "Keep your order details. The warranty conditions explain the requirements for the supporting base, care of the latex and the assessment process."
+      },
+      {
+       "ref": "q42p1",
+       "title": "Included Pillows",
+       "text": "Your order summary lists the items supplied with your organic latex mattress. Check it for the two Classic natural latex pillows included in the offer."
+      }
+     ]
+    },
+    {
+     "plan": 41,
+     "section": "Warranty",
+     "current_button": "Covers and warranty",
+     "button": "Covers and Warranty",
+     "ref": "q43",
+     "quick_answer": "The 15-year structural warranty covers the latex core. Separate terms apply to the removable textile cover.",
+     "deep_dive": [
+      {
+       "ref": "q43p0",
+       "title": "Cover and Core",
+       "text": "For fabric wear or zip damage, refer to the terms for the cover. Follow the sewn-in care instructions when you wash or refit it."
+      }
+     ]
+    },
+    {
+     "plan": 42,
+     "section": "Warranty",
+     "current_button": "Conditions",
+     "button": "Conditions",
+     "ref": "q44",
+     "quick_answer": "The structural indentation threshold is 12% of the total depth of your organic latex mattress.",
+     "deep_dive": [
+      {
+       "ref": "q44p0",
+       "title": "How to Measure",
+       "text": "Remove the bedding and follow the measurement method in the warranty conditions. Use the stated overall depth of your model when checking the threshold."
+      }
+     ]
+    },
+    {
+     "plan": 43,
+     "section": "Delivery",
+     "current_button": "Made to order",
+     "button": "Made to Order",
+     "ref": "q45",
+     "quick_answer": "We make your organic latex mattress to order using the size, depth, firmness and fabric you confirm.",
+     "deep_dive": [
+      {
+       "ref": "q45p0",
+       "title": "Your Order",
+       "text": "Check the finished dimensions against your bed base. The order summary records the firmness and cover fabric that will go into production."
+      },
+      {
+       "ref": "q45p1",
+       "title": "Manufacture",
+       "text": "Once your specification is confirmed, we make your organic latex mattress to those details. Your order confirmation gives the delivery estimate."
+      }
+     ]
+    },
+    {
+     "plan": 44,
+     "section": "Delivery",
+     "current_button": "What to expect",
+     "button": "What to Expect",
+     "ref": "q46",
+     "quick_answer": "Your organic latex mattress arrives in protective wrapping and a zipped transport bag. Leave enough room to carry it through to your bedroom.",
+     "deep_dive": [
+      {
+       "ref": "q46p0",
+       "title": "Packaging",
+       "text": "Keep the wrapping and transport bag in place until you reach the room where you will use it."
+      },
+      {
+       "ref": "q46p1",
+       "title": "Access",
+       "text": "Measure the narrowest doorway, turns on the stairs and the lift entrance. Compare these with the full dimensions of your organic latex mattress."
+      },
+      {
+       "ref": "q46p2",
+       "title": "Delivery Team",
+       "text": "Confirm your floor level, access and any special handling with the delivery team in advance. Check which services your booking includes."
+      }
+     ]
+    },
+    {
+     "plan": 45,
+     "section": "Delivery",
+     "current_button": "Delivery journey",
+     "button": "Delivery Journey",
+     "ref": "q47",
+     "quick_answer": "You receive updates as your order moves from confirmation through production and dispatch to your door.",
+     "deep_dive": [
+      {
+       "ref": "q47p0",
+       "title": "Order Progress",
+       "text": "We confirm your specification, make and pack your organic latex mattress, then dispatch it. Keep your order number handy when arranging delivery."
+      },
+      {
+       "ref": "q47p1",
+       "title": "Updates and Cost",
+       "text": "Use the latest update to plan for arrival. Your confirmation shows the delivery arrangements and any separately booked services."
+      }
+     ]
+    },
+    {
+     "plan": 46,
+     "section": "Delivery",
+     "current_button": "Installation",
+     "button": "Installation",
+     "ref": "q48",
+     "quick_answer": "Prepare the bed base and clear a route to the bedroom. Leave your organic latex mattress in its transport bag until it reaches the room.",
+     "deep_dive": [
+      {
+       "ref": "q48p0",
+       "title": "Prepare",
+       "text": "Check that the base is clean, even and supportive. Leave enough space to position the latex mattress without forcing it around tight corners."
+      },
+      {
+       "ref": "q48p1",
+       "title": "Unpack",
+       "text": "Open the transport bag carefully. Keep sharp tools away from the cover and check the product label against your order."
+      },
+      {
+       "ref": "q48p2",
+       "title": "Position",
+       "text": "Centre the latex mattress on the base, check the orientation on the label and make sure the edges are supported before adding bedding."
+      },
+      {
+       "ref": "q48p3",
+       "title": "Care",
+       "text": "Keep the supplied care instructions. Follow the turning schedule for your particular construction and check the base regularly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "model": "Botanic Dual Plush",
+   "product_id": 775209252,
+   "opening": {
+    "line": "Two Firmness Levels for More Adaptive Comfort",
+    "material": "100% Natural Dunlop Latex Mattress and Latex Topper",
+    "summary": "The organic latex mattress supports you. The organic latex topper adapts to your shape. You stay close to the surface.",
+    "tabs": [
+     {
+      "ref": "home",
+      "button": "Comfort",
+      "title": "Two Firmness Levels Together",
+      "quick_answer": "Feel the give of the latex topper at your shoulder and the steady support of the latex mattress beneath your hips.",
+      "reuse_deep_dive": "q13"
+     },
+     {
+      "ref": "ha",
+      "button": "Adaptation",
+      "title": "Closer Contact",
+      "quick_answer": "The latex topper follows the curve from your shoulder to your waist. As you move, it springs back and adjusts to your new position.",
+      "reuse_deep_dive": "q36"
+     },
+     {
+      "ref": "hs",
+      "button": "Support",
+      "title": "Support Beneath You",
+      "quick_answer": "The latex mattress carries your weight and limits deeper sinking. The latex topper gives your shoulders room to settle.",
+      "reuse_deep_dive": "q24"
+     }
+    ]
+   },
+   "what_to_expect": {
+    "q42": "q13",
+    "q43": "q7",
+    "q44": "q28",
+    "q45": "q40"
+   },
+   "topics": [
+    {
+     "plan": 1,
+     "section": "Why Dual Plush?",
+     "current_button": "The concept",
+     "button": "The Concept",
+     "ref": "q5",
+     "quick_answer": "Two neighbouring firmness levels work together. The organic latex mattress supports your body. The organic latex topper adapts more closely to your shape.",
+     "deep_dive": [
+      {
+       "ref": "q5p0",
+       "title": "Two Distinct Roles",
+       "text": "The latex mattress carries your weight across the bed. The separate latex topper gives more readily where your shoulders and hips meet the surface."
+      },
+      {
+       "ref": "q5p1",
+       "title": "Matched Firmness",
+       "text": "We pair the two levels in a set order. First we look at the support your proportions call for. The adjacent level gives you a more adaptive surface while keeping that support close."
+      }
+     ]
+    },
+    {
+     "plan": 2,
+     "section": "Why Dual Plush?",
+     "current_button": "Between firmnesses",
+     "button": "Between Firmnesses",
+     "ref": "q6",
+     "quick_answer": "If you are torn between two firmness levels, Dual Plush lets you have the support of one and the first touch of the other.",
+     "deep_dive": [
+      {
+       "ref": "q6p0",
+       "title": "Between Two Levels",
+       "text": "You may like the way one firmness holds your hips yet prefer how the neighbouring level feels at your shoulder. Dual Plush brings those two responses together."
+      },
+      {
+       "ref": "q6p1",
+       "title": "How They Pair",
+       "text": "In the Safe Mix, for example, the Firm latex mattress supports you beneath a Medium latex topper. The difference is one step, so the support still feels close."
+      }
+     ]
+    },
+    {
+     "plan": 3,
+     "section": "Why Dual Plush?",
+     "current_button": "Combined comfort",
+     "button": "Combined Comfort",
+     "ref": "q7",
+     "quick_answer": "As you settle, the latex topper follows the curve of your body. At the same time, you can feel the latex mattress supporting you underneath.",
+     "deep_dive": [
+      {
+       "ref": "q7p0",
+       "title": "First Contact",
+       "text": "Lie on your side. The first movement you feel is the latex topper giving beneath your shoulder. It can change shape locally as you shift your arm."
+      },
+      {
+       "ref": "q7p1",
+       "title": "The Two Roles",
+       "text": "Your pelvis places a broader load on the bed. The latex mattress carries that load while the latex topper continues to follow the smaller curves at your waist."
+      }
+     ]
+    },
+    {
+     "plan": 4,
+     "section": "Why Dual Plush?",
+     "current_button": "Confidence",
+     "button": "Confidence",
+     "ref": "q8",
+     "quick_answer": "If you prefer more direct support after trying Dual Plush at home, place the latex topper underneath and sleep on the latex mattress.",
+     "deep_dive": [
+      {
+       "ref": "q8p0",
+       "title": "Start with Support",
+       "text": "The supporting firmness needs to suit your weight and height. This gives you a reliable starting point whichever surface you prefer."
+      },
+      {
+       "ref": "q8p1",
+       "title": "More Adaptation",
+       "text": "With the latex topper above the latex mattress, you feel the more adaptive of the two firmness levels first. Try it in your usual sleeping position."
+      },
+      {
+       "ref": "q8p2",
+       "title": "More Direct Support",
+       "text": "If you prefer the feel of the supporting latex mattress, place the latex topper beneath it. Follow the handling instructions for your cover arrangement. You keep both pieces and change which one you sleep on."
+      }
+     ]
+    },
+    {
+     "plan": 5,
+     "section": "Why Dual Plush?",
+     "current_button": "Your weight decides",
+     "button": "Your Weight Decides",
+     "ref": "q9",
+     "quick_answer": "Your weight gives us a starting point for support. Your height helps us judge how that weight is distributed over the bed.",
+     "deep_dive": [
+      {
+       "ref": "q9p0",
+       "title": "Your Build",
+       "text": "Two people can weigh the same and have different proportions. A taller person may spread that weight over a larger area, changing how far the latex gives."
+      },
+      {
+       "ref": "q9p1",
+       "title": "Your Preference",
+       "text": "Once the support suits your build, think about where you would like more give. For many sleepers the difference is easiest to feel at the shoulder."
+      },
+      {
+       "ref": "q9p2",
+       "title": "The Pair",
+       "text": "The latex mattress provides the underlying resistance. We then match it with a latex topper one firmness level away to give you more room at the shoulder."
+      }
+     ]
+    },
+    {
+     "plan": 6,
+     "section": "Why Dual Plush?",
+     "current_button": "Precision",
+     "button": "Precision",
+     "ref": "q10",
+     "quick_answer": "Dual Plush fine-tunes the feel using two closely matched firmness levels. Each has a specific job.",
+     "deep_dive": [
+      {
+       "ref": "q10p0",
+       "title": "Precision at the Surface",
+       "text": "The latex topper responds to smaller changes in pressure as you turn your shoulder or draw a knee forwards."
+      },
+      {
+       "ref": "q10p1",
+       "title": "Precision Beneath You",
+       "text": "The latex mattress supports the wider load. With those two roles covered, the design needs no third or fourth comfort component."
+      }
+     ]
+    },
+    {
+     "plan": 7,
+     "section": "Why Dual Plush?",
+     "current_button": "Adapt your comfort",
+     "button": "Adapt Your Comfort",
+     "ref": "q11",
+     "quick_answer": "With separate covers you can lift, turn and air the latex topper on its own. A shared cover holds the two pieces together.",
+     "deep_dive": [
+      {
+       "ref": "q11p0",
+       "title": "Changing the Feel",
+       "text": "If you want to compare the two surfaces, keep your usual pillow and bedding in place when you change the order. That way you can judge the difference at your shoulder and hip."
+      },
+      {
+       "ref": "q11p1",
+       "title": "How the Covers Fit",
+       "text": "Separate covers let you lift each piece on its own. A shared cover holds both pieces together. Follow the care and fitting instructions for your finish when changing their order."
+      }
+     ]
+    },
+    {
+     "plan": 8,
+     "section": "Why Dual Plush?",
+     "current_button": "Original or Dual Plush?",
+     "button": "Original or Dual Plush?",
+     "ref": "q12",
+     "quick_answer": "Botanic Original gives you one overall firmness. Dual Plush pairs two neighbouring firmness levels for closer adaptation at the surface.",
+     "deep_dive": [
+      {
+       "ref": "q12p0",
+       "title": "The Difference",
+       "text": "Original uses a zoned latex core to vary the response along your body. Dual Plush combines a zoned latex mattress with a separate zoned latex topper."
+      },
+      {
+       "ref": "q12p1",
+       "title": "Which Feel Suits You",
+       "text": "If you already enjoy the direct response of Dunlop latex, consider Original. If you like that support and want more give at the shoulder, consider Dual Plush."
+      }
+     ]
+    },
+    {
+     "plan": 9,
+     "section": "Discover",
+     "current_button": "Botanic Dual Plush",
+     "button": "Botanic Dual Plush",
+     "ref": "q0",
+     "quick_answer": "Botanic Dual Plush combines an organic latex mattress for support with an organic latex topper for closer adaptation. Both use 100% natural Dunlop latex.",
+     "deep_dive": [
+      {
+       "ref": "q0p0",
+       "title": "The System",
+       "text": "You sleep on two separate pieces made to fit together. Each has seven zones, so the shoulder and pelvic areas line up through both pieces."
+      },
+      {
+       "ref": "q0p1",
+       "title": "What Comes with It",
+       "text": "Your organic latex mattress and organic latex topper come as a pair. They can have separate covers or sit together inside a single shared cover."
+      }
+     ]
+    },
+    {
+     "plan": 10,
+     "section": "Discover",
+     "current_button": "Two pillars",
+     "button": "Adaptation and Support",
+     "ref": "q1",
+     "quick_answer": "You feel two things at once. The latex topper adapts to your contours and the latex mattress keeps you supported close to the surface.",
+     "deep_dive": [
+      {
+       "ref": "q1p0",
+       "title": "Adaptation",
+       "text": "The latex topper yields first around the points that stand out, such as your shoulder and hip. You feel closer contact along the curve between them."
+      },
+      {
+       "ref": "q1p1",
+       "title": "Support",
+       "text": "The latex mattress beneath carries your body across a wider area. It limits how far you settle while leaving the surface free to follow your shape."
+      }
+     ]
+    },
+    {
+     "plan": 11,
+     "section": "Discover",
+     "current_button": "At a glance",
+     "button": "At a Glance",
+     "ref": "q2",
+     "quick_answer": "Two pieces of natural Dunlop latex, two neighbouring firmness levels and seven zones in each piece. The finished system is 23 cm or 28 cm deep.",
+     "deep_dive": [
+      {
+       "ref": "q2p0",
+       "title": "Finished Depths",
+       "text": "The 23 cm system combines an 18 cm latex mattress with a 5 cm latex topper. The 28 cm system combines a 20 cm latex mattress with an 8 cm latex topper. These depths include the covers."
+      }
+     ]
+    },
+    {
+     "plan": 12,
+     "section": "Discover",
+     "current_button": "Our promise",
+     "button": "Our Promise",
+     "ref": "q3",
+     "quick_answer": "We match the support to your proportions and use the latex topper to give you more adaptation at the surface.",
+     "deep_dive": [
+      {
+       "ref": "q3p0",
+       "title": "What to Expect",
+       "text": "You should feel your shoulders settle while your hips remain supported. If you are unsure which pairing suits you, tell us your height, weight and where you would like more give."
+      }
+     ]
+    },
+    {
+     "plan": 13,
+     "section": "Discover",
+     "current_button": "Custom made",
+     "button": "Custom Made",
+     "ref": "q4",
+     "quick_answer": "We make the organic latex mattress and organic latex topper to fit each other and your bed. You choose the finished depth, firmness pairing and covers.",
+     "deep_dive": [
+      {
+       "ref": "q4p0",
+       "title": "Made as a Pair",
+       "text": "We use the same width and length for both pieces. Your chosen depth determines the thickness of each piece. The fabric and cover arrangement decide how you handle and care for them."
+      }
+     ]
+    },
+    {
+     "plan": 14,
+     "section": "Comfort",
+     "current_button": "What to expect",
+     "button": "What to Expect",
+     "ref": "q13",
+     "quick_answer": "Expect a surface that follows your shape closely, with steady support beneath you. You should still feel free to move.",
+     "deep_dive": [
+      {
+       "ref": "q13p0",
+       "title": "At the Shoulder",
+       "text": "On your side, let your shoulder settle into the latex topper. You should feel the surface follow the curve towards your waist."
+      },
+      {
+       "ref": "q13p1",
+       "title": "At the Pelvis",
+       "text": "The latex mattress underneath carries the weight of your pelvis. You can have more give at the shoulder while your hips still feel held."
+      }
+     ]
+    },
+    {
+     "plan": 15,
+     "section": "Comfort",
+     "current_button": "Latex comfort",
+     "button": "Latex Comfort",
+     "ref": "q14",
+     "quick_answer": "Comfort is the balance between support and adaptation. Lie down in your usual position to feel how the two work together.",
+     "deep_dive": [
+      {
+       "ref": "q14p0",
+       "title": "Sitting and Lying Down",
+       "text": "Sitting concentrates your weight in a small area near the edge. Lying down spreads the same load across your shoulders, back, pelvis and legs."
+      },
+      {
+       "ref": "q14p1",
+       "title": "Balanced Support",
+       "text": "The latex topper takes the shape of the points closest to it. The latex mattress underneath supports the wider area you rest on once you lie down."
+      }
+     ]
+    },
+    {
+     "plan": 16,
+     "section": "Comfort",
+     "current_button": "Your first ten days",
+     "button": "Your First Ten Days",
+     "ref": "q15",
+     "quick_answer": "Give yourself at least ten nights to get used to the combined feel, particularly if this is your first natural latex mattress.",
+     "deep_dive": [
+      {
+       "ref": "q15p0",
+       "title": "Settling In",
+       "text": "Use your usual pillow and bedding. Notice how your shoulders feel when you first settle, how easily you turn and how supported your hips feel in the morning."
+      }
+     ]
+    },
+    {
+     "plan": 17,
+     "section": "Comfort",
+     "current_button": "Keeps you on the surface",
+     "button": "Keeps You on the Surface",
+     "ref": "q16",
+     "quick_answer": "You can feel the surface adapt without sinking deeply into it. The latex topper follows your shape and the latex mattress supports you beneath it.",
+     "deep_dive": [
+      {
+       "ref": "q16p0",
+       "title": "How You Settle",
+       "text": "The surface gives at the shoulder and hip. As more of your side comes into contact with the latex, the load spreads across a wider area."
+      },
+      {
+       "ref": "q16p1",
+       "title": "How You Move",
+       "text": "Roll onto your back. The latex topper recovers where your shoulder has moved away and the latex mattress takes the load in your new position."
+      }
+     ]
+    },
+    {
+     "plan": 18,
+     "section": "Comfort",
+     "current_button": "Latex behaviour",
+     "button": "Latex Behaviour",
+     "ref": "q17",
+     "quick_answer": "Both pieces of latex respond as soon as your weight shifts. The difference in firmness changes how much each one gives.",
+     "deep_dive": [
+      {
+       "ref": "q17p0",
+       "title": "Support",
+       "text": "The latex mattress supplies the resistance you feel underneath the more adaptive surface."
+      },
+      {
+       "ref": "q17p1",
+       "title": "Density",
+       "text": "Density describes how much material occupies a given volume. Two pieces of dense latex can still give different amounts under the same pressure."
+      },
+      {
+       "ref": "q17p2",
+       "title": "Elasticity",
+       "text": "Press the latex and let go. Its quick return is the same response you feel when you change position."
+      },
+      {
+       "ref": "q17p3",
+       "title": "The Dunlop Process",
+       "text": "Liquid latex from rubber trees becomes resilient foam in a mould. The mould also forms the channels visible in each piece."
+      }
+     ]
+    },
+    {
+     "plan": 19,
+     "section": "Comfort",
+     "current_button": "How density works",
+     "button": "How Density Works",
+     "ref": "q18",
+     "quick_answer": "The latex mattress and latex topper can both be dense and still feel different. Each has its own resistance to pressure.",
+     "deep_dive": [
+      {
+       "ref": "q18p0",
+       "title": "Three Different Properties",
+       "text": "Imagine two equally sized pieces of latex. Their weight tells you about density. Pressing them tells you about firmness. Letting go shows how readily they recover. That last quality is elasticity."
+      }
+     ]
+    },
+    {
+     "plan": 20,
+     "section": "Benefits",
+     "current_button": "Two close firmnesses",
+     "button": "Two Close Firmnesses",
+     "ref": "q19",
+     "quick_answer": "Each pairing keeps the two firmness levels one step apart. That small difference lets us fine-tune the feel at your shoulder without changing the support chosen for your build.",
+     "deep_dive": [
+      {
+       "ref": "q19p0",
+       "title": "Why Two Levels?",
+       "text": "The supporting firmness should suit your proportions. The next level offers extra give at the points where you would like closer contact."
+      },
+      {
+       "ref": "q19p1",
+       "title": "Your Pair",
+       "text": "Light Mix pairs Medium with Soft. Safe Mix pairs Firm with Medium. Power Mix pairs Extra Firm with Firm. The latex mattress comes first in each pair."
+      },
+      {
+       "ref": "q19p2",
+       "title": "A Choice at Home",
+       "text": "Compare the feel at your shoulder with the latex topper above and then below the latex mattress. In both positions the two pieces stay together."
+      }
+     ]
+    },
+    {
+     "plan": 21,
+     "section": "Benefits",
+     "current_button": "Why two, not three?",
+     "button": "Why Two, Not Three?",
+     "ref": "q20",
+     "quick_answer": "Two firmness levels let us adjust the surface feel while keeping the underlying support close to you.",
+     "deep_dive": [
+      {
+       "ref": "q20p0",
+       "title": "An Example",
+       "text": "In Safe Mix, a Medium latex topper meets your body first. A Firm latex mattress underneath supports you across the bed."
+      },
+      {
+       "ref": "q20p1",
+       "title": "Why We Stop at Two",
+       "text": "A third level would put another response between you and the support you chose. With two pieces you can tell what each contributes and change which surface you sleep on."
+      }
+     ]
+    },
+    {
+     "plan": 22,
+     "section": "Benefits",
+     "current_button": "Origin",
+     "button": "Origin",
+     "ref": "q21",
+     "quick_answer": "Both parts of Dual Plush begin with the same milky liquid collected from the rubber tree, Hevea brasiliensis.",
+     "deep_dive": [
+      {
+       "ref": "q21p0",
+       "title": "Natural Bio Origin",
+       "text": "The white liquid that runs from the bark into the collection cup is natural latex. We use Dunlop latex in both the organic latex mattress and the organic latex topper."
+      },
+      {
+       "ref": "q21p1",
+       "title": "From Tree to Bed",
+       "text": "The Dunlop process turns liquid latex into resilient foam. The two pieces share that origin and are made to give different amounts under pressure."
+      }
+     ]
+    },
+    {
+     "plan": 23,
+     "section": "Benefits",
+     "current_button": "Proven benefits",
+     "button": "Proven Benefits",
+     "ref": "q22",
+     "quick_answer": "The two pieces flex together as you move. Their different firmness levels give you a choice of surface while keeping the natural latex support beneath you.",
+     "deep_dive": [
+      {
+       "ref": "q22p0",
+       "title": "What You Can Feel",
+       "text": "Try resting on your side and moving your upper leg forwards. The latex topper adjusts to the new shape at your hip, while the latex mattress continues to carry the weight of your pelvis."
+      }
+     ]
+    },
+    {
+     "plan": 24,
+     "section": "Benefits",
+     "current_button": "Why latex",
+     "button": "Why Latex?",
+     "ref": "q23",
+     "quick_answer": "We use natural Dunlop latex in both pieces so you feel the same quick spring back at two firmness levels. Air can pass through both cores as you sleep.",
+     "deep_dive": [
+      {
+       "ref": "q23p0",
+       "title": "How It Responds",
+       "text": "Some memory foams hold an impression after you turn. Natural latex springs back promptly, so you can move across the surface freely."
+      },
+      {
+       "ref": "q23p1",
+       "title": "One Natural Material",
+       "text": "The latex mattress and latex topper share a plant origin. Their two firmness levels give them distinct roles in the way the bed feels."
+      },
+      {
+       "ref": "q23p2",
+       "title": "Airflow",
+       "text": "Each piece has fine connected cells as well as larger moulded channels. Air can move through both the supporting and adaptive parts of the bed."
+      },
+      {
+       "ref": "q23p3",
+       "title": "Comparing Value",
+       "text": "Check whether the price you are comparing includes both the organic latex mattress and the organic latex topper, their depths and the cover finish."
+      }
+     ]
+    },
+    {
+     "plan": 25,
+     "section": "Support",
+     "current_button": "Dual Plush support",
+     "button": "Dual Plush Support",
+     "ref": "q24",
+     "quick_answer": "The latex mattress gives you a stable base for the extra adaptation above it. Your shoulder has room to settle while your pelvis remains supported.",
+     "deep_dive": [
+      {
+       "ref": "q24p0",
+       "title": "Where Support Comes From",
+       "text": "The lower latex core resists the broader load of your body. Its seven zones vary that response along the length of the bed."
+      },
+      {
+       "ref": "q24p1",
+       "title": "What the Latex Topper Changes",
+       "text": "The upper latex core can give more closely around your shoulder and hip because the underlying support is already there."
+      }
+     ]
+    },
+    {
+     "plan": 26,
+     "section": "Support",
+     "current_button": "Sitting and lying",
+     "button": "Sitting and Lying",
+     "ref": "q25",
+     "quick_answer": "Sitting on the edge tells you how a small area responds. Lie down to feel the support of the complete system.",
+     "deep_dive": [
+      {
+       "ref": "q25p0",
+       "title": "How the Load Changes",
+       "text": "Your weight is the same in both positions. Once you lie down, it spreads from your shoulders to your legs and you can feel the two latex cores working together."
+      }
+     ]
+    },
+    {
+     "plan": 27,
+     "section": "Support",
+     "current_button": "Dunlop latex",
+     "button": "Dunlop Latex",
+     "ref": "q26",
+     "quick_answer": "Dunlop latex gives both pieces a quick, elastic response. Their neighbouring firmness levels let each play a different role.",
+     "deep_dive": [
+      {
+       "ref": "q26p0",
+       "title": "The Same Material in Two Roles",
+       "text": "The latex topper responds readily to the small curves at the surface. The latex mattress resists deeper compression. Both spring back as you move."
+      }
+     ]
+    },
+    {
+     "plan": 28,
+     "section": "Support",
+     "current_button": "Bearing force",
+     "button": "Bearing Force",
+     "ref": "q27",
+     "quick_answer": "Bearing force is the resistance you feel as the latex mattress takes your weight. It keeps you supported even where the surface gives.",
+     "deep_dive": [
+      {
+       "ref": "q27p0",
+       "title": "Holding Your Body",
+       "text": "Your pelvis puts a substantial load on the bed. The latex mattress beneath the adaptive surface helps limit how far it settles."
+      },
+      {
+       "ref": "q27p1",
+       "title": "Density and Comfort",
+       "text": "The dense latex structure can flex. Its firmness affects how strongly it resists pressure, and its elasticity lets it recover after you move."
+      }
+     ]
+    },
+    {
+     "plan": 29,
+     "section": "Support",
+     "current_button": "How support feels",
+     "button": "How Support Feels",
+     "ref": "q28",
+     "quick_answer": "You should feel held close to the surface, with room for your shoulders and hips to settle comfortably.",
+     "deep_dive": [
+      {
+       "ref": "q28p0",
+       "title": "What You Feel",
+       "text": "Lie on your side with your usual pillow. Your hip should be able to settle while your waist still feels supported."
+      },
+      {
+       "ref": "q28p0",
+       "title": "How the Latex Responds",
+       "text": "As you turn, the load moves across both pieces. The area you leave springs back and the new contact points begin to give."
+      }
+     ]
+    },
+    {
+     "plan": 30,
+     "section": "Support",
+     "current_button": "Keeps you on the surface",
+     "button": "Keeps You on the Surface",
+     "ref": "q29",
+     "quick_answer": "The latex topper follows your contours. The latex mattress limits deeper sinking, so you can turn freely.",
+     "deep_dive": [
+      {
+       "ref": "q29p0",
+       "title": "How You Settle",
+       "text": "The upper surface responds first to your shoulders and hips. You feel the support underneath as your weight settles over a wider area."
+      },
+      {
+       "ref": "q29p1",
+       "title": "How You Move",
+       "text": "Try rolling slowly from your back onto your side. The surface recovers behind you and gives beneath the shoulder taking the load."
+      }
+     ]
+    },
+    {
+     "plan": 31,
+     "section": "Support",
+     "current_button": "Support + adaptation",
+     "button": "Support + Adaptation",
+     "ref": "q30",
+     "quick_answer": "Support makes closer adaptation possible. The latex mattress carries your weight while the latex topper adjusts around the points that press into it.",
+     "deep_dive": [
+      {
+       "ref": "q30p0",
+       "title": "Density and Elasticity",
+       "text": "Dense latex provides the supporting structure in both pieces. Its elasticity allows each area to flex and recover as the pressure changes."
+      },
+      {
+       "ref": "q30p1",
+       "title": "How They Work Together",
+       "text": "When you lie on your side, the latex topper yields around your shoulder. Beneath it, the latex mattress supports your trunk and pelvis."
+      }
+     ]
+    },
+    {
+     "plan": 32,
+     "section": "Support",
+     "current_button": "How density works",
+     "button": "How Density Works",
+     "ref": "q31",
+     "quick_answer": "A high density tells you how much material is present. The firmness of the support core tells you more about how far you will settle.",
+     "deep_dive": [
+      {
+       "ref": "q31p0",
+       "title": "Under Load",
+       "text": "A dense piece of latex can give quite readily under a hand. When you lie down, the resistance of the latex mattress and the distribution of your weight determine how much support you feel."
+      }
+     ]
+    },
+    {
+     "plan": 33,
+     "section": "Adaptation",
+     "current_button": "Dual Plush adaptation",
+     "button": "Dual Plush Adaptation",
+     "ref": "q36",
+     "quick_answer": "Adaptation is the way the latex topper fits around you, first at your shoulders and hips and then along the curves between them.",
+     "deep_dive": [
+      {
+       "ref": "q36p0",
+       "title": "First Contact",
+       "text": "Move one shoulder slightly forwards. The surface changes shape at that point, even when the rest of your body stays still."
+      },
+      {
+       "ref": "q36p1",
+       "title": "How Far You Settle",
+       "text": "The supporting latex mattress limits the depth of that movement. You feel close contact without losing the underlying support."
+      }
+     ]
+    },
+    {
+     "plan": 34,
+     "section": "Adaptation",
+     "current_button": "Elasticity",
+     "button": "Elasticity",
+     "ref": "q37",
+     "quick_answer": "Natural latex springs back as soon as you lift away. That quick recovery lets the surface follow even a small change in position.",
+     "deep_dive": [
+      {
+       "ref": "q37p0",
+       "title": "Movement",
+       "text": "When you roll over, the latex under your back recovers as the latex under your shoulder begins to give. You can change position without waiting for the surface to reshape itself."
+      },
+      {
+       "ref": "q37p1",
+       "title": "Shoulders and Pelvis",
+       "text": "The latex mattress supports your pelvis while the latex topper yields around your shoulder and hip. As more of your side comes to rest on the surface, notice whether you can let the muscles around your shoulders relax."
+      },
+      {
+       "ref": "q37p2",
+       "title": "Flexible Bases",
+       "text": "Both pieces can flex with a compatible moving base. Please check the suitability of your particular pairing before using it on an adjustable bed."
+      }
+     ]
+    },
+    {
+     "plan": 35,
+     "section": "Adaptation",
+     "current_button": "Why it matters",
+     "button": "Why It Matters",
+     "ref": "q38",
+     "quick_answer": "Your shoulder needs space, your waist needs contact and your pelvis needs support. The latex topper adjusts to those differences.",
+     "deep_dive": [
+      {
+       "ref": "q38p0",
+       "title": "Contact Pressure",
+       "text": "Rest on your side. As the shoulder and hip settle, the latex reaches the narrower curve of your waist. A larger area can now share the load."
+      }
+     ]
+    },
+    {
+     "plan": 36,
+     "section": "Adaptation",
+     "current_button": "Support + adaptation",
+     "button": "Support + Adaptation",
+     "ref": "q39",
+     "quick_answer": "Every time you turn, the latex topper reshapes the surface while the latex mattress continues to carry your body.",
+     "deep_dive": [
+      {
+       "ref": "q39p0",
+       "title": "The Area You Leave",
+       "text": "As your shoulder lifts, the latex beneath it springs back. The impression you made begins to disappear straight away."
+      },
+      {
+       "ref": "q39p1",
+       "title": "The Area You Move Onto",
+       "text": "The opposite shoulder now needs room. Both pieces respond to the new load, with more give at the surface and more resistance underneath."
+      }
+     ]
+    },
+    {
+     "plan": 37,
+     "section": "Adaptation",
+     "current_button": "How it feels",
+     "button": "How It Feels",
+     "ref": "q40",
+     "quick_answer": "Feel how the surface changes between your shoulder, waist and hip. That difference is easiest to notice when you lie on your side.",
+     "deep_dive": [
+      {
+       "ref": "q40p0",
+       "title": "First Contact",
+       "text": "Rest with your arm in its usual position. Give your whole body time to settle before judging the first touch at the shoulder."
+      },
+      {
+       "ref": "q40p1",
+       "title": "Your Shoulders",
+       "text": "Draw your arm gently forwards. The latex topper follows the change in shape without the whole surface moving with you."
+      },
+      {
+       "ref": "q40p2",
+       "title": "Movement",
+       "text": "Roll onto your back and notice how the contact spreads across your shoulder blades. The latex recovers beneath the point you have just left."
+      }
+     ]
+    },
+    {
+     "plan": 38,
+     "section": "Adaptation",
+     "current_button": "Adjustable beds",
+     "button": "Adjustable Beds",
+     "ref": "q41",
+     "quick_answer": "The flexible latex mattress and latex topper can follow a compatible adjustable base. Suitability depends on your firmness pairing.",
+     "deep_dive": [
+      {
+       "ref": "q41p0",
+       "title": "Positions",
+       "text": "Compare the position you normally sleep in with the raised position you use for reading. Check that the bed can flex through the full range of the base."
+      },
+      {
+       "ref": "q41p1",
+       "title": "Movement",
+       "text": "The two pieces need to follow the base together. Please ask us about any pairing containing Extra Firm before ordering for an adjustable bed."
+      }
+     ]
+    },
+    {
+     "plan": 39,
+     "section": "7-Zone",
+     "current_button": "Two 7-zone cores",
+     "button": "Two 7-Zone Cores",
+     "ref": "q32",
+     "quick_answer": "Both the latex mattress and the latex topper have seven zones. Their shoulder and pelvic zones line up from head to foot.",
+     "deep_dive": [
+      {
+       "ref": "q32p0",
+       "title": "Each Core",
+       "text": "Each piece has its own overall firmness. Within it, the pattern of openings varies the local response along the body."
+      },
+      {
+       "ref": "q32p1",
+       "title": "Working Together",
+       "text": "At your shoulder, both pieces allow room to settle. At your pelvis, both give more resistance, with the latex mattress carrying the wider load."
+      },
+      {
+       "ref": "q32p2",
+       "title": "Zone Map",
+       "text": "Follow the same area through both pieces in the diagram. The position of the zone matches even though the firmness levels differ."
+      }
+     ]
+    },
+    {
+     "plan": 40,
+     "section": "7-Zone",
+     "current_button": "Zone by zone",
+     "button": "Zone by Zone",
+     "ref": "q33",
+     "quick_answer": "The shoulders need more room to settle and the pelvis needs stronger support. Both cores follow this pattern along the bed.",
+     "deep_dive": [
+      {
+       "ref": "q33p0",
+       "title": "Body Areas",
+       "text": "Trace the zones from the head and neck through the shoulders, lower back and pelvis, then along the thighs, calves and ankles."
+      },
+      {
+       "ref": "q33p1",
+       "title": "How They Respond",
+       "text": "The upper core follows the shape of each area closely. The underlying core carries the load through the corresponding zone. The aim is to help your spine rest in a natural line."
+      }
+     ]
+    },
+    {
+     "plan": 41,
+     "section": "7-Zone",
+     "current_button": "Zone map",
+     "button": "Zone Map",
+     "ref": "q34",
+     "quick_answer": "Read the map from head to foot. Each zone in the latex topper sits over the corresponding zone in the latex mattress.",
+     "deep_dive": [
+      {
+       "ref": "q34p0",
+       "title": "Reading the Map",
+       "text": "Find the shoulder area, then the pelvis. Compare how much latex surrounds the openings at each point. That difference helps explain why the areas give by different amounts."
+      }
+     ]
+    },
+    {
+     "plan": 42,
+     "section": "7-Zone",
+     "current_button": "How 7 zones work",
+     "button": "How 7 Zones Work",
+     "ref": "q35",
+     "quick_answer": "The seven zones come from the size and spacing of the perforations within each core. Each piece keeps its own overall firmness.",
+     "deep_dive": [
+      {
+       "ref": "q35p0",
+       "title": "Within Each Core",
+       "text": "The same latex continues across all seven zones of each piece. Its shape changes along the length of the bed."
+      },
+      {
+       "ref": "q35p1",
+       "title": "Perforations",
+       "text": "A more open pattern gives the shoulder room to settle. More latex between openings offers greater resistance beneath the pelvis."
+      },
+      {
+       "ref": "q35p2",
+       "title": "Your Body",
+       "text": "Your height and sleeping position affect where you meet the zones. The coordinated pattern is designed to help keep your spine naturally aligned."
+      }
+     ]
+    },
+    {
+     "plan": 43,
+     "section": "Ventilation",
+     "current_button": "Dual Plush airflow",
+     "button": "Dual Plush Airflow",
+     "ref": "q46",
+     "quick_answer": "Both latex cores are porous and have moulded ventilation channels. Air can move within each piece.",
+     "deep_dive": [
+      {
+       "ref": "q46p0",
+       "title": "Open Cells",
+       "text": "Look at the cutaway. The larger openings are easy to see. Within the latex, much smaller connected cells allow air to move through the material itself."
+      },
+      {
+       "ref": "q46p1",
+       "title": "Airing Both Pieces",
+       "text": "With separate covers you can lift the latex topper to air the surfaces where the two pieces meet. Allow both to dry before putting them back together."
+      }
+     ]
+    },
+    {
+     "plan": 44,
+     "section": "Ventilation",
+     "current_button": "Airflow",
+     "button": "Airflow",
+     "ref": "q47",
+     "quick_answer": "The fine pores of natural latex form a network of air spaces. The larger channels give air another route through each core.",
+     "deep_dive": [
+      {
+       "ref": "q47p0",
+       "title": "Warmth",
+       "text": "Air moving through the latex helps disperse warmth. Your bedding and room temperature also influence how warm the sleeping surface feels."
+      },
+      {
+       "ref": "q47p1",
+       "title": "Moisture",
+       "text": "Warmth and moisture can build up close to your body overnight. Fold the duvet back in the morning to let that surface air."
+      },
+      {
+       "ref": "q47p2",
+       "title": "Inside the Latex",
+       "text": "The fine texture may remind you of pores in skin. In latex, tiny connected cells let air pass through the foam between the larger channels you can see."
+      }
+     ]
+    },
+    {
+     "plan": 45,
+     "section": "Ventilation",
+     "current_button": "Why it matters",
+     "button": "Why It Matters",
+     "ref": "q48",
+     "quick_answer": "You rest against the same surface for hours. Airflow through both pieces helps warmth and moisture disperse during that time.",
+     "deep_dive": [
+      {
+       "ref": "q48p0",
+       "title": "Before Sleep",
+       "text": "Let the room air and check that your bedding is dry. Your duvet and cover fabric influence how much warmth stays close to you."
+      },
+      {
+       "ref": "q48p1",
+       "title": "What to Expect",
+       "text": "The latex provides routes for air to move. How cool you feel still depends on the room, your bedding and how much warmth your body gives off."
+      }
+     ]
+    },
+    {
+     "plan": 46,
+     "section": "Hypoallergenic",
+     "current_button": "Dual Plush care",
+     "button": "Dual Plush Care",
+     "ref": "q49",
+     "quick_answer": "Separate covers let you air the latex mattress and latex topper individually. A shared cover keeps them together for everyday handling.",
+     "deep_dive": [
+      {
+       "ref": "q49p0",
+       "title": "Everyday Care",
+       "text": "With separate covers, lift the latex topper and air the surfaces where the two pieces meet. Let both dry before putting them back together."
+      },
+      {
+       "ref": "q49p1",
+       "title": "Cover Finish",
+       "text": "With a shared cover, unzip the outer fabric to remove it for washing. With separate covers, you can wash one cover at a time."
+      }
+     ]
+    },
+    {
+     "plan": 47,
+     "section": "Hypoallergenic",
+     "current_button": "What we claim",
+     "button": "What We Claim",
+     "ref": "q50",
+     "quick_answer": "Here, hypoallergenic describes the features that help you keep the bed clean and aired. Both cores contain natural rubber latex.",
+     "deep_dive": [
+      {
+       "ref": "q50p0",
+       "title": "What This Means",
+       "text": "The covers are washable and the latex allows air to circulate. Neither feature can guarantee that you will have no allergic reaction."
+      },
+      {
+       "ref": "q50p1",
+       "title": "Daily Use",
+       "text": "Let the bedding air and the surface dry before making the bed. Wash the removable fabric according to its label."
+      }
+     ]
+    },
+    {
+     "plan": 48,
+     "section": "Hypoallergenic",
+     "current_button": "Why it works",
+     "button": "Why It Works",
+     "ref": "q51",
+     "quick_answer": "Tiny connected cells in both cores allow air to move. The removable covers let you clean the fabric around the latex.",
+     "deep_dive": [
+      {
+       "ref": "q51p0",
+       "title": "Material and Airflow",
+       "text": "Air can pass through the porous latex in each piece. Leave space beneath the bed so air can also circulate around it."
+      },
+      {
+       "ref": "q51p1",
+       "title": "Dust and Mites",
+       "text": "Dust can settle on the bedding and covers. Include both in your cleaning routine, even when the latex beneath is well ventilated."
+      }
+     ]
+    },
+    {
+     "plan": 49,
+     "section": "Hypoallergenic",
+     "current_button": "Hygiene and allergies",
+     "button": "Hygiene and Allergies",
+     "ref": "q52",
+     "quick_answer": "If you are sensitive to a particular material, check both the latex cores and the fabric that surrounds them.",
+     "deep_dive": [
+      {
+       "ref": "q52p0",
+       "title": "Cleaning",
+       "text": "Remove the fabric for washing. Keep both latex cores out of the washing machine."
+      },
+      {
+       "ref": "q52p1",
+       "title": "Cover Care",
+       "text": "Follow the sewn-in instructions for each fabric. Let the cover dry completely before putting it back."
+      },
+      {
+       "ref": "q52p2",
+       "title": "Allergens",
+       "text": "Both the latex mattress and the latex topper contain natural rubber latex. The choice of cover changes the fibres on the outside."
+      },
+      {
+       "ref": "q52p3",
+       "title": "Temperature",
+       "text": "Warm bedding can hold moisture close to your body. Air the bed and adjust your bedding to suit the room."
+      }
+     ]
+    },
+    {
+     "plan": 50,
+     "section": "Hypoallergenic",
+     "current_button": "Cleaner sleep",
+     "button": "Cleaner Sleep",
+     "ref": "q53",
+     "quick_answer": "The ventilated cores help moisture disperse. The zipped covers let you wash the fabric that collects dust through everyday use.",
+     "deep_dive": [
+      {
+       "ref": "q53p0",
+       "title": "Moisture and Mites",
+       "text": "Fold back your duvet in the morning. Give the surface time to dry before making the bed, especially after a warm night."
+      },
+      {
+       "ref": "q53p1",
+       "title": "Dust and Ventilation",
+       "text": "Air the bedroom and include the bedding and outer fabric in your cleaning routine. Keep the space beneath the latex mattress clear for air to circulate."
+      }
+     ]
+    },
+    {
+     "plan": 51,
+     "section": "Hypoallergenic",
+     "current_button": "Zip and washing",
+     "button": "Zip and Washing",
+     "ref": "q54",
+     "quick_answer": "All four cover fabrics unzip for washing at a maximum of 40°C. Always follow the care label.",
+     "deep_dive": [
+      {
+       "ref": "q54p0",
+       "title": "Cover Care",
+       "text": "Take the fabric off the latex before washing. With separate covers you can remove one at a time. Let the fabric dry completely before refitting it."
+      }
+     ]
+    },
+    {
+     "plan": 52,
+     "section": "Hypoallergenic",
+     "current_button": "Realistic picture",
+     "button": "Realistic Picture",
+     "ref": "q55",
+     "quick_answer": "The bed is only one part of your sleeping environment. Your bedding, room and cleaning routine also affect what you come into contact with.",
+     "deep_dive": [
+      {
+       "ref": "q55p0",
+       "title": "Everyday Limits",
+       "text": "A washable cover makes cleaning easier. It cannot remove every allergen in the room or guarantee a reaction-free night."
+      },
+      {
+       "ref": "q55p1",
+       "title": "Your Materials",
+       "text": "Check the fabric against any known sensitivities. The same natural rubber latex is present in both parts of the system, whichever cover you choose."
+      }
+     ]
+    },
+    {
+     "plan": 53,
+     "section": "Quality",
+     "current_button": "Dual Plush quality",
+     "button": "Dual Plush Quality",
+     "ref": "q56",
+     "quick_answer": "Both the organic latex mattress and the organic latex topper use natural Dunlop latex and share the same manufacturing controls and structural warranty.",
+     "deep_dive": [
+      {
+       "ref": "q56p0",
+       "title": "Common Standards",
+       "text": "Check the material specification for each latex core and for the chosen fabric. A certificate names the material or process it covers."
+      },
+      {
+       "ref": "q56p1",
+       "title": "Checks and Warranty",
+       "text": "Production checks follow the materials through manufacture. The 15-year structural warranty sets out the terms for both latex cores."
+      }
+     ]
+    },
+    {
+     "plan": 54,
+     "section": "Quality",
+     "current_button": "Overview",
+     "button": "Overview",
+     "ref": "q57",
+     "quick_answer": "You can check the origin of the latex, how each component is tested and what the warranty covers.",
+     "deep_dive": [
+      {
+       "ref": "q57p0",
+       "title": "Reading the Documents",
+       "text": "Start with the product specification to identify your materials. Use the relevant certificate for test results and the warranty conditions for structural cover."
+      }
+     ]
+    },
+    {
+     "plan": 55,
+     "section": "Quality",
+     "current_button": "Warranty & durability",
+     "button": "Warranty & Durability",
+     "ref": "q58",
+     "quick_answer": "The 50-day trial gives you time to experience Dual Plush at home. The 15-year structural warranty covers the latex cores.",
+     "deep_dive": [
+      {
+       "ref": "q58p0",
+       "title": "Three Time Periods",
+       "text": "The trial concerns how the bed feels to you. The warranty sets out the conditions for a structural claim. Expected service life is a separate estimate."
+      }
+     ]
+    },
+    {
+     "plan": 56,
+     "section": "Quality",
+     "current_button": "Warranty conditions",
+     "button": "Warranty Conditions",
+     "ref": "q59",
+     "quick_answer": "The structural indentation threshold is 12% of the stated overall depth of your Dual Plush system.",
+     "deep_dive": [
+      {
+       "ref": "q59p0",
+       "title": "Measurements",
+       "text": "Remove the bedding and follow the measurement instructions in the warranty. Use the overall depth of the complete system when checking the threshold."
+      },
+      {
+       "ref": "q59p1",
+       "title": "Looking After the Cores",
+       "text": "Keep your care instructions and follow the turning schedule for your particular arrangement. Check that the base remains even and supportive."
+      }
+     ]
+    },
+    {
+     "plan": 57,
+     "section": "Quality",
+     "current_button": "Certificates & standards",
+     "button": "Certificates & Standards",
+     "ref": "q60",
+     "quick_answer": "Material tests, emissions reports and production standards answer different questions. Check the scope of each document against the part you are interested in.",
+     "deep_dive": [
+      {
+       "ref": "q60p0",
+       "title": "Materials",
+       "text": "A certificate may cover the latex foam or the textile around it. Look for the named material and its stated use."
+      },
+      {
+       "ref": "q60p1",
+       "title": "Testing",
+       "text": "For emissions, look at the sample tested, the standard and the reported result. Check which of your materials that sample represents."
+      },
+      {
+       "ref": "q60p2",
+       "title": "Production",
+       "text": "Production controls follow materials through processing and packing. Factory management standards describe how the plant manages these processes."
+      },
+      {
+       "ref": "q60p3",
+       "title": "Eurogarant",
+       "text": "The Eurogarant information brings together European origin, production and guarantees. The warranty terms set out the structural cover for the two latex cores."
+      }
+     ]
+    },
+    {
+     "plan": 58,
+     "section": "Quality",
+     "current_button": "Origin & manufacturing",
+     "button": "Origin & Manufacturing",
+     "ref": "q61",
+     "quick_answer": "Rubber trees supply the natural latex. European plants process it into foam under German oversight, with checks through to packing.",
+     "deep_dive": [
+      {
+       "ref": "q61p0",
+       "title": "Where It Starts",
+       "text": "The production network includes facilities in Germany, Belgium and Italy. Your order information identifies the manufacturing origin for your system."
+      },
+      {
+       "ref": "q61p1",
+       "title": "Monitoring",
+       "text": "Production checks follow the material from processing through to packing. The factory standards describe how the plant manages that work."
+      }
+     ]
+    },
+    {
+     "plan": 59,
+     "section": "Quality",
+     "current_button": "Covers and warranty",
+     "button": "Covers and Warranty",
+     "ref": "q62",
+     "quick_answer": "The 15-year structural warranty applies to both latex cores. Separate terms apply to the removable fabric, whether you have one cover or two.",
+     "deep_dive": [
+      {
+       "ref": "q62p0",
+       "title": "The Two Cores",
+       "text": "Keep your order details. The warranty conditions explain the requirements for the supporting base, the care of both pieces and the assessment process."
+      },
+      {
+       "ref": "q62p1",
+       "title": "Cover Care",
+       "text": "Unzip and remove the fabric before washing. Follow the sewn-in instructions and the maximum temperature of 40°C. Keep the latex out of the washing machine."
+      }
+     ]
+    },
+    {
+     "plan": 60,
+     "section": "Delivery",
+     "current_button": "Made to order",
+     "button": "Made to Order",
+     "ref": "q63",
+     "quick_answer": "We confirm the dimensions, firmness pairing, fabric and cover arrangement before making both pieces to order. The stated delivery estimate is 20 days.",
+     "deep_dive": [
+      {
+       "ref": "q63p0",
+       "title": "Your Specification",
+       "text": "Check the finished dimensions and which firmness applies to each piece. Your order summary also records whether the covers are shared or separate."
+      },
+      {
+       "ref": "q63p1",
+       "title": "Made to Order",
+       "text": "We make the two pieces together to the dimensions and firmness pairing you confirm. Refer to your order confirmation for the delivery estimate for your address."
+      }
+     ]
+    },
+    {
+     "plan": 61,
+     "section": "Delivery",
+     "current_button": "What to expect",
+     "button": "What to Expect",
+     "ref": "q64",
+     "quick_answer": "Measure tight turns and clear the route to your bed. Keep the protective packaging in place until the delivery reaches the bedroom.",
+     "deep_dive": [
+      {
+       "ref": "q64p0",
+       "title": "Packaging",
+       "text": "The wrapping and transport bag help keep the fabric clean on the way through your home. Unpack in the room where you will use the bed."
+      },
+      {
+       "ref": "q64p1",
+       "title": "Access",
+       "text": "Check the narrowest doorway, turns on the stairs and the lift entrance against the full dimensions of your organic latex mattress."
+      },
+      {
+       "ref": "q64p2",
+       "title": "Arrival",
+       "text": "Confirm your floor level, access and any special handling with the delivery team in advance. Check which services your booking includes."
+      }
+     ]
+    },
+    {
+     "plan": 62,
+     "section": "Delivery",
+     "current_button": "Delivery journey",
+     "button": "Delivery Journey",
+     "ref": "q65",
+     "quick_answer": "Delivery is included in the price. You receive updates as your order moves from confirmation through production and dispatch to your door.",
+     "deep_dive": [
+      {
+       "ref": "q65p0",
+       "title": "Order Stages",
+       "text": "We confirm the specification, make and pack both pieces, then dispatch your order. Keep your order number handy when arranging delivery."
+      },
+      {
+       "ref": "q65p1",
+       "title": "Updates and Cost",
+       "text": "Plan for arrival using the latest update. Check your confirmation for any additional services you have booked separately."
+      }
+     ]
+    },
+    {
+     "plan": 63,
+     "section": "Delivery",
+     "current_button": "Installation",
+     "button": "Installation",
+     "ref": "q66",
+     "quick_answer": "Prepare a clear route to the bedroom. Unpack beside the bed and check the labels on the organic latex mattress and organic latex topper.",
+     "deep_dive": [
+      {
+       "ref": "q66p0",
+       "title": "Prepare",
+       "text": "Check that the bed base is clean, even and supportive. Leave enough room to handle the two pieces comfortably."
+      },
+      {
+       "ref": "q66p1",
+       "title": "Unpack",
+       "text": "Open the transport bag carefully and keep sharp tools away from the fabric. Compare the labels with the firmness pairing on your order."
+      },
+      {
+       "ref": "q66p2",
+       "title": "Position",
+       "text": "For the more adaptive surface, place the latex topper above the latex mattress. Align the edges and check the orientation of both pieces before adding bedding."
+      },
+      {
+       "ref": "q66p3",
+       "title": "Care",
+       "text": "Keep the supplied care instructions. Follow the turning schedule for your cover arrangement and check the supporting base regularly."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

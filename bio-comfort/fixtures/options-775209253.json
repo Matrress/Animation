@@ -1,0 +1,186 @@
+{
+ "note": "Read-only snapshot of the native Ecwid options, 13 Dec 2026, for the offline preview only. The live page is always the source.",
+ "id": 775209253,
+ "name": "BIO COMFORT DUAL PLUSH 100% Organic Latex Mattress + Organic Latex Topper- Premium Latest Design- Cloud Comfort",
+ "price": 0,
+ "options": [
+  {
+   "name": "SIZE",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm. 29.5” x 74.8”",
+     "priceModifier": 861,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Special Single 75x200",
+     "priceModifier": 1039,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 1050,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Single 90x190 cm.  35.4” x 74.8”",
+     "priceModifier": 1108,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 1340,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 1533,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Double 120x190 cm. 47.2” x 74.8”",
+     "priceModifier": 1980,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 2017,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Double 135x190 cm.   53.1” x 74.8”",
+     "priceModifier": 2111,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 2117,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK King 150x200 cm. 59.1” x 78.7”",
+     "priceModifier": 2157,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long 150x210 cm.",
+     "priceModifier": 2169,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King 160x200 cm. 63.0” x 78.7”",
+     "priceModifier": 2170,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Lomg 160x210 cm.",
+     "priceModifier": 2230,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL 160x220 cm.",
+     "priceModifier": 2231,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King 180x200 cm. 70.9” x 78.7”",
+     "priceModifier": 2233,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long 180x210 cm.",
+     "priceModifier": 2378,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL 180x210 cm.",
+     "priceModifier": 2588,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor 200x200 cm.   78.7” x 78.7”",
+     "priceModifier": 2777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long 200x210 cm.",
+     "priceModifier": 2888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL 200x220 cm.",
+     "priceModifier": 2999,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "For More Options CONTACT US",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Light support direction → Mattress Medium + Topper Soft",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Safe support direction → Mattress Firm + Topper Mediu",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "Cover Finish",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Mattress & Topper with Separate Cover",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Mattress & Topper under One Cover",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}

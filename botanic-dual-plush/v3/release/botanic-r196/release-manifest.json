@@ -1,0 +1,9 @@
+{
+ "revision": "19.6",
+ "built": "2026-12-17T03:52:06.367Z",
+ "product": "831592302",
+ "tv": "botanic-tv-r19-b9a0584311b6209d4f76.js",
+ "tvBytes": 277382,
+ "tvSha256": "b9a0584311b6209d4f7634d166f923c90b1c409737e14ea41ca0d152807e9edb",
+ "note": "the description changes only in its pointer (botanic-tv-r19-<sha20>.js); the live description is read when it is published, the pointer is replaced and nothing else"
+}
