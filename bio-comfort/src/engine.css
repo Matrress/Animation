@@ -480,10 +480,6 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .fig .gz svg{width:17u;height:17u}
 .fig .gz:hover,.fig .gz:focus-visible{background:var(--ink);color:#fff}
 
-/* ---- 17 Dec: the Welcome title is the owner's own line, set the way his bands are (bold key words, light connecting words); the text under it a size larger ---- */
-.hld{font-size:25u;line-height:30u;font-weight:400;letter-spacing:-.003em;color:#4B7089;margin-top:2u}
-.hld b,.hld strong{font-weight:600;color:#154963}
-.htx .htg.op{font-size:16.5u;line-height:22u;margin-top:12u;color:var(--ink)}
 
 /* ---- 17 Dec, Dual Plush: the Home icon (small, rounded, clear) and the name that leads home ---- */
 .hmb{position:absolute;left:30u;top:24u;width:40u;height:40u;border-radius:12u;background:#fff;border:1.5u solid #A9CCDF;color:var(--b);display:grid;place-items:center;z-index:3;box-shadow:0 2u 6u rgba(21,73,99,.10)}
@@ -495,20 +491,29 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .sh.hh{padding-left:2u}.sh.hh .hmb{position:relative;left:auto;top:auto;flex:none;margin-left:30u;margin-right:2u}
 .nlk{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;padding:0;background:none;border:0}
 .nlk:hover,.nlk:focus-visible{color:var(--b)}
-.hero.two .hld{font-size:29u;line-height:35u}
-.hero.two .htx .htg.op{font-size:17.5u;line-height:23u}
 
-/* ---- 17 Dec, Dual Plush Welcome: the line set as a clear three-row statement (part, + part, = the system) and two labelled layer rows ---- */
-.hld.hls{font-size:27u;line-height:33u;margin-top:0;display:flex;flex-direction:column}
-.hld.hls>span{display:block;white-space:nowrap}
-.hld.hls .hpl{display:inline-grid;place-items:center;width:25u;height:25u;margin-right:7u;border-radius:7u;background:var(--b);color:#fff;font-style:normal;font-weight:600;font-size:19u;line-height:1;vertical-align:3u}
-.hld.hls .hl3{margin-top:9u;padding-top:9u;border-top:1.5u solid #B9D5E3;width:max-content;font-size:30u;line-height:36u;color:#154963}
-.hld.hls .hl3 b{font-weight:700}
-.htx .htg.op.hrws{margin-top:16u;display:grid;gap:9u;font-size:15.5u;line-height:21u}
-.hrw{display:grid;grid-template-columns:82u 1fr;column-gap:12u;align-items:baseline;margin:0}
-.hrk{font-size:11.5u;line-height:21u;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--b);border-right:1.5u solid #B9D5E3;padding-right:10u}
-.hrv{color:var(--ink)}
-.hero.two .htx:has(.hls){width:500u;z-index:3}
-.hero.two .hld.hls{font-size:27u;line-height:34u}
-.hero.two .hld.hls .hl3{font-size:28u;line-height:34u}
-.hero.two .htx .htg.op.hrws{max-width:452u;margin-top:20u;gap:13u}
+
+/* ---- Revision 19.8 (owner's two mock-ups, 17 Dec): the Welcome text as he placed it ---- */
+.htx:has(.hx1){top:18u;width:432u;z-index:3}
+.htx:has(.hxb.two){width:458u}
+.hx1{white-space:nowrap;font-size:32u;line-height:38u;font-weight:600;letter-spacing:-.006em;color:#154963}
+.hx2{font-size:20.5u;line-height:27u;font-weight:600;color:#154963;margin-top:6u}
+.htx .htg.op.hxb{margin-top:12u;font-size:17.5u;line-height:24u;color:#1F3B50;font-weight:500;display:grid;gap:22u}
+.htx .htg.op.hxb b{font-weight:700;color:#154963}
+.htx .htg.op.hxb.two{margin-top:10u;padding-top:12u;border-top:1.5u solid #C9DCE8;gap:0}
+.hx3{font-size:20u;line-height:26u;font-weight:600;color:#154963;margin:0}
+.hxb.two .hxp{margin:2u 0 0}.hxb.two .hxp+.hx3{margin-top:16u}
+.hxb.two .hxp{font-size:17u;line-height:23u}
+.hero.two .hx1{font-size:29u;line-height:36u;letter-spacing:-.012em}
+.hb{max-width:460u}
+.oh.hs .obr{top:11u;line-height:34u}
+.obs{display:block;font-size:16u;line-height:20u;font-weight:400;color:#5C7A91;letter-spacing:.005em}
+.nat .l.wi{display:grid;grid-template-columns:52u 1fr;column-gap:17u;align-items:center}
+.nat .l.wi .nti{grid-row:1 / span 2;width:52u;height:52u;border-radius:9u;object-fit:cover;display:block}
+.nat .l.wi .n2{color:#26445B}
+.ysb{display:block;font-weight:600;color:var(--ink)}
+
+/* Revision 19.8: the rising air in the capsule picture; the light pulses move up the lines, and rest with reduced motion */
+.xair .afl{stroke-dasharray:46 560;stroke-dashoffset:46;animation:afl 3.6s cubic-bezier(.45,.1,.55,.9) infinite}
+@keyframes afl{to{stroke-dashoffset:-560}}
+@media (prefers-reduced-motion: reduce){.xair .afl{animation:none;opacity:0}}

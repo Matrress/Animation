@@ -22,12 +22,12 @@ srv.listen(0, async () => {
       const o = await R((R) => { const q = (s) => R.querySelector(s), r = (e) => e.getBoundingClientRect(), fr = r(R.querySelector('#sv, .hero')); const htx = q('.htx'), tg = q('.htg'), lk = q('.hlink'), bad = [];
         R.querySelectorAll('*').forEach((e) => { const z = r(e); if (z.width && e.tagName === 'IMG' && /logo/.test(e.className)) bad.push('logo'); });
         return { logos: R.querySelectorAll('img.logo,img.ologo').length, obr: (q('.obr') || {}).textContent, clip: tg ? tg.scrollHeight > tg.clientHeight + 1 : null, textBottom: tg ? r(tg).bottom : 0, linkTop: lk ? r(lk).top : 0, linkVis: lk ? r(lk).bottom <= r(q('.hero')).bottom : false, htxRight: r(htx).right, heroTop: r(q('.hero')).top, hdBottom: r(q('.oh')).bottom }; });
-      ok(tag + ' B1/B2 the Overview has no logo image; the name is ' + NAME, o.logos === 0 && o.obr === NAME, JSON.stringify(o));
+      ok(tag + ' B1/B2 the Overview has no logo image; the name is ' + NAME, o.logos === 0 && o.obr.indexOf(NAME) === 0, JSON.stringify(o));
       ok(tag + ' B2 the opening text is whole, its link is below it and inside the hero', o.linkTop >= o.textBottom - 1 && o.linkVis && !o.clip, JSON.stringify(o));
       /* B1 other screens */
       await go({ k: 'q', t: 0, q: 0, tab: 'qa' });
       const hd = await R((R) => ({ logos: R.querySelectorAll('img.logo,img.ologo').length, n1: (R.querySelector('.nm .n1') || {}).textContent, left: R.querySelector('.nm').getBoundingClientRect().left - R.querySelector('#hd').getBoundingClientRect().left }));
-      ok(tag + ' B1 the header of a topic screen: no logo, the name ' + NAME + ' at the left edge', hd.logos === 0 && hd.n1 === NAME && hd.left < (/Dual/.test(NAME) ? 100 : 60), JSON.stringify(hd));
+      ok(tag + ' B1 the header of a topic screen: no logo, the name ' + NAME + ' at the left edge', hd.logos === 0 && hd.n1 === NAME && hd.left < 100, JSON.stringify(hd));
       await go({ k: 'study', i: 0 });
       const st = await R((R) => ({ logos: R.querySelectorAll('img.logo,img.ologo').length, n1: (R.querySelector('.sh .n1') || {}).textContent }));
       ok(tag + ' B1 A Closer Look: no logo, the name ' + NAME, st.logos === 0 && st.n1 === NAME, JSON.stringify(st));

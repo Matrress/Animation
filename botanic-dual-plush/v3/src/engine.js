@@ -204,7 +204,9 @@
     function header() {
       var k = S.at.k, nav = [['Explore', { k: 'home' }, k === 'home'], ['Gallery', { k: 'gal', i: -1 }, k === 'gal' || k === 'big'], ['All Topics', { k: 'all', p: 0 }, k === 'all' || k === 'q' || k === 'study' || k === 'fit' || k === 'research'],
         ['Select & Buy', firstOpenStep(), k === 'step' || k === 'review']];
-      return (DP ? btn('hmb' + (k === 'home' ? ' on' : ''), a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"' + (k === 'home' ? ' aria-current="page"' : ''), IC.hm) : '') + btn('sig' + (DP ? ' hh' : ''), a({ k: 'home' }) + ' aria-label="' + esc(M.name.join(' ')) + ': back to the Overview"', '<span class="n1">' + esc(M.name[0]) + ' <em>' + esc(M.name[1]) + '</em></span><span class="n2">' + esc(M.sub) + '</span>') +
+      /* Revision 19.8 (owner, 17 Dec): the Home icon leads to the start, so it stands on every screen but the start itself */
+      var hi = DP && k !== 'home';
+      return (hi ? btn('hmb', a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"', IC.hm) : '') + btn('sig' + (hi ? ' hh' : ''), a({ k: 'home' }) + ' aria-label="' + esc(M.name.join(' ')) + ': back to the Overview"', '<span class="n1">' + esc(M.name[0]) + ' <em>' + esc(M.name[1]) + '</em></span><span class="n2">' + esc(M.sub) + '</span>') +
         '<nav class="nav" aria-label="Experience">' + nav.map(function (n) { return btn('nv' + (n[2] ? ' on' : ''), a(n[1]) + (n[2] ? ' aria-current="page"' : ''), esc(n[0])); }).join('') + '</nav>' +
         '<div class="vw" role="group" aria-label="View">' + btn('vt on', 'aria-pressed="true"', 'Interactive View') + btn('vt', 'data-classic aria-pressed="false"', 'Classic View') + '</div>';
     }

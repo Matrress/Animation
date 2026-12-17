@@ -1,5 +1,5 @@
 /* Revision 19.7 (owner, 17 Dec), Botanic: node test/v3-r197.cjs <preview-dir>   (node preview/build-preview.mjs <dir>)
-     H1  Dual Plush: a Home icon in the header of every screen; it and the name lead back to the start (the Overview); Botanic Original has none
+     H1  Dual Plush: a Home icon in the header of every screen but the start itself (Revision 19.8); it and the name lead back to the start; Botanic Original has none
      H2  Dual Plush: the preview film plays on in a loop; Botanic Original keeps its one-time film */
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const DIR = process.argv[2]; const MIME = { '.js': 'text/javascript', '.html': 'text/html', '.webp': 'image/webp', '.png': 'image/png', '.mp4': 'video/mp4', '.json': 'application/json' };
@@ -22,7 +22,8 @@ srv.listen(0, async () => {
         try { await go(rt); } catch (e) { /* route API */ }
         await pg.waitForTimeout(400);
         const n = await R(new Function('return ' + root + '.querySelectorAll(".hmb").length'));
-        ok(tag + ' H1 ' + rt.k + ': Home icon ' + (DP ? 'there' : 'not there'), DP ? n === 1 : n === 0, 'n=' + n);
+        const want = DP && rt.k !== 'home';
+        ok(tag + ' H1 ' + rt.k + ': Home icon ' + (want ? 'there' : 'not there'), want ? n === 1 : n === 0, 'n=' + n);
         if (DP && rt.k !== 'home') {
           const r2 = await R(new Function('var h=' + root + '.querySelector(".hmb");var r=h.getBoundingClientRect();return [r.width,r.height,r.left>=0]'));
           ok(tag + ' H1 ' + rt.k + ': the icon is visible (' + r2[0].toFixed(0) + ' x ' + r2[1].toFixed(0) + ')', r2[0] > 20 && r2[1] > 20 && r2[2]);
@@ -33,11 +34,11 @@ srv.listen(0, async () => {
       if (DP) {
         await go({ k: 'study', i: 0 }); await pg.waitForTimeout(400);
         await R(new Function('var s=' + root + '.querySelector(".sig");s&&s.click()')); await pg.waitForTimeout(400);
-        ok(tag + ' H1 the name leads to the start', /"k":"home"/.test(await at()) || await R(new Function('return !!' + root + '.querySelector(".hmb.on")')), await at());
+        ok(tag + ' H1 the name leads to the start', /"k":"home"/.test(await at()), await at());
       }
       ok(tag + ' no script error', !errs.length, errs.join(' | '));
       await pg.close();
     }
   }
-  await b.close(); srv.close(); console.log(pass + ' of ' + (pass + fail) + ' Revision 19.7 checks passed'); process.exit(fail ? 1 : 0);
+  await b.close(); srv.close(); console.log(pass + ' of ' + (pass + fail) + ' Revision 19.7/19.8 checks passed'); process.exit(fail ? 1 : 0);
 });

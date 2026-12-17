@@ -39,11 +39,11 @@ export const MODELS = {
           body: 'The latex beneath your shoulder can give a little more than the latex beside it. Both share one continuous base.' }
       ],
       link: { id: 'how', label: 'See Inside The Mattress', to: { t: 8, q: 1 } },
-      nat: { head: '100% Natural Latex', no: '**No Hybrids** · only **pure solid latex foam**, no other kind of materials', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
-      tabPatch: { Adaptation: { body: 'When you roll onto your side, more pressure falls on the **capsules** beneath your shoulder. They yield a little further while the latex you have just moved away from **springs back**. Above them, the natural latex **Synchroniser** brings the whole mattress into step.',
+      nat: { head: '100% Natural Latex', no: 'One solid latex core. No springs or hybrid layers.', img: { file: 'home-latex-tapping.webp', alt: 'Natural latex milk collected from the rubber tree' }, eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
+      tabPatch: { Comfort: { kicker: 'Our Most Breathable Latex Mattress' }, Adaptation: { body: 'When you roll onto your side, more pressure falls on the **capsules** beneath your shoulder. They yield a little further while the latex you have just moved away from **springs back**. Above them, the natural latex **Synchroniser** brings the whole mattress into step.',
         link: { label: 'Meet The Synchroniser', to: { t: 2, q: 6 } }, depth: { t: 4, q: 2 } } },
-      selLine: '100% natural Dunlop latex mattress · custom made to order', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
-      tabBody: 'A **natural latex Synchroniser** with **seven zones** spreads contact across the core. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+      selLine: 'Custom made to order', selImg: { file: 'home-bio-inside.webp', alt: 'Bio Comfort 100% natural latex mattress opened: the natural latex seven-zone Synchroniser above the capsule core' },
+      tabBody: 'Air flows through the **vertical channels** in the 18 cm core and between the capsules. Above them, the **seven-zone latex Synchroniser** spreads your weight while each capsule responds to your movements.'
     }
   },
   'bio-comfort-dual-plush': {
@@ -81,9 +81,9 @@ export const MODELS = {
       ],
       link: { id: 'both', label: 'Explore Both Layers', to: { t: 1, q: 0 }, img: { file: 'home-dual-layers.webp', alt: 'The Bio Support topper lifted above the Bio Comfort capsule mattress' },
         body: 'A latex topper and a latex mattress, made together as one concept. The mattress carries your weight, the topper follows your shape. An 8 cm Bio Support topper on a 20 cm mattress: 28 cm.' },
-      nat: { head: '100% Natural Latex', no: '**No Hybrids** · **pure solid latex foam** only, topper included', eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
-      selLine: '100% natural latex mattress + topper · custom made to order', selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
-      tabBody: 'The **natural latex Bio Support topper** softens the first touch. Beneath it, small **gaps** let neighbouring latex **capsules** flex by different amounts. You feel a gentle give with steady **support** underneath.'
+      nat: { head: '100% Natural Latex', no: 'Pure Dunlop latex in both cores. No springs.', img: { file: 'home-latex-tapping.webp', alt: 'Natural latex milk collected from the rubber tree' }, eu: '**EU – UK** manufacturing process', direct: 'Directly from the **manufacturer**', custom: '**Custom** made to order' },
+      selHead: 'Mattress and topper included', selLine: 'Custom made to order', tabPatch: { Comfort: { kicker: 'Our Most Breathable Latex Mattress' } }, selImg: { file: 'home-dual-layers.webp', alt: 'The natural latex Bio Support topper above the 100% natural latex Bio Comfort capsule mattress' },
+      tabBody: 'The 18 cm capsule core provides **steady support**. Air circulates through vertical channels and the gaps between capsules. With the topper, you get the light, lifted feel of **Cloud Support**.'
     }
   }
 };

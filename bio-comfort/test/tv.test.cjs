@@ -232,14 +232,14 @@ function serve(dir) {
 
     /* 8. Welcome (BC08): the first screen, its points, In Depth into the television and back, the dropdowns as the shop's own choices */
     {
-      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Organic Support', link: 'how', lead: 'Dunlop Latest Technology Organic Latex Mattress with Innovative Design for More Adaptation and More Lightweight Comfort', body: 'A solid organic latex core with a capsule design, engineered for a high level of support. Cloud Comfort: support without pressure, with an adaptation that creates lightness. Top-class ventilation.' },
-        'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both', lead: 'Bio Comfort Organic Innovation + Latex Topper for Fine Tuning in One System for Healthy Sleep', body: 'Mattress A seven-zone capsule structure for more adaptivity and ventilation. Topper Organic latex of a different firmness: mix the levels and fine-tune the feel.' } }[model];
+      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Organic Support', link: 'how', lead: 'Dunlop Latex Mattress', body: 'Each capsule flexes to follow your contours. The solid latex base provides steady support across all seven zones.' },
+        'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both', lead: 'Latex Mattress + Latex Topper', body: 'Dunlop Latex Mattress Our latest capsule design delivers steady support across seven zones and free airflow.' } }[model];
       const { ctx, page, R, errors } = await open(model, null);
       { const h1 = clean(await R.locator('#hm h1').textContent()), nm = clean(await R.locator('#hm .obr').textContent());
         /* Rev 19.7 (owner, 17 Dec): the name is not repeated in the big title; the title is the descriptor */
-        ok(h1 === W.lead && nm.indexOf(W.title) === 0, 'the television opens on the Welcome screen: the descriptor title, not the name again (' + W.title + ')', h1.slice(0, 90) + ' | ' + nm); }
+        ok(h1 === W.lead && nm.indexOf(W.title) === 0, 'the television opens on the Welcome screen: the owner\'s title (mock-up, 17 Dec), not the name again (' + W.title + ')', h1.slice(0, 90) + ' | ' + nm); }
       { const op = clean(await R.locator('#hm .htg').textContent());
-        ok(op.indexOf(W.body) === 0 && !/Room for your shoulder|softer first touch/.test(op), 'the Welcome screen shows the model\'s short technical text under the title (owner, 17 Dec)', op.slice(0, 80));
+        ok(op.indexOf(W.body) === 0 && !/Room for your shoulder|softer first touch/.test(op), 'the Welcome screen shows the owner\'s text under the title (mock-up, 17 Dec)', op.slice(0, 80));
         const box = await R.locator('#hm .htg').boundingBox(), lk = await R.locator('#hm .hlink').boundingBox();
         ok(box && lk && box.y + box.height <= lk.y + 1, 'the opening text ends above the See Inside / Explore link', box && lk && Math.round(box.y + box.height) + ' vs ' + Math.round(lk.y)); }
       ok(await R.locator('#hm .pin').count() === 4 && await R.locator('#hm [data-hp="' + W.pts[0] + '"]').count() === 1 && await R.locator('#hm [data-hp="' + W.pts[1] + '"]').count() === 1, 'two points on the photo and two on the core');
@@ -421,8 +421,8 @@ function serve(dir) {
     {
       const { ctx, page, R, errors } = await open(model, { k: 'home' });
       const hm = clean(await R.locator('#hm').innerText());
-      ok(/100% (Natural|Organic) Latex/.test(clean(await R.locator('.nat').innerText())) && /No Hybrids/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Natural Latex, no hybrids, in the first look');
-      ok(/pure solid latex foam/i.test(hm) && /(no other|only)/i.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: pure solid latex foam, no other materials, EU – UK manufacturing process');
+      ok(/100% (Natural|Organic) Latex/.test(clean(await R.locator('.nat').innerText())) && /No springs/i.test(clean(await R.locator('.nat').innerText())), 'Welcome: 100% Organic Latex, no springs, in the first look (owner mock-up, 17 Dec)');
+      ok(/(One solid latex core\. No springs or hybrid layers\.|Pure Dunlop latex in both cores\. No springs\.)/.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: the owner\'s latex line (one solid core / both cores, no springs) and EU – UK manufacturing process');
       ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
       ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');
       ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');

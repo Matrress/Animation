@@ -198,12 +198,14 @@
     function btn(cls, attrs, html) { return '<button type="button" class="' + cls + '" ' + attrs + '>' + html + '</button>'; }
     function a(at) { return "data-go='" + esc(JSON.stringify(at)) + "'"; }
     /* Revision 19.7 (Dual Plush): a small Home icon that always returns to the start of the Interactive View, and the name that does the same */
-    function homeBtn(on) { return DUALM ? btn('hmb' + (on ? ' on' : ''), a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"' + (on ? ' aria-current="page"' : ''), IC.hm) : ''; }
-    function nameEl(cls) { return DUALM ? '<button type="button" class="' + cls + ' nlk" ' + a({ k: 'home' }) + ' title="Back to the start">' + esc(NAME) + '</button>' : '<span class="' + cls + '">' + esc(NAME) + '</span>'; }
+    function homeBtn(on) { if (on) return '';   /* Revision 19.8 (owner, 17 Dec): the icon leads to the Welcome screen, so it is never on the Welcome screen itself */
+      return HOMEI ? btn('hmb' + (on ? ' on' : ''), a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"' + (on ? ' aria-current="page"' : ''), IC.hm) : ''; }
+    function nameEl(cls) { return HOMEI ? '<button type="button" class="' + cls + ' nlk" ' + a({ k: 'home' }) + ' title="Back to the start">' + esc(NAME) + '</button>' : '<span class="' + cls + '">' + esc(NAME) + '</span>'; }
 
     function header() {
       var tv = S.view === 'tv';
-      return homeBtn(S.at.k === 'home') + '<div class="nm' + (DUALM ? ' hh' : '') + '"><p class="n1">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
+      var hi = HOMEI && S.at.k !== 'home';
+      return homeBtn(S.at.k === 'home') + '<div class="nm' + (hi ? ' hh' : '') + '"><p class="n1">' + (hi ? nameEl('nmb') : esc(NAME)) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
         btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
         '<div class="vw" role="group" aria-label="View">' +
         btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Interactive View') +
@@ -325,7 +327,7 @@
     /* ----- A Closer Look: the nine studies ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh' + (DUALM ? ' hh' : '') + '">' + homeBtn(false) + '<p class="n1">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
+      var h = '<div class="sh' + (HOMEI ? ' hh' : '') + '">' + homeBtn(false) + '<p class="n1">' + (HOMEI ? nameEl('nmb') : esc(NAME)) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
         btn('cx', 'data-back aria-label="Close A Closer Look"', IC.x) + '</div>';
       h += '<h1 class="stt">' + esc(s.title) + '</h1><p class="ssub">' + rich(s.sub) + '</p>' + figure(s.fig, s.title, 'sf');
       h += '<div class="si n' + s.items.length + '">' + s.items.map(function (it) { return '<section><p class="kk"><i>' + esc(it.num) + '</i>' + esc(it.kicker) + '</p><h3>' + esc(it.heading) + '</h3><p>' + rich(it.body) + '</p></section>'; }).join('') + '</div>';
@@ -499,7 +501,8 @@
        Support) and Your Selection with the shop's own choices, all at once. A point answers here (Quick Answer); In Depth opens the
        same question in the television; Explore brings the customer back with the point still open. ----- */
     var HM = C.home;
-    var DUALM = !!HM.dual;   /* Revision 19.7: the Dual Plush model has the Home icon and its name leads home (owner, 17 Dec) */
+    var DUALM = !!HM.dual;
+    var HOMEI = true;   /* Revision 19.8 (owner, 17 Dec): the Home icon (and the name) lead back to the Welcome screen from every other screen, in both Bio models */
     var NAME = HM.title.join(' ');   /* the model's name as the first screen titles it: Bio Comfort, Bio Comfort Dual Plush (it stands where the company logo was) */
     function hpOf(id) {
       var all = HM.points.concat(HM.core.points, [HM.link]);
@@ -515,6 +518,23 @@
     /* the one capsule, drawn as the owner showed it (his screenshot of 17 Dec, traced): the whole tile in one flat mint tint, its two rings, the dark opening and the two
        side walls a little deeper (the photo's own shading is covered, as in his picture). Nothing else is tinted or veiled, nothing is
        stacked, and the pins stay exactly where they were. Coordinates are those of the photograph (1200 x 800, the picture fills its box the same way). */
+    /* Revision 19.8 (owner's mock-up, 17 Dec): the air rising out of a capsule's vertical channel, where he drew it: a soft glow in the opening,
+       a fan of fine lines that widens as it rises, and light pulses that move up along them (still lines with reduced motion) */
+    function airflow() {
+      var d = [], i, t, x0, xe, ye;
+      for (i = 0; i < 7; i++) {
+        t = i / 6; x0 = 494 + t * 40; xe = 652 + t * 118; ye = 236 - t * 50;
+        d.push('M' + x0.toFixed(1) + ' 650C' + (x0 + 3).toFixed(1) + ' 540 ' + (x0 + 26 + t * 34).toFixed(1) + ' 380 ' + xe.toFixed(1) + ' ' + ye.toFixed(1));
+      }
+      return '<defs><linearGradient id="xa" gradientUnits="userSpaceOnUse" x1="514" y1="655" x2="720" y2="185"><stop offset="0" stop-color="#8CC4EA" stop-opacity="0"/>' +
+        '<stop offset=".14" stop-color="#7DB9E6" stop-opacity=".95"/><stop offset=".7" stop-color="#4E9AD6" stop-opacity=".75"/><stop offset="1" stop-color="#4E9AD6" stop-opacity="0"/></linearGradient>' +
+        '<radialGradient id="xg" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#BFE0F7" stop-opacity=".85"/><stop offset="1" stop-color="#BFE0F7" stop-opacity="0"/></radialGradient>' +
+        '<filter id="xb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter></defs>' +
+        '<g class="xair" fill="none" stroke-linecap="round"><ellipse cx="514" cy="622" rx="62" ry="30" fill="url(#xg)" stroke="none"/>' +
+        '<path d="M513 650C516 540 548 380 711 211" stroke="#A9D3F2" stroke-width="34" stroke-opacity=".22" filter="url(#xb)"/>' +
+        d.map(function (p, j) { return '<path d="' + p + '" stroke="url(#xa)" stroke-width="' + (j % 3 === 1 ? 2.4 : 1.7) + '" opacity="' + (0.62 + (j % 4) * 0.1).toFixed(2) + '"/>'; }).join('') +
+        d.map(function (p, j) { return '<path class="afl" d="' + p + '" stroke="#F2FAFF" stroke-width="3" stroke-opacity=".95" style="animation-delay:-' + ((j * 1.37) % 3.6).toFixed(2) + 's"/>'; }).join('') + '</g>';
+    }
     function extract(src) {
       var P = 'M380.1 413.4 L365.1 407.8 L336.3 387.4 L110.2 291.4 L80.7 275.7 L80.7 256 L90.5 244.3 L94.9 228.8 L90.3 210.1 L82.6 200.5 L83.5 194.6 L179.3 97.1 L261.7 19.6 L332.6 23.3 L351.8 17 L360.3 17.8 L419.9 48.5 L618.5 135.7 L620.3 139.7 L614.4 156.3 L618.5 176 L630.2 189.1 L644.1 187.1 L653.7 190.8 L553.9 296.8 L452.1 394.8 L448.6 393.1 L450.4 385.6 L457.8 367.5 L471.4 348.3 L470.7 343.8 L459.5 338.3 L421.1 339.1 L395.5 354.1 L380.2 374.4 L388.8 401.6 L384.9 410.6Z', WL = 'M56.1 232.4L398.7 381.7L398.7 520L56.1 520Z', WR = 'M652.1 168.3L461.8 360.6L520 520L700 520L700 168.3Z';
       return '<svg class="xtr" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
@@ -524,7 +544,7 @@
         '<path d="' + WL + '" fill="#D3F0E3"/><path d="' + WR + '" fill="#D3F0E3"/>' +
         '<ellipse cx="379" cy="175.2" rx="74.1" ry="48.7" transform="rotate(2.2 379 175.2)" fill="url(#xh)" filter="url(#xs)"/></g>' +
         '<g fill="none" stroke="#9CBFB0" stroke-width="3.2" filter="url(#xs)"><ellipse cx="356.7" cy="185.8" rx="211.4" ry="137.9" transform="rotate(2.2 356.7 185.8)"/><ellipse cx="367.4" cy="185.1" rx="151.5" ry="102.7" transform="rotate(2.2 367.4 185.1)"/>' +
-        '<path d="M92.8 248.4L376.7 372.1"/><path d="M626.8 193.9L478.7 343.5"/></g></svg>';
+        '<path d="M92.8 248.4L376.7 372.1"/><path d="M626.8 193.9L478.7 343.5"/></g>' + airflow() + '</svg>';
     }
     function homeCard() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
@@ -533,23 +553,23 @@
       return '<p class="hk">' + esc(t.kicker) + '</p><h2 class="hh2">' + esc(t.title) + '</h2><p class="hb">' + rich(t.body) + '</p>' +
         '<div class="hl">' + btn('hlk', a(t.link.to), esc(t.link.label) + ' <i>+</i>') + '</div>';
     }
-    /* 17 Dec, Dual Plush: the owner's line in three rows (the mattress, + the topper, = the one system) and one labelled row per layer under it */
-    function heroRows() {
-      return '<h1 class="hld hls">' + HM.lines.map(function (l, i) {
-        var m = /^\+ /.test(l); return '<span class="hl' + (i + 1) + '">' + (m ? '<i class="hpl">+</i> ' + rich(l.slice(2)) : rich(l)) + '</span>' + (i < HM.lines.length - 1 ? ' ' : ''); }).join('') + '</h1>' +
-        '<div class="htg op hrws">' + HM.rows.map(function (r, i) { return '<p class="hrw"><span class="hrk">' + esc(r[0]) + '</span> <span class="hrv">' + rich(r[1]) + (i < HM.rows.length - 1 ? '. ' : '.') + '</span></p>'; }).join('') + '</div>';
+    /* Revision 19.8 (owner's two mock-ups, 17 Dec): a title, its line, then short paragraphs (Bio Comfort) or one titled paragraph per layer (Dual Plush) */
+    function heroText() {
+      var x = HM.hx;
+      return '<h1 class="hx1">' + esc(x.title) + '</h1><p class="hx2">' + esc(x.sub) + '</p><div class="htg op hxb' + (x.blocks ? ' two' : '') + '">' +
+        (x.blocks ? x.blocks.map(function (b) { return '<h2 class="hx3">' + esc(b[0]) + '</h2> <p class="hxp">' + rich(b[1]) + '</p>'; }).join('') : x.paras.map(function (t) { return '<p class="hxp">' + t.split('\n').map(rich).join(' <br>') + '</p>'; }).join('')) + '</div>';
     }
     function home() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0], img = p && p.img;
-      var h = '<header class="oh' + (DUALM ? ' hh' : '') + '">' + homeBtn(true) + '<p class="obr">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p>' +
+      var h = '<header class="oh' + (HM.hsub ? ' hs' : '') + '"><p class="obr">' + esc(NAME) + (HM.hsub ? '<span class="obs">' + esc(HM.hsub) + '</span>' : '') + '</p>' +
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Interactive View') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Classic View') + '</div></header>';
-      h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx">' + (HM.lines ? heroRows() : HM.lead ? '<h1 class="hld">' + rich(HM.lead) + '</h1><p class="htg op">' + rich(HM.intro || HM.opening) + '</p>' : '<p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>') +
+      h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx">' + (HM.hx ? heroText() : '<p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>') +
         btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
         btn('hgo', a({ k: 'q', t: 0, q: 0, tab: 'qa' }), '<span class="hp"><b>Explore Deeper</b><i aria-hidden="true">' + IC.ch + '</i></span>') +
-        '<div class="nat" role="note"><div class="l"><p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + rich(HM.nat.no) + '</p></div><div class="r"><p>' + rich(HM.nat.eu) + '</p><p>' + rich(HM.nat.direct) + '</p><p>' + rich(HM.nat.custom) + '</p></div></div></section>';
+        '<div class="nat" role="note"><div class="l' + (HM.nat.img ? ' wi' : '') + '">' + (HM.nat.img ? '<img class="nti" src="' + HM.nat.img.src + '" alt="' + esc(HM.nat.img.alt) + '" draggable="false">' : '') + '<p class="n1">' + esc(HM.nat.head) + '</p><p class="n2">' + rich(HM.nat.no) + '</p></div><div class="r"><p>' + rich(HM.nat.eu) + '</p><p>' + rich(HM.nat.direct) + '</p><p>' + rich(HM.nat.custom) + '</p></div></div></section>';
       h += '<div class="hbar"><div class="htabs n' + HM.tabs.length + '" role="tablist" aria-label="Inside the core">' + HM.tabs.map(function (x, i) {
         var on = !p && i === S.ht; return btn('htab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="hmode">' + btn('hm1 on', 'aria-pressed="true" data-hp-stay', 'Quick Answer') + btn('hm1', a(deep(p ? p.to : t.depth)), 'In Depth <i>+</i>') + '</div></div>';
@@ -571,7 +591,7 @@
       return w(b.mattress) + ' <i>+</i> ' + w(b.topper);
     }
     function selPanel() {
-      var nx = missing()[0], nxr = nx ? nx.role : null, h = '<h2 class="ysh">Your Selection</h2><p class="ysub">' + esc(HM.selLine) + '</p>' +
+      var nx = missing()[0], nxr = nx ? nx.role : null, h = '<h2 class="ysh">Your Selection</h2><p class="ysub">' + (HM.selHead ? '<b class="ysb">' + esc(HM.selHead) + '</b>' : '') + esc(HM.selLine) + '</p>' +
         '<div class="sim">' + btn('simb', a({ k: 'gal', i: -1 }) + ' aria-label="Open the gallery"', '<img src="' + HM.selImg.src + '" alt="' + esc(HM.selImg.alt) + '" draggable="false">') + '</div><div class="srows">';
       STEPS.forEach(function (s) {
         var lab = s.title.replace(/^Choose /, ''), next = nxr === s.role;

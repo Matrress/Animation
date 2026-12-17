@@ -147,3 +147,9 @@ Bio Comfort and Bio Comfort Dual Plush now follow the Botanic price rules. Every
 - Dual Plush only: Home icon in every TV header, the name leads home; in the Classic View the host adds the icon to `#bdp-bar` and makes the title a link (`botanic-dual-plush/v3/src/host-home.mjs`).
 - Live: `bio-comfort-tv-6be9907ab287e0729e6f.js`, `bio-comfort-dual-plush-tv-5d19689982484871326c.js`; rollback `release/bio-r197/ROLLBACK-*`.
 - Tests: tv.test 302/302, tv-r1217 28/28, tv-r1219 38/38.
+## 17 Dec 2026: Revision 19.8 (PUBLISHED, bridge PR #145)
+- Welcome screen per the owner's two mock-ups, word for word: header sub line "Advanced Dunlop Technology", one-line titles with sub line and paragraphs (Dual: Mattress / Topper blocks), latex thumbnail in the organic band, Comfort card kicker and body, Your Selection lines.
+- Air stream: glow, a fan of seven lines from the vertical channel and moving light pulses in the capsule picture (`airflow()`); still under reduced motion.
+- Home icon: absent on the Welcome screen, present on every other TV screen and in the Classic View, now for Bio Comfort too (`#bp-bar`).
+- Live: `bio-comfort-tv-037fbc71dbcd76d78797.js`, `bio-comfort-dual-plush-tv-7f606473725405c74082.js`; rollback `release/bio-r198/*/ROLLBACK-*`.
+- Tests: tv.test 302/302, tv-r1217 28/28, tv-r1219 56/56.

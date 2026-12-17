@@ -15,7 +15,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, HOME_SHARED, MICRO } from './src/models.mjs';
 import { patchHostHome } from '../botanic-dual-plush/v3/src/host-home.mjs';
-import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY, DUAL_WHY, WHO, OPENING, HERO } from './src/content.mjs';
+import { SYNCHRONISER, SYNCHRONISER_NOTE, DUAL_NOTE, CERTIFICATES, DELIVERY, DUAL_WHY, WHO, OPENING, HERO, HEADER_SUB } from './src/content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist');
@@ -241,7 +241,7 @@ function compile(model, book) {
   const H0 = model.home, HS = HOME_SHARED;
   C.home = {
     kicker: H0.kicker, title: H0.title, tag: H0.tag, hero: Object.assign(pic(H0.hero), { pos: H0.hero.pos }),
-    points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg), nat: H0.nat,
+    points: H0.points.map(ans), link: ans(H0.link), selLine: H0.selLine, selImg: pic(H0.selImg), nat: Object.assign({}, H0.nat, H0.nat.img ? { img: pic(H0.nat.img) } : {}),
     core: Object.assign(pic(HS.core), { points: HS.core.points.map(ans) }),
     tabs: HS.tabs.map((x) => Object.assign({}, x, (H0.tabPatch || {})[x.name])).map((x) => ({ name: x.name, kicker: x.kicker, title: x.title, body: x.body || H0.tabBody,
       link: { label: x.link.label, to: Object.assign({ k: 'q', tab: 'qa' }, x.link.to) }, depth: Object.assign({ k: 'q', tab: 'qa' }, x.depth) }))
@@ -253,7 +253,7 @@ function compile(model, book) {
   if (model.depthNames) { const ds = Object.keys(model.depthNames).map(Number); C.depthFig = {}; ds.forEach((cm) => { C.depthFig[cm] = depthFigure(cm, ds.find((x) => x !== cm) || cm); }); }
   /* owner, 16 Dec: the opening text, and "Organic" instead of "Natural" in every title */
   C.home.opening = OPENING[/Dual/.test(model.full) ? 'dual' : 'bio']; C.topics[0].qs[0].lead = C.home.opening;
-  { const hr = HERO[/Dual/.test(model.full) ? 'dual' : 'bio']; C.home.lead = hr.lead; C.home.intro = hr.body; if (hr.lines) { C.home.lines = hr.lines; C.home.rows = hr.rows; } C.home.dual = /Dual/.test(model.full); }   /* owner, 17 Dec: the Welcome title is his line, not the name again */
+  { const hr = HERO[/Dual/.test(model.full) ? 'dual' : 'bio']; C.home.hx = hr; C.home.hsub = HEADER_SUB; C.home.selHead = H0.selHead || ''; C.home.dual = /Dual/.test(model.full); }   /* owner, 17 Dec: the Welcome title is his line, not the name again */
   organicTitles(C);
   JSON.stringify(C).replace(/__BASE__([\w.-]+)/g, (m, n) => { media.add(n); return m; });
   return { C, media: [...media], routes };
@@ -398,7 +398,7 @@ function bundle(model, C) {
      the shop, so the Botanic Dual Plush guided order skips the depth step */
   host = host.split("' of 5 chosen").join("' of ' + STD_ORDER.length + ' chosen");   // the guided selection counts the model's own steps (Bio Dual: four)
   if (/STD_ORDER = \['size', 'depth', 'firmness', 'cover', 'finish'\];/.test(host)) host = once(host, "STD_ORDER = ['size', 'depth', 'firmness', 'cover', 'finish'];", "STD_ORDER = ['size', 'firmness', 'cover', 'finish'];", 'dual std order');
-  if (/Dual/.test(model.full)) host = patchHostHome(host, once);   /* owner, 17 Dec: Home icon and the name lead home in the Classic View (Dual Plush only) */
+  host = patchHostHome(host, once);   /* owner, 17 Dec (Revision 19.8: both Bio models): Home icon and the name lead home in the Classic View (Dual Plush only) */
   host = onceRe(host, /\/\* Botanic (Dual Plush )?Experience: the host of the television/, `/* ${model.full} Experience: the host of the television (Botanic Revision 18 host, reused; see build-bio.mjs for every change)`, 'host header');
 
   let engine = fs.readFileSync(path.join(HERE, 'src/engine.js'), 'utf8');
