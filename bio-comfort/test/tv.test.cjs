@@ -232,12 +232,14 @@ function serve(dir) {
 
     /* 8. Welcome (BC08): the first screen, its points, In Depth into the television and back, the dropdowns as the shop's own choices */
     {
-      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Organic Support', link: 'how' },
-        'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both' } }[model];
+      const W = { 'bio-comfort': { title: 'Bio Comfort', pts: ['waist', 'shoulder'], ask: 'shoulder', q: 'What Happens At My Shoulder?', topic: 'Organic Support', link: 'how', lead: 'Dunlop Latest Technology Organic Latex Mattress with Innovative Design for More Adaptation and More Lightweight Comfort', body: 'A solid organic latex core with a capsule design, engineered for a high level of support. Cloud Comfort: support without pressure, with an adaptation that creates lightness. Top-class ventilation.' },
+        'bio-comfort-dual-plush': { title: 'Bio Comfort Dual Plush', pts: ['topper', 'mattress'], ask: 'topper', q: 'How Does The Topper Feel?', topic: 'Dual Plush', link: 'both', lead: 'Bio Comfort Organic Innovation + Latex Topper for Fine Tuning in One System for Healthy Sleep', body: 'Mattress A seven-zone capsule structure for more adaptivity and ventilation. Topper Organic latex of a different firmness: mix the levels and fine-tune the feel.' } }[model];
       const { ctx, page, R, errors } = await open(model, null);
-      ok(clean(await R.locator('#hm h1').textContent()) === W.title, 'the television opens on the Welcome screen (' + W.title + ')');
+      { const h1 = clean(await R.locator('#hm h1').textContent()), nm = clean(await R.locator('#hm .obr').textContent());
+        /* Rev 19.7 (owner, 17 Dec): the name is not repeated in the big title; the title is the descriptor */
+        ok(h1 === W.lead && nm.indexOf(W.title) === 0, 'the television opens on the Welcome screen: the descriptor title, not the name again (' + W.title + ')', h1.slice(0, 90) + ' | ' + nm); }
       { const op = clean(await R.locator('#hm .htg').textContent());
-        ok(/^Latest-generation/.test(op) && /Organic Latex|organic latex/.test(op) && !/Room for your shoulder|softer first touch/.test(op), 'the Welcome screen shows the model\'s opening text under its name (owner, 16 Dec)', op.slice(0, 80));
+        ok(op.indexOf(W.body) === 0 && !/Room for your shoulder|softer first touch/.test(op), 'the Welcome screen shows the model\'s short technical text under the title (owner, 17 Dec)', op.slice(0, 80));
         const box = await R.locator('#hm .htg').boundingBox(), lk = await R.locator('#hm .hlink').boundingBox();
         ok(box && lk && box.y + box.height <= lk.y + 1, 'the opening text ends above the See Inside / Explore link', box && lk && Math.round(box.y + box.height) + ' vs ' + Math.round(lk.y)); }
       ok(await R.locator('#hm .pin').count() === 4 && await R.locator('#hm [data-hp="' + W.pts[0] + '"]').count() === 1 && await R.locator('#hm [data-hp="' + W.pts[1] + '"]').count() === 1, 'two points on the photo and two on the core');

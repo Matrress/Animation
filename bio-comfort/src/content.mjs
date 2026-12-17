@@ -243,3 +243,23 @@ export const OPENING = {
   bio: 'Latest-generation, innovative-design latex mattress with a **solid organic latex core** and a **capsule design** engineered to give a high level of **adaptation** and **support**. A high level of **Cloud Comfort**: support without pressure, with an adaptation that creates **lightness**. Top-class adaptation and top-class **ventilation** in a **100% Dunlop Organic Latex** mattress.',
   dual: 'Latest-generation **Dunlop Organic Latex** mattress with an innovative core design: a **seven-zone capsule structure** for more **adaptivity** and **ventilation**. It is combined with an **organic latex topper** of a different firmness, so you can mix firmness levels and fine-tune the feel for even more adaptivity.'
 };
+
+/* Owner, 17 Dec 2026: the Welcome screen of the television. The model's name already stands in the header (where the logo was), so the big title
+   under it is no longer the name again: it is the owner's own line (the first one, "lead"), and the text under it (the second one, "body") is the
+   opening text without what the line has just said and without what the band below it says. The full OPENING stays where it is (Classic View card,
+   first question of Discover). */
+export const HERO = {
+  bio: {
+    lead: 'Dunlop **Latest Technology** **Organic Latex** Mattress with **Innovative Design** for More **Adaptation** and More **Lightweight Comfort**',
+    body: 'A **solid organic latex core** with a **capsule design**, engineered for a high level of **support**. **Cloud Comfort**: support without pressure, with an adaptation that creates **lightness**. Top-class **ventilation**.'
+  },
+  dual: {
+    lead: 'Bio Comfort **Organic Innovation** + **Latex Topper** for **Fine Tuning** in One System for **Healthy Sleep**',
+    body: 'A **seven-zone capsule structure** for more **adaptivity** and **ventilation**, combined with an **organic latex topper** of a different firmness: mix firmness levels and fine-tune the feel.',
+    /* 17 Dec (owner: large letters, set in an orderly way that reads at a glance): the same line as three rows, the two parts and the result;
+       the text under it as two labelled rows, one for each layer. Joined with spaces, the rows read exactly as lead and body. */
+    lines: ['Bio Comfort **Organic Innovation**', '+ **Latex Topper** for **Fine Tuning**', 'in **One System** for **Healthy Sleep**'],
+    rows: [['Mattress', 'A **seven-zone capsule structure** for more **adaptivity** and **ventilation**'],
+      ['Topper', '**Organic latex** of a different firmness: **mix the levels** and **fine-tune** the feel']]
+  }
+};

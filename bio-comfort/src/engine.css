@@ -479,3 +479,36 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .fig .gz{position:absolute;right:8u;bottom:8u;height:34u;padding:0 14u 0 11u;border-radius:9u;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5u;font-weight:600;display:flex;align-items:center;gap:7u;z-index:3;box-shadow:0 1u 6u rgba(0,0,0,.18);cursor:pointer}
 .fig .gz svg{width:17u;height:17u}
 .fig .gz:hover,.fig .gz:focus-visible{background:var(--ink);color:#fff}
+
+/* ---- 17 Dec: the Welcome title is the owner's own line, set the way his bands are (bold key words, light connecting words); the text under it a size larger ---- */
+.hld{font-size:25u;line-height:30u;font-weight:400;letter-spacing:-.003em;color:#4B7089;margin-top:2u}
+.hld b,.hld strong{font-weight:600;color:#154963}
+.htx .htg.op{font-size:16.5u;line-height:22u;margin-top:12u;color:var(--ink)}
+
+/* ---- 17 Dec, Dual Plush: the Home icon (small, rounded, clear) and the name that leads home ---- */
+.hmb{position:absolute;left:30u;top:24u;width:40u;height:40u;border-radius:12u;background:#fff;border:1.5u solid #A9CCDF;color:var(--b);display:grid;place-items:center;z-index:3;box-shadow:0 2u 6u rgba(21,73,99,.10)}
+.hmb svg{width:23u;height:23u}
+.hmb:hover,.hmb:focus-visible{background:var(--b);border-color:var(--b);color:#fff}
+.hmb.on{background:#E1F0F7;border-color:var(--b)}
+.hd .nm.hh{left:86u}
+.oh.hh .hmb{top:19u}.oh.hh .obr{left:86u}
+.sh.hh{padding-left:2u}.sh.hh .hmb{position:relative;left:auto;top:auto;flex:none;margin-left:30u;margin-right:2u}
+.nlk{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;padding:0;background:none;border:0}
+.nlk:hover,.nlk:focus-visible{color:var(--b)}
+.hero.two .hld{font-size:29u;line-height:35u}
+.hero.two .htx .htg.op{font-size:17.5u;line-height:23u}
+
+/* ---- 17 Dec, Dual Plush Welcome: the line set as a clear three-row statement (part, + part, = the system) and two labelled layer rows ---- */
+.hld.hls{font-size:27u;line-height:33u;margin-top:0;display:flex;flex-direction:column}
+.hld.hls>span{display:block;white-space:nowrap}
+.hld.hls .hpl{display:inline-grid;place-items:center;width:25u;height:25u;margin-right:7u;border-radius:7u;background:var(--b);color:#fff;font-style:normal;font-weight:600;font-size:19u;line-height:1;vertical-align:3u}
+.hld.hls .hl3{margin-top:9u;padding-top:9u;border-top:1.5u solid #B9D5E3;width:max-content;font-size:30u;line-height:36u;color:#154963}
+.hld.hls .hl3 b{font-weight:700}
+.htx .htg.op.hrws{margin-top:16u;display:grid;gap:9u;font-size:15.5u;line-height:21u}
+.hrw{display:grid;grid-template-columns:82u 1fr;column-gap:12u;align-items:baseline;margin:0}
+.hrk{font-size:11.5u;line-height:21u;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--b);border-right:1.5u solid #B9D5E3;padding-right:10u}
+.hrv{color:var(--ink)}
+.hero.two .htx:has(.hls){width:500u;z-index:3}
+.hero.two .hld.hls{font-size:27u;line-height:34u}
+.hero.two .hld.hls .hl3{font-size:28u;line-height:34u}
+.hero.two .htx .htg.op.hrws{max-width:452u;margin-top:20u;gap:13u}

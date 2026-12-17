@@ -10,6 +10,7 @@
      2. The start-up animation ("ignition") is no longer started: the Overview with its preview film is the start (Master Protocol).
         firstTime() answers false, so the Standard Module's own copy of the start-up never plays either. The standard files are unchanged.
      3. The names of the two views: Interactive View / Classic View (V3), in the buttons and the box between the television and the page. */
+import { patchHostHome } from './src/host-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -91,6 +92,8 @@ for (const key of Object.keys(MODELS)) {
     '/* Version 3: the start-up animation is not played; the Overview with its preview film is the start */\n', 'no ignition');
   host = onceRe(host, /firstTime: function \(\) \{ if \(ignited\) return false; ignited = true; return true; \},[^\n]*\n/,
     'firstTime: function () { return false; },   // Version 3: no start-up animation\n', 'firstTime');
+  /* HOST 4 (17 Dec): Botanic Dual Plush only: the Classic View's Home icon and its name lead to the Interactive View's start */
+  if (key === 'botanic-dual-plush') host = patchHostHome(host, once);
   /* HOST 3: the two views' names */
   host = onceRe(host, /function infoHtml\(inStd\) \{[\s\S]*?\n  \}\n/, `function infoHtml(inStd) {
     if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are in the Classic View</p><p>The full page: every detail, every question in a menu and the drop-down selectors beside the text. Prefer a guided screen? The Interactive View shows the same mattress and the same choices.</p></div>';

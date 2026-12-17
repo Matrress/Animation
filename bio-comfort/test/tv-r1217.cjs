@@ -27,7 +27,7 @@ srv.listen(0, async () => {
       /* B1 other screens */
       await go({ k: 'q', t: 0, q: 0, tab: 'qa' });
       const hd = await R((R) => ({ logos: R.querySelectorAll('img.logo,img.ologo').length, n1: (R.querySelector('.nm .n1') || {}).textContent, left: R.querySelector('.nm').getBoundingClientRect().left - R.querySelector('#hd').getBoundingClientRect().left }));
-      ok(tag + ' B1 the header of a topic screen: no logo, the name ' + NAME + ' at the left edge', hd.logos === 0 && hd.n1 === NAME && hd.left < 60, JSON.stringify(hd));
+      ok(tag + ' B1 the header of a topic screen: no logo, the name ' + NAME + ' at the left edge', hd.logos === 0 && hd.n1 === NAME && hd.left < (/Dual/.test(NAME) ? 100 : 60), JSON.stringify(hd));
       await go({ k: 'study', i: 0 });
       const st = await R((R) => ({ logos: R.querySelectorAll('img.logo,img.ologo').length, n1: (R.querySelector('.sh .n1') || {}).textContent }));
       ok(tag + ' B1 A Closer Look: no logo, the name ' + NAME, st.logos === 0 && st.n1 === NAME, JSON.stringify(st));

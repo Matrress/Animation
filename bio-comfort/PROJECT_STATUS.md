@@ -140,3 +140,10 @@ Bio Comfort and Bio Comfort Dual Plush now follow the Botanic price rules. Every
 - Host: `options()` now also returns each option's modifier (`mod`, from "(+£230.00)"; null for percent modifiers) and the firmness key.
 - Tests: section 8 of tv.test.cjs runs both models with no offer, 15% and 20% (preview `?promo=`). Fast test: 296 passed, 0 failed.
 - Bundles from this build: see dist/manifest.json. The two bundles live today are the earlier ones; publishing the new ones means new files plus new description pointers, which waits for the owner's word.
+
+## 17 Dec 2026: Revision 19.7 (PUBLISHED, bridge PR #144)
+- Welcome title: the owner's descriptor line, not the model name again (`HERO` in `src/content.mjs`). Bio Comfort Dual Plush sets it as three rows (part, + part, the one system) with two labelled layer rows (Mattress / Topper).
+- Comfort tab capsule: a flat mint tile traced from the owner's screenshot (`extract()`), in its place only.
+- Dual Plush only: Home icon in every TV header, the name leads home; in the Classic View the host adds the icon to `#bdp-bar` and makes the title a link (`botanic-dual-plush/v3/src/host-home.mjs`).
+- Live: `bio-comfort-tv-6be9907ab287e0729e6f.js`, `bio-comfort-dual-plush-tv-5d19689982484871326c.js`; rollback `release/bio-r197/ROLLBACK-*`.
+- Tests: tv.test 302/302, tv-r1217 28/28, tv-r1219 38/38.

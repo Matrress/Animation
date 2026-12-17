@@ -621,3 +621,11 @@
 .pt .band.b7{grid-template-columns:repeat(7,1fr)}
 .band.b7 .tb{font-size:15.5u;padding:0 4u}
 .tb.ex{color:var(--dark);border-bottom:2u solid var(--line)}
+
+/* ---- 17 Dec, Botanic Dual Plush only: the Home icon (small, rounded, clear) beside the name that already leads home ---- */
+.hmb{position:absolute;left:30u;top:21u;width:40u;height:40u;border-radius:12u;background:var(--w);border:1.5u solid var(--line);color:var(--dark);display:grid;place-items:center;z-index:3}
+.hmb svg{width:23u;height:23u}
+.hmb:hover,.hmb:focus-visible{background:var(--dark);border-color:var(--dark);color:#fff}
+.hmb.on{background:var(--sel)}
+.sig.hh{left:80u}.sig.hh .n2{font-size:14u}
+.pt .hmb{left:752u;top:19u}.pt .sig.hh{left:30u}

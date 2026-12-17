@@ -46,6 +46,7 @@
       ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       ps: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5v11M13.5 4.5v11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
       pl: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor"/></svg>',
+      hm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 11.4L12 4.2l8.4 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 10v9h4.1v-5.2h3.4V19h4.1v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
     };
 
@@ -196,10 +197,13 @@
     /* ---------- drawing ---------- */
     function btn(cls, attrs, html) { return '<button type="button" class="' + cls + '" ' + attrs + '>' + html + '</button>'; }
     function a(at) { return "data-go='" + esc(JSON.stringify(at)) + "'"; }
+    /* Revision 19.7 (Dual Plush): a small Home icon that always returns to the start of the Interactive View, and the name that does the same */
+    function homeBtn(on) { return DUALM ? btn('hmb' + (on ? ' on' : ''), a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"' + (on ? ' aria-current="page"' : ''), IC.hm) : ''; }
+    function nameEl(cls) { return DUALM ? '<button type="button" class="' + cls + ' nlk" ' + a({ k: 'home' }) + ' title="Back to the start">' + esc(NAME) + '</button>' : '<span class="' + cls + '">' + esc(NAME) + '</span>'; }
 
     function header() {
       var tv = S.view === 'tv';
-      return '<div class="nm"><p class="n1">' + esc(NAME) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
+      return homeBtn(S.at.k === 'home') + '<div class="nm' + (DUALM ? ' hh' : '') + '"><p class="n1">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p><p class="n2">' + rich(M.sub) + '</p></div>' +
         btn('sb', a({ k: 'step', role: firstOpenStep() }), 'Select &amp; Buy') +
         '<div class="vw" role="group" aria-label="View">' +
         btn('vt' + (tv ? ' on' : ''), 'data-view="tv" aria-pressed="' + tv + '"', 'Interactive View') +
@@ -321,7 +325,7 @@
     /* ----- A Closer Look: the nine studies ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh"><p class="n1">' + esc(NAME) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
+      var h = '<div class="sh' + (DUALM ? ' hh' : '') + '">' + homeBtn(false) + '<p class="n1">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p><p class="nn">' + rich(M.sub.replace(/ In One System$/, '')) + '</p><p class="kk">A Closer Look</p><p class="no">' + pad(S.at.i + 1) + ' <i>/</i> ' + pad(n) + '</p>' +
         btn('cx', 'data-back aria-label="Close A Closer Look"', IC.x) + '</div>';
       h += '<h1 class="stt">' + esc(s.title) + '</h1><p class="ssub">' + rich(s.sub) + '</p>' + figure(s.fig, s.title, 'sf');
       h += '<div class="si n' + s.items.length + '">' + s.items.map(function (it) { return '<section><p class="kk"><i>' + esc(it.num) + '</i>' + esc(it.kicker) + '</p><h3>' + esc(it.heading) + '</h3><p>' + rich(it.body) + '</p></section>'; }).join('') + '</div>';
@@ -495,6 +499,7 @@
        Support) and Your Selection with the shop's own choices, all at once. A point answers here (Quick Answer); In Depth opens the
        same question in the television; Explore brings the customer back with the point still open. ----- */
     var HM = C.home;
+    var DUALM = !!HM.dual;   /* Revision 19.7: the Dual Plush model has the Home icon and its name leads home (owner, 17 Dec) */
     var NAME = HM.title.join(' ');   /* the model's name as the first screen titles it: Bio Comfort, Bio Comfort Dual Plush (it stands where the company logo was) */
     function hpOf(id) {
       var all = HM.points.concat(HM.core.points, [HM.link]);
@@ -507,19 +512,19 @@
         '<i class="dot' + (on ? ' on' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-hidden="true"></i>' +
         btn('pin' + (on ? ' on' : ''), 'data-hp="' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.label) + ': quick answer" style="left:' + p.lx + '%;top:' + p.ly + '%"', esc(p.label) + ' <i>' + (on ? '&minus;' : '+') + '</i>');
     }
-    /* one capsule, outlined as the owner drew it (the square tile, the head and its opening) and lifted out of the photo as an excerpt */
-    function extract(src) {   /* the one capsule, in two pale tones that follow its real shapes: the head (the donut with its opening) and the foundation it stands on; the capsule shows through, nothing is outlined */
-      var O = 'M148 184a214 141 -5 1 0 428 0a214 141 -5 1 0 -428 0Z', Hh = 'M306 173a77 51 -4 1 0 154 0a77 51 -4 1 0 -154 0Z', B = 'M272 22L612 167L398 357L86 252Z', W = 'M263 -14L667 158L405 391L36 267Z';
+    /* the one capsule, drawn as the owner showed it (his screenshot of 17 Dec, traced): the whole tile in one flat mint tint, its two rings, the dark opening and the two
+       side walls a little deeper (the photo's own shading is covered, as in his picture). Nothing else is tinted or veiled, nothing is
+       stacked, and the pins stay exactly where they were. Coordinates are those of the photograph (1200 x 800, the picture fills its box the same way). */
+    function extract(src) {
+      var P = 'M380.1 413.4 L365.1 407.8 L336.3 387.4 L110.2 291.4 L80.7 275.7 L80.7 256 L90.5 244.3 L94.9 228.8 L90.3 210.1 L82.6 200.5 L83.5 194.6 L179.3 97.1 L261.7 19.6 L332.6 23.3 L351.8 17 L360.3 17.8 L419.9 48.5 L618.5 135.7 L620.3 139.7 L614.4 156.3 L618.5 176 L630.2 189.1 L644.1 187.1 L653.7 190.8 L553.9 296.8 L452.1 394.8 L448.6 393.1 L450.4 385.6 L457.8 367.5 L471.4 348.3 L470.7 343.8 L459.5 338.3 L421.1 339.1 L395.5 354.1 L380.2 374.4 L388.8 401.6 L384.9 410.6Z', WL = 'M56.1 232.4L398.7 381.7L398.7 520L56.1 520Z', WR = 'M652.1 168.3L461.8 360.6L520 520L700 520L700 168.3Z';
       return '<svg class="xtr" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs>' +
-        '<filter id="xs" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3.4"/></filter>' +
-        '<mask id="xv"><rect width="1200" height="800" fill="#fff"/><path d="' + W + '" fill="#000" filter="url(#xs)" stroke="#000" stroke-width="6" stroke-linejoin="round"/></mask>' +
-        '<mask id="xw"><rect width="1200" height="800" fill="#000"/><path d="' + W + '" fill="#fff" filter="url(#xs)"/><path d="' + B + '" fill="#000" filter="url(#xs)" stroke="#000" stroke-width="3" stroke-linejoin="round"/></mask>' +
-        '<mask id="xb"><rect width="1200" height="800" fill="#000"/><path d="' + B + '" fill="#fff" filter="url(#xs)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="' + O + '" fill="#000" filter="url(#xs)"/></mask>' +
-        '<mask id="xh"><rect width="1200" height="800" fill="#000"/><path d="' + O + '" fill="#fff" filter="url(#xs)"/><path d="' + Hh + '" fill="#000" filter="url(#xs)"/></mask></defs>' +
-        '<rect width="1200" height="800" fill="#fff" fill-opacity=".22" mask="url(#xv)"/>' +
-        '<rect width="1200" height="800" fill="#B7D7F0" fill-opacity=".30" mask="url(#xw)" style="mix-blend-mode:multiply"/>' +
-        '<rect width="1200" height="800" fill="#D3E8F7" fill-opacity=".34" mask="url(#xb)" style="mix-blend-mode:multiply"/>' +
-        '<rect width="1200" height="800" fill="#AAD3F0" fill-opacity=".26" mask="url(#xh)" style="mix-blend-mode:multiply"/></svg>';
+        '<clipPath id="xc"><path d="' + P + '"/></clipPath>' +
+        '<filter id="xs" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.1"/></filter><linearGradient id="xh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#95B9A6"/><stop offset="1" stop-color="#B3D4C5"/></linearGradient></defs>' +
+        '<g clip-path="url(#xc)"><path d="' + P + '" fill="#DEFFF2"/>' +
+        '<path d="' + WL + '" fill="#D3F0E3"/><path d="' + WR + '" fill="#D3F0E3"/>' +
+        '<ellipse cx="379" cy="175.2" rx="74.1" ry="48.7" transform="rotate(2.2 379 175.2)" fill="url(#xh)" filter="url(#xs)"/></g>' +
+        '<g fill="none" stroke="#9CBFB0" stroke-width="3.2" filter="url(#xs)"><ellipse cx="356.7" cy="185.8" rx="211.4" ry="137.9" transform="rotate(2.2 356.7 185.8)"/><ellipse cx="367.4" cy="185.1" rx="151.5" ry="102.7" transform="rotate(2.2 367.4 185.1)"/>' +
+        '<path d="M92.8 248.4L376.7 372.1"/><path d="M626.8 193.9L478.7 343.5"/></g></svg>';
     }
     function homeCard() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0];
@@ -528,12 +533,18 @@
       return '<p class="hk">' + esc(t.kicker) + '</p><h2 class="hh2">' + esc(t.title) + '</h2><p class="hb">' + rich(t.body) + '</p>' +
         '<div class="hl">' + btn('hlk', a(t.link.to), esc(t.link.label) + ' <i>+</i>') + '</div>';
     }
+    /* 17 Dec, Dual Plush: the owner's line in three rows (the mattress, + the topper, = the one system) and one labelled row per layer under it */
+    function heroRows() {
+      return '<h1 class="hld hls">' + HM.lines.map(function (l, i) {
+        var m = /^\+ /.test(l); return '<span class="hl' + (i + 1) + '">' + (m ? '<i class="hpl">+</i> ' + rich(l.slice(2)) : rich(l)) + '</span>' + (i < HM.lines.length - 1 ? ' ' : ''); }).join('') + '</h1>' +
+        '<div class="htg op hrws">' + HM.rows.map(function (r, i) { return '<p class="hrw"><span class="hrk">' + esc(r[0]) + '</span> <span class="hrv">' + rich(r[1]) + (i < HM.rows.length - 1 ? '. ' : '.') + '</span></p>'; }).join('') + '</div>';
+    }
     function home() {
       var p = S.hp ? hpOf(S.hp) : null, t = HM.tabs[S.ht] || HM.tabs[0], img = p && p.img;
-      var h = '<header class="oh"><p class="obr">' + esc(NAME) + '</p>' +
+      var h = '<header class="oh' + (DUALM ? ' hh' : '') + '">' + homeBtn(true) + '<p class="obr">' + (DUALM ? nameEl('nmb') : esc(NAME)) + '</p>' +
         '<nav class="onav" aria-label="Experience">' + btn('on1 on', 'aria-current="page" ' + a({ k: 'home' }), 'Explore') + btn('on1', a({ k: 'gal', i: -1 }), 'Gallery') + btn('on1', a({ k: 'all' }), 'All Topics') + '</nav>' +
         '<div class="ovw" role="group" aria-label="View">' + btn('ov1 on', 'data-view="tv" aria-pressed="true"', 'Interactive View') + btn('ov1', 'data-view="std" aria-pressed="false"', 'Classic View') + '</div></header>';
-      h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx"><p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>' +
+      h += '<section class="hero' + (HM.title.length > 1 ? ' two' : '') + '"><div class="htx">' + (HM.lines ? heroRows() : HM.lead ? '<h1 class="hld">' + rich(HM.lead) + '</h1><p class="htg op">' + rich(HM.intro || HM.opening) + '</p>' : '<p class="hkk">' + esc(HM.kicker) + '</p><h1 class="ht1">' + HM.title.map(esc).join(' <br>') + '</h1><p class="htg' + (HM.opening ? ' op' : '') + '">' + (HM.opening ? rich(HM.opening) : HM.tag.map(esc).join(' <br>')) + '</p>') +
         btn('hlink' + (S.hp === HM.link.id ? ' on' : ''), 'data-hp="' + HM.link.id + '" aria-pressed="' + (S.hp === HM.link.id) + '"', esc(HM.link.label) + ' <i>' + (S.hp === HM.link.id ? '&minus;' : '+') + '</i>') + '</div>' +
         '<div class="hph"><img class="hpi" src="' + HM.hero.src + '" alt="' + esc(HM.hero.alt) + '" style="object-position:' + HM.hero.pos + '" draggable="false">' +
         HM.points.map(function (q) { return pin(q, S.hp === q.id); }).join('') + '</div>' +
@@ -726,6 +737,6 @@
     })();
     draw();
 /*__STANDARD_VIEW__*/
-    H.attach({ S: S, D: D, draw: draw, drawPrice: drawPrice, art: stdArt, pick: stdPick, calc: stdCalc });
+    H.attach({ S: S, D: D, go: go, draw: draw, drawPrice: drawPrice, art: stdArt, pick: stdPick, calc: stdCalc });
     return { S: S, draw: draw, go: go, C: C };
   };
