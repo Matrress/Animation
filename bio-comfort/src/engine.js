@@ -11,11 +11,6 @@
     var CSS = __CSS__, LOGO = __LOGO__;
     var C = JSON.parse(__DATA__.split('__BASE__').join(window.__DDTVX_CONFIG.base));
     var M = C.model, STEPS = M.steps, ROLES = STEPS.map(function (s) { return s.role; });
-    /* what the customer walks through: a step that belongs to another (the cover finish inside Covers) has no step of its own */
-    var NAV = STEPS.filter(function (s) { return !s.into; }), NAVR = NAV.map(function (s) { return s.role; });
-    function navRole(r) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i].role === r) return STEPS[i].into || r; return r; }
-    function navTitle(s) { return s.nav ? s.nav.title : s.title; }
-    function navDone(s) { if (keyOf(s.role) == null) return false; for (var i = 0; i < STEPS.length; i++) if (STEPS[i].into === s.role && keyOf(STEPS[i].role) == null) return false; return true; }
     var KEY = 'ddtv-bio:' + M.key;
 
     R.innerHTML = '<style>' + CSS + '</style><div class="bc" id="bc"><div class="st" id="st" role="application" aria-roledescription="Interactive product guide" aria-label="' + esc(M.full) + ', 100% natural latex mattress: interactive product guide">' +
@@ -144,21 +139,20 @@
     function chosen() { return ROLES.filter(function (r) { return keyOf(r) != null; }); }
     function missing() { return STEPS.filter(function (s) { return keyOf(s.role) == null; }); }
     function signature() { return missing().length ? '' : ROLES.map(function (r) { return r + '=' + keyOf(r); }).join('|'); }
-    function choose(role, v, o) {
+    function choose(role, v) {
       S[role] = v; S.bagged = S.bagged && S.bagged === signature() ? S.bagged : S.bagged;
       try { H.after(); } catch (e) { /* the shop catches up on its next look */ }
       draw();
       toast(stepOf(role).title.replace(/^Choose /, '') + ': ' + valueText(role) + (missing().length ? '' : ' / Your selection is complete'));
       /* one choice leads to the next: on a step, the next open step (or the review when all are chosen) follows by itself */
-      var nr = navRole(role), part = nr !== role || STEPS.some(function (x) { return x.into === role; });   /* a step made of two choices moves on when both are made */
-      if (S.at.k === 'step' && navRole(S.at.role) === nr && !(o && o.stay) && !(part && !navDone(stepOf(nr)))) {
+      if (S.at.k === 'step' && S.at.role === role) {
         clearTimeout(choose.t);
-        choose.t = setTimeout(function () { if (S.at.k === 'step' && navRole(S.at.role) === nr) go(nextAfter(nr)); }, 700);
+        choose.t = setTimeout(function () { if (S.at.k === 'step' && S.at.role === role) go(nextAfter(role)); }, 700);
       }
     }
     function nextAfter(role) {
-      var i = NAVR.indexOf(navRole(role));
-      for (var j = 1; j <= NAV.length; j++) { var x = NAV[(i + j) % NAV.length]; if (!navDone(x)) return { k: 'step', role: x.role }; }
+      var i = ROLES.indexOf(role), open = missing().map(function (s) { return s.role; });
+      for (var j = 1; j <= ROLES.length; j++) { var r = ROLES[(i + j) % ROLES.length]; if (open.indexOf(r) >= 0) return { k: 'step', role: r }; }
       return { k: 'review' };
     }
 
@@ -191,7 +185,7 @@
       var c = $('#ct'); if (c) c.scrollTop = 0;
     }
     function back() { if (S.ret) { var r = S.ret; S.ret = null; go(r, { remember: false }); } else go({ k: 'home' }); }
-    function firstOpenStep() { for (var i = 0; i < NAV.length; i++) if (!navDone(NAV[i])) return NAV[i].role; return 'review'; }
+    function firstOpenStep() { var m = missing(); return m.length ? m[0].role : 'review'; }
     function route(r) {   /* the book's links, compiled to routes by the build */
       if (!r) return null;
       if (r.k === 'std') { S.view = 'std'; return { k: 'q', t: r.t, q: r.q, tab: 'fe' }; }
@@ -347,95 +341,73 @@
       if (all.length < 2) return '';
       return cm > lo ? (cm - lo) + ' cm deeper than ' + lo + ' cm (dashed line)' : 'Dashed line: ' + hi + ' cm, for comparison';
     }
-    /* the visual selection of Botanic (Original for Bio Comfort, Dual Plush for Bio Comfort Dual Plush): one short instruction, a rank of dots
-       and bars on the cards, a ring that becomes a tick, and the whole card is the control */
-    var HAND = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M11 13V6.5a1.7 1.7 0 013.4 0V12m0-1.5a1.7 1.7 0 013.4 0V13m0-1.2a1.7 1.7 0 013.4 0v6.2c0 3.6-2.5 6-6 6h-1.2c-2 0-3.5-.9-4.6-2.4L6.2 17c-.6-1 .3-2.2 1.4-1.8L11 16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    function tapHint(lead, rest) { return '<p class="tap">' + HAND + '<span><b>' + esc(lead) + '</b>' + (rest ? ' ' + esc(rest) : '') + '</span></p>'; }
-    function dots(n) { var d = '', i; for (i = 0; i < n; i++) d += '<i></i>'; return '<span class="rd" aria-hidden="true">' + d + '</span>'; }
-    function bars(n, total) { var b = '', i; for (i = 0; i < total; i++) b += '<i' + (i < n ? ' class="f"' : '') + '></i>'; return '<span class="rb" aria-hidden="true">' + b + '</span>'; }
-    function rankHtml(n, total) { return '<span class="rk">' + dots(n) + bars(n, total) + '</span>'; }
-    function ring(on) { return '<span class="rdo' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? IC.ok : '') + '</span>'; }
     function stepHead(t, right) { return '<div class="sth"><h1 class="sh1">' + esc(t) + '</h1><p class="stn">' + esc(right) + '</p></div>'; }
-    function plainWord(t, w) { return String(t || '').replace(new RegExp('\\s*' + w + '$', 'i'), ''); }
-    function fabricRows() {   /* each fabric as the fabric itself, the texture, the name, the price */
-      var h = '<div class="cv">';
-      D.covers.forEach(function (c) {
-        if (!c) return; var on = S.cover && S.cover.i === c.i, tx = C.coverTex && C.coverTex[c.i];
-        h += btn('ccard' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.button) + '"',
-          (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="cxt"><span class="fn">' + esc(c.name) + '</span><span class="fr">' + esc(c.desc) + '</span>' + dtext(c.mod) + '</span>' + ring(on));
-      });
-      return h + '</div>';
-    }
-    var FIN = [   /* two flat parts, each in its own cover / both under one cover (line drawings of the arrangement) */
-      '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="12" y="8" width="96" height="16" rx="5"/><rect x="12" y="32" width="96" height="24" rx="5"/></svg>',
-      '<svg viewBox="0 0 120 64" aria-hidden="true"><rect x="6" y="5" width="108" height="54" rx="9"/><rect x="16" y="13" width="88" height="14" rx="4" class="in"/><rect x="16" y="32" width="88" height="19" rx="4" class="in"/></svg>'];
     function stepScreen() {
-      var tv = S.view === 'tv', role = navRole(S.at.role), i = NAVR.indexOf(role), s = NAV[i] || NAV[0], P = C.stepPages[role] || {}, h = '', foot;
-      var prev = i > 0 ? { k: 'step', role: NAVR[i - 1] } : (S.ret || { k: 'q', t: 0, q: 0, tab: 'qa' });
-      var next = i < NAV.length - 1 ? { k: 'step', role: NAVR[i + 1] } : { k: 'review' };
-      var nextName = i < NAV.length - 1 ? navTitle(NAV[i + 1]).replace(/^Choose /, '') : 'Review';
-      var hasFinish = STEPS.some(function (x) { return x.into === role; });
+      var role = S.at.role, i = ROLES.indexOf(role), s = STEPS[i], P = C.stepPages[role] || {}, h = '', foot;
+      var prev = i > 0 ? { k: 'step', role: ROLES[i - 1] } : (S.ret || { k: 'q', t: 0, q: 0, tab: 'qa' });
+      var next = i < STEPS.length - 1 ? { k: 'step', role: ROLES[i + 1] } : { k: 'review' };
+      var nextName = i < STEPS.length - 1 ? STEPS[i + 1].title.replace(/^Choose /, '') : 'Review';
       if (s.kind === 'size') {
-        h += '<div class="sbh"><h2 class="ct3 f">Width × Length In Cm</h2><span class="pill">Custom Made To Order <i>/</i> ' + D.sizes.length + ' Sizes</span></div>' +
-          tapHint('Tap a size to select it.', 'Your size is ticked, added to Your Selection, and the shop’s price appears.') + '<div class="sz">';
-        D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x'); h += btn('zc' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '" aria-label="' + esc(sizeText(z)) + '"', ring(on) + '<span class="sn">' + esc(z.name) + '</span><span class="sd">' + z.dims[0] + ' × ' + z.dims[1] + '</span>'); });
-        if (D.sizes.length) h += C.contactUrl ? '<a class="zc more" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener"><span class="sn">Contact Us</span><span class="sd">More Sizes</span></a>' : btn('zc more', a({ k: 'guide', from: 'size' }), '<span class="sn">Contact Us</span><span class="sd">More Sizes</span>');
+        h += '<h2 class="ct2">Measure Inside The Bed Frame</h2><p class="ci">Width × length in centimetres</p><div class="sz">';
+        D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x'); h += btn('ch' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '" aria-label="' + esc(sizeText(z)) + '"', z.dims[0] + ' × ' + z.dims[1]); });
         if (!D.sizes.length) h += '<p class="ci">The sizes appear as soon as the shop has loaded its options.</p>';
-        h += '</div>';
+        h += '</div><p class="ci b">' + (C.contactUrl ? '<a class="lk" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener">Need A Different Size? Contact Us</a>' : btn('lk', a({ k: 'guide', from: 'size' }), 'Need A Different Size? Contact Us')) + '</p><p class="ci b">' + (S.size ? esc((S.size.name ? S.size.name + ' / ' : '') + S.size.dims[0] + ' × ' + S.size.dims[1] + ' cm') : '&nbsp;') + '</p>';
       } else if (s.kind === 'depth') {
-        var cur = S.depth ? S.depth.cm : (D.depths[0] && D.depths[0].cm);
-        h += '<div class="dpw"><div class="dfig big" aria-hidden="true">' + ((C.depthFig && C.depthFig[cur]) || '') + '</div><div class="dpr">' + tapHint('Tap a depth to select it.') + '<div class="dp">';
-        D.depths.forEach(function (d, di) {   /* the whole row chooses; the drawing shows the real difference in thickness */
+        h += '<h2 class="ct2">How Deep Should It Be?</h2><div class="dp">';
+        D.depths.forEach(function (d) {   /* the whole card chooses; the drawing shows the real difference in thickness */
           var on = S.depth && S.depth.cm === d.cm;
           h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"',
-            rankHtml(di + 1, D.depths.length) + '<span class="dtx"><span class="dh">' + d.cm + ' cm</span><span class="dn">' + esc(d.name) + '</span></span>' + dtext(d.mod) + ring(on));
+            '<span class="dfig">' + ((C.depthFig && C.depthFig[d.cm]) || '') + '</span><span class="dtx"><span class="dh">' + d.cm + ' cm</span><span class="dn">' + esc(d.name) + '</span>' +
+            '<span class="ddf">' + esc(depthNote(d.cm)) + '</span>' + dtext(d.mod) + '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + d.cm + ' cm') + '</span></span>');
         });
-        h += '</div></div></div><div class="dpn"><h3 class="ct3">The Finished Depth</h3><p class="ci">' + esc(depthNote(cur)) + '. Check your bed rails and fitted sheet against the finished <b>depth</b>.</p></div>';
+        h += '</div><p class="ci">Check your bed rails and fitted sheet against the finished <b>depth</b>.</p>';
       } else if (s.kind === 'firmness') {
         var sg = suggestion();
-        h += '<h3 class="ct3 f">Find Your Firmness</h3>' +
+        h += '<h2 class="ct2">Find Your Firmness</h2><p class="ci">Enter your weight and height for personal guidance.</p>' +
           '<div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label>' +
-          '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="100" max="240" id="cm" value="' + esc(S.cm) + '"></label>' +
-          '<p class="hlp">Type your weight and height: the recommended firmness is selected for you.</p></div>' +
-          '<h3 class="ct3">Compare Firmness Options</h3>' + tapHint('Tap a firmness to select it.', 'Or type your details above: the recommended one is selected for you, and you can still choose any other.') + '<div class="fc">';
-        M.firmness.bands.forEach(function (b, k, B) {
+          '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="100" max="240" id="cm" value="' + esc(S.cm) + '"></label></div><div class="fc">';
+        M.firmness.bands.forEach(function (b, k) {
           var sug = sg && !sg.outside && sg.i === k;
-          var on = S.firmness === fkey(b);   /* the whole card chooses */
+          var on = S.firmness === fkey(b);   /* the cards choose too, not only the buttons under them */
           h += btn('fcard f' + k + (sug ? ' sug' : '') + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
-            ring(on) + dots(k + 1) + '<span class="fn">' + esc(b.name) + '</span>' + bars(k + 1, B.length) + '<span class="hr"></span><span class="fr">' + esc(b.label) + '</span>' + dtext(firmMod(b)) + (sug ? '<span class="fs">Suggested For You</span>' : ''));
+            '<span class="fn">' + esc(b.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(b.label) + '</span>' + (sug ? '<span class="fs">Suggested For You</span>' : '') + dtext(firmMod(b)));
         });
+        h += '</div><div class="fbtn">';
+        M.firmness.bands.forEach(function (b) { var on = S.firmness === fkey(b); h += btn('ch' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"', 'Choose ' + esc(b.name)); });
         h += '</div><div class="sgr"><p class="sgt">' + (sg ? (sg.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(M.firmness.bands[sg.i].name)) : 'Suggested For You <i>/</i> enter your weight and height') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
       } else if (s.kind === 'mix') {   /* Dual Plush: two approved mattress + topper mixes, guided by weight alone */
         var sm = suggestion(), B = M.firmness.bands;
-        h += '<h3 class="ct3 f">Find Your Mix</h3>' +
-          '<div class="inp one"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label>' +
-          '<p class="hlp">Type your weight: the recommended mix is selected for you.</p></div>' +
-          '<h3 class="ct3">Latex Mattress First <i>/</i> Latex Topper Second</h3>' + tapHint('Tap a mix to select it.', 'Or type your weight above: the recommended one is selected for you, and you can still choose the other.') + '<div class="mx">';
+        h += '<h2 class="ct2">Compare The Two Mixes</h2><p class="ci">Enter your weight to see your suggested mix.</p>' +
+          '<div class="inp one"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="20" max="250" id="kg" value="' + esc(S.kg) + '"></label></div><div class="mx">';
         B.forEach(function (b, k) {
           var on = S.firmness === fkey(b), sug = sm && !sm.outside && sm.i === k;
           h += btn('mc' + (on ? ' on' : '') + (sug ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(fkey(b)) + '" aria-pressed="' + on + '"',
-            ring(on) + dots(k + 1) + '<span class="fn">' + esc(b.title) + '</span><span class="fr sub">' + esc(plainWord(b.mattress, 'mattress') + ' + ' + plainWord(b.topper, 'topper')) + '</span>' + bars(k + 1, B.length) + '<span class="hr"></span><span class="fr">' + esc(b.label) + '</span>' + dtext(firmMod(b)) +
-            (sug ? '<span class="fs">Suggested For You</span>' : ''));
+            '<span class="dh">' + esc(b.title) + '</span><span class="lay"><span class="ly t">' + esc(b.topper) + '</span><span class="ly m">' + esc(b.mattress) + '</span></span><span class="fr">' + esc(b.label) + '</span>' + dtext(firmMod(b)) +
+            '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(b.title)) + '</span>');
         });
         h += '</div><div class="sgr"><p class="sgt">' + (sm ? (sm.outside ? 'Outside The Guide <i>/</i> Individual Guidance' : 'Suggested For You <i>/</i> ' + esc(B[sm.i].title)) : 'Suggested For You <i>/</i> enter your weight') + '</p>' + btn('fb sm', a({ k: 'guide', from: 'firmness' }), 'Outside The Guide?') + '</div>';
+      } else if (s.kind === 'finish') {   /* Dual Plush: the same two latex parts in separate covers or under one shared cover */
+        h += '<h2 class="ct2">How Should The Covers Fit?</h2><div class="mx fin">';
+        [0, 1].forEach(function (k) {
+          var f = D.finishes[k]; if (!f) return;
+          var on = S.finish && S.finish.i === k;
+          h += btn('mc' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"',
+            '<span class="dh">' + esc(f.name) + '</span><span class="lay ' + (k ? 'one' : 'two') + '"><span class="ly t">Topper</span><span class="ly m">Mattress</span></span>' + dtext(f.mod) +
+            '<span class="ch' + (on ? ' on' : '') + '">' + (on ? IC.ok + ' Chosen' : 'Choose ' + esc(f.name)) + '</span>');
+        });
+        if (!D.finishes.length) h += '<p class="ci">The cover finishes appear as soon as the shop has loaded its options.</p>';
+        h += '</div><p class="ci">The same two latex components sit inside either arrangement.</p>';
       } else if (s.kind === 'cover') {
-        h += '<h3 class="ct3 f">Choose Your Fabric</h3>' + tapHint('Tap a fabric to select it.', hasFinish ? 'Then choose the finish below.' : '') + fabricRows();
-        if (hasFinish) {   /* Dual Plush: the fabric and its finish are one step, as in Botanic Dual Plush */
-          h += '<h3 class="ct3">Choose Your Finish</h3>' + tapHint('Tap a finish to select it.') + '<div class="mx fin">';
-          [0, 1].forEach(function (k) {
-            var f = D.finishes[k]; if (!f) return;
-            var on = S.finish && S.finish.i === k;
-            h += btn('mc fn2' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + k + '" aria-pressed="' + on + '"',
-              '<span class="ffig">' + FIN[k] + '<span class="ftag">' + (k ? 'One cover' : 'Two covers') + '</span></span><span class="cxt"><span class="fn">' + esc(f.name) + '</span><span class="fr">' + (k ? 'Topper and mattress under one outer cover.' : 'Topper and mattress, each in its own cover.') + '</span>' + dtext(f.mod) + '</span>' + ring(on));
-          });
-          if (!D.finishes.length) h += '<p class="ci">The cover finishes appear as soon as the shop has loaded its options.</p>';
-          h += '</div>';
-        } else h += '<p class="ci">Each <b>fabric</b> is removable and washable at up to 40°C.</p>';
+        h += '<h2 class="ct2">Choose Your Fabric</h2><div class="cv">';
+        D.covers.forEach(function (c) {   /* each fabric as the fabric itself (the textures of the Botanic covers), the card chooses */
+          if (!c) return; var on = S.cover && S.cover.i === c.i, tx = C.coverTex && C.coverTex[c.i];
+          h += btn('ccard' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.button) + '"',
+            (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="fn">' + esc(c.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(c.desc) + '</span>' + dtext(c.mod));
+        });
+        h += '</div><p class="ci">Each <b>fabric</b> is removable and washable at up to 40°C.</p>';
       }
-      var chips = '';
-      if (tv && (P.about || []).length) chips = '<ul class="chp2">' + P.about.map(function (l) { return '<li>' + btn('fb sm', a(l.to), esc(l.text)) + '</li>'; }).join('') + '</ul>';
-      foot = '<div class="ft">' + (tv ? btn('fb', a({ k: 'home' }), 'Overview') : btn('fb', a(prev), 'Back')) + btn('fb pri ctr', a(next), i < NAV.length - 1 ? 'Next <i>/</i> ' + esc(nextName) : 'Review Selection') + '</div>';
-      return { head: stepHead(navTitle(s), (tv ? 'Custom Made To Order / ' : '') + 'Step ' + (i + 1) + ' of ' + NAV.length), left: tv ? '' : aboutCol(P.about), centre: h + chips + foot };
+      foot = '<div class="ft">' + btn('fb', a(prev), 'Back') + btn('fb pri ctr', a(next), 'Next <i>/</i> ' + esc(nextName)) + '</div>';
+      return { head: stepHead(s.title, 'Step ' + (i + 1) + ' of ' + STEPS.length), left: aboutCol(P.about), centre: h + foot };
     }
     function rowMod(role) {   /* the shop's own list modifier of the chosen option (undefined for the size, which carries the starting price) */
       if (role === 'depth') return S.depth ? S.depth.mod : undefined;
@@ -463,7 +435,7 @@
         figure(C.guideFig, 'Individual guidance', 'gd') +
         '<p class="gl2">Tell us your weight, <b>height</b>, usual <b>sleeping position</b> and how your current bed feels. For two sleepers, give us each person’s details separately.</p>' +
         '<div class="ft">' + btn('fb', a({ k: 'step', role: 'firmness' }), 'Check My Details') + (C.contactUrl ? '<a class="fb pri" href="' + esc(C.contactUrl) + '" target="_blank" rel="noopener">Ask For Advice</a>' : btn('fb pri', 'data-advice', 'Ask For Advice')) + '</div>';
-      return { head: stepHead('Individual Guidance', (S.view === 'tv' ? 'Custom Made To Order / ' : '') + 'Step ' + (NAVR.indexOf('firmness') + 1) + ' of ' + NAV.length), left: aboutCol(P.about), centre: h };
+      return { head: stepHead('Individual Guidance', 'Step ' + (ROLES.indexOf('firmness') + 1) + ' of ' + STEPS.length), left: aboutCol(P.about), centre: h };
     }
 
     /* ----- Standard View: one page per question, the topics in a list ----- */
@@ -482,22 +454,21 @@
     }
     function stdBar() {
       var cur = S.at.k === 'step' ? S.at.role : S.at.k;
-      return '<p class="svt">Custom Made To Order</p><div class="svb" role="tablist">' + NAV.map(function (s) { var on = navRole(cur) === s.role; return btn('svs' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" ' + a({ k: 'step', role: s.role }), esc(navTitle(s).replace(/^Choose /, ''))); }).join('') +
+      return '<p class="svt">Custom Made To Order</p><div class="svb" role="tablist">' + STEPS.map(function (s) { var on = cur === s.role; return btn('svs' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" ' + a({ k: 'step', role: s.role }), esc(s.title.replace(/^Choose /, ''))); }).join('') +
         btn('svs' + (cur === 'review' ? ' on' : ''), 'role="tab" aria-selected="' + (cur === 'review') + '" ' + a({ k: 'review' }), 'Review') + '</div>';
     }
 
     /* ----- the right column: gallery, Start Here / Your Selection, price, Add To Bag ----- */
     function right() {
-      var n = NAV.filter(navDone).length, onStep = S.at.k === 'step' ? navRole(S.at.role) : null, done = !missing().length;
+      var n = chosen().length, onStep = S.at.k === 'step' ? S.at.role : null, done = !missing().length;
       var h = '<button type="button" class="rth" ' + a({ k: 'gal', i: 0 }) + ' aria-label="View gallery, ' + C.gallery.length + ' views"><span class="im"><img src="' + C.thumb + '" alt="" draggable="false"></span><span class="rg"><b>View Gallery</b><span>' + C.gallery.length + ' views' + IC.ch + '</span></span></button>';
       h += '<div class="sc"><p class="s1">' + (n ? 'Your Selection' : 'Start Here') + '</p><p class="s2">' + esc(M.selLine || 'Customise Your Mattress') + '</p><p class="s3">' + (done ? 'Check your choices below.' : 'Choose any step below.') + '</p></div><ol class="sl">';
-      NAV.forEach(function (s, i) {
-        var has = navDone(s), cur = onStep === s.role, nt = s.nav || s, own = STEPS.filter(function (x) { return x.into === s.role; });
-        var vt = valueText(s.role) + own.map(function (x) { return keyOf(x.role) != null ? ' / ' + valueText(x.role) : ''; }).join('');
+      STEPS.forEach(function (s, i) {
+        var has = keyOf(s.role) != null, cur = onStep === s.role;
         h += '<li>' + btn('sr' + (cur ? ' cur' : '') + (has ? ' done' : ''), a({ k: 'step', role: s.role }) + (cur ? ' aria-current="step"' : ''),
-          '<span class="nu">' + (has && !cur ? IC.ok : (i + 1)) + '</span><span class="tx"><b>' + esc(cur ? nt.title : has ? nt.done : nt.title) + '</b><span>' + esc(cur ? 'Choosing now' : has || (own.length && keyOf(s.role) != null) ? vt : nt.hint) + '</span></span>' + IC.ch) + '</li>';
+          '<span class="nu">' + (has && !cur ? IC.ok : (i + 1)) + '</span><span class="tx"><b>' + esc(cur ? s.title : has ? s.done : s.title) + '</b><span>' + esc(cur ? 'Choosing now' : has ? valueText(s.role) : s.hint) + '</span></span>' + IC.ch) + '</li>';
       });
-      h += '</ol><p class="pg">' + n + ' of ' + NAV.length + ' selected</p><div class="bars" aria-hidden="true">' + NAV.map(function (s) { return '<i' + (navDone(s) ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+      h += '</ol><p class="pg">' + n + ' of ' + STEPS.length + ' selected</p><div class="bars" aria-hidden="true">' + STEPS.map(function (s) { return '<i' + (keyOf(s.role) != null ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
       h += '<div class="pr" id="price">' + priceHtml() + '</div>';
       h += btn('rs', a({ k: 'review' }), 'Review Selection') + bagHtml();
       return h;
@@ -621,7 +592,6 @@
       if ((k === 'gal' || k === 'big') && !C.gallery[S.at.i] && S.at.i !== -1) S.at = { k: 'gal', i: -1 };
       if (k === 'study' && !C.studies[S.at.i]) S.at = { k: 'study', i: 0 };
       if (k === 'step' && ROLES.indexOf(S.at.role) < 0) S.at = { k: 'step', role: ROLES[0] };
-      if (k === 'step' && navRole(S.at.role) !== S.at.role) S.at = { k: 'step', role: navRole(S.at.role) };   /* the cover finish is part of Covers */
       if (k === 'home' && std) S.at = { k: 'q', t: 0, q: 0, tab: 'fe' };   /* the Welcome screen belongs to Experience TV */
       k = S.at.k;
       W.className = 'bc v-' + S.view + ' k-' + k;
@@ -647,8 +617,8 @@
       else if (k === 'gal') Ce = gallery();
       /* a study and the enlarged view cover the whole stage; nothing is drawn under them */
       else if (stepLike) { var o = k === 'step' ? stepScreen() : k === 'review' ? reviewScreen() : guideScreen(); head = o.head; L = o.left; Ce = o.centre; }
-      if (stepLike && !std) { lt.innerHTML = ''; ct.innerHTML = '<div class="sthw">' + head + '</div>' + Ce; }   /* Select & Buy: one wide card, as in Botanic */
-      else { lt.innerHTML = (head ? '<div class="sthw">' + head + '</div>' : '') + L; ct.innerHTML = Ce; }
+      lt.innerHTML = (head ? '<div class="sthw">' + head + '</div>' : '') + L;
+      ct.innerHTML = Ce;
       W.classList.toggle('wide', k === 'all' || k === 'gal');
       W.classList.toggle('steps', stepLike);
       $('#rt').innerHTML = right();
@@ -728,12 +698,7 @@
       var t = e.target; if (!t || (t.id !== 'kg' && t.id !== 'cm')) return;
       S[t.id] = t.value; keep();
       clearTimeout(R.__t); R.__t = setTimeout(function () {
-        var pos = t.selectionStart, id = t.id;
-        if (S.at.k === 'step' && S.at.role === 'firmness') {   /* the recommended option is selected for the customer, who can still choose any other */
-          var sg2 = suggestion(), b2 = sg2 && !sg2.outside ? M.firmness.bands[sg2.i] : null;
-          if (b2 && S.firmness !== fkey(b2)) choose('firmness', fkey(b2), { stay: true });
-        }
-        draw();
+        var pos = t.selectionStart, id = t.id; draw();
         var n = $('#' + id); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch (er) { /* number inputs */ } }
       }, 350);
     });

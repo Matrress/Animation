@@ -56,9 +56,8 @@ export const MODELS = {
     steps: [
       { role: 'size', kind: 'size', title: 'Choose Size', done: 'Edit Size', hint: 'Width and length', page: 'Experience TV / Size' },
       { role: 'firmness', kind: 'mix', title: 'Choose Firmness Mix', done: 'Edit Firmness Mix', hint: 'Light or Safe', page: 'Experience TV / Firmness Mix' },
-      { role: 'cover', kind: 'cover', title: 'Choose Cover Fabric', done: 'Edit Cover Fabric', hint: 'Compare fabrics', page: 'Experience TV / Cover Fabric',
-        nav: { title: 'Choose Covers', done: 'Edit Covers', hint: 'Fabric and finish' } },   /* one step for the fabric and its finish, as in Botanic Dual Plush */
-      { role: 'finish', kind: 'finish', title: 'Choose Cover Finish', done: 'Edit Cover Finish', hint: 'Separate or one cover', page: 'Experience TV / Cover Finish', into: 'cover' }
+      { role: 'cover', kind: 'cover', title: 'Choose Cover Fabric', done: 'Edit Cover Fabric', hint: 'Compare fabrics', page: 'Experience TV / Cover Fabric' },
+      { role: 'finish', kind: 'finish', title: 'Choose Cover Finish', done: 'Edit Cover Finish', hint: 'Separate or one cover', page: 'Experience TV / Cover Finish' }
     ],
     /* key = the Dual host's own key for the shop's label (firmOf: 'soft' -> Medium + Soft, 'firm' -> Firm + Medium); show = the BC06 value text */
     firmness: { bands: [
