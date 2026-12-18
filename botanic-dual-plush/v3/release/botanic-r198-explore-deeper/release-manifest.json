@@ -1,0 +1,11 @@
+{
+ "product": "831592302",
+ "tv": "botanic-tv-r19-6b7497562c89afd8dc77.js",
+ "tvBytes": 279175,
+ "tvSha256": "6b7497562c89afd8dc77d96f32c49b9cc333849a8dd25ecc319063a7c6fc1188",
+ "replaces": "botanic-tv-r19-b9a0584311b6209d4f76.js",
+ "bridgePullRequest": "https://github.com/Matrress/divine-siteground-bridge/pull/146",
+ "descriptionSha256": "9b3637318d3af3e2fbec6b012980f32fd43e784f2e87547fa0b270bc6447880d",
+ "ecwidBackup": "product-831592302-653ef0029b5bb2d3e6cbcdf2.json",
+ "note": "only the TV file name in the pointer changed; rollback = publish ROLLBACK-831592302-product-description.html"
+}
