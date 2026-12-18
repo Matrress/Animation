@@ -557,27 +557,40 @@
       var w = function (x) { var m = /^(\S+)\s+(.*)$/.exec(x); return m ? '<b>' + esc(m[1]) + '</b> ' + esc(m[2].toLowerCase()) : esc(x); };
       return w(b.mattress) + ' <i>+</i> ' + w(b.topper);
     }
+    /* Welcome "Your Selection": one selection language for both models, as in Botanic Original / Botanic Dual Plush: numbered rows,
+       the options as cards that show what is chosen (rank dots for firmness and mix, a tick on the chosen card), the fabrics as the fabrics */
     function selPanel() {
       var nx = missing()[0], nxr = nx ? nx.role : null, h = '<h2 class="ysh">Your Selection</h2><p class="ysub">' + esc(HM.selLine) + '</p>' +
         '<div class="sim">' + btn('simb', a({ k: 'gal', i: -1 }) + ' aria-label="Open the gallery"', '<img src="' + HM.selImg.src + '" alt="' + esc(HM.selImg.alt) + '" draggable="false">') + '</div><div class="srows">';
-      STEPS.forEach(function (s) {
-        var lab = s.title.replace(/^Choose /, ''), next = nxr === s.role;
+      var num = function (i, done) { return '<span class="sn' + (done ? ' dn' : '') + '" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>'; };
+      var cards = function (role, lab, list, cls) {   /* the options as cards: the chosen one is filled and ticked */
+        return '<div class="sch ' + (cls || '') + ' c' + list.length + '" role="group" aria-label="' + esc(lab) + '">' + list.map(function (x) {
+          return btn('sf' + (x.on ? ' on' : ''), 'data-pick="' + role + '" data-v="' + esc(x.v) + '" aria-pressed="' + !!x.on + '"',
+            (x.rank ? '<span class="dt" aria-hidden="true">' + x.rank + '</span>' : '') + '<b>' + esc(x.t) + '</b>' + (x.s ? '<span class="ks">' + esc(x.s) + '</span>' : '') + '<i class="tk" aria-hidden="true"></i>'); }).join('') + '</div>';
+      };
+      STEPS.forEach(function (s, n) {
+        var lab = s.title.replace(/^Choose /, ''), next = nxr === s.role, done = keyOf(s.role) != null;
+        var head = '<p class="sl1">' + num(n, done) + esc(lab) + '</p>';
         if (s.kind === 'firmness' || s.kind === 'mix') {
-          var B = M.firmness.bands, b = S.firmness ? bandOf(S.firmness) : null;
-          h += '<div class="srow fm' + (next ? ' nx' : '') + '"><p class="sl1">' + esc(lab) + '</p>' + btn('shelp', a({ k: 'step', role: s.role }), 'Help Me Choose') +
-            '<div class="sfo" role="group" aria-label="' + esc(lab) + '">' + B.map(function (x) {
-              var on = S.firmness === fkey(x); return btn('sf' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(fkey(x)) + '" aria-pressed="' + on + '"', esc(x.title || x.name)); }).join('') + '</div>' +
+          var B = M.firmness.bands, b = S.firmness ? bandOf(S.firmness) : null, dots = function (i) { var r = ''; for (var d = 0; d <= i; d++) r += '<u></u>'; return r; };
+          h += '<div class="srow fm' + (next ? ' nx' : '') + '">' + head + btn('shelp', a({ k: 'step', role: s.role }), 'Help Me Choose') +
+            cards('firmness', lab, B.map(function (x, i) { return { v: fkey(x), t: x.title || x.name, s: x.label, rank: dots(i), on: S.firmness === fkey(x) }; }), 'rk') +
             (s.kind === 'mix' ? '<p class="smix">' + (b ? mixLine(b) : 'Choose a mix: mattress and topper together') + '</p>' : '') + '</div>';
           return;
         }
         var k = keyOf(s.role), o = optsOf(s.role);
         if (s.kind === 'cover' && C.coverTex) {   /* the fabrics as the fabrics themselves, as in the cover step */
-          h += '<div class="srow cvr' + (next ? ' nx' : '') + '"><p class="sl1">' + esc(lab) + '</p><span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><div class="swr" role="group" aria-label="' + esc(lab) + '">' +
+          h += '<div class="srow cvr' + (next ? ' nx' : '') + '">' + head + '<span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><div class="swr" role="group" aria-label="' + esc(lab) + '">' +
             D.covers.filter(Boolean).map(function (c) { var on = S.cover && S.cover.i === c.i, tx = C.coverTex[c.i];
-              return btn('sw' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '"', (tx ? '<img src="' + tx + '" alt="" draggable="false">' : esc(c.name))); }).join('') + '</div></div>';
+              return btn('sw' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" title="' + esc(c.name) + '"', (tx ? '<img src="' + tx + '" alt="" draggable="false">' : esc(c.name)) + '<i class="tk" aria-hidden="true"></i>'); }).join('') + '</div></div>';
           return;
         }
-        h += '<label class="srow' + (next ? ' nx' : '') + '"><span class="sl1">' + esc(lab) + '</span><span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><span class="spl" aria-hidden="true">+</span>' +
+        if (s.role === 'depth' || s.role === 'finish') {   /* two choices: both shown, as cards */
+          h += '<div class="srow pk' + (next ? ' nx' : '') + '">' + head + (k == null ? '<span class="yv"><em>Choose</em></span>' : '') +
+            cards(s.role, lab, o.map(function (x) { var p = x.t.split(' / '); return { v: x.v, t: p[0], s: p[1] || '', on: String(k) === x.v }; })) + '</div>';
+          return;
+        }
+        h += '<label class="srow' + (next ? ' nx' : '') + '">' + head + '<span class="yv">' + (k != null ? esc(valueText(s.role)) : '<em>Choose</em>') + '</span><span class="spl" aria-hidden="true">+</span>' +
           '<select data-sel="' + s.role + '" aria-label="' + esc(lab) + '">' + (k == null ? '<option value="" selected disabled>Choose ' + esc(lab.toLowerCase()) + '</option>' : '') +
           o.map(function (x) { return '<option value="' + esc(x.v) + '"' + (x.v === String(k) ? ' selected' : '') + '>' + esc(x.t) + '</option>'; }).join('') + '</select></label>';
       });
