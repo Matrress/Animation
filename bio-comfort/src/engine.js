@@ -577,7 +577,7 @@
       h += '<section class="low"><div class="limg' + (img ? ' fit' : '') + '">' + (img ? '<img src="' + img.src + '" alt="' + esc(img.alt) + '" draggable="false">' :
         '<img src="' + HM.core.src + '" alt="' + esc(HM.core.alt) + '" draggable="false">' + extract(HM.core.src) + HM.core.points.map(function (q) { return pin(q, S.hp === q.id); }).join('')) + '</div>' +
         '<div class="card" aria-live="polite">' + homeCard() + '</div></section>';
-      return h + '<aside class="sel" aria-label="Your Selection">' + selPanel() + '</aside>' + (S.sheet ? sizeSheet() : '');
+      return h + '<aside class="sel" aria-label="Your Selection">' + selPanel() + '</aside>' + (S.sheet === 'cover' ? coverSheet() : S.sheet ? sizeSheet() : '');
     }
     /* the choices as the shop lists them, as simple dropdowns; firmness as words to tap, with the guide one tap away */
     function optsOf(role) {
@@ -607,6 +607,18 @@
         '<div class="ft">' + btn('fb', 'data-sheet="close"', 'Overview') + '</div>';
       return '<section class="shs" role="dialog" aria-modal="true" aria-label="' + esc(s.title) + '">' + h + '</section>';
     }
+    function coverSheet() {   /* the fabrics on a large sheet, as in the cover step: the fabric itself, its name and what it is; tucks away after the pick */
+      var i = ROLES.indexOf('cover'), s = STEPS[i], h = stepHead(s.title, 'Step ' + (i + 1) + ' of ' + STEPS.length) +
+        '<h2 class="ct2">Choose Your Fabric</h2><p class="tap"><b>Tap a fabric to select it.</b> It is added to Your Selection and the shop\'s price appears.</p><div class="cv">';
+      D.covers.forEach(function (c) {
+        if (!c) return; var on = S.cover && S.cover.i === c.i, tx = C.coverTex && C.coverTex[c.i];
+        h += btn('ccard' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '" aria-label="' + esc(c.button) + '"',
+          (tx ? '<span class="ctx"><img src="' + tx + '" alt="" draggable="false"></span>' : '') + '<span class="fn">' + esc(c.name) + (on ? ' ' + IC.ok : '') + '</span><span class="fr">' + esc(c.desc) + '</span>' + dtext(c.mod));
+      });
+      if (!D.covers.filter(Boolean).length) h += '<p class="ci">The fabrics appear as soon as the shop has loaded its options.</p>';
+      h += '</div><p class="ci b">Each <b>fabric</b> is removable and washable at up to 40°C.</p><div class="ft">' + btn('fb', 'data-sheet="close"', 'Overview') + '</div>';
+      return '<section class="shs shc" role="dialog" aria-modal="true" aria-label="' + esc(s.title) + '">' + h + '</section>';
+    }
     function selPanel() {
       var act = activeRole(), h = '<h2 class="ysh">Your Selection</h2><p class="ysub">' + (HM.selHead ? '<b class="ysb">' + esc(HM.selHead) + '</b>' : '') + esc(HM.selLine) + '</p>' +
         '<div class="sim">' + btn('simb', a({ k: 'gal', i: -1 }) + ' aria-label="Open the gallery"', '<img src="' + HM.selImg.src + '" alt="' + esc(HM.selImg.alt) + '" draggable="false">') + '</div><div class="srows">';
@@ -617,7 +629,7 @@
             (x.rank ? '<span class="dt" aria-hidden="true">' + x.rank + '</span>' : '') + '<b>' + esc(x.t) + '</b>' + (x.s ? '<span class="ks">' + esc(x.s) + '</span>' : '') + '<i class="tk" aria-hidden="true"></i>'); }).join('') + '</div>';
       };
       STEPS.forEach(function (s, n) {
-        var lab = s.title.replace(/^Choose /, ''), done = keyOf(s.role) != null, open = act === s.role && s.role !== 'size', cur = act === s.role;
+        var lab = s.title.replace(/^Choose /, ''), done = keyOf(s.role) != null, open = act === s.role && s.role !== 'size' && s.role !== 'cover', cur = act === s.role;
         var head = '<p class="sl1">' + num(n, done) + esc(lab) + '</p>', cls = 'srow' + (cur && !done ? ' nx' : '') + (done ? ' dn' : '');
         if (!open) {   /* a row at rest: its value (or "Choose"), one tap opens it */
           h += btn(cls + ' rw', 'data-open="' + s.role + '" aria-expanded="false" aria-label="' + esc(lab + (done ? ': ' + valueText(s.role) + '. Change' : '. Choose')) + '"', head +
@@ -727,8 +739,8 @@
       if (el.hasAttribute('data-mv')) { var mv = $('#mv video'); if (mv) { if (mv.paused) { mv.play(); el.setAttribute('aria-pressed', 'true'); el.setAttribute('aria-label', 'Pause the short film'); el.innerHTML = IC.ps; } else { mv.pause(); el.setAttribute('aria-pressed', 'false'); el.setAttribute('aria-label', 'Play the short film'); el.innerHTML = IC.pl; } } return; }
       if (el.hasAttribute('data-back')) { back(); return; }
       var op = el.getAttribute('data-open');
-      if (op) { if (op === 'size') { S.sheet = true; S.act = op; } else { S.act = op; S.sheet = false; } draw(); var fo = op === 'size' ? $('.shs .ch') : $('.sel .srow.op [data-pick]'); if (fo) fo.focus({ preventScroll: true }); return; }
-      if (el.getAttribute('data-sheet') === 'close') { S.sheet = false; S.act = null; draw(); var fs = $('[data-open="size"]'); if (fs) fs.focus({ preventScroll: true }); return; }
+      if (op) { if (op === 'size' || op === 'cover') { S.sheet = op; S.act = op; } else { S.act = op; S.sheet = false; } draw(); var fo = S.sheet ? $('.shs [data-pick]') : $('.sel .srow.op [data-pick]'); if (fo) fo.focus({ preventScroll: true }); return; }
+      if (el.getAttribute('data-sheet') === 'close') { var was = S.sheet; S.sheet = false; S.act = null; draw(); var fs = $('[data-open="' + was + '"]'); if (fs) fs.focus({ preventScroll: true }); return; }
       var pk = el.getAttribute('data-pick');
       if (pk) {
         var v2 = valueOf(pk, el.getAttribute('data-v'));

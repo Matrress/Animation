@@ -266,7 +266,7 @@ function serve(dir) {
       const roles = model === 'bio-comfort' ? ['depth', 'cover'] : ['cover', 'finish'];
       for (const r of roles) {   /* the cover is chosen on its swatches (owner, 14 Dec); the others on their dropdowns */
         if (await R.locator('[data-open="' + r + '"]').count()) { await R.locator('[data-open="' + r + '"]').click(); await page.waitForTimeout(200); }
-        if (r === 'cover') await R.locator('.sel .sw[data-pick="cover"]').nth(1).click(); else await R.locator('.sel .sf[data-pick="' + r + '"]').nth(1).click();
+        if (r === 'cover') await R.locator('.shs .ccard[data-pick="cover"]').nth(1).click(); else await R.locator('.sel .sf[data-pick="' + r + '"]').nth(1).click();
         await page.waitForTimeout(400); }
       ok(await R.locator('.srow.nx').count() === 1 && /firmness/i.test(await R.locator('.srow.nx').textContent()), 'Next points to the one choice still open (Firmness)');
       await R.locator('.sel [data-pick="firmness"]').first().click(); await page.waitForTimeout(400);
@@ -430,7 +430,9 @@ function serve(dir) {
       ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
       ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');
       await R.locator('[data-open="cover"]').click(); await page.waitForTimeout(200);
-      ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
+      ok(await R.locator('.shs .ccard[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice opens its own sheet with the four fabrics as pictures');
+      ok((await R.locator('.shs .ccard .fn').allTextContents()).join('|').includes('Cashmere'), 'Welcome: every fabric on the sheet carries its name');
+      await R.locator('.shs [data-sheet="close"]').click(); await page.waitForTimeout(200);
       const tabs = await R.locator('.htab').allInnerTexts();
       ok(!tabs.some((t) => /Synchroniser/.test(t)) && tabs.length === 3, 'Welcome: no Synchroniser tab, three tabs');
       if (model === 'bio-comfort') { await R.locator('[data-ht="1"]').click(); await page.waitForTimeout(150); ok(/Synchroniser/.test(clean(await R.locator('.low .card').innerText())), 'Welcome: the Adaptation tab presents the Synchroniser'); }
