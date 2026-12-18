@@ -629,3 +629,10 @@
 .hmb.on{background:var(--sel)}
 .sig.hh{left:80u}.sig.hh .n2{font-size:14u}
 .pt .hmb{left:752u;top:19u}.pt .sig.hh{left:30u}
+
+/* Overview (owner, 19 Dec): where the text column is narrower than the two buttons (Botanic Original), the buttons are made compact so
+   Explore Deeper stays whole beside Watch the Full Film and is never covered by the preview film */
+.oac.nr{gap:8u}
+.oac.nr .fb.dk{font-size:16u;padding:0 18u 0 16u;gap:7u}
+.oac.nr .fb.ed{font-size:16u;padding:0 7u 0 18u;gap:10u}
+.oac.nr .fb.ed .ec{width:34u;height:34u}
