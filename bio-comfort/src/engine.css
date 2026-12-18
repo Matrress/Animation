@@ -356,11 +356,11 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .sel{position:absolute;left:1095u;top:78u;width:465u;height:852u;background:#F4F9FC;border-left:1u solid #DCE6EE;padding:30u 40u 0 41u;display:flex;flex-direction:column}
 .ysh{font-size:34u;line-height:40u;font-weight:600}
 .ysub{font-size:18u;line-height:24u;margin-top:8u;color:#26445B}
-.sim{margin-top:6u;height:100u;border-radius:4u;overflow:hidden;background:#fff;flex:none}
+.sim{margin-top:12u;height:150u;border-radius:4u;overflow:hidden;background:#fff;flex:none}
 .simb{display:block;width:100%;height:100%}.simb img{width:100%;height:100%;object-fit:cover;display:block}
-.srows{margin-top:4u;flex:none}
-.srow{position:relative;display:flex;align-items:center;min-height:48u;border-bottom:1.5u solid #D5E2EC;gap:12u;cursor:pointer}
-.srow.fm{flex-wrap:wrap;padding:10u 0 10u;cursor:default}
+.srows{margin-top:10u;flex:none}
+.srow{position:relative;display:flex;align-items:center;min-height:54u;border-bottom:1.5u solid #D5E2EC;gap:12u;cursor:pointer}
+.srow.fm{flex-wrap:wrap;padding:12u 0 12u;cursor:default}
 .sl1{font-size:17u;font-weight:600;flex:none}
 .yv{flex:1;text-align:right;font-size:17u;line-height:22u;color:#26445B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .yv em{font-style:normal;color:var(--b);font-weight:600}
@@ -369,22 +369,26 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 label.srow:focus-within{outline:3u solid var(--b);outline-offset:2u;border-radius:4u}
 .srow.nx .sl1::after{content:"Next";margin-left:10u;font-size:12u;font-weight:600;color:#fff;background:var(--b);border-radius:10u;padding:2u 8u;vertical-align:2u}
 .shelp{margin-left:auto;font-size:15u;font-weight:600;color:var(--b);padding-bottom:2u;border-bottom:2u solid var(--b)}
-.srow.pk{flex-wrap:wrap;padding:8u 0 10u;cursor:default}
+.srow.pk{flex-wrap:wrap;padding:10u 0 12u;cursor:default}
+.srow.rw{width:100%;text-align:left;min-height:48u}
+.srow.dn .spl{width:auto;font-size:15u;font-weight:600;margin-left:4u}
+.srow.rw:hover .sl1{color:var(--b)}
+.srow.rw:focus-visible,.sf:focus-visible,.sw:focus-visible{outline:3u solid var(--b);outline-offset:2u;border-radius:4u}
 .sn{display:inline-flex;align-items:center;justify-content:center;width:26u;height:26u;margin-right:10u;border-radius:50%;border:1.5u solid #9DB6CA;font-size:12u;font-weight:600;color:#26445B;vertical-align:1u}
 .sn.dn{background:var(--b);border-color:var(--b);color:#fff}
-.sch{display:grid;gap:8u;width:100%;margin-top:6u}.sch.c2{grid-template-columns:repeat(2,1fr)}.sch.c3{grid-template-columns:repeat(3,1fr)}
-.sf{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2u;min-height:44u;padding:5u 6u;border-radius:8u;background:#fff;border:2.5u solid transparent;box-shadow:inset 0 0 0 1u #C9D9E6;font-size:16u;line-height:20u;text-align:center}
+.sch{display:grid;gap:8u;width:100%;margin-top:8u}.sch.c2{grid-template-columns:repeat(2,1fr)}.sch.c3{grid-template-columns:repeat(3,1fr)}
+.sf{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2u;min-height:48u;padding:6u 6u;border-radius:8u;background:#fff;border:2.5u solid transparent;box-shadow:inset 0 0 0 1u #C9D9E6;font-size:16u;line-height:20u;text-align:center}
 .sf b{font-weight:600}.sf .ks{font-size:12.5u;line-height:16u;color:#26445B}
 .sf .dt{display:flex;gap:3u;height:7u;margin-bottom:2u}.sf .dt u{width:7u;height:7u;border-radius:50%;background:#7E98AD;display:block}
 .sf:hover{border-color:#7FB0D8}
-.sf.on{border-color:var(--b);box-shadow:none;background:#EAF3FB;color:var(--b)}.sf.on .dt u{background:var(--b)}
+.sf.on{border-color:var(--b);box-shadow:none;background:#EEF5FC;color:var(--b)}.sf.on .dt u{background:var(--b)}
 .tk{position:absolute;top:-2.5u;right:-2.5u;width:0;height:0;border-radius:50%}
 .sf.on .tk,.sw.on .tk{width:20u;height:20u;top:-8u;right:-8u;background:var(--b) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
-.smix{width:100%;font-size:16u;margin-top:2u;color:#26445B}.smix b{color:var(--g)}.smix i{color:#7E98AD;margin:0 6u}
-.srev{align-self:flex-start;margin-top:10u;font-size:17u;font-weight:600;color:var(--b);padding-bottom:3u;border-bottom:2u solid var(--b)}
-.spr{margin-top:8u;min-height:44u;flex:none}
+.smix{width:100%;font-size:16u;margin-top:6u;color:#26445B}.smix b{color:var(--g)}.smix i{color:#7E98AD;margin:0 6u}
+.srev{align-self:flex-start;margin-top:16u;font-size:17u;font-weight:600;color:var(--b);padding-bottom:3u;border-bottom:2u solid var(--b)}
+.spr{margin-top:12u;min-height:44u;flex:none}
 .spr .p1{display:none}.spr .p0{font-size:24u;font-weight:600}.spr .p2{font-size:14u;color:#26445B;margin-top:2u}.spr .pb{font-size:13u;font-weight:600;color:var(--b)}
-.sel .bag{margin-top:auto;margin-bottom:24u;width:100%;min-height:64u;border-radius:9u;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--b);color:#fff;font-size:22u;font-weight:600;flex:none}
+.sel .bag{margin-top:auto;margin-bottom:30u;width:100%;min-height:70u;border-radius:9u;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--b);color:#fff;font-size:22u;font-weight:600;flex:none}
 .sel .bag span{font-size:13u;font-weight:500;opacity:.85;margin-top:2u}
 .sel .bag[disabled]{background:#AFC6DE;cursor:not-allowed}
 .sel .bag.ok:hover{background:#0F4FAD}
@@ -422,9 +426,9 @@ label.srow:focus-within{outline:3u solid var(--b);outline-offset:2u;border-radiu
 .xtr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .limg{overflow:hidden}
 /* the swatches of the cover row (Welcome) */
-.srow.cvr{flex-wrap:wrap;padding:8u 0 10u;cursor:default}
+.srow.cvr{flex-wrap:wrap;padding:10u 0 12u;cursor:default}
 .swr{flex:0 0 100%;display:flex;gap:10u}
-.sw{position:relative;flex:1;height:44u;border-radius:8u;border:2.5u solid transparent;padding:0;background:#fff;box-shadow:inset 0 0 0 1u #C9D9E6}
+.sw{position:relative;flex:1;height:50u;border-radius:8u;border:2.5u solid transparent;padding:0;background:#fff;box-shadow:inset 0 0 0 1u #C9D9E6}
 .sw img{width:100%;height:100%;object-fit:cover;display:block}
 .sw.on{border-color:var(--b);box-shadow:none}
 .sw:hover{border-color:#7FB0D8}
@@ -476,3 +480,18 @@ label.srow:focus-within{outline:3u solid var(--b);outline-offset:2u;border-radiu
 .sum{margin-top:8u;padding:10u 0 2u;gap:4u 18u;font-size:16u;line-height:20u}.sum .tot{font-size:20u;line-height:24u;padding-top:6u;margin-top:2u}
 .rl{margin-top:10u}.rl.sn{margin-top:6u;font-size:16u;font-weight:400}
 .fig.rv{align-self:center}
+
+/* the size sheet: the 22 sizes on a large card over the Welcome screen, as in the Botanic step; it tucks away after the pick */
+.shs{position:absolute;left:0;top:78u;width:1095u;height:852u;background:#fff;z-index:6;display:flex;flex-direction:column;padding:0 40u 0 41u;overflow:hidden}
+.shs .sth{padding-top:24u}
+.shs .ct2{margin-top:18u}
+.shs .ci{margin-top:10u}
+.tap{margin-top:10u;padding:9u 16u;border-radius:8u;background:#EEF5FC;font-size:18u;line-height:24u;flex:none}.tap b{font-weight:600}
+.shs .sz{grid-template-columns:repeat(3,1fr);gap:9u 12u;margin-top:14u}
+.shs .sz .ch{display:flex;align-items:center;gap:10u;height:46u;padding:0 14u;border-radius:9u;border-bottom:0;box-shadow:inset 0 0 0 1u #C9D9E6;font-size:17u;font-weight:400;text-align:left}
+.shs .sz .ch .rn{flex:1;min-width:0;line-height:20u}.shs .sz .ch b{font-weight:600;flex:none}
+.shs .sz .ch .rb{flex:none;width:20u;height:20u;border-radius:50%;border:2u solid #9DB6CA;box-sizing:border-box}
+.shs .sz .ch:hover{box-shadow:inset 0 0 0 2u #7FB0D8}
+.shs .sz .ch.on{background:#E7F5F8;box-shadow:inset 0 0 0 2.5u var(--blue)}.shs .sz .ch.on .rb{border-color:var(--blue);background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2 6.3-6.8' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.shs .ft{padding-bottom:22u}
+.shs .ft .fb{min-width:246u;height:54u}

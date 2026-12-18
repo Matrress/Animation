@@ -249,11 +249,15 @@ function serve(dir) {
       ok(await R.locator('#hm h1').count() === 1 && (await R.locator('[data-hp="' + W.ask + '"]').getAttribute('aria-pressed')) === 'true', 'Explore brings the Welcome screen back with the point still open');
       /* the dropdowns are the shop's own choices */
       const shop = (re) => page.evaluate((src) => { const r = new RegExp(src, 'i'); for (const b of document.querySelectorAll('.details-product-option')) { const t = b.querySelector('.details-product-option__title'); if (t && r.test(t.textContent)) { const s = b.querySelector('select'); return s.selectedIndex > 0 ? s.options[s.selectedIndex].textContent : ''; } } return null; }, re);
-      await R.locator('select[data-sel="size"]').selectOption('150x200'); await page.waitForTimeout(400);
-      ok(/150\s*x\s*200/.test(await shop('^\\s*size')), 'the Size dropdown sets the shop\'s SIZE');
-      ok(/150\s*×\s*200/.test(clean(await R.locator('label.srow').first().textContent())), 'the row shows the chosen size');
+      await R.locator('[data-open="size"]').click(); await page.waitForTimeout(300);
+      ok(await R.locator('.shs .sz .ch').count() >= 20, 'Size opens a large sheet with every size');
+      await R.locator('.shs [data-pick="size"][data-v="150x200"]').click(); await page.waitForTimeout(500);
+      ok(/150\s*x\s*200/.test(await shop('^\\s*size')), 'the size sheet sets the shop\'s SIZE');
+      ok(await R.locator('.shs').count() === 0, 'the size sheet tucks away after the pick and the Welcome screen is visible again');
+      ok(/150\s*×\s*200/.test(clean(await R.locator('.sel .srow.dn').first().textContent())), 'the row shows the chosen size');
       const roles = model === 'bio-comfort' ? ['depth', 'cover'] : ['cover', 'finish'];
       for (const r of roles) {   /* the cover is chosen on its swatches (owner, 14 Dec); the others on their dropdowns */
+        if (await R.locator('[data-open="' + r + '"]').count()) { await R.locator('[data-open="' + r + '"]').click(); await page.waitForTimeout(200); }
         if (r === 'cover') await R.locator('.sel .sw[data-pick="cover"]').nth(1).click(); else await R.locator('.sel .sf[data-pick="' + r + '"]').nth(1).click();
         await page.waitForTimeout(400); }
       ok(await R.locator('.srow.nx').count() === 1 && /firmness/i.test(await R.locator('.srow.nx').textContent()), 'Next points to the one choice still open (Firmness)');
@@ -417,6 +421,7 @@ function serve(dir) {
       ok(/pure solid latex foam/i.test(hm) && /(no other|only)/i.test(hm) && /EU – UK manufacturing process/.test(hm), 'Welcome: pure solid latex foam, no other materials, EU – UK manufacturing process');
       ok(/directly from the manufacturer/i.test(hm) && /custom made to order/i.test(hm), 'Welcome: bought direct from the manufacturer, custom made to order');
       ok(await R.locator('.hgo').count() === 1 && /^\s*Explore Deeper/.test(await R.locator('.hgo').innerText()) && !/Experience TV/.test(await R.locator('.hgo').innerText()), 'Welcome: the button reads Explore Deeper (no internal term)');
+      await R.locator('[data-open="cover"]').click(); await page.waitForTimeout(200);
       ok(await R.locator('.sel .sw[data-pick="cover"] img').count() === 4, 'Welcome: the cover choice shows the four fabrics as pictures');
       const tabs = await R.locator('.htab').allInnerTexts();
       ok(!tabs.some((t) => /Synchroniser/.test(t)) && tabs.length === 3, 'Welcome: no Synchroniser tab, three tabs');
