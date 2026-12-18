@@ -222,6 +222,17 @@ function serve(dir) {
         ok(!mism.length, `Bio Comfort follows Botanic Original on all ${grid.length} weight/height pairs (Extra Firm -> guidance)`, mism.slice(0, 4).join(' | '));
       }
       ok(!bad.length, `firmness guide edges (${cases.length} cases)`, bad.join(' | '));
+      /* the visual selection (Botanic): the typed weight selects the recommended option, the step stays, any other can still be chosen */
+      {
+        await R.locator('#kg').fill(model === 'bio-comfort' ? '72' : '40'); if (model === 'bio-comfort') await R.locator('#cm').fill('175');
+        await page.waitForTimeout(700);
+        const sel = R.locator('.fcard.sug, .mc.sug').first();
+        ok((await sel.getAttribute('aria-pressed')) === 'true', `${model}: the recommended option is selected for the typed weight`);
+        ok(/^Choose Firmness/.test(clean(await R.locator('.sh1').first().textContent())), `${model}: choosing by the guide keeps the customer on the step`);
+        ok((await R.locator('.tap').count()) === 1, `${model}: the tap hint is shown above the options`);
+        ok((await R.locator('.rk').count()) >= 2, `${model}: every option carries the rank visual`);
+        ok((await R.locator('.fbtn, .mc .ch, .fcard .ch').count()) === 0, `${model}: no separate Choose buttons (the card chooses)`);
+      }
       await R.locator('.sgr .fb').click(); await page.waitForTimeout(200);
       ok(clean(await R.locator('.sh1').first().textContent()) === 'Individual Guidance', 'Outside The Guide? opens Individual Guidance');
       await ctx.close();

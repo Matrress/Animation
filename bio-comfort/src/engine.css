@@ -469,3 +469,44 @@ a.ex{cursor:pointer;color:inherit;text-decoration:none;padding:6u 4u;border-bott
 .sum{margin-top:8u;padding:10u 0 2u;gap:4u 18u;font-size:16u;line-height:20u}.sum .tot{font-size:20u;line-height:24u;padding-top:6u;margin-top:2u}
 .rl{margin-top:10u}.rl.sn{margin-top:6u;font-size:16u;font-weight:400}
 .fig.rv{align-self:center}
+
+/* ---------- Visual selection (the Botanic principle): a tap hint above the options, a rank of dots and bars on every card, a ring that
+   becomes a tick, and the whole card is the control ---------- */
+.tap{display:flex;align-items:center;gap:12u;margin-top:18u;padding:10u 18u;border-radius:10u;background:#EAF4FB;box-shadow:inset 0 0 0 1.5u #C9DFEE;font-size:17u;line-height:23u;color:var(--ink);flex:none}
+.tap svg{width:26u;height:26u;flex:none;color:var(--blue2)}.tap b{font-weight:600}
+.ct3{font-size:22u;line-height:28u;font-weight:600;margin-top:24u;flex:none}
+.rk{display:block}.rk .rd{display:flex;gap:6u;height:10u}.rk .rd i{display:block;width:10u;height:10u;border-radius:50%;background:var(--blue2)}
+.rk .rb{display:flex;gap:5u;margin-top:6u}.rk .rb i{display:block;width:34u;height:7u;border-radius:4u;background:#C9DFEE}.rk .rb i.f{background:var(--blue2)}
+.dc,.fcard,.mc,.ccard{position:relative}
+.rdo{position:absolute;top:12u;right:12u;width:26u;height:26u;border-radius:50%;border:2u solid #8FB5CF;background:#fff;display:grid;place-items:center;z-index:2}
+.rdo.on{background:var(--blue2);border-color:var(--blue2)}.rdo svg{width:16u;height:16u;color:#fff}
+.dc .rk{margin-bottom:12u}
+.dc .dtx{padding-right:40u}
+.sz .ch{position:relative;height:64u;border-radius:12u;background:#F4F9FC;border-bottom:0;box-shadow:inset 0 0 0 1.5u #C9DFEE;padding:0 30u 0 8u}
+.sz .ch:hover{background:#EAF4FB}.sz .ch.on{background:#E2F0FA;box-shadow:inset 0 0 0 2.5u var(--blue2);border-bottom:0}
+.sz .ch .rdo{top:50%;right:10u;transform:translateY(-50%);width:20u;height:20u}.sz .ch .rdo svg{width:12u;height:12u}
+.inp{margin-top:20u;gap:18u 40u;grid-template-columns:repeat(2,260u)}
+.inp label{padding:10u 16u 10u;border:1.5u solid #C9DFEE;border-bottom-width:1.5u;border-radius:10u;background:#fff}
+.inp label:focus-within{border-color:var(--blue2)}
+.inp .hlp{grid-column:1/-1;margin:0;font-size:15u;line-height:20u;color:var(--ink2);font-weight:400}
+.inp.one{grid-template-columns:283u}
+.fc{margin-top:14u}
+.fcard{height:auto;min-height:150u;display:flex;flex-direction:column;align-items:flex-start;padding:16u 20u 14u}
+.fcard .rk{margin-bottom:12u}.fcard .fn{padding-right:30u}
+.fcard .fr{margin-top:6u}
+.fcard .pd{position:static;margin-top:8u}
+.fcard .fs{position:static;margin-top:8u;padding:3u 10u;border-radius:20u;background:#fff;box-shadow:inset 0 0 0 1u var(--blue2)}
+.mx{margin-top:14u}
+.mc{padding-bottom:16u}
+.mc .rk{display:flex;flex-direction:column;align-items:center;margin-bottom:12u}
+.mc .fs{position:static;text-align:center;margin-top:8u}
+.ccard .rdo{top:18u;right:18u}
+.cv{margin-top:14u}
+.sgr{margin-top:16u}
+.inp input{min-height:30u}
+.inp.one .hlp{white-space:nowrap}
+.mx .ly.t{height:46u}.mx .ly.m{height:66u}
+.mx.fin .ly.t{height:70u}.mx.fin .ly.m{height:104u}
+.mc .dh{margin-bottom:10u}.mc .fr{margin-top:12u}
+.sz{gap:10u 13u;margin-top:14u}
+.sz .ch{height:52u}
