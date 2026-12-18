@@ -266,7 +266,7 @@ function serve(dir) {
       const roles = model === 'bio-comfort' ? ['depth', 'cover'] : ['cover', 'finish'];
       for (const r of roles) {   /* the cover is chosen on its swatches (owner, 14 Dec); the others on their dropdowns */
         if (await R.locator('[data-open="' + r + '"]').count()) { await R.locator('[data-open="' + r + '"]').click(); await page.waitForTimeout(200); }
-        if (r === 'cover') await R.locator('.shs .ccard[data-pick="cover"]').nth(1).click(); else await R.locator('.sel .sf[data-pick="' + r + '"]').nth(1).click();
+        if (r === 'cover') await R.locator('.shs .ccard[data-pick="cover"]').nth(1).click(); else if (r === 'finish') await R.locator('.shs .mc[data-pick="finish"]').nth(1).click(); else await R.locator('.sel .sf[data-pick="' + r + '"]').nth(1).click();
         await page.waitForTimeout(400); }
       ok(await R.locator('.srow.nx').count() === 1 && /firmness/i.test(await R.locator('.srow.nx').textContent()), 'Next points to the one choice still open (Firmness)');
       await R.locator('.sel [data-pick="firmness"]').first().click(); await page.waitForTimeout(400);
