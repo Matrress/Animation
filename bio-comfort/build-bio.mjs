@@ -224,7 +224,7 @@ function compile(model, book) {
   }
   const q0 = topics[0].qs[0];
   const C = {
-    model: { key: model.key, name: model.name, full: model.full, sub: model.sub, steps: model.steps.map(({ role, kind, title, done, hint }) => ({ role, kind, title, done, hint })),
+    model: { key: model.key, name: model.name, full: model.full, sub: model.sub, steps: model.steps.map(({ role, kind, title, done, hint, nav, into }) => ({ role, kind, title, done, hint, nav, into })),
       firmness: model.firmness, depthNames: model.depthNames || null, reviewLine: model.reviewLine, reviewTitle: model.reviewTitle, selLine: model.selLine || null },
     topics, gallery, studies, stepPages,
     thumb: gallery[0].img.src, reviewFig: q0.fe.fig,

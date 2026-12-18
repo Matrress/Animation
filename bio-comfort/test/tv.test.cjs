@@ -163,7 +163,7 @@ function serve(dir) {
       ok(/150\s*x\s*200/.test(await shopSel('^\\s*size')), 'choosing 150 × 200 sets the shop\'s SIZE dropdown');
       const steps = { 'bio-comfort': ['depth', 'firmness', 'cover'], 'bio-comfort-dual-plush': ['firmness', 'cover', 'finish'] }[model];
       for (const role of steps) {
-        await R.locator(`.sr`).nth(['size'].concat(steps).indexOf(role)).click();
+        await R.locator(`.sr`).nth(['size'].concat(steps).indexOf(role === 'finish' ? 'cover' : role)).click();
         await R.locator(`[data-pick="${role}"]`).first().click(); await page.waitForTimeout(300);
         ok(!!(await shopSel({ depth: 'depth', firmness: 'firmness', cover: '^\\s*covers?\\b(?!\\s*finish)', finish: 'cover\\s*finish' }[role])), `choosing ${role} sets the shop's own dropdown`);
       }
@@ -176,7 +176,7 @@ function serve(dir) {
       } else {
         await page.evaluate(() => { for (const b of document.querySelectorAll('.details-product-option')) if (/cover\s*finish/i.test(b.textContent)) { const s = b.querySelector('select'); s.selectedIndex = 2; s.dispatchEvent(new Event('change', { bubbles: true })); } });
         await page.waitForTimeout(900);
-        await R.locator('.sr').nth(3).click(); await page.waitForTimeout(300);
+        await R.locator('.sr').nth(2).click(); await page.waitForTimeout(300);
         ok((await R.locator('[data-pick="finish"][data-v="1"]').getAttribute('aria-pressed')) === 'true', 'changing Cover Finish in the shop shows One Shared Cover on the television');
       }
       const price = clean(await R.locator('.pr').first().textContent());
@@ -230,7 +230,7 @@ function serve(dir) {
         ok((await sel.getAttribute('aria-pressed')) === 'true', `${model}: the recommended option is selected for the typed weight`);
         ok(/^Choose Firmness/.test(clean(await R.locator('.sh1').first().textContent())), `${model}: choosing by the guide keeps the customer on the step`);
         ok((await R.locator('.tap').count()) === 1, `${model}: the tap hint is shown above the options`);
-        ok((await R.locator('.rk').count()) >= 2, `${model}: every option carries the rank visual`);
+        ok((await R.locator('.rd').count()) >= 2, `${model}: every option carries the rank visual`);
         ok((await R.locator('.fbtn, .mc .ch, .fcard .ch').count()) === 0, `${model}: no separate Choose buttons (the card chooses)`);
       }
       await R.locator('.sgr .fb').click(); await page.waitForTimeout(200);
@@ -272,7 +272,7 @@ function serve(dir) {
       ok(await R.locator('.sel .bag.ok[data-bag="add"]').count() === 1 && await R.locator('.srow.nx').count() === 0, 'with every choice made, Add To Bag turns on beside the product');
       ok(/£[\d,]+\.\d\d/.test(clean(await R.locator('.sel .spr').textContent())), 'the price is the shop\'s own');
       await R.locator('.on1').nth(2).click(); await page.waitForTimeout(300);
-      ok(await R.locator('.sr.done').count() === 4, 'the same four choices are kept in the television (All Topics)');
+      ok(await R.locator('.sr.done').count() === (model === 'bio-comfort' ? 4 : 3), 'the same choices are kept in the television (All Topics: four steps, three in Dual Plush where fabric and finish are one)');
       await R.locator('a.ex').click(); await page.waitForTimeout(300);
       await R.locator('.ov1').nth(1).click(); await page.waitForTimeout(400);
       ok(await page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('#bc').classList.contains('v-std')) && await R.locator('#hm h1').count() === 0, 'Standard View from the Welcome screen opens the standard page');
@@ -293,10 +293,13 @@ function serve(dir) {
       const second = model === 'bio-comfort' ? 'Choose Depth' : 'Choose Firmness Mix';
       ok(clean(await R.locator('.sh1').first().textContent()) === second, 'after the size, the next step opens by itself (' + second + ')');
       if (model === 'bio-comfort') {
-        const hs = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('.dc .dsvg')].map((s) => s.querySelector('path').getBBox().height));
+        const hgt = () => page.evaluate(() => document.getElementById('ddtv-experience').shadowRoot.querySelector('.dfig.big .dsvg path').getBBox().height);
+        const h23 = await hgt();
+        await R.locator('.dc').nth(1).click(); await page.waitForTimeout(150);
+        const h26 = await hgt();
         /* same scale: 23 cm = 350 units before the drawing's 1.109 scale, so the extra 3 cm is about 41 units */
-        ok(hs.length === 2 && Math.abs(hs[1] - hs[0] - 3 * 350 / 23 / 1.109) < 3, 'the two depth drawings differ by 3 cm to scale (' + hs.map(Math.round).join(' / ') + ')');
-        await R.locator('.dc').nth(1).click(); await page.waitForTimeout(1200);
+        ok(Math.abs(h26 - h23 - 3 * 350 / 23 / 1.109) < 3, 'the depth drawing beside the rows shows the chosen depth to scale (' + Math.round(h23) + ' / ' + Math.round(h26) + ')');
+        await page.waitForTimeout(1100);
         ok(clean(await R.locator('.sh1').first().textContent()) === 'Choose Firmness', 'the depth card chooses and Firmness follows');
         await R.locator('.fcard').nth(1).click(); await page.waitForTimeout(150);
         ok((await R.locator('.fcard').nth(1).getAttribute('aria-pressed')) === 'true', 'a firmness card itself chooses (Medium)');
@@ -309,9 +312,11 @@ function serve(dir) {
       const tex = await page.evaluate(() => [...document.getElementById('ddtv-experience').shadowRoot.querySelectorAll('.ccard .ctx img')].map((i) => i.complete && i.naturalWidth > 0));
       ok(tex.length === 4 && tex.every(Boolean), 'the four fabrics show their texture');
       await R.locator('.ccard').nth(0).click(); await page.waitForTimeout(1200);
-      const last = model === 'bio-comfort' ? 'Review' : 'Choose Cover Finish';
-      ok(clean(await R.locator('.sh1').first().textContent()) === last, 'and then ' + last);
-      if (model !== 'bio-comfort') { await R.locator('.mc').nth(0).click(); await page.waitForTimeout(1200); ok(clean(await R.locator('.sh1').first().textContent()) === 'Review', 'the last choice closes the cycle at the Review'); }
+      if (model !== 'bio-comfort') {   /* Dual Plush: the fabric and its finish are one step; it moves on when both are chosen */
+        ok(clean(await R.locator('.sh1').first().textContent()) === 'Choose Covers', 'the fabric alone keeps the customer on Choose Covers (the finish is still to choose)');
+        await R.locator('[data-pick="finish"]').nth(0).click(); await page.waitForTimeout(1200);
+      }
+      ok(clean(await R.locator('.sh1').first().textContent()) === 'Review', 'the last choice closes the cycle at the Review');
       ok(await R.locator('.bag.ok[data-bag="add"]').count() === 1, 'the Review offers Add To Bag');
       ok(!errors.length, 'no script errors while choosing step by step', errors.slice(0, 3).join(' | '));
       await ctx.close();
@@ -517,7 +522,7 @@ function serve(dir) {
       ok(priced.length === 1 && priced[0].indexOf(want) === 0 && (promo ? new RegExp(promo + '% off included').test(priced[0]) : /list price/.test(priced[0])), `promo ${promo}%: the ${dual ? 'Cashmere' : '26 cm'} card says ${want}`, cards.join(' | '));
       ok(incl.length >= 1, 'the no-charge choices say Included', cards.join(' | '));
       /* every choice made: Your price, and the review keeps the shop's lines */
-      for (const role of steps) { await R.locator('.sr').nth(order.indexOf(role)).click(); await R.locator(`[data-pick="${role}"]`).first().click(); await page.waitForTimeout(300); }
+      for (const role of steps) { await R.locator('.sr').nth(order.indexOf(role === 'finish' ? 'cover' : role)).click(); await R.locator(`[data-pick="${role}"]`).first().click(); await page.waitForTimeout(300); }
       t = await pr();
       ok(/Your price/i.test(t) && !/Starting price|Price so far/.test(t), `promo ${promo}%: with every choice made the price is labelled Your price`, t);
       await R.locator('.rs').first().click(); await page.waitForTimeout(400);
