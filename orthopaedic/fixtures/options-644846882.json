@@ -1,0 +1,179 @@
+{
+ "note": "Read-only snapshot of the native Ecwid options, 19 Dec 2026 (snapshot_sha256 51acb145...), for the offline preview only. The live page is always the source.",
+ "id": 644846882,
+ "name": "ORTHOPAEDIC Coconut Coirs + 100% Organic Latex Dunlop Technology",
+ "price": 0,
+ "options": [
+  {
+   "name": "SIZE",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm. /  29.5” x 74.8”",
+     "priceModifier": 448,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Special Single 75x200 cm.",
+     "priceModifier": 448,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 459,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Single 90x190 cm / 35.4” x 74.8”",
+     "priceModifier": 488,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 639,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Double 120x190 cm. / 47.2” x 74.8”",
+     "priceModifier": 888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 936,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Double 135x190 cm. /  53.1” x 74.8”",
+     "priceModifier": 1111,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Compact Double – 140×190 cm",
+     "priceModifier": 1236,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 1288,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King 150x200 cm. /  59.1” x 78.7” U",
+     "priceModifier": 1348,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long – 150×210 cm",
+     "priceModifier": 1378,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King 160x200 cm. /  63.0” x 78.7” Eu",
+     "priceModifier": 1459,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Long – 160×210 cm",
+     "priceModifier": 1563,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL – 160×220 cm",
+     "priceModifier": 1598,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King 180x200 cm. / 70.9” x 78.7”",
+     "priceModifier": 1674,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long – 180×210 cm",
+     "priceModifier": 1777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL – 180×220 cm",
+     "priceModifier": 1888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor 200x200 cm. / 78.7” x 78.7”",
+     "priceModifier": 1899,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long – 200×210 cm",
+     "priceModifier": 1919,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL – 200×220 cm",
+     "priceModifier": 1999,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "For Custom Size CONTACT US",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "DEPTH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "H-17 cm. / 6.9”",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H - 20 cm./ 7.9”",
+     "priceModifier": 99,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H -25 cm. /  9.8”",
+     "priceModifier": 150,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}
