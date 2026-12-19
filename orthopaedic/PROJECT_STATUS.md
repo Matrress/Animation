@@ -27,13 +27,18 @@
 - 24 TV routes screenshotted against the Rev08 PDF; Review shows the fixed "Firmness: Extra Firm (Not selectable)" row.
 - Classic ⇄ Interactive View keeps the selection; iPad portrait/landscape TV; phone: TV not mounted, Classic page without horizontal overflow.
 
-## Publication state
+## Publication state (19 Dec 2026)
 
 | Step | State |
 |---|---|
-| Media + TV file | Bridge PR [Matrress/divine-siteground-bridge#148](https://github.com/Matrress/divine-siteground-bridge/pull/148): 25 jobs, payloads verified. **Merge pending** (merging runs the protected upload) |
-| Product description | Staged upload `65d6563a0cf2cbc98991741d353d1bd1`, verify ✔, preview ✔ and apply dry-run ✔ against fingerprint `e661d5f9…`. **Apply waits for the media to be live** (otherwise the Classic page would show missing images) |
-| Loader 2.8 | Must be pasted by the owner into Ecwid → Settings → Custom JS (the bridge cannot write that field). Until then the product shows the Classic View page (works without the TV) |
+| Media + TV file | Bridge PR [Matrress/divine-siteground-bridge#148](https://github.com/Matrress/divine-siteground-bridge/pull/148) merged (`203bdf6`), workflow run 50484454289 **success**. All 25 files served by media.divinedunlop.com/ddtv/ **byte-identical** to `dist/` (sha256 checked one by one), TV served as `application/javascript` |
+| Product description | **Written** through the bridge (upload `65d6563a…`, fingerprint `e661d5f9…`, backup `product-644846882-73a0cd0e7c29060e25479b4c.json` on the bridge server). Ecwid stores 86 463 B, sha256 `ff240391…` = `standard/dist/orthopaedic-description.ecwid-stored.html`; the only difference from the source is `&amp;Cotton` → `&Cotton` (3×, same visible text). Options, prices, enabled state unchanged |
+| Public page now (loader 2.7) | Classic View page: 62 images, none broken, SIZE/DEPTH/COVERS native selects, no horizontal overflow on desktop or iPhone 13 |
+| Public page with loader 2.8 (injected locally in the test browser only) | TV mounts and loads `orthopaedic-tv-024fd9e1…js` + media; on iPhone 13 the TV stays off and the Classic page shows. Classic picker 90×190 / 20 cm / Cashmere → Ecwid selects "Single 90x190 … \| H - 20 cm … (+£99) \| Cashmere with Silver Ions (+£77)", Ecwid price £564.40 (was £664, Save 15% store promotion), order card "Your order is ready", TV state 90x190 / 20 / Cashmere & Silver. Add to Bag never pressed |
+| Loader 2.8 | **Owner action**: paste `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v2.8-ALL-MODELS.html` into Ecwid → Settings → General → Tracking & Analytics → Custom JavaScript code, replacing the 2.7 paste (the Collection block is identical). Until then visitors get the Classic View page |
+| Other models (live, 19 Dec) | Botanic Original, Botanic Dual Plush, Bio Comfort, Bio Comfort Dual Plush: TV loads its own files as before |
+
+Restore the previous description if ever needed: `backup/` (sha256 `258cedfb…`) or the bridge backup above with `ecwid_catalog_restore`.
 
 ## Deviations from the source material (deliberate)
 
