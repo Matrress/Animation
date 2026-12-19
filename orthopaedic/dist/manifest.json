@@ -2,7 +2,7 @@
  "model": "orthopaedic",
  "product": 644846882,
  "tv": "orthopaedic-tv-024fd9e1fd6de6a5c740.js",
- "bytes": 318252,
+ "bytes": 318338,
  "sha256": "024fd9e1fd6de6a5c740a4adf4bc137c2fa0c8bd0a086f39ff0a2b0247e4e105",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",

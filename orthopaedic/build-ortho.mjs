@@ -252,7 +252,7 @@ fs.writeFileSync(path.join(DIST, name), js);
 for (const f of fs.readdirSync(path.join(DIST, 'media'))) if (![...pub.values()].includes(f)) fs.unlinkSync(path.join(DIST, 'media', f));
 for (const [f, to] of pub) fs.copyFileSync(path.join(MEDIA, f), path.join(DIST, 'media', to));
 const nq = C.topics.reduce((n, t) => n + t.qs.length, 0);
-const manifest = { model: KEY, product: LIVE, tv: name, bytes: js.length, sha256: sha(js), parent: { src: HOST.src, sha256: parentSha },
+const manifest = { model: KEY, product: LIVE, tv: name, bytes: Buffer.byteLength(js), sha256: sha(js), parent: { src: HOST.src, sha256: parentSha },
   media: Object.fromEntries([...pub].map(([f, to]) => [f, to])), topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length, contentFixes: log };
 fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 1));
 console.log(`${KEY}: ${name} (${(js.length / 1024).toFixed(0)} KB) · ${C.topics.length} topics · ${nq} questions · ${C.gallery.length} photos · ${C.studies.length} studies · ${pub.size} media files`);
