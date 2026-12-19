@@ -1,0 +1,51 @@
+{
+ "model": "orthopaedic",
+ "product": 644846882,
+ "tv": "orthopaedic-tv-024fd9e1fd6de6a5c740.js",
+ "bytes": 318338,
+ "sha256": "024fd9e1fd6de6a5c740a4adf4bc137c2fa0c8bd0a086f39ff0a2b0247e4e105",
+ "parent": {
+  "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
+  "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
+ },
+ "media": {
+  "p-tapping.jpg": "orthopaedic-acd419ceee72d6b446ea.jpg",
+  "owner-firm.webp": "orthopaedic-d0eb4f8472e10b5c10f0.webp",
+  "owner-safe.webp": "orthopaedic-eab6aec895b6763f3dae.webp",
+  "owner-both.webp": "orthopaedic-bdaa9dd259ecdcd1b34c.webp",
+  "p-macro.webp": "orthopaedic-69b896e22ff1a16b274f.webp",
+  "p-10.webp": "orthopaedic-6ab054b8ea38666ba4fa.webp",
+  "p-13.webp": "orthopaedic-0e175f252388692f1120.webp",
+  "p-19.webp": "orthopaedic-18adbccfb4d8a90d53c9.webp",
+  "p-7.webp": "orthopaedic-5e24da88f83f6e9f91e6.webp",
+  "owner-17.webp": "orthopaedic-b063f2335a3fcdd8b46a.webp",
+  "owner-20.webp": "orthopaedic-3f898dca7ed22f5927dd.webp",
+  "owner-25.webp": "orthopaedic-e97c5f768791c9afcd34.webp",
+  "p-zones.webp": "orthopaedic-885eae5d1f3f48bfa572.webp",
+  "p-cv0.webp": "orthopaedic-e2d3c5c23d7cd11065f0.webp",
+  "p-cv1.webp": "orthopaedic-cb11cb5bbddf17e32019.webp",
+  "p-cv2.webp": "orthopaedic-0562e10078e8e8e0bf90.webp",
+  "p-cv3.webp": "orthopaedic-cda95f382c27aa329dd4.webp",
+  "p-5.webp": "orthopaedic-acbcb83b72959ac41c5e.webp",
+  "p-14.webp": "orthopaedic-ffcfa39143af107230ad.webp",
+  "p-9.webp": "orthopaedic-4437832ed52257232743.webp",
+  "p-4.webp": "orthopaedic-3869796bb61c9775851f.webp",
+  "p-postv0.jpg": "orthopaedic-9f2d140fb1108e50a0dd.jpg",
+  "p-postv1.jpg": "orthopaedic-e15f5bba2a16679bab11.jpg",
+  "p-postv2.jpg": "orthopaedic-c5adf4a3ddddedd85667.jpg"
+ },
+ "topics": 12,
+ "questions": 30,
+ "gallery": 10,
+ "studies": 5,
+ "contentFixes": [
+  "contact page: \"https://divinedunlop.com/contact-us\" -> \"https://divinedunlop.com/contacts\"",
+  "contact page (research): \"https://divinedunlop.com/contact-us\" -> \"https://divinedunlop.com/contacts\"",
+  "Revision 08 name: \"25 cm · Orthopaedic Max\" -> \"25 cm · Two Coir Sections\"",
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\""
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "product": 644846882,
+ "read": "2026-12-19",
+ "snapshot_sha256": "51acb1452f20eba0823d5331d9e56b8ca812feec67daf5c44879415cc9519a9c",
+ "description": {
+  "bytes": 197099,
+  "characters": 192615,
+  "sha256": "258cedfb522d10f2b237f0361b1e2c100dfdb61e9c694b47ba07b0a0e5a27662"
+ },
+ "note": "SSR copy is the rendered storefront HTML of the description (for reference). The exact original is restored with the Ecwid bridge backup id created at apply time (ecwid_catalog_restore)."
+}

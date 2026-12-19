@@ -1,0 +1,58 @@
+# Orthopaedic Coconut Coir | Project status
+
+- Product: Ecwid 644846882, https://divinedunlop.com/products/orthopaedic-coconut-coirs-100-organic-latex
+- Design: owner's Revision 07 (Affinity, coconut palette, Chillax) + **Revision 08 Firm Side & Safe Side** (final, overrides every earlier two-face text)
+- Branch: `claude/orthopaedic-r08` in `Matrress/Animation`
+- Last update: 19 Dec 2026, Claude Code session `session_012wczzzKwUWbHKavWiTj7A5`
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `backup/` | Archive of the live product **before** Revision 08: SSR description (sha256 `258cedfb…`), live page, full product JSON (snapshot `51acb145…`). Restore through the bridge if ever needed |
+| `fixtures/options-644846882.json` | Read-only snapshot of the native options: SIZE 22 + "For Custom Size CONTACT US", DEPTH 17 / 20 (+£99) / 25 (+£150), COVERS 4 (Cashmere +£77). Unchanged by this work |
+| `source/owner/` | Revision 08 instructions, navigation handoff, Rev08 content JSON, navigation routes |
+| `source/media/`, `source/media-web/`, `tools/optimise-media.py` | Owner originals and the optimised web set (6.3 MB → 2.5 MB; cutaways, covers and posters unchanged) |
+| `src/ortho.css`, `src/standard-view.js` | Orthopaedic skin additions and the Classic View kit (coconut size families, depth cards with the cutaways, cover swatches) |
+| `build-ortho.mjs` | Builds `dist/orthopaedic-tv-<sha20>.js` = hash-checked Botanic Rev18 start + shared V3 engine (Orthopaedic patches) + Botanic Rev18 host. Content checks: Rev08 forbidden words, every route valid, external links only to divinedunlop.com |
+| `dist/` | `orthopaedic-tv-024fd9e1fd6de6a5c740.js` (318 338 B), 24 media `orthopaedic-<sha20>.*`, `manifest.json`. Deterministic: rebuilding gives the same bytes |
+| `standard/build-standard.mjs` → `standard/dist/orthopaedic-description.html` | Classic View product description (86 475 B, sha256 `2fd1a7fb…`) with the pointer `#ddtv-pointer` (model `orthopaedic`, channel live, TV file above, no phone file: phones get the Classic page) |
+| `preview/build-preview.mjs` | Offline product page from the fixtures (simulated shop, no orders) |
+| `../ddtv-loader/ddtv-loader-v2.8*.js`, `CUSTOM-JS-FIELD-PASTE-v2.8-ALL-MODELS.html` | Loader 2.8 = 2.7 + `orthopaedic` in the registry (live 644846882, no test product, loading colour `#F7F7F7`). Collection block 3.15.0 byte-identical |
+| `../ddtv-loader/test/loader28.test.cjs` | 2.7 vs 2.8 in Chromium: **23/23 pass** (every 2.7 case identical, incl. Botanic Rev19 two-file pointer; 6 new Orthopaedic cases) |
+
+## Checks done (offline preview)
+
+- 264/264 size × depth × cover combinations: Classic picker → native Ecwid selects → price (= option modifiers) → Interactive View state; 0 mismatches, 0 page errors.
+- 24 TV routes screenshotted against the Rev08 PDF; Review shows the fixed "Firmness: Extra Firm (Not selectable)" row.
+- Classic ⇄ Interactive View keeps the selection; iPad portrait/landscape TV; phone: TV not mounted, Classic page without horizontal overflow.
+
+## Publication state (19 Dec 2026)
+
+| Step | State |
+|---|---|
+| Media + TV file | Bridge PR [Matrress/divine-siteground-bridge#148](https://github.com/Matrress/divine-siteground-bridge/pull/148) merged (`203bdf6`), workflow run 50484454289 **success**. All 25 files served by media.divinedunlop.com/ddtv/ **byte-identical** to `dist/` (sha256 checked one by one), TV served as `application/javascript` |
+| Product description | **Written** through the bridge (upload `65d6563a…`, fingerprint `e661d5f9…`, backup `product-644846882-73a0cd0e7c29060e25479b4c.json` on the bridge server). Ecwid stores 86 463 B, sha256 `ff240391…` = `standard/dist/orthopaedic-description.ecwid-stored.html`; the only difference from the source is `&amp;Cotton` → `&Cotton` (3×, same visible text). Options, prices, enabled state unchanged |
+| Public page now (loader 2.7) | Classic View page: 62 images, none broken, SIZE/DEPTH/COVERS native selects, no horizontal overflow on desktop or iPhone 13 |
+| Public page with loader 2.8 (injected locally in the test browser only) | TV mounts and loads `orthopaedic-tv-024fd9e1…js` + media; on iPhone 13 the TV stays off and the Classic page shows. Classic picker 90×190 / 20 cm / Cashmere → Ecwid selects "Single 90x190 … \| H - 20 cm … (+£99) \| Cashmere with Silver Ions (+£77)", Ecwid price £564.40 (was £664, Save 15% store promotion), order card "Your order is ready", TV state 90x190 / 20 / Cashmere & Silver. Add to Bag never pressed |
+| Loader 2.8 | **Owner action**: paste `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v2.8-ALL-MODELS.html` into Ecwid → Settings → General → Tracking & Analytics → Custom JavaScript code, replacing the 2.7 paste (the Collection block is identical). Until then visitors get the Classic View page |
+| Other models (live, 19 Dec) | Botanic Original, Botanic Dual Plush, Bio Comfort, Bio Comfort Dual Plush: TV loads its own files as before |
+
+Restore the previous description if ever needed: `backup/` (sha256 `258cedfb…`) or the bridge backup above with `ecwid_catalog_restore`.
+
+## Deviations from the source material (deliberate)
+
+- The old v1.47 description was not carried over: it contains "Firm+", "Safe Firm", "Hard Extra Firm" and "Max", which Revision 08 forbids. It is archived in `backup/`.
+- "25 cm · Max" is named "25 cm · Two Coir Sections".
+- "contact-us" links point to the live https://divinedunlop.com/contacts.
+- The Guidance topic highlights "Discover" in the band (Rev07 layout has no own band entry for Guidance).
+- Safe Side is never presented as a medical, warranty, fit or safety guarantee; firmness is fixed (Extra Firm), not a choice; the turn-over arrow is not a purchase control.
+
+## Tests (`test/`, run against the offline preview: `node test/<file> http://127.0.0.1:8765/orthopaedic/index.html`)
+
+| File | Result 19 Dec 2026 |
+|---|---|
+| `combo.cjs` | 264 / 264 combinations in sync, 0 errors |
+| `crawl.cjs <url> <shard> <shards>` | 76 screens, 2 373 clicks (4 shards), 0 page errors. Links open in a new tab only to divinedunlop.com (Botanic Dual Plush, Bio Comfort, Contacts, this product). Controls without visible change: the current view's own "Interactive View" button and Add to Bag before the selection is complete (disabled, with "Still to choose") — both by design |
+| `classic.cjs` | Classic View pickers drive the shop's selects; state kept between views; iPad and phone layouts |
+| `routes.cjs` | 24 screenshots of the main routes |
