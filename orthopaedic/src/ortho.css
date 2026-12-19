@@ -1,0 +1,6 @@
+/* Orthopaedic Coconut Coir, Revision 08 additions to the owner's Revision 07 skin (frame units: Nu = N/1560 of the stage width) */
+/* Review: the fixed firmness of both faces, shown and not selectable (CLAUDE-FIRM-SAFE-08: "Actual firmness remains Extra Firm, not selectable") */
+.v3 .rr.fx{border-style:dashed;background:#FAF7ED}
+.v3 .rr.fx span{display:flex;flex-direction:column;gap:2u}
+.v3 .rr.fx span small{font-size:15u;font-weight:500;color:#594030}
+.v3 .rr .rfx{font-style:normal;font-size:14u;font-weight:500;color:#594030;text-align:center;line-height:1.15}

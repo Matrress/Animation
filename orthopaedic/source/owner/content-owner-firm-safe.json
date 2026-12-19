@@ -1,0 +1,1912 @@
+{
+  "model": {
+    "key": "coir-rev7",
+    "name": [
+      "Orthopaedic",
+      "Coconut Coir"
+    ],
+    "sub": "100% Organic Dunlop Latex Mattress",
+    "palette": {
+      "bg": "#F7F7F7",
+      "w": "#FAF7ED",
+      "text": "#3C2313",
+      "dark": "#200D03",
+      "line": "#D1C3B8",
+      "sel": "#D1C3B8",
+      "ink2": "#594030",
+      "mute": "#E7E3E2",
+      "acc": "#D1C3B8",
+      "acc2": "#200D03",
+      "acct": "#3C2313",
+      "uline": "#200D03",
+      "fbl": "#D1C3B8",
+      "dsel": 1
+    },
+    "steps": [
+      {
+        "role": "size",
+        "kind": "size",
+        "title": "Choose Size",
+        "hint": "Width and length"
+      },
+      {
+        "role": "depth",
+        "kind": "depth",
+        "title": "Choose Depth",
+        "hint": "17, 20 or 25 cm"
+      },
+      {
+        "role": "cover",
+        "kind": "cover",
+        "title": "Choose Cover",
+        "hint": "Compare fabrics"
+      }
+    ],
+    "depths": {
+      "17": {
+        "line": "4 / 6 cm latex faces"
+      },
+      "20": {
+        "line": "4 / 9 cm latex faces"
+      },
+      "25": {
+        "line": "4 / 8 cm latex faces"
+      }
+    },
+    "contactUrl": "https://divinedunlop.com/contact-us"
+  },
+  "home": {
+    "kicker": "100% ORGANIC DUNLOP LATEX",
+    "title": [
+      {
+        "t": "Extra Firm",
+        "size": 50,
+        "bold": true
+      },
+      {
+        "t": "Latex Mattress",
+        "size": 40,
+        "bold": false
+      }
+    ],
+    "text": "**100% Organic Dunlop Latex**, reinforced with coconut coir. Extra Firm deck comfort with a reversible **Safe Side** for more adaptation. For very firm comfort, including sleepers over 115 kg.",
+    "deeper": {
+      "k": "q",
+      "t": 0,
+      "q": 0,
+      "tab": "qa"
+    },
+    "fitLabel": "Is It for Me?",
+    "video": {
+      "x": 506,
+      "y": 120,
+      "w": 608,
+      "h": 342
+    },
+    "bandPhoto": "tapping",
+    "band": [
+      {
+        "text": "Organic Latex / Coconut Coir",
+        "sub": "Natural reinforcement",
+        "to": {
+          "k": "q",
+          "t": 2,
+          "q": 0,
+          "tab": "qa"
+        }
+      },
+      {
+        "text": "Extra Firm Support",
+        "to": {
+          "k": "study",
+          "i": 0
+        }
+      },
+      {
+        "text": "Custom Made to Order",
+        "to": {
+          "k": "step",
+          "role": "size"
+        }
+      },
+      {
+        "text": "Buy Direct from the Manufacturer",
+        "to": {
+          "k": "q",
+          "t": 9,
+          "q": 1,
+          "tab": "qa"
+        }
+      }
+    ],
+    "tabs": [
+      {
+        "name": "Comfort",
+        "title": "Firm Side. Extra Firm deck comfort.",
+        "body": "The **Firm Side** places coconut coir close to the sleeping surface for strong, direct support. If the feel is too direct, turn the Latex Mattress over to the Safe Side.",
+        "img": {
+          "src": "owner-firm",
+          "alt": "Original Firm Side of 17, 20 and 25 cm constructions"
+        },
+        "imgTo": {
+          "k": "study",
+          "i": 1
+        },
+        "imgLabel": "Compare Both Faces",
+        "explore": {
+          "text": "Discover Firm Side",
+          "to": {
+            "k": "q",
+            "t": 5,
+            "q": 0,
+            "tab": "qa"
+          }
+        },
+        "depth": {
+          "k": "q",
+          "t": 5,
+          "q": 0,
+          "tab": "dd"
+        }
+      },
+      {
+        "name": "Adaptation",
+        "title": "Safe Side. Extra Firm with more adaptation.",
+        "body": "The **Safe Side** is your built-in alternative. More Extra Firm latex sits above the coir, giving a little more surface adaptation without changing the reinforced core.",
+        "img": {
+          "src": "owner-safe",
+          "alt": "Flipped Safe Side of all three finished heights"
+        },
+        "imgTo": {
+          "k": "study",
+          "i": 1
+        },
+        "imgLabel": "Compare Both Faces",
+        "explore": {
+          "text": "Discover Safe Side",
+          "to": {
+            "k": "q",
+            "t": 5,
+            "q": 1,
+            "tab": "qa"
+          }
+        },
+        "depth": {
+          "k": "q",
+          "t": 5,
+          "q": 1,
+          "tab": "dd"
+        }
+      },
+      {
+        "name": "Support",
+        "title": "The same reinforced core",
+        "body": "Five coir sheets in 17 and 20 cm; eight in two sections in 25 cm. The distance from your sleeping surface to the first coir section changes when you turn the mattress over.",
+        "img": {
+          "src": "owner-both",
+          "alt": "Original and flipped orientations for all three depths"
+        },
+        "imgTo": {
+          "k": "study",
+          "i": 1
+        },
+        "imgLabel": "Compare Both Faces",
+        "explore": {
+          "text": "Compare Depths",
+          "to": {
+            "k": "q",
+            "t": 4,
+            "q": 3,
+            "tab": "qa"
+          }
+        },
+        "depth": {
+          "k": "q",
+          "t": 4,
+          "q": 3,
+          "tab": "dd"
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "title": "Discover",
+      "bandAs": 0,
+      "page": 0,
+      "qs": [
+        {
+          "title": "What makes this Latex Mattress Extra Firm?",
+          "label": "What makes it Extra Firm?",
+          "lead": "**Extra Firm on both faces.** Coconut coir reinforces the latex core, while the amount of latex above the coir changes how directly the reinforcement is felt.",
+          "fig": {
+            "src": "macro",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "What makes it Extra Firm?",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "What makes it Extra Firm?",
+              "b": "The Firm Side face has 4 cm of Extra Firm Dunlop latex above the first five coir sheets. Turn the Latex Mattress over for 6, 9 or 8 cm of Extra Firm latex before the nearest coir section, depending on depth. Both faces retain the reinforced core."
+            }
+          ]
+        },
+        {
+          "title": "What does deck-like comfort feel like?",
+          "label": "Deck-like comfort",
+          "lead": "**Firm Side** is the flatter, more direct Extra Firm feel. You sleep closer to the coconut coir reinforcement.",
+          "fig": {
+            "src": "10",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Deck-like comfort",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Deck-like comfort",
+              "b": "Prefer more surface adaptation? Turn the Latex Mattress over to Safe Side. The deeper Extra Firm latex layer on that face allows more give while the underlying coconut coir remains part of the support structure. It is not a soft or medium mattress."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Extra Firm",
+      "bandAs": 1,
+      "page": 0,
+      "qs": [
+        {
+          "title": "How firm will it feel to me?",
+          "label": "How will it feel?",
+          "lead": "**Firmness is body regulation.** The same Extra Firm latex may feel different on the two faces, according to your height, weight, proportions and preference.",
+          "fig": {
+            "src": "10",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "How will it feel?",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "How will it feel?",
+              "b": "Start with the face that matches your preference for a direct, deck-like or more adaptive feel. If the Firm Side face feels too direct, turn the mattress over. Both faces remain Extra Firm; the amount of latex above the coir differs."
+            }
+          ]
+        },
+        {
+          "title": "How does it compare with regular Extra Firm?",
+          "label": "Beyond Extra Firm",
+          "lead": "**Two Extra Firm feels, one reinforced core.** Five or eight coconut coir sheets are combined with Extra Firm Dunlop latex.",
+          "fig": {
+            "src": "13",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Beyond Extra Firm",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Beyond Extra Firm",
+              "b": "Firm Side positions the first five coir sheets close to the sleeping surface. Safe Side places a deeper Extra Firm latex layer above the nearest coir section. This changes surface adaptation, not the materials or firmness category of the mattress."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Coconut Coir",
+      "bandAs": 2,
+      "page": 0,
+      "qs": [
+        {
+          "title": "What does the coir do?",
+          "label": "Why coconut coir?",
+          "lead": "Thin sheets of **coconut fibre** reinforce the latex and limit deep compression.",
+          "fig": {
+            "src": "19",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Why coconut coir?",
+          "row": [
+            {
+              "text": "Inside the Core",
+              "to": {
+                "k": "study",
+                "i": 0
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Why coconut coir?",
+              "b": "The brown bands in the cross-section show where the fibre sits. The closer the first band is to you, the sooner you feel its resistance. The latex above it still yields a little when you move."
+            }
+          ]
+        },
+        {
+          "title": "How many layers are there?",
+          "label": "How many layers?",
+          "lead": "**17 and 20 cm** have five layers. **25 cm** has eight, arranged in two groups.",
+          "fig": {
+            "src": "macro",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "How many layers?",
+          "row": [
+            {
+              "text": "Inside the Core",
+              "to": {
+                "k": "study",
+                "i": 0
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "How many layers?",
+              "b": "Each sheet is 1 cm thick. In the 25 cm construction, **3 cm of latex** separate the five-sheet section from the three-sheet section. They work at different depths inside the core."
+            },
+            {
+              "h": "Why the order matters",
+              "b": "On the 25 cm version, turn the **8 cm latex face** upwards and you feel three sheets of coir first. Turn it back and five sheets sit beneath just **4 cm of latex**.",
+              "fig": {
+                "src": "13",
+                "w": 550,
+                "h": 232,
+                "labels": [],
+                "links": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Dunlop Latex",
+      "bandAs": 3,
+      "page": 0,
+      "qs": [
+        {
+          "title": "What gives the surface its spring?",
+          "label": "Elastic response",
+          "lead": "**100% organic Dunlop latex** follows small changes in position and returns to shape when you move.",
+          "fig": {
+            "src": "macro",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Elastic response",
+          "row": [
+            {
+              "text": "Seven Zones",
+              "to": {
+                "k": "study",
+                "i": 2
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Elastic response",
+              "b": "Natural latex starts as latex milk. The Dunlop process turns it into elastic foam. Here the latex gives you responsive contact above the firmer coconut fibre. The 100% description applies to the latex component.",
+              "fig": {
+                "w": 408,
+                "h": 230,
+                "clip": "v0"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Where does air move?",
+          "label": "Ventilation",
+          "lead": "Air can move through **channels in the latex**.",
+          "fig": {
+            "src": "7",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Ventilation",
+          "row": [
+            {
+              "text": "Seven Zones",
+              "to": {
+                "k": "study",
+                "i": 2
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Ventilation",
+              "b": "Vertical and horizontal channels in the latex provide paths for air. The cover and cotton wadding sit above the latex. The perforated sheet shown in the gallery illustrates this material detail.",
+              "fig": {
+                "w": 408,
+                "h": 230,
+                "clip": "v1"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Depth",
+      "bandAs": 4,
+      "page": 0,
+      "qs": [
+        {
+          "title": "17 cm · Compact Extra Firm",
+          "label": "17 cm • Compact Extra Firm",
+          "lead": "**17 cm:** 4 cm of Extra Firm latex on the Firm Side face, 6 cm on the Safe Side face.",
+          "fig": {
+            "src": "owner-17",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "17 cm Original Firm Side and Flipped Safe Side",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Two Sides",
+              "to": {
+                "k": "q",
+                "t": 5,
+                "q": 0,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "17 cm • Compact Extra Firm",
+              "b": "The 15 cm core contains 4 cm latex, five 1 cm coconut coir sheets and 6 cm latex. Turning it over places the 6 cm latex layer above the coir. Both faces are Extra Firm. The quilted cover adds about 2 cm overall."
+            }
+          ]
+        },
+        {
+          "title": "20 cm · Extra Firm Comfort",
+          "label": "20 cm • Extra Firm",
+          "lead": "**20 cm:** 4 cm of Extra Firm latex on the Firm Side face, 9 cm on the Safe Side face.",
+          "fig": {
+            "src": "owner-20",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "20 cm Original Firm Side and Flipped Safe Side",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Two Sides",
+              "to": {
+                "k": "q",
+                "t": 5,
+                "q": 0,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "20 cm • Extra Firm",
+              "b": "The 18 cm core contains 4 cm latex, five 1 cm coir sheets and 9 cm latex. Turn the Latex Mattress over for the 9 cm face and more surface adaptation. The quilted cover brings the total to about 20 cm."
+            }
+          ]
+        },
+        {
+          "title": "25 cm · Orthopaedic Max",
+          "label": "25 cm • Max",
+          "lead": "**25 cm:** 4 cm latex above five coir sheets on the Firm Side face, 8 cm latex above three coir sheets on the Safe Side face.",
+          "fig": {
+            "src": "owner-25",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "25 cm Original Firm Side and Flipped Safe Side",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Two Sides",
+              "to": {
+                "k": "q",
+                "t": 5,
+                "q": 0,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "25 cm • Max",
+              "b": "The 23 cm core contains 4 cm latex, five 1 cm coir sheets, 3 cm latex, three 1 cm coir sheets and 8 cm latex. Turning it over changes the order but not the total of eight coir sheets. The quilted cover brings the total to about 25 cm."
+            }
+          ]
+        },
+        {
+          "title": "Does taller mean softer?",
+          "label": "Is taller softer?",
+          "lead": "All three depths offer **Firm Side and Safe Side**. Height alone does not determine the feel.",
+          "fig": {
+            "src": "owner-both",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Is taller softer?",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Is taller softer?",
+              "b": "Firm Side has 4 cm of latex above the first coir section on every depth. Safe Side has 6 cm (17 cm), 9 cm (20 cm) or 8 cm (25 cm) above the nearest coir section. The 25 cm has two separate coir sections, so do not rank the overall feel by latex depth alone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Two Sides",
+      "bandAs": 5,
+      "page": 0,
+      "qs": [
+        {
+          "title": "Firm Side",
+          "label": "Firm Side",
+          "lead": "**Firm Side | Deck Comfort.** All three heights have 4 cm of Extra Firm Dunlop latex above the first five coir sheets.",
+          "fig": {
+            "src": "owner-firm",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Firm Side | Deck Comfort",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Firm Side | Deck Comfort",
+              "b": "The 4 cm Extra Firm Dunlop latex layer gives a responsive surface above the five coir sheets. With reinforcement closer to the surface, this face offers the more direct, flatter, deck-like feel. Choose it if you prefer to sleep on rather than deeply into the mattress."
+            }
+          ]
+        },
+        {
+          "title": "Safe Side",
+          "label": "Safe Side",
+          "lead": "**Safe Side | Adaptive Extra Firm.** Turn the Latex Mattress over for more Extra Firm latex above the nearest coconut coir section.",
+          "fig": {
+            "src": "owner-safe",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Safe Side | Adaptive Extra Firm",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Safe Side | Adaptive Extra Firm",
+              "b": "The Safe Side is designed as a reassuring alternative when the original Firm Side feels too direct. Flip the entire mattress over with help. You now sleep on 6 cm (17 cm), 9 cm (20 cm) or 8 cm (25 cm) of Extra Firm latex before the nearest coir section. Both sides retain the same reinforced core and Extra Firm category."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "7-Zone",
+      "bandAs": 6,
+      "page": 1,
+      "qs": [
+        {
+          "title": "Where does the latex adapt?",
+          "label": "Shoulder and waist",
+          "lead": "The **shoulder area** has more give. The central zones give the waist and pelvis steadier support.",
+          "fig": {
+            "src": "zones",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Shoulder and waist",
+          "row": [
+            {
+              "text": "A Closer Look",
+              "to": {
+                "k": "study",
+                "i": 2
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Shoulder and waist",
+              "b": "The seven areas follow the head, shoulders, back, pelvis, knees, lower legs and ankles. The latex can respond differently along the body while the coir limits overall sinking."
+            }
+          ]
+        },
+        {
+          "title": "Will my hips sink in?",
+          "label": "Pelvic support",
+          "lead": "The reinforcement keeps the **pelvis higher** than a deeply cushioning surface would.",
+          "fig": {
+            "src": "zones",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Pelvic support",
+          "row": [
+            {
+              "text": "A Closer Look",
+              "to": {
+                "k": "study",
+                "i": 2
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Pelvic support",
+              "b": "The lumbar area has firmer support and the pelvic zone controls how far the heavier part of the body settles. Your proportions and sleeping position affect what you feel at the shoulder and hip."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "What to Expect",
+      "bandAs": 7,
+      "page": 1,
+      "qs": [
+        {
+          "title": "Is this for me if I weigh over 115 kg?",
+          "label": "Over 115 kg",
+          "lead": "For sleepers **over 115 kg** who want very firm comfort, and anyone who prefers strong, direct support. Both faces offer Extra Firm, with different surface adaptation.",
+          "fig": {
+            "src": "10",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Over 115 kg",
+          "row": [
+            {
+              "text": "Compare Both Faces",
+              "to": {
+                "k": "study",
+                "i": 1
+              }
+            },
+            {
+              "text": "Understand Firmness",
+              "to": {
+                "k": "q",
+                "t": 1,
+                "q": 0,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Over 115 kg",
+              "b": "Weight is a starting point, not a guarantee of suitability. Consider height, body proportions, sleeping position and current mattress feel. If Firm Side feels too direct, Safe Side is an alternative within the same mattress. For two sleepers, consider both profiles."
+            }
+          ]
+        },
+        {
+          "title": "What if I prefer a softer feel?",
+          "label": "A softer alternative",
+          "lead": "If Firm Side feels too direct, **Safe Side** offers more surface adaptation while staying Extra Firm.",
+          "fig": {
+            "src": "macro",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "A softer alternative",
+          "row": [
+            {
+              "text": "Botanic Dual Plush",
+              "to": {
+                "k": "external",
+                "url": "https://divinedunlop.com/products/botanic-dual-plush-100-organic-latex-mattress-organic-latex-topper"
+              }
+            },
+            {
+              "text": "Bio Comfort",
+              "to": {
+                "k": "external",
+                "url": "https://divinedunlop.com/products/bio-comfort-100-organic-latex-mattress-innovation-cloud-comfort"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "A softer alternative",
+              "b": "If you prefer a substantially softer or deeper, enveloping feel, compare Botanic Dual Plush or Bio Comfort. Neither face of this Orthopaedic Latex Mattress is a Soft or Medium option."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Covers & Care",
+      "bandAs": 8,
+      "page": 1,
+      "qs": [
+        {
+          "title": "Natural Cotton",
+          "label": "Natural Cotton",
+          "lead": "**100% natural cotton** gives a fresh, breathable surface.",
+          "fig": {
+            "src": "cv0",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Natural Cotton",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Wash Care",
+              "to": {
+                "k": "q",
+                "t": 8,
+                "q": 5,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Natural Cotton",
+              "b": "Choose this for a simple cotton touch and a direct feel. The fabric leaves the reinforced core unchanged."
+            }
+          ]
+        },
+        {
+          "title": "Cotton & Wool",
+          "label": "Cotton & Wool",
+          "lead": "**Cotton on one face**, natural wool on the other.",
+          "fig": {
+            "src": "cv1",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Cotton & Wool",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Wash Care",
+              "to": {
+                "k": "q",
+                "t": 8,
+                "q": 5,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Cotton & Wool",
+              "b": "Choose cotton for a fresher touch or wool for warmth. Turning the whole Latex Mattress over also changes which side of the core you sleep on."
+            }
+          ]
+        },
+        {
+          "title": "Aloe Vera, Cotton & Viscose",
+          "label": "Aloe Vera Blend",
+          "lead": "A **smooth, flexible** fabric blend.",
+          "fig": {
+            "src": "cv2",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Aloe Vera Blend",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Wash Care",
+              "to": {
+                "k": "q",
+                "t": 8,
+                "q": 5,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Aloe Vera Blend",
+              "b": "Choose this if you like a more elastic textile surface. The latex and coir beneath it keep the same Extra Firm construction."
+            }
+          ]
+        },
+        {
+          "title": "Cashmere & Silver Ions",
+          "label": "Cashmere & Silver",
+          "lead": "A **soft cashmere touch** with a silver-ion finish.",
+          "fig": {
+            "src": "cv3",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Cashmere & Silver",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Wash Care",
+              "to": {
+                "k": "q",
+                "t": 8,
+                "q": 5,
+                "tab": "qa"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Cashmere & Silver",
+              "b": "This premium fabric combines a refined surface with an anti-static finish. The softer textile touch does not change the firmness of the core."
+            }
+          ]
+        },
+        {
+          "title": "What is inside the cover?",
+          "label": "Inside the cover",
+          "lead": "The quilted cover adds **about 2 cm** in total, already included in the stated depth.",
+          "fig": {
+            "src": "5",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Inside the cover",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Inside the cover",
+              "b": "Allow roughly 1 cm above and 1 cm below the core. Cotton wadding sits beneath the outer fabric. The UK specification includes a wool and graphite fire-resistant barrier."
+            }
+          ]
+        },
+        {
+          "title": "Can I wash the cover?",
+          "label": "Washing the cover",
+          "lead": "Check the **sewn-in care label** before washing.",
+          "fig": {
+            "src": "5",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Washing the cover",
+          "row": [
+            {
+              "text": "Choose Cover",
+              "to": {
+                "k": "step",
+                "role": "cover"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Washing the cover",
+              "b": "Unzip and remove the cover. Wash at up to 40°C only where the care label permits. Follow any lower limit or specific instructions for your chosen fabric."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Quality",
+      "bandAs": 9,
+      "page": 1,
+      "qs": [
+        {
+          "title": "Which material checks matter?",
+          "label": "Material testing",
+          "lead": "Look for **OEKO-TEX Standard 100** and **eco-INSTITUT** in the material documentation.",
+          "fig": {
+            "src": "macro",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Material testing",
+          "row": [
+            {
+              "text": "Sources",
+              "to": {
+                "k": "research"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Material testing",
+              "b": "OEKO-TEX covers testing for harmful substances in certified textiles. eco-INSTITUT testing concerns materials used indoors. Check each document for the precise component covered."
+            }
+          ]
+        },
+        {
+          "title": "How is production controlled?",
+          "label": "Production control",
+          "lead": "Consistent **layer thickness and placement** matter to how the two faces feel.",
+          "fig": {
+            "src": "10",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Production control",
+          "row": [
+            {
+              "text": "Sources",
+              "to": {
+                "k": "research"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Production control",
+              "b": "The production information lists German manufacturing capacity, UK quality controls and Siemens process monitoring. ISO 9001 concerns quality management and ISO 14001 environmental management.",
+              "fig": {
+                "w": 408,
+                "h": 230,
+                "clip": "v2"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Delivery",
+      "bandAs": 10,
+      "page": 1,
+      "qs": [
+        {
+          "title": "How should I unpack it?",
+          "label": "Unpacking",
+          "lead": "Have **two people** move the protected Latex Mattress onto the bed before fully unpacking it.",
+          "fig": {
+            "src": "10",
+            "w": 524,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Unpacking",
+          "row": [
+            {
+              "text": "Guidance",
+              "to": {
+                "k": "q",
+                "t": 11,
+                "q": 1,
+                "tab": "qa"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Unpacking",
+              "b": "Remove the transport protection once it is in place. Allow the layers to settle naturally into shape. Ask for help again when turning it over."
+            }
+          ]
+        },
+        {
+          "title": "Which bed base should I use?",
+          "label": "Bed base",
+          "lead": "Use a **stable slatted base** or a suitable flat base.",
+          "fig": {
+            "src": "14",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Bed base",
+          "row": [
+            {
+              "text": "Guidance",
+              "to": {
+                "k": "q",
+                "t": 11,
+                "q": 1,
+                "tab": "qa"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Bed base",
+              "b": "The reinforced coir construction is intended for a stable base. For an adjustable bed, contact us before ordering so we can suggest a compatible Latex Mattress."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Guidance",
+      "bandAs": 0,
+      "page": 1,
+      "qs": [
+        {
+          "title": "Which sizes are available?",
+          "label": "UK and EU sizes",
+          "lead": "Choose from **22 UK and European sizes**, or ask us about a custom size.",
+          "fig": {
+            "src": "9",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "UK and EU sizes",
+          "row": [
+            {
+              "text": "Choose Size",
+              "to": {
+                "k": "step",
+                "role": "size"
+              }
+            },
+            {
+              "text": "Contact Us",
+              "to": {
+                "k": "contact"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "UK and EU sizes",
+              "b": "Measure the inside of your bed frame in centimetres. Select the matching width and length, then check the finished depth. For a different size, contact us with both measurements before ordering."
+            }
+          ]
+        },
+        {
+          "title": "Can you help me choose?",
+          "label": "Personal guidance",
+          "lead": "Tell us your **height, weight and preferred feel**.",
+          "fig": {
+            "src": "9",
+            "w": 550,
+            "h": 232,
+            "labels": [],
+            "links": []
+          },
+          "figAlt": "Personal guidance",
+          "row": [
+            {
+              "text": "Contact Us",
+              "to": {
+                "k": "contact"
+              }
+            },
+            {
+              "text": "Choose Depth",
+              "to": {
+                "k": "step",
+                "role": "depth"
+              }
+            }
+          ],
+          "dd": [
+            {
+              "h": "Personal guidance",
+              "b": "Include your sleeping position, current mattress, what you would change, any discomfort, bed base and size. For two sleepers, include both profiles. We can help you compare 17, 20 and 25 cm."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "band": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "index": [
+    [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  ],
+  "gallery": [
+    {
+      "img": "10",
+      "thumb": "10",
+      "title": "Inside the Latex Mattress",
+      "caption": "Inside the Latex Mattress",
+      "alt": "Inside the Latex Mattress",
+      "about": {
+        "k": "q",
+        "t": 0,
+        "q": 0,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "macro",
+      "thumb": "macro",
+      "title": "Latex and coir",
+      "caption": "Latex and coir",
+      "alt": "Latex and coir",
+      "about": {
+        "k": "q",
+        "t": 3,
+        "q": 0,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "19",
+      "thumb": "19",
+      "title": "Coconut fibre",
+      "caption": "Coconut fibre",
+      "alt": "Coconut fibre",
+      "about": {
+        "k": "q",
+        "t": 2,
+        "q": 0,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "9",
+      "thumb": "9",
+      "title": "Compare depths",
+      "caption": "Compare depths",
+      "alt": "Compare depths",
+      "about": {
+        "k": "q",
+        "t": 4,
+        "q": 3,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "4",
+      "thumb": "4",
+      "title": "17 cm • Compact Extra Firm",
+      "caption": "17 cm • Compact Extra Firm",
+      "alt": "17 cm • Compact Extra Firm",
+      "about": {
+        "k": "q",
+        "t": 4,
+        "q": 0,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "14",
+      "thumb": "14",
+      "title": "20 cm • Extra Firm",
+      "caption": "20 cm • Extra Firm",
+      "alt": "20 cm • Extra Firm",
+      "about": {
+        "k": "q",
+        "t": 4,
+        "q": 1,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "13",
+      "thumb": "13",
+      "title": "25 cm • Max",
+      "caption": "25 cm • Max",
+      "alt": "25 cm • Max",
+      "about": {
+        "k": "q",
+        "t": 4,
+        "q": 2,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "zones",
+      "thumb": "zones",
+      "title": "Seven support zones",
+      "caption": "Seven support zones",
+      "alt": "Seven support zones",
+      "about": {
+        "k": "q",
+        "t": 6,
+        "q": 0,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "7",
+      "thumb": "7",
+      "title": "Perforated latex",
+      "caption": "Perforated latex",
+      "alt": "Perforated latex",
+      "about": {
+        "k": "q",
+        "t": 3,
+        "q": 1,
+        "tab": "qa"
+      }
+    },
+    {
+      "img": "5",
+      "thumb": "5",
+      "title": "Quilted cover",
+      "caption": "Quilted cover",
+      "alt": "Quilted cover",
+      "about": {
+        "k": "q",
+        "t": 8,
+        "q": 4,
+        "tab": "qa"
+      }
+    }
+  ],
+  "selPhoto": "19",
+  "studies": [
+    {
+      "title": "Latex and coconut coir",
+      "kicker": "A CLOSER LOOK   /   01",
+      "fig": {
+        "src": "10",
+        "w": 842,
+        "h": 616,
+        "labels": [],
+        "links": []
+      },
+      "alt": "Latex and coconut coir",
+      "items": [
+        {
+          "num": "01",
+          "h": "Firm Side",
+          "b": "4 cm of Extra Firm Dunlop latex above the first five coir sheets."
+        },
+        {
+          "num": "02",
+          "h": "Reinforced core",
+          "b": "Five coir sheets at 17 and 20 cm; eight in two sections at 25 cm."
+        },
+        {
+          "num": "03",
+          "h": "Safe Side",
+          "b": "Turn the mattress over for 6, 9 or 8 cm of latex above the nearest coir section."
+        }
+      ],
+      "cta": {
+        "text": "Compare Both Faces",
+        "to": {
+          "k": "study",
+          "i": 1
+        }
+      }
+    },
+    {
+      "title": "Choose Your Orthopaedic Latex Mattress Height",
+      "kicker": "A CLOSER LOOK   /   02",
+      "fig": {
+        "src": "owner-both",
+        "w": 842,
+        "h": 616,
+        "labels": [],
+        "links": []
+      },
+      "alt": "Martin’s original comparison: three mattress heights, each with original Firm Side and flipped Safe Side",
+      "items": [
+        {
+          "num": "01",
+          "h": "17 cm | Firm / Safe",
+          "b": "4 / 6 cm Extra Firm surface latex; five coir sheets."
+        },
+        {
+          "num": "02",
+          "h": "20 cm | Firm / Safe",
+          "b": "4 / 9 cm Extra Firm surface latex; five coir sheets."
+        },
+        {
+          "num": "03",
+          "h": "25 cm | Firm / Safe",
+          "b": "4 / 8 cm Extra Firm surface latex; two coir sections (5 + 3)."
+        }
+      ],
+      "cta": {
+        "text": "Explore Two Sides",
+        "to": {
+          "k": "q",
+          "t": 5,
+          "q": 1,
+          "tab": "qa"
+        }
+      }
+    },
+    {
+      "title": "Seven zones of support",
+      "kicker": "A CLOSER LOOK   /   03",
+      "fig": {
+        "src": "zones",
+        "w": 842,
+        "h": 616,
+        "labels": [],
+        "links": []
+      },
+      "alt": "Seven zones of support",
+      "items": [
+        {
+          "num": "01",
+          "h": "Shoulders",
+          "b": "More give where your shoulder settles."
+        },
+        {
+          "num": "02",
+          "h": "Waist",
+          "b": "Steady support through the middle."
+        },
+        {
+          "num": "03",
+          "h": "Pelvis",
+          "b": "The coir limits deep compression."
+        }
+      ],
+      "cta": {
+        "text": "Explore the Details",
+        "to": {
+          "k": "q",
+          "t": 6,
+          "q": 0,
+          "tab": "qa"
+        }
+      }
+    },
+    {
+      "title": "Two faces of the 20 cm core",
+      "kicker": "A CLOSER LOOK   /   04",
+      "fig": {
+        "src": "owner-20",
+        "w": 842,
+        "h": 616,
+        "labels": [],
+        "links": []
+      },
+      "alt": "20 cm Original Firm Side and Flipped Safe Side",
+      "items": [
+        {
+          "num": "01",
+          "h": "Firm Side",
+          "b": "4 cm of latex before the coir."
+        },
+        {
+          "num": "02",
+          "h": "Five sheets",
+          "b": "The same reinforcement works on both faces."
+        },
+        {
+          "num": "03",
+          "h": "Safe Side",
+          "b": "Turn the mattress over for 9 cm of Extra Firm latex above five coir sheets."
+        }
+      ],
+      "cta": {
+        "text": "Explore the Details",
+        "to": {
+          "k": "q",
+          "t": 5,
+          "q": 1,
+          "tab": "qa"
+        }
+      }
+    },
+    {
+      "title": "Two faces of the 25 cm core",
+      "kicker": "A CLOSER LOOK   /   05",
+      "fig": {
+        "src": "owner-25",
+        "w": 842,
+        "h": 616,
+        "labels": [],
+        "links": []
+      },
+      "alt": "25 cm Original Firm Side and Flipped Safe Side",
+      "items": [
+        {
+          "num": "01",
+          "h": "Firm Side",
+          "b": "4 cm of latex above five coir sheets."
+        },
+        {
+          "num": "02",
+          "h": "Between the sections",
+          "b": "3 cm of latex separate the two groups."
+        },
+        {
+          "num": "03",
+          "h": "Safe Side",
+          "b": "Turn the mattress over for 8 cm of Extra Firm latex above three coir sheets."
+        }
+      ],
+      "cta": {
+        "text": "Explore the Details",
+        "to": {
+          "k": "q",
+          "t": 5,
+          "q": 1,
+          "tab": "qa"
+        }
+      }
+    }
+  ],
+  "fit": {
+    "kicker": "EXTRA FIRM",
+    "title": "Is It for Me?",
+    "img": {
+      "src": "10",
+      "w": 500,
+      "h": 374,
+      "labels": [],
+      "links": []
+    },
+    "alt": "Inside the core",
+    "items": [
+      {
+        "h": "You prefer very firm comfort",
+        "b": "Firm Side provides more direct coir-reinforced support. Safe Side offers more surface adaptation while remaining Extra Firm."
+      },
+      {
+        "h": "You weigh over 115 kg",
+        "b": "Consider your height and sleeping position too. The weight guide is a starting point."
+      },
+      {
+        "h": "You want a more adaptive feel",
+        "b": "First try the Safe Side. If you want substantially softer comfort, compare Botanic Dual Plush or Bio Comfort."
+      }
+    ],
+    "how": {
+      "text": "Compare Both Faces",
+      "to": {
+        "k": "study",
+        "i": 1
+      }
+    },
+    "choose": {
+      "text": "Choose Size",
+      "to": {
+        "k": "step",
+        "role": "size"
+      }
+    }
+  },
+  "stepPages": {
+    "size": {
+      "links": []
+    },
+    "depth": {
+      "links": [
+        {
+          "text": "Two Sides",
+          "to": {
+            "k": "q",
+            "t": 5,
+            "q": 0,
+            "tab": "qa"
+          }
+        }
+      ],
+      "fig": {
+        "src": "owner-both",
+        "w": 515,
+        "h": 340,
+        "labels": [],
+        "links": []
+      },
+      "alt": "Three mattress heights and both sides",
+      "head": "Two usable Extra Firm sides at every height",
+      "text": "Original Firm Side for deck comfort, flipped Safe Side for more adaptation. Compare 17, 20 and 25 cm before choosing.",
+      "compare": {
+        "text": "Compare Both Faces",
+        "to": {
+          "k": "study",
+          "i": 1
+        }
+      }
+    },
+    "cover": {
+      "links": [
+        {
+          "text": "Covers & Care",
+          "to": {
+            "k": "q",
+            "t": 8,
+            "q": 0,
+            "tab": "qa"
+          }
+        },
+        {
+          "text": "Zip and Washing",
+          "to": {
+            "k": "q",
+            "t": 8,
+            "q": 5,
+            "tab": "qa"
+          }
+        }
+      ]
+    }
+  },
+  "fabrics": [
+    "Natural Cotton",
+    "Cotton & Wool",
+    "Aloe Vera Blend",
+    "Cashmere & Silver"
+  ],
+  "clips": {
+    "v0": {
+      "id": "v0",
+      "cap": "Natural origin",
+      "alt": "Natural origin",
+      "poster": "postv0",
+      "file": "https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4"
+    },
+    "v1": {
+      "id": "v1",
+      "cap": "Ventilation",
+      "alt": "Ventilation",
+      "poster": "postv1",
+      "file": "https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4"
+    },
+    "v2": {
+      "id": "v2",
+      "cap": "Quality control",
+      "alt": "Latex recovery",
+      "poster": "postv2",
+      "file": "https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4"
+    }
+  },
+  "research": {
+    "title": "Materials and construction",
+    "items": [
+      {
+        "h": "Orthopaedic Coconut Coir",
+        "text": "See the three finished depths, latex layers and coir sections in the product specification.",
+        "url": "https://divinedunlop.com/products/orthopaedic-coconut-coirs-100-organic-latex"
+      },
+      {
+        "h": "Material documentation",
+        "text": "Ask for the current documents covering the latex, textiles and production systems.",
+        "url": "https://divinedunlop.com/contact-us"
+      }
+    ],
+    "note": "Material testing and management standards have different scopes. Check the component named in each document.",
+    "buttons": [
+      {
+        "text": "Quality",
+        "to": {
+          "k": "q",
+          "t": 9,
+          "q": 0,
+          "tab": "qa"
+        }
+      },
+      {
+        "text": "Inside the Core",
+        "to": {
+          "k": "study",
+          "i": 0
+        }
+      }
+    ]
+  }
+}
