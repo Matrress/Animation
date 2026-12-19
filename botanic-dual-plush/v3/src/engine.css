@@ -223,6 +223,16 @@
 .xc svg{width:22u;height:22u}
 .bgi{position:absolute;left:30u;top:92u;width:1500u;height:846u;display:flex;align-items:center;justify-content:center}
 .bgi img{max-width:100%;max-height:100%;object-fit:contain}
+/* Revision 19.9 (owner, 19 Dec), Botanic Dual Plush: the gallery photos fill their windows. The 13 photos of the grid stand in three rows across the whole window (4 + 4 + 5),
+   each tile as tall as the window allows; a photo is scaled to its frame (a small original too), whole and centred, in the grid, on its own and enlarged */
+.dp .m-gal .gg.dg{grid-template-columns:repeat(20,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:10u;padding:12u}
+.dp .gg.dg li{display:flex;min-width:0;min-height:0}
+.dp .gg.dg li:nth-child(-n+8){grid-column:span 5}
+.dp .gg.dg li:nth-child(n+9){grid-column:span 4}
+.dp .gg.dg .gt{width:100%;height:100%;min-height:0;padding:8u 8u 6u}
+.dp .gg.dg .gt .im{flex:1 1 0;min-height:0;height:auto}
+.dp .gg.dg .gt .cp{flex:none;margin-top:5u;font-size:15u}
+.dp .gg.dg .gt img,.dp .gm img,.dp .bgi img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
 
 /* A Closer Look (V3 p. 27: the figure card on the left, the points and the call to action in one card on the right) */
 .m-study .sh{left:26u;top:96u;width:1508u;height:130u}

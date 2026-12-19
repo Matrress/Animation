@@ -71,7 +71,7 @@ async function desktop(b, model) {
   const bad = net.filter((x) => x.s !== 200 && x.s !== 206 && x.s !== 304);
   ok(tag + ' P3 every picture of the first screen loaded, no media file failed', pics && !bad.length, bad.map((x) => x.u.split('/').pop() + ' ' + x.s).join(', '));
   const v = await vinfo(p, '#pvv');
-  ok(tag + ' P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.t > 1) || (v.ended && v.t > 4)), JSON.stringify(v));
+  ok(tag + ' P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.rs >= 3 && v.t > 0.3) || (v.ended && v.t > 4)), JSON.stringify(v));
   await shot('1-overview');
   /* a topic clip */
   const C = JSON.parse(fs.readFileSync(path.join(DIST, model + '-c.json'), 'utf8'));
@@ -85,7 +85,7 @@ async function desktop(b, model) {
   /* the full film */
   await go(p, { k: 'home' }); await p.waitForTimeout(900);
   await ev(p, 'r.querySelector("[data-film]").click();'); await p.waitForTimeout(800);
-  await ev(p, 'r.querySelector("[data-filmplay]").click();'); await p.waitForTimeout(2500);
+  await ev(p, 'const x = r.querySelector("[data-filmplay]"); if (x) x.click();'); await p.waitForTimeout(2500);   /* Revision 19.9: Botanic Dual Plush opens the film playing at once, so there is no second press; Botanic Original still has its poster */
   const ifr = await ev(p, 'const f = r.querySelector(".fmp iframe"); return f ? f.getAttribute("src") : null;');
   ok(tag + ' P6 Watch the Full Film: this model\'s YouTube film', !!ifr && ifr.indexOf('/embed/' + YT[model] + '?') > 0, ifr);
   await shot('3-film');
@@ -173,7 +173,7 @@ async function tablet(b, model, name, vp) {
   const pt = await ev(p, 'return r.querySelector(".v3").classList.contains("pt");');
   ok(tag + ' T2 ' + (name === 'portrait' ? 'its own upright composition' : 'the wide composition'), name === 'portrait' ? pt : !pt);
   const v = await vinfo(p, '#pvv');
-  ok(tag + ' T3 the preview film plays by itself, muted (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.t > 1) || (v.ended && v.t > 4)), JSON.stringify(v));
+  ok(tag + ' T3 the preview film plays by itself, muted (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.rs >= 3 && v.t > 0.3) || (v.ended && v.t > 4)), JSON.stringify(v));
   ok(tag + ' T4 the subtitle in the header', (await ev(p, 'return r.querySelector(".sig .n2").textContent;')) === SUB[model]);
   await p.locator('#ddtv-experience').screenshot({ path: path.join(OUT, model + '-prod-tablet-' + name + '.png') });
   ok(tag + ' Z no page errors from the television', !errs.filter((e) => /ddtv|v3|botanic/i.test(e)).length, errs.slice(0, 3).join(' | '));

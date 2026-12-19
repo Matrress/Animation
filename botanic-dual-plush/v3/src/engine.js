@@ -189,6 +189,8 @@
       /* the gallery, A Closer Look, the film and Is It for Me? remember where the customer came from (the real entry, not the book's sample) */
       if (opts.remember !== false && AWAY.test(at.k) && !AWAY.test(S.at.k)) S.ret = S.at;
       if (at.k === 'home' && at.ht != null) S.ht = at.ht;
+      /* Revision 19.9 (owner, 19 Dec), Botanic Dual Plush: one press on Watch the Full Film opens the film already playing from YouTube (the press itself is the touch that lets it play with sound) */
+      if (DP && at.k === 'film' && at.play == null) at = { k: 'film', play: 1 };
       S.at = at; keep(); draw();
       if (opts.focus !== false) { var h = $('#mn h1, #ov h1'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } } }
     }
@@ -698,7 +700,7 @@
       k = S.at.k;
       if (k === 'research' && !C.research) S.at = { k: 'home' }, k = 'home';
       var full = k === 'all' || k === 'study' || k === 'research';
-      W.className = 'v3 k-' + k + (full ? ' full' : '') + (M.palette.dsel ? ' dsel' : '');
+      W.className = 'v3 k-' + k + (full ? ' full' : '') + (M.palette.dsel ? ' dsel' : '') + (DP ? ' dp' : '');
       var pv0 = $('#pvv'); if (pv0 && pv0.getAttribute('src')) PV.t = pv0.currentTime || PV.t || 0;   /* where the preview was, before the screen changes */
       $('#hd').innerHTML = header();
       var html = k === 'home' ? home() : k === 'q' ? reading() : k === 'all' ? allTopics() : (k === 'gal' || k === 'big') ? gallery() : k === 'study' ? study() :

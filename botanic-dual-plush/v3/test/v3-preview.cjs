@@ -119,7 +119,9 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
       /* D: the full film */
       await p.evaluate(() => window.__ddtvApp.go({ k: 'film' }));
       await p.waitForTimeout(300);
-      ok(tag + ' D1 the film screen does not load YouTube by itself', !net.some((u) => /youtube/.test(u)) && !(await p.evaluate(() => !!document.querySelector('#ddtv-experience').shadowRoot.querySelector('iframe'))));
+      const hasFrame = await p.evaluate(() => !!document.querySelector('#ddtv-experience').shadowRoot.querySelector('iframe'));
+      if (/dual-plush/.test(tag)) ok(tag + ' D1 (Revision 19.9, owner) Botanic Dual Plush: the film screen opens with the YouTube film already playing', hasFrame);
+      else ok(tag + ' D1 the film screen does not load YouTube by itself', !net.some((u) => /youtube/.test(u)) && !hasFrame);
       await shot(p, pre + '8-film');
       await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; r.querySelector('.fmh [data-back]').click(); });
       await p.waitForTimeout(300);
