@@ -1,9 +1,38 @@
 # Orthopaedic Coconut Coir | Project status
 
 - Product: Ecwid 644846882, https://divinedunlop.com/products/orthopaedic-coconut-coirs-100-organic-latex
-- Design: owner's Revision 07 (Affinity, coconut palette, Chillax) + **Revision 08 Firm Side & Safe Side** (final, overrides every earlier two-face text)
+- Design: owner's Revision 07 (Affinity, coconut palette, Chillax) + Revision 08 (two faces) + **Revision 09: Explore design (SVG), Firmness & Deck Effect, Coconut Deck Side / Extra Firm Safe Side** (branch `claude/orthopaedic-r09`, **live since 19 Dec 2026**; see `REVIEW-R09.md`)
 - Branch: `claude/orthopaedic-r08` in `Matrress/Animation`
 - Last update: 19 Dec 2026, Claude Code session `session_012wczzzKwUWbHKavWiTj7A5`
+
+## Revision 09: built, tested offline and published on Martin's approval ("Да, публикувай Revision 09 на живо")
+
+- Built: `dist/orthopaedic-tv-11d6b7c355e67a97fd72.js` (deterministic), 25 media (7 new or changed), `standard/dist/orthopaedic-description.html` (104 931 B, sha256 `ca22418b…`), `firmness/orthopaedic-coconut-firmness-r09.html`.
+- New sources: `src/r09-content.mjs` (every Rev09 word and the before/after log), `src/r09-engine.mjs` (route `firm`, scale figure, Overview fourth tab, hero labels, topic button), `src/ortho-r09.css` (design colours and gradients, the guide's layout), `src/firmness-html.mjs` (Classic section + standalone page), `tools/r09-media.py`, `source/r09/`.
+- Revision 09 checks (offline preview, simulated shop): 264/264 size × depth × cover combinations, 0 page errors; full click crawl 85 screens, 2 588 controls, 0 page errors, external links only divinedunlop.com (contacts, Botanic Dual Plush, Bio Comfort), controls without a visible change are only the passive ones (the active view button, Add to Bag before a choice, A Closer Look markers); Classic View: selection kept across views, phone shows Classic without overflow; screens in `review-r09/` (desktop, iPad upright, Classic, standalone). Content guards: the build fails on "Firm Side", a bare "Safe Side", ILD, +25 %, kg/m³, spinal/alignment/pain/cooling/guarantee wording.
+- The preview's films are blocked by CORS on 127.0.0.1 (the media host allows the shop only): preview-only, unchanged since Rev08.
+
+### Revision 09.1: latex term (live since 19 Dec 2026, on Martin's approval "Да, публикувай Rev09.1 на живо")
+
+Martin's decision (19 Dec 2026): "100% Organic Dunlop Latex" is the one latex term of every model. Orthopaedic aligned in `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js` and the Classic description. Details in `REVIEW-R09.md`.
+
+| Step | State |
+|---|---|
+| TV file | Bridge PR [Matrress/divine-siteground-bridge#150](https://github.com/Matrress/divine-siteground-bridge/pull/150) merged (`5d66595`), job or091-000-38343f35, workflow run 50533301560 **success**; served byte-identical as `application/javascript`. Media and loader unchanged |
+| Product description | Written through the bridge (upload `1c6def46…`, fingerprint `2230bf5b…`, previous description sha256 `2c4ecf37…` = Rev09, backup `product-644846882-faec5352bbcf5ec1d1fbd8cc.json`). Ecwid stores 104 966 B, sha256 `9208ac56…` = `standard/dist/orthopaedic-description.ecwid-stored.html`; only `&amp;` → `&` (3×) and `&quot;` → `"` (2×) differ from the source. Every other product field (options, prices, enabled) identical before and after |
+| Live check | Public page names `orthopaedic-tv-38343f359cd6c0fecb1c.js` after about a minute of storefront cache; TV loads it (200), hero labels "100% Organic Dunlop Latex" (screenshot `review-r09/13-live-r091-start-screen.webp`), no "natural latex" on screen; iPhone 13: Classic page, Firmness & Deck Effect section, no overflow, 0 broken images. Botanic Original, Botanic Dual Plush, Bio Comfort, Bio Comfort Dual Plush load their own TV files |
+
+### Revision 09 publication (19 Dec 2026)
+
+| Step | State |
+|---|---|
+| Media + TV file | Bridge PR [Matrress/divine-siteground-bridge#149](https://github.com/Matrress/divine-siteground-bridge/pull/149) merged (`c790bc0`), jobs or09-000…or09-006, workflow run 50528167941 **success**. All 25 media and `orthopaedic-tv-11d6b7c355e67a97fd72.js` served by media.divinedunlop.com/ddtv/ **byte-identical** to `dist/`. Loader unchanged (2.8) |
+| Product description | **Written** through the bridge (upload `6b64f4e5…`, fingerprint `0fc2fa4d…`, previous description sha256 `ff240391…`, backup `product-644846882-8faa24bf903d010e6f9a9303.json` on the bridge server). Ecwid stores 104 909 B, sha256 `2c4ecf37…` = `standard/dist/orthopaedic-description.ecwid-stored.html`; the only differences from the source are `&amp;` → `&` (3×) and `&quot;` → `"` (2×), same visible text. Options, prices and enabled state unchanged |
+| Live check, Orthopaedic desktop | Pointer `orthopaedic-tv-11d6b7c355e67a97fd72.js` (200); new intro, band, Overview tabs Comfort / Adaptation / Support / Firmness, hero `1b0ab55…` with 7 labels, Firmness & Deck Effect screen renders. Only console error: a generic third-party "Uncaught (in promise)" |
+| Live check, Orthopaedic iPhone 13 | TV off, Classic page with `#bp-firmness` "Firmness & Deck Effect", no horizontal overflow, 0 broken images |
+| Other models | Botanic Original, Botanic Dual Plush, Bio Comfort, Bio Comfort Dual Plush: each loads its own TV file (200) |
+
+No purchase, no Add to Bag, no loader change.
 
 ## Where things are
 
@@ -27,7 +56,7 @@
 - 24 TV routes screenshotted against the Rev08 PDF; Review shows the fixed "Firmness: Extra Firm (Not selectable)" row.
 - Classic ⇄ Interactive View keeps the selection; iPad portrait/landscape TV; phone: TV not mounted, Classic page without horizontal overflow.
 
-## Publication state (19 Dec 2026)
+## Revision 08 publication state (19 Dec 2026)
 
 | Step | State |
 |---|---|

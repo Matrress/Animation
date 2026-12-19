@@ -5,7 +5,7 @@ const R = [{ k: 'home' }];
 C.topics.forEach((t, ti) => t.qs.forEach((q, qi) => { R.push({ k: 'q', t: ti, q: qi, tab: 'qa' }); R.push({ k: 'q', t: ti, q: qi, tab: 'dd', p: 0 }); }));
 for (let i = 0; i < C.studies.length; i++) R.push({ k: 'study', i });
 ['size', 'depth', 'cover'].forEach((role) => R.push({ k: 'step', role }));
-R.push({ k: 'review' }, { k: 'fit' }, { k: 'research' }, { k: 'gal', i: -1 }, { k: 'big', i: 0 }, { k: 'all', p: 0 }, { k: 'all', p: 1 });
+R.push({ k: 'review' }, { k: 'fit' }, { k: 'firm' }, { k: 'research' }, { k: 'gal', i: -1 }, { k: 'big', i: 0 }, { k: 'all', p: 0 }, { k: 'all', p: 1 });
 const SH = +(process.argv[3] || 0), NS = +(process.argv[4] || 1);
 (async () => {
   const url = process.argv[2]; const b = await chromium.launch(); const p = await (await b.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();

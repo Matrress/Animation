@@ -1,26 +1,27 @@
 {
  "model": "orthopaedic",
  "product": 644846882,
- "tv": "orthopaedic-tv-024fd9e1fd6de6a5c740.js",
- "bytes": 318338,
- "sha256": "024fd9e1fd6de6a5c740a4adf4bc137c2fa0c8bd0a086f39ff0a2b0247e4e105",
+ "tv": "orthopaedic-tv-38343f359cd6c0fecb1c.js",
+ "bytes": 337748,
+ "sha256": "38343f359cd6c0fecb1c48d7868333a9b1412a46c1b60ac8c58755a8c0893918",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
  },
  "media": {
   "p-tapping.jpg": "orthopaedic-acd419ceee72d6b446ea.jpg",
-  "owner-firm.webp": "orthopaedic-d0eb4f8472e10b5c10f0.webp",
-  "owner-safe.webp": "orthopaedic-eab6aec895b6763f3dae.webp",
+  "owner-firm.webp": "orthopaedic-f6064c4b175e77d28a72.webp",
+  "owner-safe.webp": "orthopaedic-87b79bb16d98121618b5.webp",
   "owner-both.webp": "orthopaedic-bdaa9dd259ecdcd1b34c.webp",
+  "p-hero09.webp": "orthopaedic-1b0ab55ea4ccbd82f383.webp",
   "p-macro.webp": "orthopaedic-69b896e22ff1a16b274f.webp",
   "p-10.webp": "orthopaedic-6ab054b8ea38666ba4fa.webp",
-  "p-13.webp": "orthopaedic-0e175f252388692f1120.webp",
   "p-19.webp": "orthopaedic-18adbccfb4d8a90d53c9.webp",
+  "p-13.webp": "orthopaedic-0e175f252388692f1120.webp",
   "p-7.webp": "orthopaedic-5e24da88f83f6e9f91e6.webp",
-  "owner-17.webp": "orthopaedic-b063f2335a3fcdd8b46a.webp",
-  "owner-20.webp": "orthopaedic-3f898dca7ed22f5927dd.webp",
-  "owner-25.webp": "orthopaedic-e97c5f768791c9afcd34.webp",
+  "owner-17.webp": "orthopaedic-771ab2d6152041aa1042.webp",
+  "owner-20.webp": "orthopaedic-fc85242c12ca4193c4b2.webp",
+  "owner-25.webp": "orthopaedic-95bebb62ea55a1df2c13.webp",
   "p-zones.webp": "orthopaedic-885eae5d1f3f48bfa572.webp",
   "p-cv0.webp": "orthopaedic-e2d3c5c23d7cd11065f0.webp",
   "p-cv1.webp": "orthopaedic-cb11cb5bbddf17e32019.webp",
@@ -35,7 +36,7 @@
   "p-postv2.jpg": "orthopaedic-c5adf4a3ddddedd85667.jpg"
  },
  "topics": 12,
- "questions": 30,
+ "questions": 34,
  "gallery": 10,
  "studies": 5,
  "contentFixes": [
@@ -46,6 +47,19 @@
   "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
   "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
   "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
-  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\""
+  "Revision 08 name: \"25 cm • Max\" -> \"25 cm • Two Coir Sections\"",
+  "terminology: 47 strings now name the Coconut Deck Side and the Extra Firm Safe Side",
+  "home.text: \"**100% Organic Dunlop Latex**, reinforced with coconut coir. Extra Firm deck comfort with a reversible **Extra Firm Safe Side** for more adaptation. For very firm comfort, including sleepers over 115 kg.\" -> \"**Coconut coir** reinforces the latex for a very **firm**, deck-like feel. For those who want **strong orthopaedic support** and for sleepers **over 115 kg**.\"",
+  "home.heroPhoto: undefined -> \"hero09\"",
+  "home.heroAlt: \"Inside the latex and coir core\" -> \"Cutaway of the Latex Mattress: cover, organic Dunlop latex and two sections of coconut coir\"",
+  "home.heroLabels: undefined -> [{\"t\":\"Cover\",\"x\":359,\"y\":88,\"s\":15},{\"t\":\"100% Organic Dunlop Latex\",\"x\":358,\"y\":153,\"s\":11,\"c\":1},{\"t\":\"Coconut Coir\",\"x\":357,\"y\":190,\"s\":15,\"light\":1},{\"t\":\"100% Organic Dunlop Latex\",\"x\":358,\"y\":236,\"s\":13,\"c\":2},{\"t\":\"Coconut Coir\",\"x\":362,\"y\":271,\"s\":15,\"light\":1},{\"t\":\"100% Organic Dunlop Latex\",\"x\":362,\"y\":298,\"s\":13.5,\"c\":3},{\"t\":\"Cover\",\"x\":362,\"y\":350,\"s\":18}]",
+  "home.band: [{\"text\":\"Organic Latex / Coconut Coir\",\"sub\":\"Natural reinforcement\",\"to\":{\"k\":\"q\",\"t\":2,\"q\":0,\"tab\":\"qa\"},\"html\":\"<span class=\\\"matline\\\">Organic Latex</span><span class=\\\"creamword\\\">Coconut Coir</span>\"},{\"text\":\"Extra Firm Support\",\"to\":{\"k\":\"study\",\"i\":0},\"html\":\"<span class=\\\"creamword\\\">Extra Firm</span> Support\"},{\"text\":\"Custom Made to Order\",\"to\":{\"k\":\"step\",\"role\":\"size\"},\"html\":\"<span class=\\\"creamword\\\">Custom</span> Made to Order\"},{\"text\":\"Buy Direct from the Manufacturer\",\"to\":{\"k\":\"q\",\"t\":9,\"q\":1,\"tab\":\"qa\"},\"html\":\"<span class=\\\"buydirect\\\">Buy Direct</span> from the Manufacturer\"}] -> [{\"text\":\"Coconut Coir\",\"sub\":\"Natural reinforcement\",\"html\":\"Coconut Coir\",\"to\":{\"k\":\"q\",\"t\":2,\"q\":0,\"tab\":\"qa\"}},{\"text\":\"Inside the Core\",\"html\":\"Inside the Core\",\"to\":{\"k\":\"study\",\"i\":0}},{\"text\":\"Custom Made to Order\",\"html\":\"<span class=\\\"lime\\\">Custom</span> Made to Order\",\"to\":{\"k\":\"step\",\"role\":\"size\"}},{\"text\":\"Buy Direct from the Manufacturer\",\"html\":\"<span class=\\\"lime\\\">Buy Direct</span> from the Manufacturer\",\"to\":{\"k\":\"q\",\"t\":9,\"q\":1,\"tab\":\"qa\"}}]",
+  "home.tabs: Comfort / Adaptation / Support rewritten to the Explore design; fourth tab \"Firmness\" (the firmness guide on the start screen)",
+  "topics[1] Extra Firm: four questions (What Extra Firm means, The Deck Effect, The Extra Firm philosophy, Who it is for), each linked to the firmness guide",
+  "topics[7] What to Expect: sensory only; weight and softer alternatives moved to Guidance (topics[11] q2, q3) and Is It for Me?",
+  "depth step: \"Coconut Deck Side for deck comfort, Extra Firm Safe Side for more adaptation. Compare 17, 20 and 25 cm before choosing.\" -> \"Coconut Deck Side for deck comfort, Extra Firm Safe Side for controlled adaptation. Compare 17, 20 and 25 cm before choosing.\"",
+  "studies[1].alt: \"Martin’s original comparison: three mattress heights, each with Coconut Deck Side and Extra Firm Safe Side\" -> \"Three mattress heights, each with its Coconut Deck Side and Extra Firm Safe Side\"",
+  "firmness: the firmness guide (scale, three principles, two faces, who it is for); reference values withheld until confirmed",
+  "latex: 5 strings now name 100% Organic Dunlop Latex / organic Dunlop latex"
  ]
 }

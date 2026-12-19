@@ -16,6 +16,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { patchHostHome } from '../botanic-dual-plush/v3/src/host-home.mjs';
+import { rev09, FORBIDDEN09 } from './src/r09-content.mjs';
+import { patchEngine09, HERO09 } from './src/r09-engine.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist'), MEDIA = path.join(HERE, 'source', 'media-web');
@@ -64,13 +66,13 @@ function fixContent(C) {
   C.home.band.forEach((b, i) => { b.html = BAND[i]; });
   C.home.heroAlt = 'Inside the latex and coir core';
   /* 4. Review: firmness is not a choice of this mattress. Both faces are Extra Firm; the helper line names the two faces (Revision 08) */
-  C.model.reviewFixed = [{ title: 'Firmness', value: 'Extra Firm', note: 'Original Firm Side + Flipped Safe Side' }];
+  C.model.reviewFixed = [{ title: 'Firmness', value: 'Extra Firm', note: 'Coconut Deck Side + Extra Firm Safe Side' }];
   return log;
 }
 
 function forbidden(C) {   /* Revision 08: words that must not appear anywhere the customer reads */
   const s = JSON.stringify(C);
-  const bad = [/Firm\+/, /Safe Firm/, /Hard Extra Firm/, /soft side/i, /\bMax\b/, /contact-us/, /firmness (score|rating)/i];
+  const bad = [/Firm\+/, /Safe Firm/, /Hard Extra Firm/, /soft side/i, /\bMax\b/, /contact-us/, /firmness (score|rating)/i, ...FORBIDDEN09];
   const hits = bad.filter((re) => re.test(s));
   if (hits.length) throw new Error('Revision 08 wording left in the content: ' + hits.join(' '));
 }
@@ -89,6 +91,7 @@ function routes(C) {   /* every route of the content leads somewhere real */
       case 'research': return !!C.research;
       case 'all': return !!C.index[r.p || 0];
       case 'home': case 'fit': case 'review': case 'classic': return true;
+      case 'firm': return !!C.firmness;
       default: return false;
     }
   };
@@ -104,7 +107,9 @@ function routes(C) {   /* every route of the content leads somewhere real */
 
 function compile() {
   const C = JSON.parse(fs.readFileSync(path.join(HERE, 'source', 'owner', 'content-owner-firm-safe.json'), 'utf8'));
-  const log = fixContent(C);
+  const log = fixContent(C).concat(rev09(C));
+  /* the firmness figures of the owner's page are development values: shown only once confirmed (source/r09/firmness-reference.json) */
+  { const ref = JSON.parse(fs.readFileSync(path.join(HERE, 'source', 'r09', 'firmness-reference.json'), 'utf8')); if (ref.verified === true) C.firmness.values = ref.levels; }
   forbidden(C); routes(C);
   /* the pictures: every image key becomes a published file; film ids (fig.clip, clips.*.id) stay ids */
   const used = new Set();
@@ -130,7 +135,7 @@ function engine(C) {
   let e = fs.readFileSync(path.join(REPO, 'botanic-dual-plush', 'v3', 'src', 'engine.js'), 'utf8');
   const cssText = css(fs.readFileSync(path.join(REPO, 'botanic-dual-plush', 'v3', 'src', 'engine.css'), 'utf8'));
   /* E1. the owner's Revision 07 skin (Orthopaedic-07.html, var skin): Chillax hierarchy, coconut colour roles, the two icons, layout fine-tuning */
-  const skin = fs.readFileSync(path.join(HERE, 'source', 'skin-r07.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho.css'), 'utf8');
+  const skin = fs.readFileSync(path.join(HERE, 'source', 'skin-r07.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho-r09.css'), 'utf8');
   e = once(e, '__CSS__', JSON.stringify(cssText + css(skin)), 'css');
   e = once(e, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
   /* E2. no Revision 18 product data for this model: the cover swatches take the owner's fabric photographs; no Dual Plush finish drawings */
@@ -147,7 +152,7 @@ function engine(C) {
   /* E5. the Overview of Revision 07: A Closer Look instead of the full film, the owner's photograph instead of the preview film */
   e = once(e, "btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film')", "btn('fb dk', a({ k: 'study', i: 0 }), 'A Closer Look')", 'overview button');
   e = once(e, "'<div class=\"pvw\" style=\"left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '\">' + preview(O.video) + '</div></section>'",
-    "'<div class=\"pvw\" style=\"left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '\">' + btn('heroPhoto', a({ k: 'gal', i: 0 }) + ' aria-label=\"Open the gallery: ' + esc(C.gallery[0].title) + '\"', '<img src=\"' + C.gallery[0].img + '\" alt=\"' + esc(O.heroAlt || '') + '\" draggable=\"false\" fetchpriority=\"high\">') + '</div></section>'", 'overview photograph');
+    HERO09, 'overview photograph (Revision 09: the Explore design)');
   /* E6. the band's two-tone words (fixed markup from the build, never from the shop) */
   e = once(e, "<span><b>' + esc(b.text) + '</b><small>'", "<span><b>' + (b.html || esc(b.text)) + '</b><small>'", 'band 1');
   e = once(e, ": btn('ob', a(b.to), '<b>' + esc(b.text) + '</b>');", ": btn('ob', a(b.to), '<b>' + (b.html || esc(b.text)) + '</b>');", 'band 2-4');
@@ -163,7 +168,9 @@ function engine(C) {
   e = e.slice(0, i0) + fs.readFileSync(path.join(HERE, 'src', 'standard-view.js'), 'utf8') + '\n' + e.slice(i1);
   e = once(e, 'H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: art, pick: pick });',
     'H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick, calc: stdCalc });', 'attach');
-  e = once(e, '  /* BOTANIC EXPERIENCE, VERSION 3', '  /* ORTHOPAEDIC COCONUT COIR (Revision 08) on the shared V3 engine: every Orthopaedic change is a counted patch of orthopaedic/build-ortho.mjs.\n     BOTANIC EXPERIENCE, VERSION 3', 'engine header');
+  /* E10-E14. Revision 09: the firmness guide and the Explore design (src/r09-engine.mjs) */
+  e = patchEngine09(e, once, C);
+  e = once(e, '  /* BOTANIC EXPERIENCE, VERSION 3', '  /* ORTHOPAEDIC COCONUT COIR (Revision 09) on the shared V3 engine: every Orthopaedic change is a counted patch of orthopaedic/build-ortho.mjs.\n     BOTANIC EXPERIENCE, VERSION 3', 'engine header');
   if (/__(CSS|DATA|D18|FIN|STANDARD_VIEW)__/.test(e)) throw new Error('a placeholder is left in the engine');
   return e;
 }
