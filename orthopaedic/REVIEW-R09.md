@@ -39,7 +39,7 @@ Full before/after text map: printed by `node orthopaedic/build-ortho.mjs` (every
 | 6 | Warranty, trial period, certifications (OEKO-TEX / eco-INSTITUT scope) | No new claim; Quality text unchanged | Documents per component before any wording change |
 | 7 | `owner-both` infographic still says "Original Firm Side / Flipped Safe Side" | Picture unchanged (its words sit on a gradient; a repaint would show) | Re-export from Martin's Affinity file with the two new names. Martin confirmed the names and will update the pictures in Affinity |
 
-### Revision 09.1 (latex term, built 19 Dec 2026, not published)
+### Revision 09.1 (latex term, live since 19 Dec 2026; record in `PROJECT_STATUS.md`)
 
 - `src/r09-content.mjs`: a last terminology pass names the latex "100% Organic Dunlop Latex" / "organic Dunlop latex"; the T0 lead now reads "A **Latex Mattress engineered for high-resistance support**, made with 100% organic Dunlop latex." The top hero label is set smaller and a little lower so the longer words stay on the latex layer of the photo.
 - Build: `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js`, media unchanged (25, already on the media host), Classic description rebuilt with the new pointer.
@@ -74,5 +74,5 @@ See "Revision 09 checks" in `PROJECT_STATUS.md`.
 
 ## Rollback
 
-- Revision 09 is live. To go back to Revision 08, restore the Rev08 description (`standard/dist/orthopaedic-description.ecwid-stored.html` at b910bca, or the bridge backup taken by the apply) — it points to the Rev08 TV file, which stays on the media host.
+- Revision 09.1 is live. To go back to Revision 09, restore the description from the bridge backup `product-644846882-faec5352bbcf5ec1d1fbd8cc.json` (Rev09 TV file stays on the media host). To go back to Revision 08, restore the Rev08 description (`standard/dist/orthopaedic-description.ecwid-stored.html` at b910bca, or the bridge backup taken by the apply) — it points to the Rev08 TV file, which stays on the media host.
 - Code: branch `claude/orthopaedic-r08` / merge c6bf392.

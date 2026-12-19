@@ -12,9 +12,15 @@
 - Revision 09 checks (offline preview, simulated shop): 264/264 size × depth × cover combinations, 0 page errors; full click crawl 85 screens, 2 588 controls, 0 page errors, external links only divinedunlop.com (contacts, Botanic Dual Plush, Bio Comfort), controls without a visible change are only the passive ones (the active view button, Add to Bag before a choice, A Closer Look markers); Classic View: selection kept across views, phone shows Classic without overflow; screens in `review-r09/` (desktop, iPad upright, Classic, standalone). Content guards: the build fails on "Firm Side", a bare "Safe Side", ILD, +25 %, kg/m³, spinal/alignment/pain/cooling/guarantee wording.
 - The preview's films are blocked by CORS on 127.0.0.1 (the media host allows the shop only): preview-only, unchanged since Rev08.
 
-### Revision 09.1: latex term (built and tested, not published)
+### Revision 09.1: latex term (live since 19 Dec 2026, on Martin's approval "Да, публикувай Rev09.1 на живо")
 
-Martin's decision (19 Dec 2026): "100% Organic Dunlop Latex" is the one latex term of every model. Orthopaedic aligned in `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js` and the Classic description; publishing needs Martin's approval (media unchanged: one TV job + one description write). Details in `REVIEW-R09.md`.
+Martin's decision (19 Dec 2026): "100% Organic Dunlop Latex" is the one latex term of every model. Orthopaedic aligned in `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js` and the Classic description. Details in `REVIEW-R09.md`.
+
+| Step | State |
+|---|---|
+| TV file | Bridge PR [Matrress/divine-siteground-bridge#150](https://github.com/Matrress/divine-siteground-bridge/pull/150) merged (`5d66595`), job or091-000-38343f35, workflow run 50533301560 **success**; served byte-identical as `application/javascript`. Media and loader unchanged |
+| Product description | Written through the bridge (upload `1c6def46…`, fingerprint `2230bf5b…`, previous description sha256 `2c4ecf37…` = Rev09, backup `product-644846882-faec5352bbcf5ec1d1fbd8cc.json`). Ecwid stores 104 966 B, sha256 `9208ac56…` = `standard/dist/orthopaedic-description.ecwid-stored.html`; only `&amp;` → `&` (3×) and `&quot;` → `"` (2×) differ from the source. Every other product field (options, prices, enabled) identical before and after |
+| Live check | Public page names `orthopaedic-tv-38343f359cd6c0fecb1c.js` after about a minute of storefront cache; TV loads it (200), hero labels "100% Organic Dunlop Latex" (screenshot `review-r09/13-live-r091-start-screen.webp`), no "natural latex" on screen; iPhone 13: Classic page, Firmness & Deck Effect section, no overflow, 0 broken images. Botanic Original, Botanic Dual Plush, Bio Comfort, Bio Comfort Dual Plush load their own TV files |
 
 ### Revision 09 publication (19 Dec 2026)
 
