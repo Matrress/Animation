@@ -59,7 +59,7 @@ Every customer string of the television is in `standard/data/orthopaedic.C.json`
 
 See "Revision 09 checks" in `PROJECT_STATUS.md`.
 
-## Publishing, when approved (three separate approvals)
+## Publishing (done 19 Dec 2026 on Martin's approval; record in `PROJECT_STATUS.md`)
 
 1. Media + TV file: bridge job(s) for the 7 new/changed media and the new TV file (same naming, so **no loader change**).
 2. Ecwid description of 644846882: `standard/dist/orthopaedic-description.html` through upload ticket → verify → preview (fingerprint from `ecwid_get_product`) → apply.
@@ -67,5 +67,5 @@ See "Revision 09 checks" in `PROJECT_STATUS.md`.
 
 ## Rollback
 
-- Live stays Revision 08 until step 2. After step 2: restore the Rev08 description (`standard/dist/orthopaedic-description.ecwid-stored.html` at b910bca, or the bridge backup taken by the apply) — it points to the Rev08 TV file, which stays on the media host.
+- Revision 09 is live. To go back to Revision 08, restore the Rev08 description (`standard/dist/orthopaedic-description.ecwid-stored.html` at b910bca, or the bridge backup taken by the apply) — it points to the Rev08 TV file, which stays on the media host.
 - Code: branch `claude/orthopaedic-r08` / merge c6bf392.
