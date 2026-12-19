@@ -8,6 +8,9 @@
      * the 25% of the Deck Side and the ILD / density figures are development values: never shown as measured. The scale is
        qualitative (C.firmness.values stays null until Martin confirms supplier values: see source/r09/firmness-reference.json);
      * no pain, spinal-alignment, cooling or durability claims; "Safe" names the gentler face and is not a safety rating;
+     * the latex is named "100% Organic Dunlop Latex" / "organic Dunlop latex", the one term of every Divine DunlopDreams model
+       (Martin, 19 Dec 2026); it names the latex component, not the whole mattress. The seven zones are shown without saying
+       they work on both faces (to be confirmed);
      * What to Expect is sensory only: weight and the softer alternatives move to Is It for Me? and Guidance. */
 
 const Q = (t, q, tab = 'qa') => ({ k: 'q', t, q, tab });
@@ -19,6 +22,11 @@ const TERMS = [
   [/\bthe original Firm Side\b/g, 'the Coconut Deck Side'], [/\bFirm Side face\b/g, 'Coconut Deck Side'], [/\bSafe Side face\b/g, 'Safe Side'],
   [/\boriginal Firm Side\b/g, 'Coconut Deck Side'], [/\bflipped Safe Side\b/g, 'Extra Firm Safe Side'],
   [/\bFirm Side\b/g, 'Coconut Deck Side'], [/(?<!Extra Firm )\bSafe Side\b/g, 'Extra Firm Safe Side'],
+];
+/* the latex, named as on every model (Martin, 19 Dec 2026) */
+const LATEX = [
+  [/100% Natural Latex/g, '100% Organic Dunlop Latex'], [/\bNatural Dunlop latex\b/g, 'Organic Dunlop latex'], [/\bnatural Dunlop latex\b/g, 'organic Dunlop latex'],
+  [/\bNatural latex\b/g, 'Organic Dunlop latex'], [/\bnatural latex\b/g, 'organic Dunlop latex'],
 ];
 const SKIP = new Set(['src', 'img', 'thumb', 'poster', 'file', 'url', 'id', 'clip', 'k', 'role', 'tab', 'bandPhoto', 'selPhoto']);
 
@@ -42,12 +50,12 @@ export function rev09(C) {
   const H = C.home;
   put(H, 'text', '**Coconut coir** reinforces the latex for a very **firm**, deck-like feel. For those who want **strong orthopaedic support** and for sleepers **over 115 kg**.', 'home.text');
   put(H, 'heroPhoto', 'hero09', 'home.heroPhoto');
-  put(H, 'heroAlt', 'Cutaway of the Latex Mattress: cover, natural latex and two sections of coconut coir', 'home.heroAlt');
+  put(H, 'heroAlt', 'Cutaway of the Latex Mattress: cover, organic Dunlop latex and two sections of coconut coir', 'home.heroAlt');
   /* the words on the hero photograph, live text at the places of the design (frame units, relative to the photograph at 500, 97) */
   put(H, 'heroLabels', [
-    { t: 'Cover', x: 359, y: 88, s: 15 }, { t: '100% Natural Latex', x: 358, y: 148, s: 13, c: 1 }, { t: 'Coconut Coir', x: 357, y: 190, s: 15, light: 1 },
-    { t: '100% Natural Latex', x: 358, y: 236, s: 13, c: 2 }, { t: 'Coconut Coir', x: 362, y: 271, s: 15, light: 1 },
-    { t: '100% Natural Latex', x: 362, y: 298, s: 13.5, c: 3 }, { t: 'Cover', x: 362, y: 350, s: 18 }], 'home.heroLabels');
+    { t: 'Cover', x: 359, y: 88, s: 15 }, { t: '100% Organic Dunlop Latex', x: 358, y: 153, s: 11, c: 1 }, { t: 'Coconut Coir', x: 357, y: 190, s: 15, light: 1 },
+    { t: '100% Organic Dunlop Latex', x: 358, y: 236, s: 13, c: 2 }, { t: 'Coconut Coir', x: 362, y: 271, s: 15, light: 1 },
+    { t: '100% Organic Dunlop Latex', x: 362, y: 298, s: 13.5, c: 3 }, { t: 'Cover', x: 362, y: 350, s: 18 }], 'home.heroLabels');
   const band = [
     { text: 'Coconut Coir', sub: 'Natural reinforcement', html: 'Coconut Coir', to: Q(2, 0) },
     { text: 'Inside the Core', html: 'Inside the Core', to: { k: 'study', i: 0 } },
@@ -72,7 +80,7 @@ export function rev09(C) {
   /* 3. Discover (identity) */
   const t0 = C.topics[0];
   Object.assign(t0.qs[0], { title: 'What makes this Latex Mattress Extra Firm?', label: 'What makes it Extra Firm?',
-    lead: 'A natural Dunlop **Latex Mattress engineered for high-resistance support**. Coconut coir reinforces the structure; Extra Firm latex keeps **controlled adaptation**.',
+    lead: 'A **Latex Mattress engineered for high-resistance support**, made with 100% organic Dunlop latex. Coconut coir reinforces the structure; Extra Firm latex keeps **controlled adaptation**.',
     row: [{ text: 'Firmness Guide', to: FIRM }, { text: 'Compare Both Faces', to: { k: 'study', i: 1 } }],
     dd: [{ h: 'What makes it Extra Firm?', b: 'Two materials work together. **Extra Firm Dunlop latex** resists indentation and recovers as you move. **Coconut coir** sheets inside the core limit how far you sink. Both faces of the Latex Mattress are Extra Firm and can be used.' },
       { h: 'Two usable faces', b: 'The **Coconut Deck Side** has 4 cm of latex above the first coir section: the more direct feel. The **Extra Firm Safe Side** has 6, 9 or 8 cm above the nearest coir, depending on depth: controlled adaptation.' }] });
@@ -177,8 +185,20 @@ export function rev09(C) {
     buttons: [{ text: 'Is It for Me?', to: { k: 'fit' } }, { text: 'Compare Both Faces', to: { k: 'study', i: 1 } }, { text: 'Choose Size', to: { k: 'step', role: 'size' } }],
     values: null };
   log.push('firmness: the firmness guide (scale, three principles, two faces, who it is for); reference values withheld until confirmed');
+  /* last: the latex term, over every string written above too */
+  let m = 0;
+  const lx = (s) => LATEX.reduce((a, [re, to]) => a.replace(re, to), s);
+  const walkL = (o) => {
+    if (Array.isArray(o)) return o.forEach((v, i) => { if (typeof v === 'string') { const s = lx(v); if (s !== v) { o[i] = s; m++; } } else walkL(v); });
+    if (!o || typeof o !== 'object') return;
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string') { if (!SKIP.has(k)) { const s = lx(v); if (s !== v) { o[k] = s; m++; } } } else walkL(v);
+    }
+  };
+  walkL(C);
+  log.push(`latex: ${m} strings now name 100% Organic Dunlop Latex / organic Dunlop latex`);
   return log;
 }
 
 /* Revision 09 words that must not reach the customer (added to the Revision 08 list) */
-export const FORBIDDEN09 = [/\bFirm Side\b/, /(?<!Extra Firm )Safe Side/, /Original Firm|Flipped Safe/, /\bILD\b/, /\+\s?25\s?%/, /spinal|spine|alignment|pain relief|relieves? pain|cooling|guarantee/i, /\d+\s?kg\/m/];
+export const FORBIDDEN09 = [/\bFirm Side\b/, /(?<!Extra Firm )Safe Side/, /Original Firm|Flipped Safe/, /\bILD\b/, /\+\s?25\s?%/, /spinal|spine|alignment|pain relief|relieves? pain|cooling|guarantee/i, /\d+\s?kg\/m/, /natural (Dunlop )?latex/i];

@@ -12,6 +12,10 @@
 - Revision 09 checks (offline preview, simulated shop): 264/264 size × depth × cover combinations, 0 page errors; full click crawl 85 screens, 2 588 controls, 0 page errors, external links only divinedunlop.com (contacts, Botanic Dual Plush, Bio Comfort), controls without a visible change are only the passive ones (the active view button, Add to Bag before a choice, A Closer Look markers); Classic View: selection kept across views, phone shows Classic without overflow; screens in `review-r09/` (desktop, iPad upright, Classic, standalone). Content guards: the build fails on "Firm Side", a bare "Safe Side", ILD, +25 %, kg/m³, spinal/alignment/pain/cooling/guarantee wording.
 - The preview's films are blocked by CORS on 127.0.0.1 (the media host allows the shop only): preview-only, unchanged since Rev08.
 
+### Revision 09.1: latex term (built and tested, not published)
+
+Martin's decision (19 Dec 2026): "100% Organic Dunlop Latex" is the one latex term of every model. Orthopaedic aligned in `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js` and the Classic description; publishing needs Martin's approval (media unchanged: one TV job + one description write). Details in `REVIEW-R09.md`.
+
 ### Revision 09 publication (19 Dec 2026)
 
 | Step | State |

@@ -27,17 +27,24 @@ Sources of this revision (Martin, 20 Dec 2026): `Orthopaedic_Coconut_TV_Master_C
 
 Full before/after text map: printed by `node orthopaedic/build-ortho.mjs` (every `fix:` line), source of every new word: `src/r09-content.mjs`.
 
-## Unresolved claims register (need Martin / supplier)
+## Claims register (Martin's decisions of 19 Dec 2026 recorded)
 
 | # | Claim | State in Rev09 | Needed to change it |
 |---|---|---|---|
-| 1 | ILD 20 / 28 / 36 / 43 and density 65 / 75 / 85 / 91 kg/m³ | **Not shown.** Kept in `source/r09/firmness-reference.json` (`verified: false`) | Supplier confirmation in writing → set `verified: true`, rebuild: the numbers appear in the TV scale, the Classic section and the standalone page |
-| 2 | "+25 %" additional resistance of the Coconut Deck Side | Not shown; hatched extension labelled "illustrative", note "conceptual, not a measured value" | Comparative compression tests of both faces |
-| 3 | 7-zone latex on **both** faces | Text unchanged (zones described, no face named) | Confirm the zoning is the same after turning over |
-| 4 | "100% Natural Latex" (words of the design's hero photo) vs "100% Organic Dunlop Latex" elsewhere | Design words kept on the photo | Martin: keep or align |
+| 1 | ILD 20 / 28 / 36 / 43 and density 65 / 75 / 85 / 91 kg/m³ | **Not shown.** Kept in `source/r09/firmness-reference.json` (`verified: false`). Martin: awaiting technical confirmation; the descriptive scale stays | Supplier confirmation in writing → set `verified: true`, rebuild: the numbers appear in the TV scale, the Classic section and the standalone page |
+| 2 | "+25 %" additional resistance of the Coconut Deck Side | Not shown; hatched extension labelled "illustrative", note "conceptual, not a measured value". Martin: awaiting technical confirmation | Comparative compression tests of both faces |
+| 3 | 7-zone latex on **both** faces | Seven zones presented, no face named, never "on both faces" (checked in the TV and Classic texts). Martin: keep the presentation; both faces to be confirmed | Confirm the zoning is the same after turning over |
+| 4 | Latex term | **Decided by Martin: "100% Organic Dunlop Latex" for every model**, naming the latex component. Orthopaedic aligned (hero labels, alt text, firmness scale, Dunlop Latex topic: 14 strings); the build now fails on "natural latex" | Other models: separate alignment (see below) |
 | 5 | 115 kg | Always "a guide, not a rule", with height, body shape, sleeping position, current mattress | — |
 | 6 | Warranty, trial period, certifications (OEKO-TEX / eco-INSTITUT scope) | No new claim; Quality text unchanged | Documents per component before any wording change |
-| 7 | `owner-both` infographic still says "Original Firm Side / Flipped Safe Side" | Picture unchanged (its words sit on a gradient; a repaint would show) | Re-export from Martin's Affinity file with the two new names |
+| 7 | `owner-both` infographic still says "Original Firm Side / Flipped Safe Side" | Picture unchanged (its words sit on a gradient; a repaint would show) | Re-export from Martin's Affinity file with the two new names. Martin confirmed the names and will update the pictures in Affinity |
+
+### Revision 09.1 (latex term, built 19 Dec 2026, not published)
+
+- `src/r09-content.mjs`: a last terminology pass names the latex "100% Organic Dunlop Latex" / "organic Dunlop latex"; the T0 lead now reads "A **Latex Mattress engineered for high-resistance support**, made with 100% organic Dunlop latex." The top hero label is set smaller and a little lower so the longer words stay on the latex layer of the photo.
+- Build: `dist/orthopaedic-tv-38343f359cd6c0fecb1c.js`, media unchanged (25, already on the media host), Classic description rebuilt with the new pointer.
+- Checks (offline preview): 264/264 combinations, 0 errors; crawl 85 screens, 0 page errors, same passive controls as Rev09; Classic view and phone without overflow.
+- Other models (built files in this repository): Bio Comfort and Bio Comfort Dual Plush ~120–155 "natural latex" each, Botanic and Botanic Dual Plush ~60–105, alongside "100% Organic (Dunlop) Latex". Some uses are generic material explanations or certificate names ("Certified Natural Latex Foam"); each model needs its own reviewed pass and its own publication.
 
 ## Media inventory (Revision 09)
 
