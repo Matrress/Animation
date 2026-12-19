@@ -15,6 +15,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { firmnessCss, firmnessHtml, firmnessPage } from '../src/firmness-html.mjs';
+import { FORBIDDEN09 } from '../src/r09-content.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..'), REPO = path.resolve(ROOT, '..');
 const REF = path.join(REPO, 'botanic-dual-plush/v3/release/botanic/2-LIVE-831592302-product-description.html');
@@ -90,27 +92,28 @@ function extraCss() {
     `@media(min-width:760px){${T} .dd-cl{grid-template-columns:repeat(3,1fr)}}` +
     `${T} .oc-src{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}${T} .oc-src li{background:#FAF7ED;border:1px solid #E7E3E2;border-radius:10px;padding:10px 14px}` +
     `${T} .dd-rule--lo{background:var(--paper);border:1px solid var(--line);border-left:4px solid #200D03;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:500;color:var(--ink)}${T} .dd-rule--lo a{text-decoration:underline}` +
-    `html:not(.ddtv-classic) ${T} .${P}-cmp{display:none}`;
+    `html:not(.ddtv-classic) ${T} .${P}-cmp{display:none}` + firmnessCss(T) + `${T} .oc-fg{margin:4px 0 16px}${T} .oc-fg__sm{margin:12px 0}${T} .oc-fg__sm .oc-fg__s{margin:0}`;
 }
 
 /* ---------- pictures ---------- */
 function both(cap) {   /* study 1 / Choose Depth / Is taller softer?: the owner's master (IMG_6902) on a large screen, the three crops on a phone */
-  const crop = (cm) => `<figure class="oc-f oc-cut"><img src="${esc(src(OWNER[cm]))}" alt="${cm} cm Orthopaedic Latex Mattress: original Firm Side and flipped Safe Side" loading="lazy" decoding="async" width="1100" height="464">` +
-    `<ul class="oc-ly"><li><b>${cm} cm · ${BUILD[cm].core} cm core + approx. 2 cm cover</b>Firm Side up: ${layers(BUILD[cm].firm)}<small>Turned over, Safe Side up: ${layers(safeOf(cm))}</small></li></ul></figure>`;
-  return `<div class="oc-both"><figure class="oc-f oc-lg oc-cut"><img src="${esc(src(OWNER.both))}" alt="Original Firm Side and flipped Safe Side of the 17, 20 and 25 cm Orthopaedic Latex Mattress" loading="lazy" decoding="async" width="1491" height="1055">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` +
+  const crop = (cm) => `<figure class="oc-f oc-cut"><img src="${esc(src(OWNER[cm]))}" alt="${cm} cm Orthopaedic Latex Mattress: Coconut Deck Side and Extra Firm Safe Side" loading="lazy" decoding="async" width="1100" height="464">` +
+    `<ul class="oc-ly"><li><b>${cm} cm · ${BUILD[cm].core} cm core + approx. 2 cm cover</b>Coconut Deck Side up: ${layers(BUILD[cm].firm)}<small>Turned over, Extra Firm Safe Side up: ${layers(safeOf(cm))}</small></li></ul></figure>`;
+  return `<div class="oc-both"><figure class="oc-f oc-lg oc-cut"><img src="${esc(src(OWNER.both))}" alt="Coconut Deck Side and Extra Firm Safe Side of the 17, 20 and 25 cm Orthopaedic Latex Mattress" loading="lazy" decoding="async" width="1491" height="1055">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` +
     `<div class="oc-sm">${[17, 20, 25].map(crop).join('')}</div></div>`;
 }
 function faceFig(face) {   /* the owner's three cutaways of one face, with the words in HTML (readable at any size) */
-  const s = face === 'firm' ? OWNER.firm : OWNER.safe, name = face === 'firm' ? 'Firm Side' : 'Safe Side';
+  const s = face === 'firm' ? OWNER.firm : OWNER.safe, name = face === 'firm' ? 'Coconut Deck Side' : 'Extra Firm Safe Side';
   return `<figure class="oc-f oc-cut"><img src="${esc(src(s))}" alt="${name} of the 17, 20 and 25 cm Orthopaedic Latex Mattress" loading="lazy" decoding="async" width="1100" height="464">` +
     `<ul class="oc-ly">${[17, 20, 25].map((cm) => `<li><b>${cm} cm · ${name}</b>${layers(face === 'firm' ? BUILD[cm].firm : safeOf(cm))}</li>`).join('')}</ul></figure>`;
 }
 function fig(f, cap) {
+  if (f && f.scale && C.firmness) return `<div class="oc-fg__sm" role="img" aria-label="${esc(plain(cap))}">${firmnessHtml(C.firmness).match(/<div class="oc-fg__s"[\s\S]*?<\/p><\/div>/)[0]}</div>`;   /* Revision 09: the illustrative scale */
   if (!f || !f.src) return '';
   if (f.src === OWNER.both) return both(cap);
   if (f.src === OWNER.firm) return faceFig('firm');
   if (f.src === OWNER.safe) return faceFig('safe');
-  for (const cm of [17, 20, 25]) if (f.src === OWNER[cm]) return `<figure class="oc-f oc-cut"><img src="${esc(src(f.src))}" alt="${esc(plain(cap))}" loading="lazy" decoding="async" width="1100" height="464"><ul class="oc-ly"><li><b>${cm} cm · ${BUILD[cm].core} cm core + approx. 2 cm cover</b>Firm Side up: ${layers(BUILD[cm].firm)}<small>Turned over, Safe Side up: ${layers(safeOf(cm))}</small></li></ul></figure>`;
+  for (const cm of [17, 20, 25]) if (f.src === OWNER[cm]) return `<figure class="oc-f oc-cut"><img src="${esc(src(f.src))}" alt="${esc(plain(cap))}" loading="lazy" decoding="async" width="1100" height="464"><ul class="oc-ly"><li><b>${cm} cm · ${BUILD[cm].core} cm core + approx. 2 cm cover</b>Coconut Deck Side up: ${layers(BUILD[cm].firm)}<small>Turned over, Extra Firm Safe Side up: ${layers(safeOf(cm))}</small></li></ul></figure>`;
   return `<figure class="oc-f oc-ph"><img src="${esc(src(f.src))}" alt="${esc(plain(cap))}" loading="lazy" decoding="async"></figure>`;
 }
 
@@ -135,7 +138,8 @@ function qBody(t, i, noLead) {
   h += f;
   for (const d of q.dd || []) h += `<h4>${rich(d.h)}</h4><p>${rich(d.b)}</p>` + (d.fig && d.fig.src && d.fig.src !== q.fig.src ? fig(d.fig, d.h) : '');
   const links = (q.row || []).filter((r) => r.to && (r.to.k === 'external' || r.to.k === 'contact'));
-  if (links.length) h += `<p class="dd-also">${links.map((r) => `<a href="${esc(r.to.k === 'contact' ? M.contactUrl : r.to.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>`).join(' · ')}</p>`;
+  const guide = (q.row || []).some((r) => r.to && r.to.k === 'firm') ? `<a href="#${P}-firmness" data-dd-jump="${P}-firmness">Firmness &amp; Deck Effect</a>` : '';   /* Revision 09: the firmness guide is a section of this page */
+  if (links.length || guide) h += `<p class="dd-also">${[guide].concat(links.map((r) => `<a href="${esc(r.to.k === 'contact' ? M.contactUrl : r.to.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>`)).filter(Boolean).join(' · ')}</p>`;
   return h;
 }
 const qBlock = (t, i, mode, noLead) => mode === 'open'
@@ -145,7 +149,7 @@ const qBlock = (t, i, mode, noLead) => mode === 'open'
 /* ===== the stylesheet: Botanic Original's own, in the Orthopaedic palette ===== */
 const ref = fs.readFileSync(REF, 'utf8');
 let css = [...ref.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-const heroImg = src(C.gallery[0].img);
+const heroImg = src(C.home.heroPhoto || C.gallery[0].img);   /* Revision 09: the hero photograph of the Explore design */
 css = css.replace(/url\('https:\/\/media\.divinedunlop\.com\/ddtv\/botanic-film-poster-[0-9a-f]+\.webp'\)/g, `url('${heroImg}')`);
 const rc = recolour(css);
 css = (rc.css + extraCss()).replace(/;\s+/g, ';').replace(/\s*\{\s*/g, '{').replace(/\s*\}\s*/g, '}').replace(/:\s+/g, ':').replace(/;\}/g, '}').replace(/\n+/g, '');
@@ -160,14 +164,14 @@ const title = `<span class="dd-title__b">${NAME}<span class="dd-title__cm">custo
 const key6 = ['100% Organic Dunlop Latex', 'Coconut Coir Reinforced', 'Extra Firm · Two Usable Sides', 'Depths 17 / 20 / 25 cm', 'Seven Support Zones', 'Custom Made to Order'];
 const COV = coverOpt.choices.map((c) => c.text.replace(/\s*\(.*$/, '').trim());
 const glance = [['Material', '100% Organic Dunlop Latex<small>Reinforced with natural coconut coir</small>'], ['Depths', '17 / 20 / 25 cm<small>Latex faces 4 / 6 · 4 / 9 · 4 / 8 cm</small>'],
-  ['Firmness', 'Extra Firm<small>Firm Side and Safe Side, both Extra Firm. Not a selectable option.</small>'], ['Cover Options', COV.map(esc).join(' · ')],
-  ['Two Usable Sides', 'Firm Side · Safe Side<small>Turn the whole mattress over, with help</small>'], ['Made For You', 'Custom Made to Order<small>Sizes outside the list on request</small>']];
+  ['Firmness', 'Extra Firm<small>Coconut Deck Side and Extra Firm Safe Side, both Extra Firm. Not a selectable option.</small>'], ['Cover Options', COV.map(esc).join(' · ')],
+  ['Two Usable Sides', 'Coconut Deck Side · Extra Firm Safe Side<small>Turn the whole mattress over, with help</small>'], ['Made For You', 'Custom Made to Order<small>Sizes outside the list on request</small>']];
 const heroFig = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div class="dd-v__f"><img src="${esc(heroImg)}" alt="${esc(C.home.heroAlt || C.gallery[0].alt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover"></figure></div>`;
 const heroFix = heroFig.replace('</figure></div>', '</div><figcaption>' + NAME + ' Coconut Coir · 100% organic Dunlop latex, reinforced with coconut coir, custom made to order</figcaption></figure></div>');
 const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">${esc(C.home.kicker)} · Coconut Coir · Extra Firm</p><h2 class="dd-title">${title}</h2>` +
   `<p class="dd-intro">${rich(C.home.text)}</p></div>${gallery}${heroFix}` +
   `<ul class="dd-key dd-n6">${key6.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` +
-  `<p class="dd-rule dd-rule--lo"><strong>One Extra Firm Latex Mattress. Two usable sides.</strong> The original Firm Side offers direct deck comfort. If it feels too direct, simply turn the Latex Mattress over to the Safe Side. <a href="#${P}-firmness" data-dd-jump="${P}-firmness">Firm Side and Safe Side</a></p>` +
+  `<p class="dd-rule dd-rule--lo"><strong>Two levels of Extra Firm support. One natural orthopaedic solution.</strong> The Coconut Deck Side gives the most direct support; turned over, the Extra Firm Safe Side gives controlled adaptation. <a href="#${P}-firmness" data-dd-jump="${P}-firmness">Firmness &amp; Deck Effect</a></p>` +
   `<p class="dd-how">Choose your size, depth and cover in the selector, then add the mattress to your bag.</p>` +
   `<h3 class="dd-glance__t" id="${P}-glance">Your Configuration at a Glance</h3><dl class="dd-glance dd-n6">${glance.map(([k, v]) => `<div class="dd-dk"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></header>`;
 
@@ -182,13 +186,13 @@ const select = `<p class="dd-grp">Choose your mattress</p>` +
   `<section class="dd-t dd-st dd-tg1" id="${P}-size"><div class="dd-sum"><h2 class="dd-t__h">Size</h2><span class="dd-t__s">Choose your size</span></div><div class="dd-t__b"><div class="dd-pick ${P}-pk" data-dd-pick="size"><p class="pk-hint">Choose your size in the SIZE selector beside this text.</p>${famCards}</div>` +
     `<details class="dd-m dd-learn" id="${P}-size-more"><summary>Learn more about size</summary><section><div class="dd-m__b">${take(T_GUIDE, 0, 'fold')}<p>Sizes outside the list are made on request: <a href="${esc(M.contactUrl)}" target="_blank" rel="noopener">contact us</a>.</p></div></section></details></div></section>` +
   `<section class="dd-t dd-st dd-tg1" id="${P}-height"><div class="dd-sum"><h2 class="dd-t__h">Depth</h2><span class="dd-t__s">${esc(sp.head)}</span></div><div class="dd-t__b">` +
-    `<div class="dd-pick ${P}-pk" data-dd-pick="depth"><p class="pk-hint">Choose your depth in the DEPTH selector beside this text.</p>${depthCards}</div><p class="dd-lead">${rich(sp.text)}</p>${both('Original Firm Side above, flipped Safe Side below, for every height. The arrows show the whole mattress being turned over.')}` +
+    `<div class="dd-pick ${P}-pk" data-dd-pick="depth"><p class="pk-hint">Choose your depth in the DEPTH selector beside this text.</p>${depthCards}</div><p class="dd-lead">${rich(sp.text)}</p>${both('For every height: the face with coir closest to the surface (the Coconut Deck Side) above, the face turned over (the Extra Firm Safe Side) below. The arrows show the whole mattress being turned over.')}` +
     `<details class="dd-m dd-learn" id="${P}-depth-more"><summary>Learn more about the depths</summary><section><div class="dd-m__b">${[0, 1, 2, 3].map((i) => take(T_DEPTH, i, 'fold')).join('')}</div></section></details></div></section>` +
-  `<section class="dd-t dd-st dd-tg1" id="${P}-firmness"><div class="dd-sum"><h2 class="dd-t__h">Firm Side &amp; Safe Side</h2><span class="dd-t__s">One Extra Firm Latex Mattress. Two usable sides.</span></div><div class="dd-t__b">` +
-    `<p class="oc-fix"><b>Firmness: Extra Firm</b><span>Original Firm Side + Flipped Safe Side. Both faces are Extra Firm: this is not a choice in the shop.</span></p>` +
-    `<div class="oc-faces"><div class="oc-face"><p class="k">Original face</p><p>${rich(topics[T_TWO].qs[0].lead)}</p>${faceFig('firm')}</div><div class="oc-face"><p class="k">Turned over</p><p>${rich(topics[T_TWO].qs[1].lead)}</p>${faceFig('safe')}</div></div>` +
+  `<section class="dd-t dd-st dd-tg1" id="${P}-firmness"><div class="dd-sum"><h2 class="dd-t__h">Firmness &amp; Deck Effect</h2><span class="dd-t__s">Two levels of Extra Firm support. One natural orthopaedic solution.</span></div><div class="dd-t__b">` +
+    `<p class="oc-fix"><b>Firmness: Extra Firm</b><span>Coconut Deck Side + Extra Firm Safe Side. Both faces are Extra Firm: this is not a choice in the shop.</span></p>` + firmnessHtml(C.firmness, { title: false }) +
+    `<div class="oc-faces"><div class="oc-face"><p class="k">Coconut Deck Side</p><p>${rich(topics[T_TWO].qs[0].lead)}</p>${faceFig('firm')}</div><div class="oc-face"><p class="k">Turned over: Extra Firm Safe Side</p><p>${rich(topics[T_TWO].qs[1].lead)}</p>${faceFig('safe')}</div></div>` +
     `<details class="dd-m dd-learn" id="${P}-firmness-more"><summary>Learn more about the two sides</summary><section><div class="dd-m__b">${[0, 1].map((i) => `<h3>${rich(topics[T_TWO].qs[i].title)}</h3>` + (topics[T_TWO].qs[i].dd || []).map((d) => `<h4>${rich(d.h)}</h4><p>${rich(d.b)}</p>`).join('')).join('')}` +
-    `<p class="k-notice">The Safe Side is a built-in alternative within the Extra Firm category. It is not a medical, warranty, fit or safety guarantee.</p></div></section></details></div></section>` +
+    `<p class="k-notice">The Extra Firm Safe Side is a built-in alternative within the Extra Firm category. "Safe" names the gentler face: it is not a safety rating, and it makes no medical or warranty promise.</p></div></section></details></div></section>` +
   `<section class="dd-t dd-st dd-tg1" id="${P}-covers"><div class="dd-sum"><h2 class="dd-t__h">Covers</h2><span class="dd-t__s">Choose your cover fabric</span></div><div class="dd-t__b">` +
     `<div class="dd-pick ${P}-pk" data-dd-pick="cover"><p class="pk-hint">Choose your cover in the COVERS selector beside this text.</p></div>${covFigs}` +
     `<details class="dd-m dd-learn" id="${P}-covers-more"><summary>Learn more about the covers</summary><section><div class="dd-m__b">${[0, 1, 2, 3, 4, 5].map((i) => take(T_COV, i, 'fold', i < 4)).join('')}</div></section></details></div></section>`;
@@ -227,7 +231,7 @@ for (const [gname, names, tg] of groups) {
       `</div></section></details>`;
     const fid = `${P}-fit`; nav.push([fid, 'Is It for Me?']);
     body += `<details class="dd-t dd-${tg}" id="${fid}"><summary><h2 class="dd-t__h">Is It for Me?</h2><span class="dd-t__s">${esc(C.fit.items[0].h)}</span></summary><section><div class="dd-t__b"><div class="dd-cl">${C.fit.items.map((x) => `<div><strong class="h">${rich(x.h)}</strong>${rich(x.b)}</div>`).join('')}</div>` +
-      `<p class="dd-also"><a href="#${P}-firmness" data-dd-jump="${P}-firmness">Compare both faces</a> · <a href="#${P}-size" data-dd-jump="${P}-size">Choose your size</a></p></div></section></details>`;
+      `<p class="dd-also"><a href="#${P}-firmness" data-dd-jump="${P}-firmness">Firmness &amp; Deck Effect</a> · <a href="#${qid(T_GUIDE, 3)}" data-dd-jump="${qid(T_GUIDE, 3)}">A softer alternative</a> · <a href="#${P}-size" data-dd-jump="${P}-size">Choose your size</a></p></div></section></details>`;
   }
   if (gname.startsWith('Made')) {
     const id = `${P}-sources`, E = C.research; nav.push([id, 'Sources']);
@@ -235,10 +239,10 @@ for (const [gname, names, tg] of groups) {
   }
 }
 const endFig = C.gallery[1];
-const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${esc(src(endFig.img))}" alt="${esc(plain(endFig.alt))}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>One Extra Firm Latex Mattress. Two usable sides.</h3><p>100% organic Dunlop latex reinforced with coconut coir, made to your confirmed size, depth and cover. Firm Side for direct deck comfort; turned over, the Safe Side for more surface adaptation.</p></div></aside>`;
+const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${esc(src(endFig.img))}" alt="${esc(plain(endFig.alt))}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Two levels of Extra Firm support. One natural orthopaedic solution.</h3><p>100% organic Dunlop latex reinforced with coconut coir, made to your confirmed size, depth and cover. The Coconut Deck Side for the Deck Effect; turned over, the Extra Firm Safe Side for controlled adaptation.</p></div></aside>`;
 
 /* ===== the topic bar ===== */
-const buy = [['size', 'Size'], ['height', 'Depth'], ['firmness', 'Two Sides'], ['covers', 'Covers']];
+const buy = [['size', 'Size'], ['height', 'Depth'], ['firmness', 'Firmness'], ['covers', 'Covers']];
 const navLinks = nav.map(([id, l]) => `<a href="#${id}" data-dd-jump="${id}">${esc(l)}</a>`).join('');
 const buyLinks = buy.map(([id, l]) => `<a href="#${P}-${id}" data-dd-jump="${P}-${id}">${l}</a>`).join('');
 const bar = `<nav id="${P}-bar" aria-label="Topics"><div class="${P}-bar__r"><span class="${P}-bar__k">Explore</span>${navLinks}</div><div class="${P}-bar__r ${P}-buy"><span class="${P}-bar__k">Select & Buy</span>${buyLinks}</div><a class="${P}-cmp" href="#${P}-top" data-dd-compact="">Interactive View</a><a class="${P}-up" href="#${P}-top-head" data-dd-top="">↑ Top</a></nav>`;
@@ -267,11 +271,13 @@ for (const id of [`${P}-top`, `${P}-top-head`, `${P}-bar`, `${P}-size`, `${P}-he
 const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) throw new Error('duplicate ids: ' + dup.join(','));
 for (const m of html.matchAll(/data-dd-jump="([^"]+)"/g)) if (!ids.includes(m[1])) throw new Error('a jump goes nowhere: ' + m[1]);
 for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(m[1])) throw new Error('an anchor goes nowhere: ' + m[1]);
-{ const bad = [/Firm\+/, /Safe Firm/, /Hard Extra Firm/, /soft side/i, /\bMax\b/, /contact-us/]; const hit = bad.filter((re) => re.test(html)); if (hit.length) throw new Error('Revision 08 wording in the description: ' + hit.join(' ')); }
+{ const bad = [/Firm\+/, /Safe Firm/, /Hard Extra Firm/, /soft side/i, /\bMax\b/, /contact-us/, ...FORBIDDEN09]; const txt = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ').replace(/(src|href|data-[a-z-]+)="[^"]*"/g, ''); const hit = bad.filter((re) => re.test(txt)); if (hit.length) throw new Error('Revision 08 / 09 wording in the description: ' + hit.join(' ')); }
 const allQ = topics.reduce((n, t) => n + t.qs.length, 0), shownQ = new Set([...html.matchAll(/id="bp-q-(\d+)-(\d+)"/g)].map((m) => m[1] + '.' + m[2]));
 for (const k of [T_TWO + '.0', T_TWO + '.1']) shownQ.add(k);   /* the two faces are shown whole in the Firm Side & Safe Side section */
 if (shownQ.size !== allQ) throw new Error(`the description shows ${shownQ.size} of ${allQ} questions`);
 fs.mkdirSync(path.join(HERE, 'dist'), { recursive: true });
+/* Revision 09: the owner's firmness page, developed, as a standalone file (the same content as the Classic section and the television's guide) */
+fs.mkdirSync(path.join(ROOT, 'firmness'), { recursive: true }); fs.writeFileSync(path.join(ROOT, 'firmness', 'orthopaedic-coconut-firmness-r09.html'), firmnessPage(C.firmness));
 const out = path.join(HERE, 'dist', `${KEY}-description.html`);
 fs.writeFileSync(out, html);
 fs.writeFileSync(path.join(HERE, 'dist', `${KEY}-palette.json`), JSON.stringify(Object.fromEntries(rc.map), null, 1));

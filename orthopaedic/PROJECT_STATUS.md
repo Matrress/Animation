@@ -1,9 +1,16 @@
 # Orthopaedic Coconut Coir | Project status
 
 - Product: Ecwid 644846882, https://divinedunlop.com/products/orthopaedic-coconut-coirs-100-organic-latex
-- Design: owner's Revision 07 (Affinity, coconut palette, Chillax) + **Revision 08 Firm Side & Safe Side** (final, overrides every earlier two-face text)
+- Design: owner's Revision 07 (Affinity, coconut palette, Chillax) + Revision 08 (two faces) + **Revision 09: Explore design (SVG), Firmness & Deck Effect, Coconut Deck Side / Extra Firm Safe Side** (branch `claude/orthopaedic-r09`, **not published**; see `REVIEW-R09.md`)
 - Branch: `claude/orthopaedic-r08` in `Matrress/Animation`
 - Last update: 19 Dec 2026, Claude Code session `session_012wczzzKwUWbHKavWiTj7A5`
+
+## Revision 09 (20 Dec 2026): built and tested offline, awaiting Martin's approval
+
+- Built: `dist/orthopaedic-tv-11d6b7c355e67a97fd72.js` (deterministic), 25 media (7 new or changed), `standard/dist/orthopaedic-description.html` (104 931 B, sha256 `ca22418b…`), `firmness/orthopaedic-coconut-firmness-r09.html`.
+- New sources: `src/r09-content.mjs` (every Rev09 word and the before/after log), `src/r09-engine.mjs` (route `firm`, scale figure, Overview fourth tab, hero labels, topic button), `src/ortho-r09.css` (design colours and gradients, the guide's layout), `src/firmness-html.mjs` (Classic section + standalone page), `tools/r09-media.py`, `source/r09/`.
+- Revision 09 checks (offline preview, simulated shop): 264/264 size × depth × cover combinations, 0 page errors; full click crawl 85 screens, 2 588 controls, 0 page errors, external links only divinedunlop.com (contacts, Botanic Dual Plush, Bio Comfort), controls without a visible change are only the passive ones (the active view button, Add to Bag before a choice, A Closer Look markers); Classic View: selection kept across views, phone shows Classic without overflow; screens in `review-r09/` (desktop, iPad upright, Classic, standalone). Content guards: the build fails on "Firm Side", a bare "Safe Side", ILD, +25 %, kg/m³, spinal/alignment/pain/cooling/guarantee wording.
+- The preview's films are blocked by CORS on 127.0.0.1 (the media host allows the shop only): preview-only, unchanged since Rev08.
 
 ## Where things are
 

@@ -1,0 +1,13 @@
+{
+  "status": "provisional",
+  "verified": false,
+  "source": "orthopaedic-coconut-firmness.html (owner, 20 Dec 2026): '*Development reference values, pending supplier confirmation. The additional 25% is a design target, not a measured result.'",
+  "rule": "The build shows these figures only when verified is true (Martin's written confirmation of supplier values and of comparative compression tests of both faces). Until then the scale is qualitative.",
+  "levels": [
+    { "key": "soft", "ild_lbf": 20, "density_kg_m3": 65 },
+    { "key": "medium", "ild_lbf": 28, "density_kg_m3": 75 },
+    { "key": "firm", "ild_lbf": 36, "density_kg_m3": 85 },
+    { "key": "safe", "ild_lbf": 43, "density_kg_m3": 91 },
+    { "key": "deck", "ild_lbf": null, "density_kg_m3": null, "additional_resistance": "+25% design target, not measured" }
+  ]
+}

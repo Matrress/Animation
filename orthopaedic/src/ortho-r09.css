@@ -1,0 +1,106 @@
+/* Orthopaedic Coconut Coir, Revision 09: the owner's Explore design (Orthopaedic-Explore-Affinity.svg) and the firmness guide.
+   Colours and gradients are read from the design file: hero card rgb(235,222,202); headline _Linear1 rgb(137,102,79) -> rgb(60,35,19);
+   band _Linear6 rgb(32,13,3) / rgb(64,30,13) at .46 / rgb(143,74,38); Your Selection heading _Linear13 rgb(64,48,39) -> rgb(116,66,41);
+   its panel _Linear12 white -> rgb(243,232,201); buttons rgb(64,48,39); lime accents rgb(212,243,135), rgb(193,227,159), rgb(125,176,0). */
+
+/* ---- the Overview ---- */
+.v3 .ovm{background:#EBDECA}
+.v3 .ott span:first-child{background:linear-gradient(90deg,#89664F 0%,#6E4F3A 22%,#3C2313 58%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:4u}
+.v3 .oac .fb.ed .ec{background:#7DB000;color:#fff}
+.v3 .heroPhoto{position:relative;display:block;overflow:hidden;border-radius:0 12u 12u 0}
+.v3 .heroPhoto .hlb{position:absolute;font-weight:600;color:#594F45;white-space:nowrap;line-height:1;pointer-events:none;letter-spacing:.01em}
+.v3 .heroPhoto .hlb.c1{color:#594F45}.v3 .heroPhoto .hlb.c2{color:#4C3E32}.v3 .heroPhoto .hlb.c3{color:#48280F}
+.v3 .heroPhoto .hlb{letter-spacing:.04em}
+.v3 .heroPhoto .hlb.w{color:#FFFBF7;text-shadow:0 1u 3u rgba(32,13,3,.45)}
+.v3 .oband{background:linear-gradient(90deg,#200D03 24%,#401E0D 58%,#8F4A26 98%)}
+.v3 .oband .lime{color:#D4F387}
+.v3 .ob.o0 b{font-size:20u}
+.v3 .ob.o0 small{font-size:14u}
+.v3 .vw .vt.on{background:#403027;color:#EBE7D9!important}
+/* Your Selection */
+.v3 .ysh,.v3.pt .ysh.lt{background:linear-gradient(90deg,#403027 42%,#744229 96%)}
+.v3 .rt{background:linear-gradient(180deg,#FFFFFF 35%,#F3E8C9 82%)}
+.v3 .rt .yrv{background:#403027;color:#C1E39F!important}
+.v3 .rt .bag:not(:disabled),.v3 .rt .bag:disabled{background:#403027}
+.v3 .rt .yrv:hover,.v3 .rt .bag.ok:hover{background:#200D03}
+/* the fourth tab of the Overview: four tabs share the 540 units of the design */
+.v3 .otabs .otab{font-size:19u}
+
+/* ---- the illustrative firmness scale (the owner's firmness page in the coconut palette) ---- */
+.fsc{display:flex;flex-direction:column;gap:14u;width:100%}
+.fsc .fr{display:flex;flex-direction:column;gap:5u}
+.fsc .fl{display:flex;justify-content:space-between;align-items:baseline;font-size:17u;line-height:1.15;color:#3C2313}
+.fsc .fl b{font-weight:600}
+.fsc .fr.ref .fl{color:#8A735F}
+.fsc .fr.ref .fl b{font-weight:500}
+.fsc .fv{font-size:14u;font-weight:500;color:#594030}
+.fsc .tr{height:20u;border-radius:5u;background:#EFE6D8;display:flex;overflow:hidden}
+.fsc .tr i{display:block;height:100%}
+.fsc .t1 .tr i{background:#E3D5C2}
+.fsc .t2 .tr i{background:#CDB9A3}
+.fsc .t3 .tr i{background:#A88B70}
+.fsc .t4 .tr i{background:#594030}
+.fsc .tr i.dk{background:repeating-linear-gradient(135deg,#8F4A26 0 6u,#A65B33 6u 12u)}
+.fsc .fr.here .tr{box-shadow:inset 0 0 0 1u rgba(32,13,3,.12)}
+.fsc small{font-size:15u;line-height:1.3;color:#594030}
+.fsc .lg{display:flex;gap:24u;flex-wrap:wrap;font-size:14.5u;color:#594030;margin-top:2u}
+.fsc .lg span{display:inline-flex;align-items:center;gap:8u}
+.fsc .sw{display:inline-block;width:14u;height:14u;border-radius:3u;background:#594030}
+.fsc .sw.dk{background:repeating-linear-gradient(135deg,#8F4A26 0 4u,#A65B33 4u 8u)}
+.fsc.mini{gap:6u}
+.fsc.mini .fr{gap:3u}
+.fsc.mini .fl{font-size:14u}
+.fsc.mini .tr{height:12u;border-radius:4u}
+/* the scale in the Overview's Firmness tab and as a figure of the reading */
+.v3 .oim.osc{width:403u;height:190u;padding:8u 18u;background:#FFFFFF;border-radius:12u;border:1u solid #E7E3E2;display:flex;align-items:center}
+.v3 .oim.osc:hover,.v3 .oim.osc:focus-visible{border-color:#D1C3B8;box-shadow:0 0 0 3u rgba(209,195,184,.45)}
+.v3 .fig.fsf{display:flex;flex-direction:column;justify-content:center;gap:10u;padding:14u 28u;background:#FFFFFF;border-radius:14u;border:1u solid #E7E3E2;text-align:left}
+.v3 .fig.fsf .fsc.mini{gap:8u}
+.v3 .fig.fsf .fsc.mini .fl{font-size:15u}
+.v3 .fig.fsf .fgo{align-self:flex-end;display:inline-flex;align-items:center;gap:8u;font-size:15u;font-weight:600;color:#200D03}
+.v3 .fig.fsf .fgo svg{width:13u;height:13u}
+.v3 .fig.fsf:hover,.v3 .fig.fsf:focus-visible{border-color:#D1C3B8;box-shadow:0 0 0 3u rgba(209,195,184,.45)}
+/* the Extra Firm topic: the guide's button beside the topic's name */
+.v3 .lc .cmo.fgb{display:inline-flex;align-items:center;gap:8u;background:#403027;color:#C1E39F;border-radius:9u;padding:8u 14u;margin:-14u 9u 14u}
+.v3 .lc .cmo.fgb svg{width:13u;height:13u}
+
+/* ---- the firmness guide (route firm): one full-width card, the scale left, the philosophy right ---- */
+.m-firm::before{content:'';position:absolute;left:26u;top:104u;width:1508u;height:831u;background:var(--w);border-radius:20u}
+.m-firm .fgL{left:62u;top:128u;width:700u}
+.m-firm .kk2{position:static;font-size:16u;font-weight:600;letter-spacing:.06em;color:#543620}
+.m-firm .fgh{font-size:40u;font-weight:600;margin-top:4u;background:linear-gradient(90deg,#89664F 0%,#3C2313 45%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-firm .fgt{font-size:19u;font-weight:600;color:#594030;margin-top:4u}
+.m-firm .fgi{font-size:18u;line-height:1.4;margin-top:12u;color:#3C2313}
+.m-firm .fgs{margin-top:20u;padding:18u 22u;background:#FFFFFF;border-radius:14u;border:1u solid #E7E3E2}
+.m-firm .fgn{font-size:13.5u;line-height:1.35;color:#594030;margin-top:10u}
+.m-firm .fgR{left:800u;top:128u;width:700u;display:flex;flex-direction:column;gap:16u}
+.fgp{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12u}
+.fgp li{background:#F3E8C9;border-radius:14u;padding:16u 16u 18u;min-height:168u}
+.fgp .no{display:block;font-size:15u;font-weight:600;color:#94B348}
+.fgp h2{font-size:20u;font-weight:600;margin-top:4u;color:#200D03}
+.fgp p{font-size:16u;line-height:1.35;margin-top:6u;color:#3C2313}
+.fgf{display:grid;grid-template-columns:1fr 1fr;gap:12u}
+.fgc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4u;padding:16u 18u;border-radius:14u;background:#FFFFFF;border:1u solid #D1C3B8;color:#3C2313}
+.fgc.f1{background:linear-gradient(90deg,#200D03 10%,#401E0D 60%,#8F4A26 120%);border-color:#200D03;color:#FFFFFF}
+.fgc .fn{font-size:20u;font-weight:600}
+.fgc .fs{font-size:15u;font-weight:600;color:#94B348}
+.fgc.f1 .fs{color:#D4F387}
+.fgc .fb2{font-size:16u;line-height:1.35;margin-top:2u}
+.fgc .fm{display:inline-flex;align-items:center;gap:8u;font-size:15u;font-weight:600;margin-top:6u}
+.fgc .fm svg{width:13u;height:13u}
+.fgc:hover,.fgc:focus-visible{box-shadow:0 0 0 3u rgba(209,195,184,.55)}
+.fgw{background:#EBDECA;border-radius:14u;padding:16u 20u}
+.fgw h2{font-size:18u;font-weight:600;color:#543620}
+.fgw ul{list-style:none;display:flex;gap:10u;margin-top:10u;flex-wrap:wrap}
+.fgw li{font-size:16.5u;font-weight:600;background:#FFFFFF;border-radius:999u;padding:8u 16u;color:#200D03}
+.fgx{font-size:24u;line-height:1.25;font-weight:600;color:#3C2313;padding:6u 4u 0}
+.m-firm .ft{left:60u;top:858u;width:1440u;display:flex;gap:18u}
+.m-firm .ft .fb{flex:1;height:56u}
+.m-firm .ft .fb:first-child{flex:0 0 250u}
+/* upright tablet: one column */
+.pt .m-firm::before{width:1114u;height:1290u}
+.pt .m-firm .fgL{left:52u;top:118u;width:1060u}
+.pt .m-firm .fgR{left:52u;top:790u;width:1060u}
+.pt .m-firm .ft{left:52u;top:1316u;width:1060u}
+.pt .m-firm .ft .fb:first-child{flex:0 0 200u}
+.pt .fgp li{min-height:150u}
