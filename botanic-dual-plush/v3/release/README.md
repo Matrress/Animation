@@ -41,3 +41,5 @@ Ecwid опциите, цените и размерите не са сменян�
 Пакети: `botanic-dual-plush-r198/` (2-LIVE + ROLLBACK = 19.7 за 775209252), `bio-comfort/release/bio-r198/` (2-LIVE + ROLLBACK за 644897086 и 775209253). Само нови pointer-и; медиите през мост PR #145. Original не е сменян. Виж `docs/STATE.md`.
 ## Ревизия 19.9 (19 дек 2026, само Botanic Dual Plush)
 Пакет: `botanic-dual-plush-r199/` (2-LIVE + ROLLBACK = 19.8 за 775209252). Само нов pointer; медията през мост PR #151. Виж `docs/STATE.md`.
+## Ревизия 19.10 (20 дек 2026, само Botanic Dual Plush)
+Пакет: `botanic-dual-plush-r1910/` (2-LIVE + ROLLBACK = 19.9 за 775209252). Само нов pointer; медията през мост PR #152. Виж `docs/STATE.md`.

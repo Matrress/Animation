@@ -434,26 +434,38 @@
       cells.push(btn('tb gv', a({ k: 'gal', i: -1 }), 'View Gallery'));
       return '<nav class="band' + (cells.length > 12 ? ' b7' : '') + '" aria-label="Topics">' + cells.join('') + '</nav>';
     }
+    /* Revision 19.10 (owner, 20 Dec), Botanic Dual Plush: a topic's picture or film (not wide: up to 1.55 to 1) is drawn as large as its place allows, with the text beside it instead of
+       under it. scaleFig scales a figure whole (size, words, markers, hot spots) so nothing on it moves against the picture. */
+    function scaleFig(f, bw, bh) {
+      var k = Math.min(bw / f.w, bh / f.h, 1.7), r = function (n) { return Math.round(n * k * 10) / 10; }, o = {}, i;
+      for (i in f) { if (Object.prototype.hasOwnProperty.call(f, i)) o[i] = f[i]; }
+      o.w = r(f.w); o.h = r(f.h);
+      if (f.labels) o.labels = f.labels.map(function (l) { var c = {}, j; for (j in l) { if (Object.prototype.hasOwnProperty.call(l, j)) c[j] = l[j]; } c.x = r(l.x); c.y = r(l.y); if (l.size != null) c.size = r(l.size); return c; });
+      if (f.links) o.links = f.links.map(function (l) { var c = {}, j; for (j in l) { if (Object.prototype.hasOwnProperty.call(l, j)) c[j] = l[j]; } c.x = r(l.x); c.y = r(l.y); c.w = r(l.w); c.h = r(l.h); return c; });
+      return o;
+    }
     function reading() {
       var t = C.topics[S.at.t], q = qOf(S.at), dd = S.at.tab === 'dd', p = Math.min(S.at.p || 0, q.dd.length - 1);
       var h = band() + '<div class="lc"><h2 class="lh">' + esc(t.title) + '</h2>' + (S.at.t === 0 && !DP ? btn('lk cmo', a({ k: 'step', role: 'size' }), 'Custom Made to Order ' + IC.ch) : '') + '<ul class="ql' + (t.qs.length > 7 ? ' dn' : '') + '">';
       t.qs.forEach(function (x, i) { var on = i === S.at.q; h += '<li>' + btn('qb' + (on ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'qa' }) + (on ? ' aria-current="true"' : ''), '<span>' + esc(x.label) + '</span>' + IC.ch) + '</li>'; });
       h += '</ul>' + btn('fb sm all', a({ k: 'all', p: C.topics[S.at.t].page || 0 }), 'All Topics') + '</div>';
-      h += '<div class="cc"><div class="tabs" role="tablist" aria-label="Answer">' + btn('tab' + (!dd ? ' on' : ''), 'role="tab" aria-selected="' + !dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
+      var fig = dd && q.dd[p].fig ? q.dd[p].fig : q.fig;
+      var side = DP && !(q.lay && !dd) && fig && fig.w / fig.h <= 1.55;   /* Revision 19.10: the picture or film large on the left, the text beside it */
+      if (side) fig = scaleFig(fig, 400, fig.preview ? 292 : 322);
+      h += '<div class="cc' + (side ? ' sd' : '') + '"><div class="tabs" role="tablist" aria-label="Answer">' + btn('tab' + (!dd ? ' on' : ''), 'role="tab" aria-selected="' + !dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
         btn('tab' + (dd ? ' on' : ''), 'role="tab" aria-selected="' + dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: 0 }) + (q.dd.length ? '' : ' disabled'), 'Deep Dive') + '</div>';
       h += '<h1 class="qt">' + esc(q.title) + '</h1>';
-      var fig = dd && q.dd[p].fig ? q.dd[p].fig : q.fig;
       h += '<div class="qf' + (q.lay && !dd ? ' lq' : '') + '">' + (q.lay && !dd ? layerCompact() : fig && fig.preview ? '<div class="pvw in">' + preview({ w: fig.w, h: fig.h }) + '</div>' : figure(fig, q.figAlt, 'qa')) + '</div>';
       h += '<div class="row' + (q.row.length === 1 ? ' one' : '') + '">' + q.row.map(function (b, i) {
         if (b.film) return btn('fb dk', 'data-film', IC.pl + esc(b.text));
         return b.to ? btn('fb' + (q.row.length === 1 ? ' wide' : ''), a(b.to), esc(b.text) + ' ' + IC.ch) : '';
       }).join('') + '</div>';
       if (!dd) {
-        h += '<p class="lead">' + rich(q.lead) + '</p>';
+        h += (side ? '<div class="sc">' : '') + '<p class="lead">' + rich(q.lead) + '</p>' + (side ? '</div>' : '');
         h += '<div class="ft">' + (q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: 0 }), 'Read the Full Answer ' + IC.ch) : '<span></span>') + btn('fb', a({ k: 'fit' }), 'Is It for Me?') + '</div>';
       } else {
         var part = q.dd[p];
-        h += '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body' + (/\n/.test(part.b) ? ' two' : '') + '">' + rich(part.b) + '</p>';
+        h += (side ? '<div class="sc">' : '') + '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body' + (/\n/.test(part.b) ? ' two' : '') + '">' + rich(part.b) + '</p>' + (side ? '</div>' : '');
         h += '<div class="ft">' + (p > 0 ? btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p - 1 }), 'Previous') : btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer')) +
           (p + 1 < q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p + 1 }), 'Next <i>/</i> ' + esc(q.dd[p + 1].h)) : btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Back to ' + esc(q.label))) + '</div>';
       }

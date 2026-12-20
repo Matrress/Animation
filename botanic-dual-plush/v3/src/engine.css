@@ -639,3 +639,17 @@
 .hmb.on{background:var(--sel)}
 .sig.hh{left:80u}.sig.hh .n2{font-size:14u}
 .pt .hmb{left:752u;top:19u}.pt .sig.hh{left:30u}
+
+/* Revision 19.10 (owner, 20 Dec), Botanic Dual Plush: a topic's picture or film (up to 1.55 to 1) is drawn as large as its place allows, 400 units wide, with the text beside it.
+   The buttons stand under it; the footer buttons keep their place. Wider pictures and films keep the strip over the text. */
+.dp .cc.sd .qf{left:34u;top:152u;width:400u;height:338u;align-items:flex-start;justify-content:center}
+.dp .cc.sd .qf .pvw.in{align-items:center}
+.dp .cc.sd .row{left:34u;top:496u;width:400u;flex-direction:column;gap:8u}
+.dp .cc.sd .row .fb,.dp .cc.sd .row .fb.dk{flex:none;width:100%;height:42u;border-radius:21u}
+.dp .cc.sd .sc{position:absolute;left:462u;top:158u;width:262u;height:482u}
+.dp .cc.sd .sc .lead,.dp .cc.sd .sc .part,.dp .cc.sd .sc .body{position:static;width:100%;left:auto;top:auto}
+.dp .cc.sd .sc .lead{font-size:22.5u;line-height:1.3}
+.dp .cc.sd .sc .part{display:block;margin:0 0 10u}
+.dp .cc.sd .sc .part h2{font-size:21u;line-height:1.2}
+.dp .cc.sd .sc .part .pn{font-size:16u;margin-top:4u}
+.dp .cc.sd .sc .body{font-size:21u;line-height:1.3}
