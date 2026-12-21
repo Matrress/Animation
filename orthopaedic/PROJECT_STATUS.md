@@ -5,9 +5,15 @@
 - Branch: `claude/orthopaedic-r08` in `Matrress/Animation`
 - Last update: 19 Dec 2026, Claude Code session `session_012wczzzKwUWbHKavWiTj7A5`
 
-## Revision 10 (21 Dec 2026): depth buttons from Martin's picture. Built and tested offline, **not published**
+## Revision 10 (21 Dec 2026): depth buttons from Martin's picture. Built, tested offline and **published on Martin's approval ("Да, публикувай Rev10 на живо", 21 Dec 2026)**
 
-The three cutaways of "Choose Your Orthopaedic Mattress Height" (17, 20, 25 cm) are the only selecting options of the DEPTH choice, as three equal picture buttons, in the Interactive View and in the Classic View. Words are live text, selection, prices and cart stay native. Full record: `REVIEW-R10.md`. Live is still Revision 09.1; publishing needs Martin's explicit word.
+The three cutaways of "Choose Your Orthopaedic Mattress Height" (17, 20, 25 cm) are the only selecting options of the DEPTH choice, as three equal picture buttons, in the Interactive View and in the Classic View. Words are live text, selection, prices and cart stay native. Full record: `REVIEW-R10.md`. Live now.
+
+| Step | State |
+|---|---|
+| Media + TV file | Bridge PR [Matrress/divine-siteground-bridge#153](https://github.com/Matrress/divine-siteground-bridge/pull/153) merged (`2de12a8`), workflow run 50739518145 **success**. The three depth pictures and `orthopaedic-tv-a66b1d1248fab7011bb8.js` served by media.divinedunlop.com/ddtv/ **byte-identical** to `dist/` |
+| Product description | Written through the bridge (upload `d0e76acb…`, source sha256 `156cdadc…`, 108 999 B). Previous description (09.1) sha256 `9208ac56…`; bridge backup `product-644846882-7aef3c144dcba2d95f24d97d.json`. Ecwid stores 108 730 characters, equal to the source after its `&amp;` → `&` / `&quot;` → `"` normalisation (the apply tool reports "readback differs" for that reason only) = `standard/dist/orthopaedic-description.ecwid-stored.html`. Options and prices unchanged (DEPTH 0 / +£99 / +£150, Cashmere +£77) |
+| Live checks (21 Dec) | TV loads `orthopaedic-tv-a66b1d1…` and the three pictures (200); depth step 3 cards, pictures 880 px, pick 20 → shop select "H - 20 cm (+£99)". Classic: 3 live buttons, pick 25 → "H -25 cm (+£150)", no overflow, no broken picture. iPhone 13: 3 static cards, no overflow. Other four models load their own TV files as before. Add to Bag never pressed |
 
 ## Revision 09: built, tested offline and published on Martin's approval ("Да, публикувай Revision 09 на живо")
 

@@ -1,6 +1,6 @@
 # Orthopaedic Coconut Coir · Revision 10 review package
 
-Branch `claude/orthopaedic-r10` (from `claude/orthopaedic-r09`). **Nothing is published.** Live today is Revision 09.1. Publishing needs Martin's explicit word for this revision.
+Branch `claude/orthopaedic-r10` (from `claude/orthopaedic-r09`). **Published 21 Dec 2026** on Martin's explicit approval ("Да, публикувай Rev10 на живо"); record in `PROJECT_STATUS.md`.
 
 Brief (Martin, 21 Dec 2026): in the DEPTH choice of the Orthopaedic Coconut Coir model use only the three pictures of "Choose Your Orthopaedic Mattress Height" (17, 20, 25 cm) as the selecting options, as buttons, optimised technically and visually. Only this model, all its modules. No other change.
 
@@ -49,7 +49,7 @@ Build outputs: `dist/orthopaedic-tv-a66b1d1248fab7011bb8.js` (342 556 B, 28 medi
 - Classic: 17 / 20 / 25 clicks drive the native DEPTH select (+£99 / +£150 / included); desktop, iPad and a 700 px window without overflow; static cards on iPhone 13 (321 px) without overflow or broken pictures.
 - Full regression on the rebuilt preview (21 Dec 2026): `combo.cjs` 264 / 264 combinations in sync, 0 errors; `crawl.cjs` 4 shards, 0 page errors; `classic.cjs` no errors, no horizontal overflow on phone. Build guard for the host strings proven (an injected "Firm Side" fails the build).
 
-## Publishing (only on Martin's explicit word)
+## Publishing (done 21 Dec 2026)
 
 1. Bridge branch with four jobs: three media files and `orthopaedic-tv-a66b1d1248fab7011bb8.js`; draft PR → ready → merge → workflow; compare served files byte for byte.
 2. Ecwid description of product 644846882 with `standard/dist/orthopaedic-description.html` (upload ticket, verify, preview, apply `APPLY_PRODUCT_644846882`); stored copy is compared after Ecwid's `&amp;` → `&` normalisation.
