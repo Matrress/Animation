@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { patchHostHome } from '../botanic-dual-plush/v3/src/host-home.mjs';
 import { rev09, FORBIDDEN09 } from './src/r09-content.mjs';
 import { patchEngine09, HERO09 } from './src/r09-engine.mjs';
+import { rev10 } from './src/r10-content.mjs';
+import { patchEngine10 } from './src/r10-engine.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), REPO = path.join(HERE, '..');
 const DIST = path.join(HERE, 'dist'), MEDIA = path.join(HERE, 'source', 'media-web');
@@ -107,7 +109,7 @@ function routes(C) {   /* every route of the content leads somewhere real */
 
 function compile() {
   const C = JSON.parse(fs.readFileSync(path.join(HERE, 'source', 'owner', 'content-owner-firm-safe.json'), 'utf8'));
-  const log = fixContent(C).concat(rev09(C));
+  const log = fixContent(C).concat(rev09(C)).concat(rev10(C));
   /* the firmness figures of the owner's page are development values: shown only once confirmed (source/r09/firmness-reference.json) */
   { const ref = JSON.parse(fs.readFileSync(path.join(HERE, 'source', 'r09', 'firmness-reference.json'), 'utf8')); if (ref.verified === true) C.firmness.values = ref.levels; }
   forbidden(C); routes(C);
@@ -135,7 +137,7 @@ function engine(C) {
   let e = fs.readFileSync(path.join(REPO, 'botanic-dual-plush', 'v3', 'src', 'engine.js'), 'utf8');
   const cssText = css(fs.readFileSync(path.join(REPO, 'botanic-dual-plush', 'v3', 'src', 'engine.css'), 'utf8'));
   /* E1. the owner's Revision 07 skin (Orthopaedic-07.html, var skin): Chillax hierarchy, coconut colour roles, the two icons, layout fine-tuning */
-  const skin = fs.readFileSync(path.join(HERE, 'source', 'skin-r07.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho-r09.css'), 'utf8');
+  const skin = fs.readFileSync(path.join(HERE, 'source', 'skin-r07.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho-r09.css'), 'utf8') + '\n' + fs.readFileSync(path.join(HERE, 'src', 'ortho-r10.css'), 'utf8');
   e = once(e, '__CSS__', JSON.stringify(cssText + css(skin)), 'css');
   e = once(e, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
   /* E2. no Revision 18 product data for this model: the cover swatches take the owner's fabric photographs; no Dual Plush finish drawings */
@@ -170,6 +172,8 @@ function engine(C) {
     'H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick, calc: stdCalc });', 'attach');
   /* E10-E14. Revision 09: the firmness guide and the Explore design (src/r09-engine.mjs) */
   e = patchEngine09(e, once, C);
+  /* E15. Revision 10: the depth selection as the owner's three pictures (src/r10-engine.mjs) */
+  e = patchEngine10(e, once);
   e = once(e, '  /* BOTANIC EXPERIENCE, VERSION 3', '  /* ORTHOPAEDIC COCONUT COIR (Revision 09) on the shared V3 engine: every Orthopaedic change is a counted patch of orthopaedic/build-ortho.mjs.\n     BOTANIC EXPERIENCE, VERSION 3', 'engine header');
   if (/__(CSS|DATA|D18|FIN|STANDARD_VIEW)__/.test(e)) throw new Error('a placeholder is left in the engine');
   return e;
