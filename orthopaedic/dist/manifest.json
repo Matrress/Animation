@@ -1,14 +1,17 @@
 {
  "model": "orthopaedic",
  "product": 644846882,
- "tv": "orthopaedic-tv-38343f359cd6c0fecb1c.js",
- "bytes": 337748,
- "sha256": "38343f359cd6c0fecb1c48d7868333a9b1412a46c1b60ac8c58755a8c0893918",
+ "tv": "orthopaedic-tv-a66b1d1248fab7011bb8.js",
+ "bytes": 342556,
+ "sha256": "a66b1d1248fab7011bb836ba18465872b07c044e79faebca70fcc19a3238fc45",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
  },
  "media": {
+  "depth-17.webp": "orthopaedic-af996decf5ec526bd550.webp",
+  "depth-20.webp": "orthopaedic-e9d972325d322d38b48d.webp",
+  "depth-25.webp": "orthopaedic-7f7a7024dee6553fd3b8.webp",
   "p-tapping.jpg": "orthopaedic-acd419ceee72d6b446ea.jpg",
   "owner-firm.webp": "orthopaedic-f6064c4b175e77d28a72.webp",
   "owner-safe.webp": "orthopaedic-87b79bb16d98121618b5.webp",
@@ -60,6 +63,7 @@
   "depth step: \"Coconut Deck Side for deck comfort, Extra Firm Safe Side for more adaptation. Compare 17, 20 and 25 cm before choosing.\" -> \"Coconut Deck Side for deck comfort, Extra Firm Safe Side for controlled adaptation. Compare 17, 20 and 25 cm before choosing.\"",
   "studies[1].alt: \"Martin’s original comparison: three mattress heights, each with Coconut Deck Side and Extra Firm Safe Side\" -> \"Three mattress heights, each with its Coconut Deck Side and Extra Firm Safe Side\"",
   "firmness: the firmness guide (scale, three principles, two faces, who it is for); reference values withheld until confirmed",
-  "latex: 5 strings now name 100% Organic Dunlop Latex / organic Dunlop latex"
+  "latex: 5 strings now name 100% Organic Dunlop Latex / organic Dunlop latex",
+  "depth selection: 17 / 20 / 25 cm carry the owner's three pictures, their layers and notes (the buttons of the DEPTH choice)"
  ]
 }

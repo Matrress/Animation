@@ -43,9 +43,16 @@
       }
       if (r === 'depth') {
         if (!D.depths.length) return '';
-        return '<div class="pk-row pk-n' + Math.max(2, D.depths.length) + '">' + D.depths.map(function (d) { var on = !!S.depth && String(S.depth.cm) === String(d.cm), ln = M.depths && M.depths[d.cm] ? M.depths[d.cm].line : '';
-          return stdBtn('depth', String(d.cm), on, 'pk-dp', '<span class="pk-art">' + stdDepthIcon(d.cm) + '</span><b>' + d.cm + ' cm</b>' + (ln ? '<span>' + esc(ln) + '</span>' : '') + '<small>' + stdInch(d.cm) + ' in' + (d.mod != null ? ' · ' + stdPlain(d.mod) : '') + '</small>'); }).join('') + '</div>' +
-          '<p class="pk-now">' + (S.depth ? 'Your depth: <b>' + S.depth.cm + ' cm</b>.' : 'No depth chosen yet.') + ' Every depth has two usable Extra Firm sides: the Firm Side and, turned over, the Safe Side. The same choice as the shop\'s DEPTH selector.</p>';
+        /* Revision 10: the owner's three cutaway pictures are the buttons (picture, title and price difference, core, layers, note); the press is
+           the same data-pk="depth" as before, the host sets the shop's own DEPTH select */
+        return '<div class="pk-row pk-dpr">' + D.depths.map(function (d) { var on = !!S.depth && String(S.depth.cm) === String(d.cm), w = (M.depths && M.depths[d.cm]) || {};
+          return stdBtn('depth', String(d.cm), on, 'pk-dp' + (w.pic ? ' pk-dpp' : ''),
+            '<span class="pk-art">' + (w.pic ? '<img src="' + esc(w.pic) + '" alt="" loading="lazy" decoding="async">' : stdDepthIcon(d.cm)) + '</span>' +
+            '<span class="pk-dh"><b>' + esc(w.name || d.cm + ' cm') + '<i>' + stdInch(d.cm) + ' in</i></b>' + (d.mod != null ? '<small>' + stdPlain(d.mod) + '</small>' : '') + '</span>' +
+            (w.core ? '<span class="pk-dk">' + esc(w.core) + '</span>' : (w.line ? '<span class="pk-dk">' + esc(w.line) + '</span>' : '')) +
+            (w.layers && w.layers.length ? '<span class="pk-dy">' + w.layers.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('') + '</span>' : '') +
+            (w.note ? '<span class="pk-dn">' + esc(w.note) + '</span>' : '')); }).join('') + '</div>' +
+          '<p class="pk-now">' + (S.depth ? 'Your depth: <b>' + S.depth.cm + ' cm</b>.' : 'No depth chosen yet.') + ' Every depth has two usable Extra Firm sides: the Coconut Deck Side and, turned over, the Extra Firm Safe Side. The same choice as the shop\'s DEPTH selector.</p>';
       }
       if (r === 'cover') {
         if (!D.covers.filter(Boolean).length) return '';

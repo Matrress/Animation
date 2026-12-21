@@ -77,7 +77,20 @@ function recolour(css) {
 /* the supplement: only what Botanic's sheet has no rule for (the owner's cutaways, the two faces, the closer looks, the fixed firmness) */
 function extraCss() {
   const T = `#${P}-top.dd-std`;
-  return `${T} .oc-f{margin:14px 0 6px}${T} .oc-f img{display:block;width:100%;height:auto;border-radius:10px;background:#FFFFFF;border:1px solid #E7E3E2}${T} .oc-f figcaption{margin-top:6px;font-size:13px;color:#594030}` +
+  const DPN = `${T} .pk-dpr{grid-template-columns:minmax(0,1fr)}${T} .pk-dpp{display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:12px;row-gap:3px;align-content:start;align-items:start}${T} .pk-dpp>.pk-art{grid-column:1;grid-row:1/span 4;align-self:start;margin:0}${T} .pk-dpp>.pk-dh,${T} .pk-dpp>.pk-dk,${T} .pk-dpp>.pk-dy,${T} .pk-dpp>.pk-dn{grid-column:2}`;
+  const depthCss = `${T} .pk-dpr{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}` +
+    `${T} [data-dd-pick="depth"]{container:dpk/inline-size}` +
+    `${T} .pk-dp.pk-dpp{padding:8px 8px 10px;gap:3px;align-items:stretch;text-align:left}` +
+    `${T} .pk-dpp .pk-art{padding:0;margin:0 0 4px;overflow:hidden;border-radius:8px;background:#EBE3D9}${T} .pk-dpp .pk-art img{display:block;width:100%;height:auto}` +
+    `${T} .pk-dpp .pk-dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:8px}` +
+    `${T} .pk-dpp .pk-dh b{font-size:16px;line-height:1.2}${T} .pk-dpp .pk-dh b i{font-style:normal;font-weight:400;font-size:12px;opacity:.85;margin-left:6px}${T} .pk-dpp .pk-dh small{font-size:12.5px;white-space:nowrap}` +
+    `${T} .pk-dpp .pk-dk{font-size:12.5px;line-height:1.3;opacity:.92}` +
+    `${T} .pk-dpp .pk-dy{display:flex;flex-direction:column;gap:1px;margin-top:2px}${T} .pk-dpp .pk-dy span{position:relative;padding-left:11px;font-size:12.5px;line-height:1.3}` +
+    `${T} .pk-dpp .pk-dy span::before{content:'';position:absolute;left:1px;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor}` +
+    `${T} .pk-dpp .pk-dn{margin-top:auto;padding-top:5px;font-size:12px;line-height:1.3;font-style:italic;opacity:.92}` +
+    `${T} .pk-dpf{cursor:default}${T} .pk-dpf:hover{transform:none;box-shadow:none}` +
+    `@container dpk (max-width:619px){${DPN}}@media(max-width:560px){${DPN}}`;
+  return depthCss + `${T} .oc-f{margin:14px 0 6px}${T} .oc-f img{display:block;width:100%;height:auto;border-radius:10px;background:#FFFFFF;border:1px solid #E7E3E2}${T} .oc-f figcaption{margin-top:6px;font-size:13px;color:#594030}` +
     `${T} .oc-f.oc-ph img{background:#F3E8C9;border:0}` +
     `${T} .oc-cut img{background:#FFFFFF}${T} .oc-ly{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}${T} .oc-ly li{background:#FAF7ED;border:1px solid #E7E3E2;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;color:#3C2313}` +
     `${T} .oc-ly b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#543620}${T} .oc-ly small{display:block;color:#594030}` +
@@ -179,7 +192,9 @@ const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd
 const placed = new Set();
 const take = (t, i, mode, noLead) => { placed.add(t + '.' + i); return qBlock(t, i, mode, noLead); };
 const famCards = `<div class="dd-g dd-n2">` + FAMS.map(([n, lo, hi]) => { const ss = sizes.filter((s) => s.w >= lo && s.w <= hi); return ss.length ? `<div class="dd-c"><p class="k-n">${n}</p><p class="k-d">${ss.map((s) => `${esc(s.name)} · ${s.w} × ${s.l} cm`).join('<br>')}</p></div>` : ''; }).join('') + '</div>';
-const depthCards = `<div class="dd-g dd-n3">${depths.map((d) => `<div class="dd-c"><p class="k-cm">${d}</p><p class="k-in">cm · ${inch(d)} inches</p><p class="k-n">${esc(M.depths[d].line)}</p></div>`).join('')}</div>`;
+/* Revision 10: the depth choice is the owner's three cutaway pictures. This is the page as written (no script): the same cards as the buttons the host
+   draws over it (src/standard-view.js stdPick), without a press. */
+const depthCards = `<div class="pk-row pk-dpr">${depths.map((d) => { const w = M.depths[d]; return `<div class="pk-c pk-dp pk-dpp pk-dpf"><span class="pk-art"><img src="${esc(src(w.pic))}" alt="${esc(w.alt)}" loading="lazy" decoding="async" width="880" height="596"></span><span class="pk-dh"><b>${esc(w.name)}<i>${inch(d)} in</i></b></span><span class="pk-dk">${esc(w.core)}</span><span class="pk-dy">${w.layers.map((l) => `<span>${esc(l)}</span>`).join('')}</span><span class="pk-dn">${esc(w.note)}</span></div>`; }).join('')}</div>`;
 const covFigs = `<div class="dd-g dd-cov dd-n4">${COV.map((c, i) => `<figure class="dd-cv"><img src="${esc(src(C.coverTex[i]))}" alt="${esc(c)} cover fabric" loading="lazy" decoding="async"><figcaption><strong>${esc(c)}</strong> ${rich(topics[T_COV].qs[i].lead)}</figcaption></figure>`).join('')}</div>`;
 const sp = C.stepPages.depth;
 const select = `<p class="dd-grp">Choose your mattress</p>` +
@@ -271,6 +286,8 @@ for (const id of [`${P}-top`, `${P}-top-head`, `${P}-bar`, `${P}-size`, `${P}-he
 const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) throw new Error('duplicate ids: ' + dup.join(','));
 for (const m of html.matchAll(/data-dd-jump="([^"]+)"/g)) if (!ids.includes(m[1])) throw new Error('a jump goes nowhere: ' + m[1]);
 for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(m[1])) throw new Error('an anchor goes nowhere: ' + m[1]);
+// Revision 10 guard: the host runtime's own strings (src/standard-view.js, filled into the page by the picker) obey the same wording rules.
+{ const src = fs.readFileSync(new URL('../src/standard-view.js', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1'); const hit = FORBIDDEN09.filter((re) => re.test(src)); if (hit.length) throw new Error('Revision 09 wording in src/standard-view.js: ' + hit.join(' ')); }
 { const bad = [/Firm\+/, /Safe Firm/, /Hard Extra Firm/, /soft side/i, /\bMax\b/, /contact-us/, ...FORBIDDEN09]; const txt = html.replace(/<style>[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, ' ').replace(/(src|href|data-[a-z-]+)="[^"]*"/g, ''); const hit = bad.filter((re) => re.test(txt)); if (hit.length) throw new Error('Revision 08 / 09 wording in the description: ' + hit.join(' ')); }
 const allQ = topics.reduce((n, t) => n + t.qs.length, 0), shownQ = new Set([...html.matchAll(/id="bp-q-(\d+)-(\d+)"/g)].map((m) => m[1] + '.' + m[2]));
 for (const k of [T_TWO + '.0', T_TWO + '.1']) shownQ.add(k);   /* the two faces are shown whole in the Firm Side & Safe Side section */

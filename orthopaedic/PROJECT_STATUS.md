@@ -5,6 +5,10 @@
 - Branch: `claude/orthopaedic-r08` in `Matrress/Animation`
 - Last update: 19 Dec 2026, Claude Code session `session_012wczzzKwUWbHKavWiTj7A5`
 
+## Revision 10 (21 Dec 2026): depth buttons from Martin's picture. Built and tested offline, **not published**
+
+The three cutaways of "Choose Your Orthopaedic Mattress Height" (17, 20, 25 cm) are the only selecting options of the DEPTH choice, as three equal picture buttons, in the Interactive View and in the Classic View. Words are live text, selection, prices and cart stay native. Full record: `REVIEW-R10.md`. Live is still Revision 09.1; publishing needs Martin's explicit word.
+
 ## Revision 09: built, tested offline and published on Martin's approval ("Да, публикувай Revision 09 на живо")
 
 - Built: `dist/orthopaedic-tv-11d6b7c355e67a97fd72.js` (deterministic), 25 media (7 new or changed), `standard/dist/orthopaedic-description.html` (104 931 B, sha256 `ca22418b…`), `firmness/orthopaedic-coconut-firmness-r09.html`.
