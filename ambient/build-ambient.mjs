@@ -78,8 +78,6 @@ function routes(C) {   /* every route of the content leads somewhere real */
 function compile() {
   const C = content(), models = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'models.json'), 'utf8'));
   C.fit.items.forEach((it) => { if (it.more) it.more = [].concat(it.more).map((m) => { if (!models[m.model]) throw new Error('no address for ' + m.model); return { text: m.text, to: { k: 'external', url: models[m.model] } }; }); });
-  const g = JSON.parse(fs.readFileSync(path.join(HERE, 'source', 'firmness-guide.json'), 'utf8'));
-  if (g.verified === true) C.model.firmness.bands.forEach((b) => { if (!g.show || !g.show[b.key]) throw new Error('firmness guide: no confirmed range for ' + b.key); b.label = g.show[b.key]; });
   forbidden(C); routes(C);
   const used = new Set();
   const pic = (k) => { const f = IMG[k]; if (!f) throw new Error('no picture for key ' + k); used.add(f); return '__BASE__' + f; };

@@ -12,13 +12,24 @@ const DEPTH_NEW = String.raw`        h += '<div class="dl dpx"><div class="dpg">
             (w.core ? '<span class="dpk">' + esc(w.core) + '</span>' : '') + (w.note ? '<span class="dpn">' + esc(w.note) + '</span>' : '') + '<span class="dpp">' + delta(d.mod) + '</span>'); });
         h += '</div></div>';
 `;
-const HOLD = String.raw`      } else if (s.kind === 'firmness' && M.firmness.rule === 'hold') {   /* Ambient: no weight field and no suggestion until the owner confirms one set of ranges */
-        h += '<h2 class="s2">Four Firmness Levels</h2>' + how('<b>Tap a firmness to select it.</b>') + '<div class="fc n4">';
-        M.firmness.bands.forEach(function (b, k) { var on = S.firmness === b.key;
+const TABLE = String.raw`      } else if (s.kind === 'firmness' && M.firmness.rule === 'table') {   /* Ambient: the owner's weight table (Botanic's), one field, four native choices */
+        var sq = suggestion();
+        h += '<h2 class="s2">Find Your Firmness</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="' + esc(S.kg) + '"></label><p class="sgl" aria-live="polite">' + sugLine(sq) + '</p></div>' + how('<b>Tap a firmness to select it.</b>') + '<div class="fc n4">';
+        M.firmness.bands.forEach(function (b, k) { var on = S.firmness === b.key, rec = sq && !sq.outside && sq.i === k;
           if (!(b.key in D.firmMod)) return;   /* only what the shop offers */
-          h += btn('lv lf' + (on ? ' on' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', lvDots(k) + '<b>' + esc(b.title) + '</b><span class="sh2">' + esc(b.show) + '</span>' + lvBar(k, 4) + '<span class="rg">' + esc(b.label) + '</span><span class="pr">' + delta(D.firmMod[b.key]) + '</span>' + (on ? '<em class="tag on">' + IC.ok + ' Selected</em>' : '')); });
+          h += btn('lv lf' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', lvDots(k) + '<b>' + esc(b.title) + '</b><span class="sh2">' + esc(b.show) + '</span>' + lvBar(k, 4) + '<span class="rg">' + esc(b.label) + '</span><span class="pr">' + delta(D.firmMod[b.key]) + '</span>' +
+            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended' : ' Selected') + '</em>' : rec ? '<em class="tag">Recommended</em>' : '')); });
         h += '</div><div class="hold"><div><h2>' + esc(P.hold.h) + '</h2><p>' + esc(P.hold.b) + '</p></div><div class="hb">' + btn('fb dk', a({ k: 'contact' }), 'Contact Us') + btn('fb', a(P.order.to), esc(P.order.text)) + '</div></div>';
       } else if (s.kind === 'mix' || s.kind === 'firmness') {`;
+const SUGLINE = String.raw`    function sugLine(sg) {
+      if (M.firmness.rule === 'table') {
+        if (!sg) return 'Type your weight: the recommended firmness is selected for you.';
+        if (sg.outside) return 'This weight is outside the guide. Choose by hand, or ask us.';
+        var bt = M.firmness.bands[sg.i], wh = Math.round(num(S.kg)) + ' kg';
+        if (sg.specialist && S.firmness !== bt.key) return '<b>Recommended for ' + wh + ': Extra Firm.</b> It adds coconut coir and needs a flat base. Tap its card to choose it.';
+        return '<b>Recommended for ' + wh + ': ' + esc(bt.title) + '.</b> ' + (S.firmness === bt.key ? 'It is selected. You can choose any other.' : !S.firmness ? 'It is being selected for you now.' : 'You chose ' + esc(valueText('firmness')) + '.');
+      }
+`;
 const HERO = "'<div class=\"pvw\" style=\"left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '\">' + btn('heroPhoto', a({ k: 'study', i: 0 }) + ' aria-label=\"A Closer Look: ' + esc(C.studies[0].title) + '\"', '<img src=\"' + O.heroPhoto + '\" alt=\"' + esc(O.heroAlt || '') + '\" draggable=\"false\" fetchpriority=\"high\">') + '</div></section>'";
 
 export function patchEngine(e, once) {
@@ -40,7 +51,10 @@ export function patchEngine(e, once) {
   /* the steps */
   e = once(e, "h += '<div class=\"sth\"><h1>' + esc(s.title) + '</h1><p>Custom Made to Order <i>/</i> Step '", "h += '<div class=\"sth\"><h1>' + esc(s.title) + '</h1>' + (s.kind === 'depth' ? how('<b>Tap a depth to select it.</b>') : '') + '<p>Custom Made to Order <i>/</i> Step '", 'depth hint');
   e = once(e, DEPTH_OLD, DEPTH_NEW, 'depth step');
-  e = once(e, "      } else if (s.kind === 'mix' || s.kind === 'firmness') {", HOLD, 'firmness on hold');
+  e = once(e, "      } else if (s.kind === 'mix' || s.kind === 'firmness') {", TABLE, 'firmness by the table');
+  e = once(e, "      if (M.firmness.rule === 'dual') return { i: kg < 60 ? 0 : kg < 95 ? 1 : 2 };\n", "      if (M.firmness.rule === 'dual') return { i: kg < 60 ? 0 : kg < 95 ? 1 : 2 };\n      if (M.firmness.rule === 'table') { var mx = M.firmness.max, ti = kg <= mx[0] ? 0 : kg <= mx[1] ? 1 : kg <= mx[2] ? 2 : 3; return { i: ti, specialist: ti === 3 }; }   /* Extra Firm costs more and needs a flat base: recommended, never chosen for the customer */\n", 'weight table');
+  e = once(e, '    function sugLine(sg) {\n', SUGLINE, 'suggestion line');
+  e = once(e, ", recommended by the Dunlop regulation. The shop\\'s option is set.'", ", recommended for your weight. The shop\\'s option is set.'", 'toast');
   /* Is It for Me?: links to the other models */
   e = once(e, "'\"><h2>' + esc(it.h) + '</h2><p>' + rich(it.b) + '</p></section>'; }).join('') + '</div>';", "'\"><h2>' + esc(it.h) + '</h2><p>' + rich(it.b) + '</p>' + (it.more ? '<p class=\"fml\">' + [].concat(it.more).map(function (m) { return btn('lk', a(m.to), esc(m.text) + ' ' + IC.ch); }).join('') + '</p>' : '') + '</section>'; }).join('') + '</div>';", 'fit links');
   return e;

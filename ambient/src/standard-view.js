@@ -47,7 +47,7 @@
             (w.note ? '<span class="pk-dn">' + esc(w.note) + '</span>' : '')); }).join('') + '</div>' +
           '<p class="pk-now">' + (S.depth ? 'Your depth: <b>' + S.depth.cm + ' cm</b>.' : 'No depth chosen yet.') + ' The quilted cover is included in the height. The same choice as the shop\'s DEPTH selector.</p>';
       }
-      if (r === 'firmness') {   /* four native levels; no recommendation and no weight calculator until the ranges are confirmed (M.firmness.rule 'hold') */
+      if (r === 'firmness') {   /* four native levels with the owner's weight table */
         var B = M.firmness.bands.filter(function (b) { return b.key in D.firmMod; }); if (!B.length) return '';
         return '<div class="pk-row pk-n4">' + B.map(function (b, k) { var on = S.firmness === b.key;
           return stdBtn('firmness', b.key, on, 'pk-fm', '<b>' + esc(b.title) + '</b><span class="pk-dk">' + esc(b.show) + '</span><span class="pk-dk">' + esc(b.label) + '</span><small>' + stdPlain(D.firmMod[b.key]) + '</small>'); }).join('') + '</div>' +

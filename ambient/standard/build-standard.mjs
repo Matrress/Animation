@@ -150,7 +150,7 @@ const title = `<span class="dd-title__b"><span class="dd-bo">Ambient</span><span
 const key6 = ['100% Natural Dunlop Latex', 'Optimised Density', '7-Zone Support', 'Depths 16 / 18 / 20 / 26 cm', 'Custom Made to Order', 'Two Latex Pillows Included'];
 const COV = C.fabrics;
 const glance = [['Material', '100% Natural Dunlop Latex<small>Extra Firm also includes 2 cm of coconut coir</small>'], ['Depths', '16 / 18 / 20 / 26 cm<small>14 / 16 / 18 / 24 cm inside the cover</small>'],
-  ['Firmness', 'Soft · Medium · Firm · Extra Firm<small>About 55, 65 and 72 kg/m³. Extra Firm is Firm latex with coir</small>'], ['Cover Options', COV.map(esc).join(' · ')],
+  ['Firmness', 'Soft · Medium · Firm · Extra Firm<small>Up to 48, 49–83, 84–114, 115 kg and over</small>'], ['Cover Options', COV.map(esc).join(' · ')],
   ['Included', 'Two Classic latex pillows<small>60 × 40 × 14 cm each</small>'], ['Made For You', 'Custom Made to Order<small>Sizes outside the list on request</small>']];
 const hero = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div class="dd-v__f"><img src="${esc(heroImg)}" alt="${esc(C.gallery[6].alt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div><figcaption>The natural latex comfort you are looking for, made more accessible.</figcaption></figure></div>`;
 const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">Optimised Value</p><h2 class="dd-title">${title}</h2>` +
@@ -175,11 +175,11 @@ const step = (id, role, name, sub, hint, still, rest) => `<section class="dd-t d
 const select = `<p class="dd-grp">Choose your mattress</p>` +
   step('size', 'size', 'Size', 'Choose your size', 'Choose your size in the SIZE selector beside this text.', famCards, learn('size', 'Learn more about size', take(T_MADE, 0, 'fold'))) +
   step('height', 'depth', 'Depth', sp.head, 'Choose your depth in the DEPTH selector beside this text.', depthCards, `<p class="dd-lead">${rich(sp.text)}</p>` + learn('depth', 'Learn more about the depths', [0, 1, 2].map((i) => take(T_DEPTH, i, 'fold')).join(''))) +
-  step('firmness', 'firmness', 'Firmness', 'Four levels, one personal choice', 'Choose your firmness in the FIRMNESS BY BODY WEIGHT selector beside this text.', firmCards, `<p class="dd-lead"><strong>${esc(hold.h)}.</strong> ${rich(hold.b)}</p><p class="dd-also"><a href="${esc(M.contactUrl)}" target="_blank" rel="noopener">Contact Us</a></p>` + learn('firmness', 'Learn more about firmness', [0, 1, 2].map((i) => take(T_FIRM, i, 'fold')).join(''))) +
+  step('firmness', 'firmness', 'Firmness', 'Start with your body weight', 'Choose your firmness in the FIRMNESS BY BODY WEIGHT selector beside this text.', firmCards, `<p class="dd-lead"><strong>${esc(hold.h)}.</strong> ${rich(hold.b)}</p><p class="dd-also"><a href="${esc(M.contactUrl)}" target="_blank" rel="noopener">Contact Us</a></p>` + learn('firmness', 'Learn more about firmness', [0, 1, 2].map((i) => take(T_FIRM, i, 'fold')).join(''))) +
   step('covers', 'cover', 'Covers', 'Choose your cover fabric', 'Choose your cover in the COVERS selector beside this text.', '', covFigs + learn('covers', 'Learn more about the covers', [0, 1, 2].map((i) => take(T_COV, i, 'fold')).join('')));
 
 /* ===== the topics: every question of the television, in the television's order ===== */
-const films = C.clips, filmAt = { 'Natural Latex Core': 'origin', Breathability: 'air', 'Quality & Durability': 'load' };
+const films = C.clips, filmAt = { 'Natural Latex Core': 'origin', Breathability: 'air' };
 const nav = [];
 let body = '', first = true;
 const groups = [['Why Ambient', ['Why Ambient?', 'Ambient vs Botanic', 'Natural Latex Core'], 'tg2'], ['Support and comfort', ['Comfort & Adaptation', 'Firmness Regulation', 'Height & Construction', '7-Zone System', 'Breathability', 'Latex Benefits'], 'tg2'], ['Made, checked and delivered', ['Cover System', 'Quality & Durability', 'Made to Order'], 'tg3']];

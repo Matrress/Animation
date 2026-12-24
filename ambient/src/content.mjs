@@ -1,6 +1,6 @@
 /* Ambient: every word of the television and of the Classic View (British English, 24 Dec 2026).
    Quick Answers: the owner's visual brief 06, word for word. Deep Dives: written from the Deep Dive content briefs in 06, with the facts of the
-   live description and briefs 04 and 05. Not here on purpose: weight ranges (source/firmness-guide.json), Extra Firm layer drawings, certificate
+   live description and briefs 04 and 05. Weight ranges: the Botanic table, confirmed by the owner on 24 Dec 2026 (source/firmness-guide.json). Not here on purpose: Extra Firm layer drawings, certificate
    claims, cooling, allergy, posture-correction, stretching and infant-sleep wording. Prices are never written: the shop gives them. */
 const Q = (t, q, tab) => ({ k: 'q', t, q, tab: tab || 'qa' });
 const ST = (i) => ({ k: 'study', i }), STEP = (role) => ({ k: 'step', role }), FIT = { k: 'fit' }, CONTACT = { k: 'contact' };
@@ -28,11 +28,11 @@ export function content() {
       depths: Object.fromEntries(DEPTHS.map(([d, c], i) => [d, { line: `${c} cm internal depth`, pic: 'depth-' + d, name: `${d} cm`, core: `${c} cm internal depth`,
         layers: ['1 cm quilted cover above and below'], note: ['The lowest profile.', 'A little more room to compress.', 'More latex beneath your shoulders and hips.', 'The deepest latex core.'][i],
         alt: `Drawing to scale of the ${d} cm mattress: ${c} cm of internal depth inside a quilted cover of about 1 cm above and below` }])),
-      firmness: { rule: 'hold', bands: [
-        { key: 'Soft', title: 'Soft', show: 'More give', label: 'About 55 kg/m³ latex' },
-        { key: 'Medium', title: 'Medium', show: 'Balanced response', label: 'About 65 kg/m³ latex' },
-        { key: 'Firm', title: 'Firm', show: 'More resistance', label: 'About 72 kg/m³ latex' },
-        { key: 'Extra Firm', title: 'Extra Firm', show: 'Coir reinforcement', label: 'Flat base only', warn: 1 }] },
+      firmness: { rule: 'table', max: [48, 83, 114], bands: [
+        { key: 'Soft', title: 'Soft', show: 'More give', label: 'Up to 48 kg' },
+        { key: 'Medium', title: 'Medium', show: 'Balanced response', label: '49–83 kg' },
+        { key: 'Firm', title: 'Firm', show: 'More resistance', label: '84–114 kg' },
+        { key: 'Extra Firm', title: 'Extra Firm', show: 'Coir, flat base only', label: '115 kg and over' }] },
       film: { youtube: '8HRe0XjVPWc' },
       contactUrl: 'https://divinedunlop.com/contacts'
     },
@@ -98,7 +98,7 @@ export function content() {
           { h: 'On your side', b: 'Your weight rests on a narrow line, with the shoulder and the hip pressing deepest. The latex compresses most at those two points and keeps contact with your waist between them.' },
           { h: 'On your back', b: 'The load is spread more evenly. The pelvis is the heaviest part, so the core needs to resist there while still reaching up to the small of your back.' }] }] },
       { title: 'Firmness Regulation', page: 0, qs: [
-        { title: 'How is firmness chosen?', label: 'How firmness is chosen', lead: 'Start with your **weight and proportions**. For two sleepers, consider **each person separately**.', fig: live('cards', { cards: [{ t: 'Soft', s: 'More give' }, { t: 'Medium', s: 'Balanced response' }, { t: 'Firm', s: 'More resistance' }, { t: 'Extra Firm', s: 'Coir, flat base only' }], dots: 1 }), figAlt: 'Four firmness levels: Soft, Medium, Firm and Extra Firm',
+        { title: 'How is firmness chosen?', label: 'How firmness is chosen', lead: 'Start with your **weight and proportions**. For two sleepers, consider **each person separately**.', fig: live('cards', { cards: [{ t: 'Soft', v: 'Up to 48 kg', s: 'More give' }, { t: 'Medium', v: '49–83 kg', s: 'Balanced response' }, { t: 'Firm', v: '84–114 kg', s: 'More resistance' }, { t: 'Extra Firm', v: '115 kg and over', s: 'Coir, flat base only' }], dots: 1 }), figAlt: 'Firmness by body weight: Soft up to 48 kg, Medium 49 to 83 kg, Firm 84 to 114 kg, Extra Firm 115 kg and over',
           row: [b('Choose Firmness', STEP('firmness')), b('Between Levels?', Q(4, 2))], dd: [
           { h: 'Firmness is a relation', b: 'The same mattress feels different to two people. A heavier sleeper compresses it further, so they need more resistance to rest at the same height. That is why we begin with the body and not with the words soft or hard.' },
           { h: 'Two sleepers', b: 'Do not add your weights together. Each of you rests on your own part of the mattress, so each of you should be considered alone. If the answers differ, ask us before you order.' }] },
@@ -171,7 +171,7 @@ export function content() {
           row: [b('Contact Us', CONTACT), b('How Long It Should Last', Q(10, 1))], dd: [
           { h: 'Read the name on the document', b: 'A certificate belongs to what was tested. One may cover the latex, another a fabric, a third the way a factory works. None of them speaks for the whole mattress on its own.' },
           { h: 'Ask for the current ones', b: 'Certificates have dates. Write to us with the cover you have in mind and we will send you the documents that apply to it.' }] },
-        { title: 'How long should it last?', label: 'How long it should last', lead: 'Ambient has a **10-year core warranty** against abnormal deformation. Around **20 years** is an estimate of working life under normal use.', fig: { clip: 'load', w: 524, h: 232 }, figAlt: 'Short film, no sound: natural latex compressed again and again and recovering',
+        { title: 'How long should it last?', label: 'How long it should last', lead: 'Ambient has a **10-year core warranty** against abnormal deformation. Around **20 years** is an estimate of working life under normal use.', fig: live('bars', { head: 'The latex core, in years', rows: [{ n: 'Warranty', v: '10 years', p: 50, on: 1 }, { n: 'Estimate', v: 'around 20', p: 100 }], foot: 'The estimate assumes normal use on a suitable base.' }), figAlt: 'The latex core: a 10-year warranty and an estimated working life of around 20 years',
           row: [b('Safety and Maintenance', Q(10, 2)), b('Contact Us', CONTACT)], dd: [
           { h: 'The warranty', b: 'Ten years, for the latex core, against abnormal deformation. The textile cover is separate from it.' },
           { h: 'The estimate', b: 'Around twenty years is what we expect from the core with ordinary use on a suitable base. It is an expectation and not a second warranty: how you use and care for the mattress makes a difference.' }] },
@@ -221,14 +221,13 @@ export function content() {
     stepPages: {
       size: { links: [] },
       depth: { head: 'The same firmness at every depth', text: 'The quilted cover is included in the height. A deeper core has more room to compress around your contours; you choose firmness separately.', compare: b('Compare Depths', ST(2)), links: [] },
-      firmness: { order: b('How Is Firmness Chosen?', Q(4, 0)), hold: { h: 'Personal guidance', b: 'Start with your weight and proportions, each sleeper separately. Between two levels? Tell us your height, weight and usual sleeping position and we will help you choose.' }, links: [] },
+      firmness: { order: b('How Is Firmness Chosen?', Q(4, 0)), hold: { h: 'Between two levels?', b: 'Consider each sleeper separately. Near a boundary, tell us your height, weight and usual sleeping position and we will help you choose.' }, links: [] },
       cover: { links: [b('Compare the Covers', Q(9, 1)), b('Washing', Q(9, 2))] }
     },
     fabrics: ['Natural Cotton', 'Cotton & Wool', 'Aloe Vera Blend', 'Cashmere & Silver Ions'],
     clips: {
       origin: { id: 'v0', cap: 'Natural origin', alt: 'Short film, no sound: latex collected from the rubber tree and made into Dunlop latex foam', poster: 'postv0', file: 'https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4' },
-      air: { id: 'v1', cap: 'Air through latex', alt: 'Short film, no sound: a fine cloth lifts above perforated latex as air passes through', poster: 'postv1', file: 'https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4' },
-      load: { id: 'v2', cap: 'Repeated compression', alt: 'Short film, no sound: natural latex compressed again and again and recovering', poster: 'postv2', file: 'https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4' }
+      air: { id: 'v1', cap: 'Air through latex', alt: 'Short film, no sound: a fine cloth lifts above perforated latex as air passes through', poster: 'postv1', file: 'https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4' }
     },
     film: { poster: 'finished' }
   };
@@ -238,4 +237,4 @@ export function content() {
 
 /* what the customer must never read here (briefs 04 to 07) */
 export const FORBIDDEN = [/stretching/i, /blood/i, /spinal|spine/i, /orthop(a)?edic/i, /therap/i, /cure/i, /anti-?mite|dust mite/i, /antibacterial/i, /hypoallergenic/i, /biodegradable/i, /overheat/i, /\bcooling\b/i, /cools\b/i,
-  /oeko|eco-?institut|hohenstein|\biso\b|siemens/i, /organic/i, /guarantee/i, /best price/i, /cheap/i, /\b(47|48|49|85|87|88|110|114|115|120)\s*kg\b/i, /contact-us/i, /£/, /\u2014/];
+  /oeko|eco-?institut|hohenstein|\biso\b|siemens/i, /organic/i, /guarantee/i, /best price/i, /cheap/i, /\b(47|85|87|88|110|120)\s*kg\b/i, /contact-us/i, /£/, /\u2014/];
