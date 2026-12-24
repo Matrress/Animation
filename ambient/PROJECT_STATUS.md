@@ -34,7 +34,7 @@ Not verified: the live page, the YouTube film 8HRe0XjVPWc (closed to the build e
 
 ## Open decisions for the owner
 
-1. **Firmness by weight: decided 24 Dec 2026.** The Botanic table: up to 48 / 49 to 83 / 84 to 114 / 115 kg and over. The labels of the shop options (47 / 48 to 85 / 85 to 110 / over 120) are untouched and still differ.
+1. **Firmness by weight: decided 24 Dec 2026.** The Botanic table: up to 48 / 49 to 83 / 84 to 114 / 115 kg and over. The labels of Ambient's shop options were aligned the same day on his word: the four new labels were added, the four picture variations repointed, then the old labels removed (backups `1a1305b2a905d60b04587f97df9faf10` and `25fdb8a6b40da717910b96602dfe3916`; a plain rename could orphan the variations). The Botanic Original shop options still carry the old labels.
 2. **50 kg and 59 kg** (King, Medium): shown as indicative. Are they for the same depth and cover?
 3. **Extra Firm:** where the 2 cm of coir lies in each height is not documented, so no layer drawing is shown.
 4. **Durability film** (80 000 cycles, SIEMENS) is left out until there is a document for it.

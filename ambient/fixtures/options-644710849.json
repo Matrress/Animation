@@ -159,22 +159,22 @@
    "required": true,
    "choices": [
     {
-     "text": "Up to 47 kg / up to 7.4 st body weight – SOFT",
+     "text": "Up to 48 kg / up to 7.6 st body weight – SOFT",
      "priceModifier": 0,
      "priceModifierType": "PERCENT"
     },
     {
-     "text": "48–85 kg / 7.6–13.4 st body weight – MEDIUM",
+     "text": "49–83 kg / 7.7–13.1 st body weight – MEDIUM",
      "priceModifier": 0,
      "priceModifierType": "ABSOLUTE"
     },
     {
-     "text": "85–110 kg / 13.4–17.3 st body weight – FIRM",
+     "text": "84–114 kg / 13.2–18.0 st body weight – FIRM",
      "priceModifier": 0,
      "priceModifierType": "ABSOLUTE"
     },
     {
-     "text": "Over 120 kg / over 18.9 st body weight – EXTRA FIRM",
+     "text": "115 kg and over / 18.1 st and over body weight – EXTRA FIRM",
      "priceModifier": 88,
      "priceModifierType": "ABSOLUTE"
     }
