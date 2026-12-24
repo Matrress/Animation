@@ -101,3 +101,11 @@
 .pt .k-firmness .lv.lf{min-height:205u}
 .v3 .k-firmness .lv.lf.on .tag.on,.v3 .k-firmness .lv.lf.on .tag.on *{background:#FFFFFF;color:#234C68!important}
 .v3 .k-firmness .lv.lf.on .tag.on svg{background:none}
+
+/* six tabs on the first screen, four of them films (25 Dec 2026) */
+.v3 .otabs{width:690u}.v3 .otab{flex:1 1 auto;font-size:17.5u;padding:0 6u}
+.v3 .omode{left:790u;width:300u}.v3 .om{font-size:17.5u}
+.v3 .fig.clip[data-clip="zones"]>img.fp,.v3 .fig.clip[data-clip="zones"] video{object-position:50% 100%}
+.v3 .fig.clip[data-clip="zones"] .fcap{display:none}   /* the film carries its own zone names along the lower edge */
+.v3 .fig.clip.ct{background:#000}
+.v3 .fig.clip[data-clip="durability"] .fcap{display:none}.v3 .fig.clip[data-clip="durability"]>img.fp,.v3 .fig.clip[data-clip="durability"] video{object-position:50% 0}   /* its own words stand in the picture */

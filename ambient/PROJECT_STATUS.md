@@ -37,12 +37,12 @@ Not verified: the live page, the YouTube film 8HRe0XjVPWc (closed to the build e
 1. **Firmness by weight: decided 24 Dec 2026.** The Botanic table: up to 48 / 49 to 83 / 84 to 114 / 115 kg and over. The labels of Ambient's shop options were aligned the same day on his word: the four new labels were added, the four picture variations repointed, then the old labels removed (backups `1a1305b2a905d60b04587f97df9faf10` and `25fdb8a6b40da717910b96602dfe3916`; a plain rename could orphan the variations). Botanic Original and Bio Comfort were aligned the same way that evening (option backups `74eb8ef3dc955429375e08ec557fbab1`, `9438db8f2d3713c1589d243e87a66b78`). Botanic Dual Plush keeps its own rule (under 60 / 60 to 95 / 95 kg and over): its option now says "95 kg and over. 15 st." (backup `f5be3f6a25dbd7a79f8c94044c9f24eb`).
 2. **Density: decided 24 Dec 2026.** 55 / 64 / 72 kg/m3 (about 15% below Botanic Original), same ILD 20 / 28 / 36 / 43. The 50 kg and 59 kg example matches a 26 cm UK King core. Published the same day: divine-siteground-bridge PR 156, backup `product-644710849-cc1bbf81f70f88e46b2d5a88.json`; the previous television file stays for rollback
 3. **Extra Firm:** where the 2 cm of coir lies in each height is not documented, so no layer drawing is shown.
-4. **Durability film** (80 000 cycles, SIEMENS) is left out until there is a document for it.
+4. **Films: decided 25 Dec 2026.** The owner wants the ventilation film and the others on the first screen. Six tabs there (Ventilation, Origin and Durability are new; Adaptation plays the zones); elastic film in Comfort & Adaptation; five film windows in the Classic View. The durability film shows "80 000 cycles" and SIEMENS in the picture; our words do not repeat it, and no document for it has been seen.
 5. **Wording: decided 24 Dec 2026 for every model.** "Organic" only in titles; "Natural Latex" in specifications and text. See `../wording/`.
 5. **Wording:** the Ambient briefs say "100% Natural"; the decision of 19 Dec for every model was "100% Organic Dunlop Latex". The briefs were followed.
 6. **Warranty** (10 years, core) and test documents: taken from the briefs, documents not seen.
 
-Held back: the 7-zone film and `7-zones.webp` (medical and allergy claims inside the picture), the adjustable-bed film, `Untitled.svg` (older brand line), claims of the old description. The old description is in `backup/`.
+The zones: `tools/zones-film.py` cuts a clean 19 seconds from the shared film (no medical or allergy captions; the shared file is untouched) and the new photograph of the seven zones. Held back: the full 7-zone film and `7-zones.webp` (medical and allergy claims inside the picture), `Untitled.svg` (older brand line), claims of the old description. The old description is in `backup/`.
 
 ## To publish (only on the owner's word)
 

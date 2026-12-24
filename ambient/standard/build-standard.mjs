@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { FORBIDDEN } from '../src/content.mjs';
 import { LIVE_FN, liveCss } from '../src/live-figure.mjs';
+import { coverNote } from '../../wording/cover-note.mjs';
 const liveFig = new Function(LIVE_FN + '; return liveFig;')();
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..'), REPO = path.resolve(ROOT, '..');
@@ -167,8 +168,10 @@ const famCards = `<div class="dd-g dd-n2">` + FAMS.map(([n, lo, hi]) => { const 
 /* the page as written (no script): the same cards as the buttons the host draws over them (src/standard-view.js stdPick), without a press */
 const depthCards = `<div class="pk-row pk-dpr">${depths.map((d) => { const w = M.depths[d]; return `<div class="pk-c pk-dp pk-dpp pk-dpf"><span class="pk-art"><img src="${esc(src(w.pic))}" alt="${esc(w.alt)}" loading="lazy" decoding="async" width="1100" height="745"></span><span class="pk-dh"><b>${esc(w.name)}<i>${inch(d)} in</i></b></span><span class="pk-dk">${esc(w.core)}</span><span class="pk-dn">${esc(w.note)}</span></div>`; }).join('')}</div>`;
 const firmCards = `<div class="pk-row pk-n4">${M.firmness.bands.map((b) => `<div class="pk-c pk-fm pk-dpf"><b>${esc(b.title)}</b><span class="pk-dk">${esc(b.show)}</span><span class="pk-dk">${esc(b.label)}</span></div>`).join('')}</div>`;
+/* the fabrics are shown once, as the cards to choose from (the owner, 25 Dec 2026); under them only what they do not say: what the cover adds to the height */
 const covLine = ['Cotton feels airy and neutral, all year round.', 'Two seasonal sides: airy cotton, warmer wool.', 'With cotton and viscose. It stretches gently.', 'A softer touch, with silver ions.'];
-const covFigs = `<div class="dd-g dd-cov dd-n4">${COV.map((c, i) => `<figure class="dd-cv"><img src="${esc(src(C.coverTex[i]))}" alt="${esc(c)} cover fabric" loading="lazy" decoding="async"><figcaption><strong>${esc(c)}</strong> ${covLine[i]}</figcaption></figure>`).join('')}</div>`;
+const covFigs = `<div class="dd-g dd-cov dd-n4">${COV.map((c, i) => `<figure class="dd-cv"><img src="${esc(src(C.coverTex[i]))}" alt="${esc(c)} cover fabric" loading="lazy" decoding="async"><figcaption><strong>${esc(c)}</strong> ${covLine[i]}</figcaption></figure>`).join('')}</div>`;   /* inside the choice: the host draws its cards over it; a phone has no cards and shows it */
+const coverHeight = coverNote({ line: '#234C68', cover: '#D2E4EA', core: '#FBF6E6', paper: '#F7FAFB', ink: '#234C68', example: 'So an 18 cm core makes a 20 cm mattress.' });
 const sp = C.stepPages.depth, hold = C.stepPages.firmness.hold;
 const learn = (id, label, inner) => `<details class="dd-m dd-learn" id="${P}-${id}-more"><summary>${label}</summary><section><div class="dd-m__b">${inner}</div></section></details>`;
 const step = (id, role, name, sub, hint, still, rest) => `<section class="dd-t dd-st dd-tg1" id="${P}-${id}"><div class="dd-sum"><h2 class="dd-t__h">${name}</h2><span class="dd-t__s">${esc(sub)}</span></div><div class="dd-t__b"><div class="dd-pick ${P}-pk" data-dd-pick="${role}"><p class="pk-hint">${hint}</p>${still}</div>${rest}</div></section>`;
@@ -176,10 +179,10 @@ const select = `<p class="dd-grp">Choose your mattress</p>` +
   step('size', 'size', 'Size', 'Choose your size', 'Choose your size in the SIZE selector beside this text.', famCards, learn('size', 'Learn more about size', take(T_MADE, 0, 'fold'))) +
   step('height', 'depth', 'Depth', sp.head, 'Choose your depth in the DEPTH selector beside this text.', depthCards, `<p class="dd-lead">${rich(sp.text)}</p>` + learn('depth', 'Learn more about the depths', [0, 1, 2].map((i) => take(T_DEPTH, i, 'fold')).join(''))) +
   step('firmness', 'firmness', 'Firmness', 'Start with your body weight', 'Choose your firmness in the FIRMNESS BY BODY WEIGHT selector beside this text.', firmCards, `<p class="dd-lead"><strong>${esc(hold.h)}.</strong> ${rich(hold.b)}</p><p class="dd-also"><a href="${esc(M.contactUrl)}" target="_blank" rel="noopener">Contact Us</a></p>` + learn('firmness', 'Learn more about firmness', [0, 1, 2].map((i) => take(T_FIRM, i, 'fold')).join(''))) +
-  step('covers', 'cover', 'Covers', 'Choose your cover fabric', 'Choose your cover in the COVERS selector beside this text.', '', covFigs + learn('covers', 'Learn more about the covers', [0, 1, 2].map((i) => take(T_COV, i, 'fold')).join('')));
+  step('covers', 'cover', 'Covers', 'Choose your cover fabric', 'Choose your cover in the COVERS selector beside this text.', covFigs, coverHeight + learn('covers', 'Learn more about the covers', [0, 1, 2].map((i) => take(T_COV, i, 'fold')).join('')));
 
 /* ===== the topics: every question of the television, in the television's order ===== */
-const films = C.clips, filmAt = { 'Natural Latex Core': 'origin', Breathability: 'air' };
+const films = C.clips, filmAt = { 'Natural Latex Core': 'origin', 'Comfort & Adaptation': 'elastic', '7-Zone System': 'zones', Breathability: 'air', 'Quality & Durability': 'durability' };
 const nav = [];
 let body = '', first = true;
 const groups = [['Why Ambient', ['Why Ambient?', 'Ambient vs Botanic', 'Natural Latex Core'], 'tg2'], ['Support and comfort', ['Comfort & Adaptation', 'Firmness Regulation', 'Height & Construction', '7-Zone System', 'Breathability', 'Latex Benefits'], 'tg2'], ['Made, checked and delivered', ['Cover System', 'Quality & Durability', 'Made to Order'], 'tg3']];
@@ -199,7 +202,7 @@ for (const [gname, names, tg] of groups) {
     const fk = filmAt[name];
     if (fk && films[fk]) {
       const f = films[fk], w = id + '-w'; nav[nav.length - 1][0] = w;
-      body += `<div class="${P}-tw" id="${w}"><div class="${P}-pv"><div class="${P}-pv__m"><figure class="dd-v ${P}-film"><div class="dd-v__f"><video class="dd-loop" muted="" loop="" playsinline="" preload="none" poster="${esc(src(f.poster))}" data-src="${esc(f.file)}" aria-hidden="true"></video></div></figure></div>` +
+      body += `<div class="${P}-tw" id="${w}"><div class="${P}-pv"><div class="${P}-pv__m"><figure class="dd-v ${P}-film"><div class="dd-v__f"><video class="dd-loop"${f.fit === 'contain' ? ' style="object-fit:contain;background:#000"' : ''} muted="" loop="" playsinline="" preload="none" poster="${esc(src(f.poster))}" data-src="${esc(f.file)}" aria-hidden="true"></video></div></figure></div>` +
         `<div class="${P}-pv__b"><small class="${P}-pv__k">${esc(tp.title)} · Film</small><p class="${P}-pv__l"><span class="k-mode">${esc(f.cap)}</span> <strong>${esc(sub)}</strong></p><p class="${P}-pv__t">${esc(plain(tp.qs[0].lead))}</p>` +
         `<a class="${P}-go" href="#${id}" data-dd-jump="${id}">Open the “${esc(tp.title)}” section below <span aria-hidden="true">↓</span></a></div></div></div>${det}`;
     } else body += det;

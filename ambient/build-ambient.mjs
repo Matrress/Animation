@@ -75,6 +75,7 @@ function routes(C) {   /* every route of the content leads somewhere real */
   if (bad.length) throw new Error('routes that lead nowhere:\n' + bad.join('\n'));
 }
 
+const FILMS = [];
 function compile() {
   const C = content(), models = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'models.json'), 'utf8'));
   C.fit.items.forEach((it) => { if (it.more) it.more = [].concat(it.more).map((m) => { if (!models[m.model]) throw new Error('no address for ' + m.model); return { text: m.text, to: { k: 'external', url: models[m.model] } }; }); });
@@ -85,6 +86,8 @@ function compile() {
   const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') { if (PK.has(k)) o[k] = pic(v); } else walk(v); } };
   walk(C);
   C.coverTex = [0, 1, 2, 3].map((i) => pic('cv' + i));
+  for (const c of Object.values(C.clips)) { const m = /^__FILM__([\w-]+)$/.exec(c.file); if (!m) continue;   /* Ambient's own film: source/film, published beside the pictures under its fingerprint */
+    const buf = fs.readFileSync(path.join(HERE, 'source', 'film', m[1] + '.mp4')), name = `${m[1]}-${sha(buf).slice(0, 20)}.mp4`; FILMS.push([name, buf]); c.file = 'https://media.divinedunlop.com/ddtv/' + name; }
   return { C, used: [...used] };
 }
 
@@ -192,3 +195,4 @@ const manifest = { model: KEY, product: LIVE, tv: name, bytes: Buffer.byteLength
   media: Object.fromEntries([...pub].map(([f, to]) => [f, to])), topics: C.topics.length, questions: nq, gallery: C.gallery.length, studies: C.studies.length };
 fs.writeFileSync(path.join(DIST, 'manifest.json'), JSON.stringify(manifest, null, 1));
 console.log(`${KEY}: ${name} (${(js.length / 1024).toFixed(0)} KB) · ${C.topics.length} topics · ${nq} questions · ${C.gallery.length} photos · ${C.studies.length} studies · ${pub.size} media files`);
+for (const [n, b] of FILMS) fs.writeFileSync(path.join(DIST, 'media', n), b);   /* after the media folder is rebuilt */

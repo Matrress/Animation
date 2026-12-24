@@ -26,14 +26,21 @@ const four = (w, h, k, bw, gap, x0, base, dx, dy) => [16, 18, 20, 26].map((cm, i
 jobs.push(['depths-all', 1684, 1232, svg(1684, 1232, four(1684, 1232, 27, 270, 125, 70, 960, 70, 44))]);
 jobs.push(['depths-row', 1048, 464, svg(1048, 464, four(1048, 464, 9.6, 170, 78, 48, 372, 44, 26))]);
 jobs.push(['depths-two', 1048, 464, svg(1048, 464, block(80, 372, 340, 16, 10.4, 60, 32) + block(570, 372, 340, 26, 10.4, 60, 32) + '<line x1="50" y1="375" x2="998" y2="375" stroke="#6E91AA" stroke-width="3"/>')]);
-const body = 'data:image/webp;base64,' + fs.readFileSync(path.join(OUT, 'body.webp')).toString('base64');
-const TILE = ['#D2E4EA', '#2D5E7D', '#D2E4EA', '#234C68', '#D2E4EA', '#D2E4EA', '#D2E4EA'];   /* the two zones the text speaks of stand out: the shoulders (more give) and the pelvis (steadier) */
-function zones(w, h, ph, y0, th) {   /* the sleeper over seven equal tiles; the mattress runs from 8 to 727 of 740 in the photograph */
-  const L = w * 8 / 740, R = w * 727 / 740, z = (R - L) / 7; let s = `<image href="${body}" x="0" y="${y0}" width="${w}" height="${ph}" preserveAspectRatio="xMidYMid slice"/>`;
-  for (let i = 0; i < 7; i++) { const x = L + z * i; s += `<rect x="${x + 2}" y="${y0 + ph + 8}" width="${z - 4}" height="${th}" rx="8" fill="${TILE[i]}"/>`; if (i) s += `<line x1="${x}" y1="${y0 + ph * 0.6}" x2="${x}" y2="${y0 + ph}" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="8 7"/>`; }
+/* the seven zones (25 Dec 2026, the owner asked for another photograph): the evening bedroom scene of his own zone film, seven equal tiles under it and an
+   arrow for how firmly each zone answers, after the arrows of that film. The shoulders (more give) and the pelvis (steadier) stand out. */
+const body = 'data:image/webp;base64,' + fs.readFileSync(path.join(OUT, 'sleep.webp')).toString('base64');
+const TILE = ['#D2E4EA', '#2D5E7D', '#D2E4EA', '#234C68', '#D2E4EA', '#D2E4EA', '#D2E4EA'], FORCE = [0.5, 0.3, 0.8, 1, 0.8, 0.45, 0.55];
+function zones(w, h, iw, ix, iy, ph, th, a) {   /* iw: width of the whole photograph; ix, iy: its place; ph: the height shown; a: the tallest arrow */
+  const L = w * 8 / 740, R = w * 727 / 740, z = (R - L) / 7, ih = iw * 1024 / 1820, bed = iy + ih * 0.745;   /* bed: a little below the sleeping surface */
+  let s = `<defs><clipPath id="c"><rect width="${w}" height="${ph}"/></clipPath><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE3F2"/><stop offset="1" stop-color="#7FE3F2" stop-opacity=".12"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#234C68" stop-opacity="0"/><stop offset="1" stop-color="#234C68" stop-opacity=".62"/></linearGradient></defs><g clip-path="url(#c)"><image href="${body}" x="${ix}" y="${iy}" width="${iw}" height="${ih}"/><rect y="${bed}" width="${w}" height="${ph - bed}" fill="url(#sh)"/>`;
+  for (let i = 0; i < 7; i++) { const x = L + z * i, c = x + z / 2, H = a * FORCE[i], b = ph - a * 0.12, t = b - H, q = a * 0.13;
+    if (i) s += `<line x1="${x}" y1="${bed}" x2="${x}" y2="${ph}" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2"/>`;
+    s += `<path d="M${c} ${t} l${q * 1.9} ${q * 2} h${-q * 1.05} V${b} h${-q * 1.7} V${t + q * 2} h${-q * 1.05} Z" fill="url(#ar)"/>`; }
+  s += '</g>';
+  for (let i = 0; i < 7; i++) s += `<rect x="${L + z * i + 2}" y="${ph + 8}" width="${z - 4}" height="${th}" rx="8" fill="${TILE[i]}"/>`;
   return s; }
-jobs.push(['zones-study', 1684, 1232, svg(1684, 1232, zones(1684, 1232, 627, 210, 150))]);
-jobs.push(['zones-row', 1048, 464, svg(1048, 464, zones(1048, 464, 380, 0, 74))]);
+jobs.push(['zones-study', 1684, 1232, svg(1684, 1232, zones(1684, 1232, 1790, -40, -20, 986, 226, 190))]);
+jobs.push(['zones-row', 1048, 464, svg(1048, 464, zones(1048, 464, 1080, -12, -172, 382, 74, 78))]);
 (async () => { const b = await chromium.launch(), p = await b.newPage();
   for (const [n, w, h, s] of jobs) { await p.setViewportSize({ width: w, height: h }); await p.setContent('<body style="margin:0">' + s); await p.waitForTimeout(150); const png = path.join(TMP, n + '.png'); await p.screenshot({ path: png });
     execFileSync('python3', ['-I', '-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],"WEBP",quality=88,method=6)', png, path.join(OUT, n + '.webp')]); console.log(n, w, h, fs.statSync(path.join(OUT, n + '.webp')).size); }
