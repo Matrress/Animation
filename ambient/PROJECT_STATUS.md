@@ -2,7 +2,7 @@
 
 - Product: Ecwid 644710849, https://divinedunlop.com/products/ambient-best-price-100-natural-dunlop-latex-mattress
 - State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). Customers see the Classic page. **The television appears only after the owner pastes loader 2.9** into Ecwid Custom JS; tried on the real page with the loader swapped in the browser, desktop and iPad portrait: it opens.
-- Build: `dist/ambient-tv-f952dc072954b2bbf7bd.js`, 30 pictures, `standard/dist/ambient-description.html` (99 158 characters, sha256 `769d26cd…`)
+- Build: `dist/ambient-tv-084c5c5517701b0a444f.js`, 30 pictures, `standard/dist/ambient-description.html` (99 384 characters, sha256 `ebce2e10…`)
 - Assets and screens: `ASSET-MANIFEST.md`
 
 ## What it is
@@ -35,7 +35,7 @@ Not verified: the live page, the YouTube film 8HRe0XjVPWc (closed to the build e
 ## Open decisions for the owner
 
 1. **Firmness by weight: decided 24 Dec 2026.** The Botanic table: up to 48 / 49 to 83 / 84 to 114 / 115 kg and over. The labels of Ambient's shop options were aligned the same day on his word: the four new labels were added, the four picture variations repointed, then the old labels removed (backups `1a1305b2a905d60b04587f97df9faf10` and `25fdb8a6b40da717910b96602dfe3916`; a plain rename could orphan the variations). Botanic Original and Bio Comfort were aligned the same way that evening (option backups `74eb8ef3dc955429375e08ec557fbab1`, `9438db8f2d3713c1589d243e87a66b78`). Botanic Dual Plush keeps its own rule (under 60 / 60 to 95 / 95 kg and over): its option now says "95 kg and over. 15 st." (backup `f5be3f6a25dbd7a79f8c94044c9f24eb`).
-2. **50 kg and 59 kg** (King, Medium): shown as indicative. Are they for the same depth and cover?
+2. **Density: decided 24 Dec 2026.** 55 / 64 / 72 kg/m3 (about 15% below Botanic Original), same ILD 20 / 28 / 36 / 43. The 50 kg and 59 kg example matches a 26 cm UK King core. Published the same day: divine-siteground-bridge PR 156, backup `product-644710849-cc1bbf81f70f88e46b2d5a88.json`; the previous television file stays for rollback
 3. **Extra Firm:** where the 2 cm of coir lies in each height is not documented, so no layer drawing is shown.
 4. **Durability film** (80 000 cycles, SIEMENS) is left out until there is a document for it.
 5. **Wording: decided 24 Dec 2026 for every model.** "Organic" only in titles; "Natural Latex" in specifications and text. See `../wording/`.

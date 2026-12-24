@@ -36,5 +36,5 @@ Left as they are: densities in kg/m3, and the "Suitable for 45 to over 120 kg" r
 For the single models. `density.py` puts it on the live pages of Botanic Original, Bio Comfort, Bio Support, Partners Mattress and Partners Topper. **Run it after `natural-latex.py` and `weights.py` on later builds.** Before this step: `rollback-density/`.
 Server backups: `product-647618428-3680faa877ef2b26983ed9a6.json`, `product-830495507-2a7b753cf215f3731f209bc0.json`, `product-830537767-09e25a39e0f173d68ee1bb44.json`.
 Dual Plush systems keep their own mix principle; not changed. The televisions show no density or ILD.
-**Open: Ambient.** The owner named it in the list, but its live page is built on a lighter core (55 / 65 / 72, "lower density than Botanic Original", 50 kg against 59 kg). Not changed until he confirms.
+**Ambient: decided 24 Dec 2026.** It keeps a lighter latex, calculated from the published weights (50 / 59 = 0.847): Soft 55, Medium 64, Firm 72 kg/m3; Extra Firm is Firm latex with 2 cm of coir. ILD and body weights are the common ones. Check: a UK King core of 26 cm is 0.78 m3, so 75 gives 58.5 kg and 64 gives 49.9 kg. Source: `ambient/src/content.mjs`.
 **Open: body weights** of Bio Support (49 to 87, 88 and above) and the Partners models (48 to 88, 88 to 120, up to 84) still differ from the table 48 / 49 to 83 / 84 to 114 / 115 and over.
