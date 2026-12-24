@@ -1,8 +1,8 @@
 # Ambient | Project status
 
 - Product: Ecwid 644710849, https://divinedunlop.com/products/ambient-best-price-100-natural-dunlop-latex-mattress
-- State (24 Dec 2026): **built and tested in the offline preview. NOT published.** Nothing was changed in Ecwid, on the media host or in the shared loader.
-- Build: `dist/ambient-tv-a0373b86f9e26983d8c7.js`, 31 pictures, `standard/dist/ambient-description.html` (99 667 characters, sha256 `f2afb1bc…`)
+- State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). Customers see the Classic page. **The television appears only after the owner pastes loader 2.9** into Ecwid Custom JS; tried on the real page with the loader swapped in the browser, desktop and iPad portrait: it opens.
+- Build: `dist/ambient-tv-f952dc072954b2bbf7bd.js`, 30 pictures, `standard/dist/ambient-description.html` (99 158 characters, sha256 `769d26cd…`)
 - Assets and screens: `ASSET-MANIFEST.md`
 
 ## What it is
@@ -34,10 +34,11 @@ Not verified: the live page, the YouTube film 8HRe0XjVPWc (closed to the build e
 
 ## Open decisions for the owner
 
-1. **Firmness by weight.** Description: up to 48 / 49 to 87 / 88 to 114 / 115 kg and over. Shop options: up to 47 / 48 to 85 / 85 to 110 / over 120 kg (85 kg is in two levels, 110 to 120 kg in none). The recommendation stays off until one set is confirmed.
+1. **Firmness by weight: decided 24 Dec 2026.** The Botanic table: up to 48 / 49 to 83 / 84 to 114 / 115 kg and over. The labels of the shop options (47 / 48 to 85 / 85 to 110 / over 120) are untouched and still differ.
 2. **50 kg and 59 kg** (King, Medium): shown as indicative. Are they for the same depth and cover?
 3. **Extra Firm:** where the 2 cm of coir lies in each height is not documented, so no layer drawing is shown.
-4. **Durability film** shows "80 000 cycles for 24 hours" and "SIEMENS MONITORING" in the picture itself. Keep only if documented.
+4. **Durability film** (80 000 cycles, SIEMENS) is left out until there is a document for it.
+5. **Wording: decided 24 Dec 2026 for every model.** "Organic" only in titles; "Natural Latex" in specifications and text. See `../wording/`.
 5. **Wording:** the Ambient briefs say "100% Natural"; the decision of 19 Dec for every model was "100% Organic Dunlop Latex". The briefs were followed.
 6. **Warranty** (10 years, core) and test documents: taken from the briefs, documents not seen.
 
