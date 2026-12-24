@@ -23,3 +23,18 @@ The private translations of these sentences are now stale.
 `weights.py`: the older figures in the Bio Comfort text (47 / 47 to 88 / 85 to 120 / 88 to 110 / over 120 kg) and the Firm card of Botanic Original (83 to 114, Soft 7.5 st) now follow the table 48 / 49 to 83 / 84 to 114 / 115 kg and over. **Run it after `natural-latex.py` on later builds of these two pages.**
 Descriptions before this step: `rollback-weights/`; server backups `product-644897086-8288fe812c0198464420056c.json`, `product-831592302-f5ff480d2326c1924a59d2db.json`.
 Left as they are: densities in kg/m3, and the "Suitable for 45 to over 120 kg" row that compares Botanic with Bio Comfort.
+
+## Latex density and ILD, 24 Dec 2026 (owner's standard)
+
+| Firmness | Density, kg/m3 | ILD |
+|---|---|---|
+| Soft | 65 | 20 |
+| Medium | 75 | 28 |
+| Firm | 85 | 36 |
+| Extra Firm | 91 | 43 |
+
+For the single models. `density.py` puts it on the live pages of Botanic Original, Bio Comfort, Bio Support, Partners Mattress and Partners Topper. **Run it after `natural-latex.py` and `weights.py` on later builds.** Before this step: `rollback-density/`.
+Server backups: `product-647618428-3680faa877ef2b26983ed9a6.json`, `product-830495507-2a7b753cf215f3731f209bc0.json`, `product-830537767-09e25a39e0f173d68ee1bb44.json`.
+Dual Plush systems keep their own mix principle; not changed. The televisions show no density or ILD.
+**Open: Ambient.** The owner named it in the list, but its live page is built on a lighter core (55 / 65 / 72, "lower density than Botanic Original", 50 kg against 59 kg). Not changed until he confirms.
+**Open: body weights** of Bio Support (49 to 87, 88 and above) and the Partners models (48 to 88, 88 to 120, up to 84) still differ from the table 48 / 49 to 83 / 84 to 114 / 115 and over.
