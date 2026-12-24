@@ -1,0 +1,95 @@
+/* Ambient's own rules on the shared skin (frame units: Nu = N/1560 of the stage width). Palette of briefs 04 and 06 only:
+   #234C68 and #2D5E7D navigation and words, #DDEBED / #F7FAFB / #D2E4EA surfaces and lines, #6E91AA and #008CB4 accents. */
+.v3 .ovm{background:#DDEBED}
+.v3 .ott span:first-child{color:#234C68;letter-spacing:.005em}
+.v3 .ott span+span{color:#2D5E7D;margin-top:2u}
+.v3 .ovt .otx{margin-top:16u}
+.v3 .ovm .oac{margin-top:20u;gap:12u}
+.v3 .oac.nr .fb.dk{padding:0 18u;font-size:16u}
+.v3 .oac .fb.ed .ec{background:#008CB4;color:#fff}
+.v3 .oband{background:linear-gradient(90deg,#234C68 30%,#2D5E7D 100%)}
+.v3 .ob.o0 b{font-size:20u}.v3 .ob.o0 small{font-size:14u}
+.v3 .heroPhoto{position:relative;overflow:hidden;border-radius:0 12u 12u 0}
+.v3 .heroPhoto img{object-position:52% 60%}
+.v3 .ysh,.v3.pt .ysh.lt{background:linear-gradient(90deg,#234C68 40%,#2D5E7D 100%)}
+.v3 .rt{background:linear-gradient(180deg,#FFFFFF 40%,#DDEBED 100%)}
+.v3 .rt .yph{background:#FFFFFF}
+.v3 .rt .yph img{object-position:50% 50%}
+.v3 .rt .yrv:hover,.v3 .rt .bag.ok:hover,.v3 .fb.dk:hover{background:#2D5E7D}
+.v3 .rt .bag:disabled{background:#6E91AA;color:#FFFFFF!important}
+.v3 .olow{background:#FFFFFF}
+.v3 .nav .nv.on::after,.v3 .otab.on::after{background:#008CB4}
+.v3 .oim{background:#F7FAFB;border-radius:12u;overflow:hidden}
+.v3 .oim img{object-fit:cover;object-position:50% 72%}
+.v3 .oim img[src*="depths"],.v3 .oim img[alt^="Drawing"]{object-fit:contain;object-position:50% 50%}
+.v3 .oim img[alt^="The Ambient cover"]{object-position:50% 38%}
+.v3 .lv{background:#FFFFFF}
+.v3 .lv .lvb s{background:#DDEBED}
+.v3 .fig.clip,.v3 .oim.fig.clip{background:#234C68}
+.fig .lb.ctr{transform:translateX(-50%);text-align:center}
+.fig .lb{color:#234C68}
+.fig .lb.w{color:#FFFFFF}
+.v3 .fig .mk{width:34u;border-radius:50%;background:#234C68;color:#FFFFFF;border:2u solid #FFFFFF}
+.v3 .fig .mk.hi,.v3 .fig .mk:hover{background:#008CB4}
+/* figures of live words */
+.v3 .fig.lvf{display:flex;flex-direction:column;justify-content:center;gap:9u;padding:14u 16u;box-sizing:border-box;background:#F7FAFB;border-radius:14u}
+.v3 .fig.lvf .lft{height:0;min-height:100u}
+.v3 .fig.lvf.big{padding:34u 40u;gap:22u}
+.v3 .fig.lvf.big .lft{font-size:24u;border-radius:16u}
+.v3 .fig.lvf.big .lft th,.v3 .fig.lvf.big .lft td{padding:16u 24u;line-height:1.25}
+.v3 .fig.lvf.big .lff{font-size:18u}
+.v3 .m-study .sfig{overflow:hidden}
+.v3 .m-study .sf.wide{border-radius:14u;overflow:hidden}
+/* four depths in a row, one tap each */
+.m-step .dpx{display:block;margin-top:6u}
+.m-step .sth .how{margin:0;align-self:center}
+.dpg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14u;align-items:stretch}
+.lv.dpc{display:flex;flex-direction:column;align-items:stretch;gap:5u;padding:10u 11u 14u;text-align:left;border-radius:16u;font-size:15u}
+.dpc .dpa{display:block;border-radius:10u;overflow:hidden;background:#F7FAFB;margin-bottom:6u;aspect-ratio:1100/745}
+.dpc .dpa img{display:block;width:100%;height:100%;object-fit:cover}
+.dpc .dph{display:grid;grid-template-columns:minmax(0,1fr) 22u;align-items:center;column-gap:8u}
+.dpc .dph b{font-size:26u;line-height:1.1;font-weight:600}
+.dpc .dph .rd{width:20u;height:20u;border-radius:50%;border:2u solid #D2E4EA;display:flex;align-items:center;justify-content:center;background:#fff;box-sizing:border-box}
+.dpc .dph .rd svg{width:18u;height:18u;color:#234C68}
+.dpc .dpk{font-size:16.5u;line-height:1.25;font-weight:600}
+.dpc .dpy{font-size:14.5u;line-height:1.3;color:#2D5E7D}
+.dpc .dpn{font-size:14.5u;line-height:1.3;color:#2D5E7D}
+.dpc .dpp{margin-top:auto;padding-top:8u;font-size:16u;font-weight:600}
+.lv.dpc.on,.lv.dpc.on:hover{background:#234C68;color:#fff;border-color:#234C68;transform:none}
+.lv.dpc.on :is(b,span){color:#fff!important}
+.lv.dpc.on .dph .rd{background:#fff;border-color:#fff}
+.lv.dpc.on .dph .rd svg{color:#234C68}
+.k-depth .dn{margin-top:22u}
+/* firmness without a recommendation: four native choices and the way to a person */
+.k-firmness .fc.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.k-firmness .lv.lf{min-height:250u;padding:48u 18u 18u;gap:11u}
+.k-firmness .lv.lf .sh2{font-size:18u;color:#2D5E7D}
+.k-firmness .lv.lf .rg{font-size:15.5u}
+.k-firmness .lv.lf.on .sh2{color:#fff}
+.hold{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:30u;align-items:center;margin-top:26u;padding:20u 26u;border-radius:16u;background:#F7FAFB;border:1u solid #D2E4EA}
+.hold h2{font-size:21u;font-weight:600}
+.hold p{font-size:18u;line-height:1.35;margin-top:6u}
+.hold .hb{display:flex;flex-direction:column;gap:10u}
+.hold .hb .fb{min-width:230u}
+/* Is It for Me?: the three other models, each one press away */
+.fi .fml{display:flex;gap:18u;margin-top:8u;flex-wrap:wrap}
+.fi .fml .lk{font-size:17u;font-weight:600;color:#2D5E7D;display:inline-flex;align-items:center;gap:6u}
+.fi .fml .lk svg{width:13u;height:13u}
+.v3 .m-fit .fitf{border-radius:14u;overflow:hidden}
+.pt .dpg{grid-template-columns:repeat(4,minmax(0,1fr));gap:10u}
+.pt .lv.dpc{padding:8u 9u 12u}
+.pt .dpc .dph b{font-size:23u}
+.pt .k-firmness .fc.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:10u}
+.pt .k-firmness .lv.lf{min-height:230u;padding:36u 12u 14u;gap:9u}
+.pt .hold{margin-top:16u;padding:14u 22u}
+.pt .m-study .six li{padding-top:10u;padding-bottom:10u}
+.v3 .fig.wide>img{object-fit:cover}
+.fi .fml{margin-top:4u}
+.v3 .m-fit .fi section:not(.alt){padding-bottom:0}
+.v3 .lvf .lfc.n3 b{font-size:19u}
+.v3 .lvf .lfc.n3 small{font-size:15.5u}
+.v3 .lvf .lfc.n4 b{font-size:17u}
+.v3 .lvf .lfc.n4.im b{font-size:14u}
+.v3 .lvf .lfc small{font-size:14.5u}
+.v3.pt .vw{gap:10u}
+.v3 .sthd .kk,.v3 .m-study .kk,.v3 .kk{color:#2D5E7D}

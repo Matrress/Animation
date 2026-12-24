@@ -1,0 +1,7 @@
+{
+ "verified": false,
+ "note": "HOLD (briefs 04 and 06): the weight ranges of the description and of the shop's own option names differ. Nothing below is shown until the owner confirms one set. To release: put the confirmed ranges in 'show', set verified to true, rebuild. The shop's option names must then carry the same ranges.",
+ "description": { "Soft": "up to 48 kg", "Medium": "49 to 87 kg", "Firm": "88 to 114 kg", "Extra Firm": "115 kg and over" },
+ "shop_options": { "Soft": "up to 47 kg", "Medium": "48-85 kg", "Firm": "85-110 kg", "Extra Firm": "over 120 kg" },
+ "show": null
+}
