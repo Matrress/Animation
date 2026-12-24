@@ -1,7 +1,7 @@
 # Ambient | Project status
 
 - Product: Ecwid 644710849, https://divinedunlop.com/products/ambient-best-price-100-natural-dunlop-latex-mattress
-- State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). Customers see the Classic page. **The television appears only after the owner pastes loader 3.0** into Ecwid Custom JS; tried on the real page with the loader swapped in the browser, desktop and iPad portrait: it opens.
+- State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). **The television is live** since the owner pasted loader 3.0 the same evening; checked on the live shop: desktop and iPad open the television, phones the Classic page; a full selection (King, 20 cm, Extra Firm, Cashmere) gives the same £997.05 in the television and in the shop.
 - Build: `dist/ambient-tv-084c5c5517701b0a444f.js`, 30 pictures, `standard/dist/ambient-description.html` (99 384 characters, sha256 `ebce2e10…`)
 - Assets and screens: `ASSET-MANIFEST.md`
 

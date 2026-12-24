@@ -1,6 +1,6 @@
 # Experience TV loader
 
-**Give the owner:** `CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` (5491 characters, the Ecwid Custom JS field keeps 6000). It replaces the whole field: the collection 3.15.0 block plus the loader. Way back: the v2.8 file, which is what the shop ran on 24 Dec 2026.
+**Give the owner:** `CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` (5491 characters, the Ecwid Custom JS field keeps 6000). It replaces the whole field: the collection 3.15.0 block plus the loader. **Live since 24 Dec 2026** (pasted by the owner; both blocks read back whole on ten product pages; six televisions open; Ambient also on iPad, Classic page on the phone). Way back: the v2.8 file.
 
 From 3.0 a new model needs **no new paste**. Put this at the top of its product description, with its own number and file:
 
