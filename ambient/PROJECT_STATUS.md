@@ -1,7 +1,7 @@
 # Ambient | Project status
 
 - Product: Ecwid 644710849, https://divinedunlop.com/products/ambient-best-price-100-natural-dunlop-latex-mattress
-- State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). Customers see the Classic page. **The television appears only after the owner pastes loader 2.9** into Ecwid Custom JS; tried on the real page with the loader swapped in the browser, desktop and iPad portrait: it opens.
+- State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). Customers see the Classic page. **The television appears only after the owner pastes loader 3.0** into Ecwid Custom JS; tried on the real page with the loader swapped in the browser, desktop and iPad portrait: it opens.
 - Build: `dist/ambient-tv-084c5c5517701b0a444f.js`, 30 pictures, `standard/dist/ambient-description.html` (99 384 characters, sha256 `ebce2e10…`)
 - Assets and screens: `ASSET-MANIFEST.md`
 
@@ -47,5 +47,5 @@ Held back: the 7-zone film and `7-zones.webp` (medical and allergy claims inside
 ## To publish (only on the owner's word)
 
 1. Media and television file through the bridge repository to `media.divinedunlop.com/ddtv/`.
-2. The owner pastes `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v2.9-ALL-MODELS.html` into Ecwid Custom JS (5208 characters, limit 6000).
+2. The owner pastes `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` into Ecwid Custom JS (5491 characters, limit 6000).
 3. The description through the Ecwid bridge (verify, preview, apply), then the live check. Way back: `backup/`, loader 2.8.
