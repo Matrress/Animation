@@ -1,0 +1,36 @@
+{
+ "model": "baby",
+ "product": 876311857,
+ "tv": "baby-tv-c369f997fc571978ac97.js",
+ "bytes": 312486,
+ "sha256": "c369f997fc571978ac975affcdc9c633d254d837d55c5e6cf132cc1f14a6fe15",
+ "parent": {
+  "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
+  "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
+ },
+ "media": {
+  "band.webp": "baby-a0df20042993155a51ef.webp",
+  "macro.webp": "baby-31b17a6fb42fc51f3b1b.webp",
+  "quilt.webp": "baby-0c5e4c954297eac2f140.webp",
+  "open.webp": "baby-70b6b683ff029d1a6224.webp",
+  "child.webp": "baby-52c0a9469c38e199a5da.webp",
+  "zip.webp": "baby-1679c3e4d53dea83596e.webp",
+  "bucket.webp": "baby-138d428b19673b376823.webp",
+  "core.webp": "baby-ebfa200290237e8d8d20.webp",
+  "pillow.webp": "baby-9ff05d9c601bfe8a0a60.webp",
+  "closed.webp": "baby-94b334b61e0946a9a155.webp",
+  "sel.webp": "baby-a017f2cab59ec0246fd4.webp",
+  "ground.webp": "baby-3955afd546c0edbb76e3.webp",
+  "lower.webp": "baby-da87309488cb9f9c28b3.webp",
+  "latex.webp": "baby-b4fd9627c63ee883cdc8.webp",
+  "sides.webp": "baby-891fc2d156b5fd8f8f90.webp",
+  "upper.webp": "baby-39ab1b63ea3b00e55456.webp",
+  "postv1.jpg": "baby-e15f5bba2a16679bab11.jpg",
+  "postv0.jpg": "baby-2da54fb52584935bbd66.jpg",
+  "poste.jpg": "baby-5bec51f8d2d69ae100d7.jpg"
+ },
+ "topics": 9,
+ "questions": 24,
+ "gallery": 9,
+ "studies": 4
+}
