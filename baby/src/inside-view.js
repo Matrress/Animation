@@ -5,7 +5,7 @@
       return h + '</div><div class="tbe">' + (p ? btn('fb', a(q.more.to), esc(q.more.text) + ' ' + IC.ch) : '') + btn('fb dk', a({ k: 'step', role: 'size' }), 'Choose Your Size ' + IC.ch) + '</div>';
     }
     function insideState() { return 'tbs' + (S.li ? ' apart p' + S.li : S.la ? ' apart' : ''); }
-    function insideBoard() { return '<div class="' + insideState() + (S.li || S.la ? '' : ' in') + '"><div class="tbw">' + insideScene(C.inside, esc) + ['K', 'V', 'C', 'Z'].map(function (x) { return btn('tbh h' + x, 'data-li="' + x + '" tabindex="-1" aria-label="' + esc(C.inside.parts[x].n) + '"', ''); }).join('') + '</div></div>' + btn('fb dk tba', 'data-li="A"', C.inside.act[S.li || S.la ? 1 : 0]); }
+    function insideBoard() { return '<div class="' + insideState() + (S.li || S.la ? '' : ' in') + '"><div class="tbw">' + insideScene(C.inside, esc, 1) + ['K', 'V', 'C', 'Z'].map(function (x) { return btn('tbh h' + x, 'data-li="' + x + '" tabindex="-1" aria-label="' + esc(C.inside.parts[x].n) + '"', ''); }).join('') + '</div></div>' + btn('fb dk tba', 'data-li="A"', C.inside.act[S.li || S.la ? 1 : 0]); }
     function insideClick(el) {
       var v = el.getAttribute('data-li'); if (!v) return false;
       if (v === 'A') { S.la = !(S.li || S.la); S.li = ''; } else { S.li = S.li === v ? '' : v; S.la = true; }

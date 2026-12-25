@@ -14,6 +14,6 @@
 .ddi-l>i{position:absolute;transform:translate(-50%,-50%);width:36u;height:36u;font-size:18u;background:MAIN;color:ON;border:2u solid #fff;transition:opacity .3s}.ddi-m:not(.ddi-ap) .ddi-l>i{opacity:0}
 .ddi-sel .ddi-l{opacity:.34}.ddi-sel .ddi-l.ddi-on{opacity:1;filter:drop-shadow(0 0 1.1cqw MAIN) brightness(1.03)}
 .ddi-o{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transition:opacity .35s;pointer-events:none}.ddi-o.ddi-on{opacity:1}.ddi-o .ddi-z{fill:MAIN;fill-opacity:.30;stroke:#fff;stroke-width:2}.ddi-o .ddi-zy{fill-opacity:.12}
-.ddi-o .ddi-r{fill:none;stroke:MAIN;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}@media(prefers-reduced-motion:no-preference){.ddi-o.ddi-on .ddi-r{animation:ddiup 1.8s ease-in-out infinite}}@keyframes ddiup{0%{opacity:0;transform:translateY(26px)}40%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@media(prefers-reduced-motion:no-preference){.ddi-o.ddi-on .ddi-fl{animation:ddiflow 2.2s linear infinite}}@keyframes ddiflow{to{transform:translateY(-154px)}}
 @media(prefers-reduced-motion:reduce){.ddi{animation:none}}
 .pt .ddi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}.pt .ddi-w{width:min(100%,590u)}.pt .ddi-h p{display:none}.pt .ddi-g{grid-template-columns:repeat(4,1fr)}.pt .ddi .ddi-g button{padding:8u 10u;font-size:18u;gap:8u}.pt .ddi-t p{font-size:23u}.pt .ddi-go{font-size:18u!important}

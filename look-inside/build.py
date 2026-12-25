@@ -32,12 +32,27 @@ def pt(u, v):   # a point of the top, u along 200 cm, v along 100 cm (the same p
         for r in range(n):
             if r != i: A[r] = [x - A[r][i] * y for x, y in zip(A[r], A[i])]
     h = [r[8] for r in A] + [1]; d = h[6] * u + h[7] * v + 1; return round((h[0] * u + h[1] * v + h[2]) / d), round((h[3] * u + h[4] * v + h[5]) / d)
+# The owner's ventilation arrows (his drawing of 25 Dec 2026): straight, warm orange at the foot and light blue at the head, standing where he placed them.
+# A band of colour travels up each one; at rest it looks exactly as he drew it. Only transform moves.
+ARROWS = ((127, 296), (267, 302), (371, 383), (481, 418), (563, 348), (675, 292), (781, 283), (890, 213), (977, 171), (1096, 144))
+def airflow(key):
+    H9, P9 = 96, 154
+    band = ((0, '#00F2FF'), (.18, '#00F2FF'), (.34, '#4BD8B4'), (.50, '#FF9800'), (.625, '#FF9800'), (.78, '#4BD8B4'), (.94, '#00F2FF'), (1, '#00F2FF'))
+    stops = ''.join('<stop offset="%.3f" stop-color="%s"/>' % ((n + f) / 2, c) for n in (0, 1) for f, c in band)
+    out = '<defs><linearGradient id="va-%s" x1="0" y1="0" x2="0" y2="1">%s</linearGradient>' % (key, stops)
+    for k, (x, y) in enumerate(ARROWS):
+        t = y - H9
+        out += '<clipPath id="vc-%s-%d"><path d="M%d %dL%d %dH%dV%dH%dV%dH%dZ"/></clipPath>' % (key, k, x, t, x + 19, t + 19, x + 10, y, x - 9, t + 19, x - 19)
+    out += '</defs>'
+    for k, (x, y) in enumerate(ARROWS):
+        out += '<g clip-path="url(#vc-%s-%d)"><rect class="ddi-fl" style="animation-delay:-%.2fs" x="%d" y="%d" width="38" height="%d" fill="url(#va-%s)"/></g>' % (key, k, (k * .53) % 2.2, x - 19, y - H9, 2 * P9, key)
+    return out
 def overlay(key, name, hgt):
     out = ''; parts = TXT[key]['parts']; E = [2, 22, 52, 78, 112, 140, 172, 198]
     for i, p in enumerate(parts):
         if name != 'K': continue
         if p[0] == 'Seven Zones': body = ''.join('<polygon class="ddi-z%s" points="%s"/>' % (' ddi-zy' if k % 2 else '', ' '.join('%d,%d' % pt(*q) for q in ((a, 2), (b, 2), (b, 98), (a, 98)))) for k, (a, b) in enumerate(zip(E, E[1:])))
-        elif p[0] == 'Channels': body = ''.join('<path class="ddi-r" style="animation-delay:%.1fs" d="M%d %dc-16-22 16-38 0-60m-13 16l13-17 13 17"/>' % ((k * .37) % 1.6, *pt(u, v)) for k, (u, v) in enumerate(((18, 62), (45, 84), (78, 72), (30, 40), (105, 90), (62, 52), (135, 82))))
+        elif p[0] == 'Channels': body = airflow(key)
         else: continue
         out += '<svg class="ddi-o" data-o="%d" viewBox="0 0 1200 %d" style="width:100%%;height:100%%" aria-hidden="true">%s</svg>' % (i, hgt, body)
     return out
