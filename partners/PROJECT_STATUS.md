@@ -1,7 +1,10 @@
 # Partners Mattress | Project status
 
 - Product: Ecwid 830495507 (model key `partners`)
-- State: **preview, not published.** Nothing was changed in the shop, on the media host or in the global loader. Publishing needs the owner's explicit word.
+- State: **published live on 25 Dec 2026** on the owner's word: television `partners-tv-9c6ae205b47481998e92.js`, description sha256 `06ab2034…` (applied and read back byte for byte).
+- Releases that day: light blue edition with Touch the Bed (media: divine-siteground-bridge PR 159; PR 158 failed and uploaded nothing), then Take It Apart, then a Classic View fix (the shop adds its own arrow and `position:relative` to every `<summary>`, which moved the touch areas off the picture; the preview now imitates this).
+- Way back: `backup/description-live-before-2026-12-25.html` (the page before all of this), or the server backups `product-830495507-f0e71b5e47f2d319efd47839.json`, `-0457434a2a1f420053ddacdc.json`, `-89bffc33915f1024924d0291.json`, oldest first. Earlier television files stay on the media host.
+- Checked live: television on desktop, Take It Apart and together, Choose This Pair filling the shop's own list; on a phone, every touch area on the picture. Full screen-by-screen routes were run on the edition before Take It Apart, not repeated on the last one. Real Safari not checked.
 - Backup of the description that is live now: `wording/release/830495507.desc.html` (103,389 characters, sha256 `0d2f291262c1…`). Read the live one again before applying.
 - The current file names and hashes are in `dist/manifest.json`; pictures in `ASSET-MANIFEST.md`.
 
@@ -41,7 +44,7 @@ Build: `node partners/build-partners.mjs && node partners/standard/build-standar
 | `contrast.cjs` 3724 texts | WCAG AA; the only exception is the decorative slash |
 | `crawl.cjs` every control on every screen | 3,140 presses, no page errors, no dead control. Passive by design: the current view button, Add to Bag before every step is chosen, the numbered text rows. Run on the build before the last gallery and phone styles |
 
-Not verified: the live page, real Safari and iPadOS (WebKit is not in the build environment), playback of the shared films inside the preview.
+Not verified: real Safari and iPadOS (WebKit is not in the build environment), playback of the shared films inside the preview.
 
 ## Open decisions for the owner
 

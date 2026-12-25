@@ -29,6 +29,8 @@ if (process.env.STD_DESC) desc = fs.readFileSync(process.env.STD_DESC, 'utf8').r
 const html = fs.readFileSync(path.join(SHARED, 'shop.template.html'), 'utf8')
   .replace('{{OPTIONS}}', () => opts).replace('{{DESC}}', () => desc).replace('{{MAIN}}', Object.values(man.media)[0])
   .replace(/{{NAME}}/g, 'Partners').replace('{{PID}}', String(man.product)).replace('{{TITLE}}', esc(NATIVE.name))
+  /* what the live shop does to every <summary> (seen 25 Dec 2026): its own arrow and position, which moved the touch areas off the picture */
+  .replace('</head>', () => '<style>.product-details details>summary{position:relative}.product-details details>summary::after{background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'6\'%3E%3Cpath d=\'M0 0l6 6 6-6\' stroke=\'red\' fill=\'none\'/%3E%3C/svg%3E")}</style></head>')
   .replace('{{SIM}}', () => JSON.stringify(sim).replace(/</g, '\\u003c'));
 fs.writeFileSync(path.join(dir, 'index.html'), html);
 console.log('preview partners: ' + path.join(dir, 'index.html') + ' · ' + Object.keys(man.media).length + ' media');
