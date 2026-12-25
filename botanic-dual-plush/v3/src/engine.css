@@ -93,6 +93,8 @@
 .oac .fb.dk{border-radius:27u;padding:0 26u 0 22u}
 .olk{margin-top:12u;font-size:17u;font-weight:600;color:var(--dark);display:inline-flex;align-items:center;gap:10u;padding:6u 2u}
 .pvw{position:absolute}
+.dp .pvl{position:absolute;right:14u;bottom:54u;z-index:3;box-sizing:border-box;min-height:44u;padding:10u 20u;border:0;border-radius:10u;background:var(--dark);color:#fff;font-family:inherit;font-weight:600;font-size:17u;line-height:1.2;cursor:pointer}
+.dp .pvl:hover{background:var(--text)}.dp .pvl:focus-visible{outline:3u solid #fff;outline-offset:-6u}
 .pv{position:relative;background:#211b18;overflow:hidden}
 .pv video{width:100%;height:100%;object-fit:cover;display:block;background:#211b18}
 .pve{position:absolute;left:0;right:0;bottom:0;padding:10u 14u;background:rgba(33,27,24,.82);color:#fff;font-size:15u}

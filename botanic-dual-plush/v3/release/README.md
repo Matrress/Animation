@@ -43,3 +43,6 @@ Ecwid опциите, цените и размерите не са сменян�
 Пакет: `botanic-dual-plush-r199/` (2-LIVE + ROLLBACK = 19.8 за 775209252). Само нов pointer; медията през мост PR #151. Виж `docs/STATE.md`.
 ## Ревизия 19.10 (20 дек 2026, само Botanic Dual Plush)
 Пакет: `botanic-dual-plush-r1910/` (2-LIVE + ROLLBACK = 19.9 за 775209252). Само нов pointer; медията през мост PR #152. Виж `docs/STATE.md`.
+
+## Ревизия 19.11 (25 дек 2026, само Botanic Dual Plush)
+Пакет: `botanic-dual-plush-r1911/` (2-LIVE + ROLLBACK = предишното живо описание с pointer `a1b5848928b233b54151`, sha `8067a224…`, за 775209252). Нов pointer `botanic-dual-plush-tv-r19-b9d675dc7ab700f664c2.js`; медията през мост PR #171. ВАЖНО: живият файл е надграден от други сесии (wording → certificates); 19.11 е добавена ВЪРХУ него (три точкови вмъквания, виж `docs/STATE.md`), не от чист build. Ecwid backup `product-775209252-4fb043220232050589735915.json`.

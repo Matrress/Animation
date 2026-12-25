@@ -404,6 +404,12 @@
       return btn('bag ok', 'data-bag="add"', 'Add to Bag');
     }
 
+    /* Revision 19.11 (owner, 25 Dec), Botanic Dual Plush: a Look Inside button on the opening film, as on the other models; it opens the module that already exists (A Closer Look, How Is Dual Plush Built?) */
+    function lookInside() {
+      if (!DP) return '';
+      var i; for (i = 0; i < C.studies.length; i++) { if (C.studies[i].layers) return btn('pvl', a({ k: 'study', i: i }), 'Look Inside'); }
+      return '';
+    }
     /* ----- Overview: the first screen ----- */
     function home() {
       var O = C.home, t = O.tabs[S.ht] || O.tabs[0];
@@ -411,7 +417,7 @@
         return '<span style="font-size:' + u(l.size) + ';font-weight:' + (l.bold ? 600 : 400) + '">' + esc(l.t) + '</span>'; }).join('') + '</h1>' +
         '<p class="otx' + (plain(O.text).length > 160 ? ' l1' : '') + '">' + rich(O.text) + '</p><div class="oac">' + btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film') + btn('fb ed', a(O.deeper), 'Explore Deeper<span class="ec">' + IC.ch + '</span>') + '</div>' +
         btn('olk', a({ k: 'fit' }), esc(O.fitLabel) + ' ' + IC.ch) + '</div>' +
-        '<div class="pvw" style="left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '">' + preview(O.video) + '</div></section>';
+        '<div class="pvw" style="left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '">' + preview(O.video) + lookInside() + '</div></section>';
       h += '<nav class="oband" aria-label="About ' + esc(M.name.join(' ')) + '">' + O.band.map(function (b, i) {
         return i === 0 ? btn('ob o0', a(b.to), '<img src="' + O.bandPhoto + '" alt="" draggable="false"><span><b>' + esc(b.text) + '</b><small>' + esc(b.sub) + ' ' + IC.ch + '</small></span>') : btn('ob', a(b.to), '<b>' + esc(b.text) + '</b>');
       }).join('') + '</nav>';
