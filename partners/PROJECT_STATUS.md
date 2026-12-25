@@ -39,7 +39,7 @@ Build: `node partners/build-partners.mjs && node partners/standard/build-standar
 | `routes.cjs` 115 screens at 1440 x 1000 and at 834 x 1194: overlaps, clipped text, repeated or broken pictures | none |
 | `classic.cjs` desktop, iPad, phones 320, 360, 390 and 430 px | no horizontal overflow, no broken picture; no television on phones |
 | `contrast.cjs` 3724 texts | WCAG AA; the only exception is the decorative slash |
-| `crawl.cjs` every control on every screen | see the pull request |
+| `crawl.cjs` every control on every screen | 3,140 presses, no page errors, no dead control. Passive by design: the current view button, Add to Bag before every step is chosen, the numbered text rows. Run on the build before the last gallery and phone styles |
 
 Not verified: the live page, real Safari and iPadOS (WebKit is not in the build environment), playback of the shared films inside the preview.
 
