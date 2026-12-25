@@ -58,3 +58,6 @@ Certificates are added after the build by `certificates/apply.py`; the live file
 
 ## 25 Dec 2026, later: For Him / For Her
 The blue glow on Touch the Bed is gone (owner: it looked like a stain). Each mattress now carries a badge with his or her silhouette; the firmer side is For Him. Live: television `partners-tv-d3c6dc131f29ab0d2827.js` (the publishing job reported a failure although the file on the host is byte for byte the built one; cause not found), description sha256 `89e66add…` (243,062 characters). Server backup of the page before: product-830495507-4ce76491bef5deda4dc80e82.json. The shop removes every `transform` in a description, so `standard/build-standard.mjs` sets each silhouette in a small window of its own.
+
+## 25 Dec 2026, later still: sleepers drawn as people
+The cross-section's ellipse and two circles read as a cut-up animal (owner). A sleeper is now drawn along the length of the mattress, lying on their side, the mattress giving way under shoulder and hip; two sleepers are two lanes. Under the plan view the section carries no figure. Live: `partners-tv-28a4997d1dce8636ded1.js`, description sha256 `15795f81…` (236,496 characters); server backup before it: product-830495507-7d43e884b8894fad85060f29.json. The written page rounds drawing coordinates to whole units to stay under the limit.

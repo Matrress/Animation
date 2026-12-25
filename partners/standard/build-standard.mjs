@@ -270,6 +270,8 @@ const bar = `<nav id="${P}-bar" aria-label="Topics"><div class="${P}-bar__r"><sp
 const pointer = `<div id="ddtv-pointer" hidden="" aria-label="ddtv-pointer-live" data-ddtv-v="1" data-ddtv-model="${KEY}" data-ddtv-channel="live" data-ddtv-product="${man.product}" data-ddtv-tv="${man.tv}"></div>`;
 /* Ecwid stores "&amp; " as a plain "& " (seen on the 16 Dec apply); written that way the readback is byte-for-byte */
 let html = paint(`${pointer}<style>${css}</style><div id="${P}-top" class="dd-std">${header}${bar}${touch}${select}${body}${end}</div>`.split('&amp; ').join('& '));
+/* A drawing's coordinates to whole units: the page has a limit of characters, and half a unit cannot be seen. */
+html = html.replace(/<svg class="duo[\s\S]*?<\/svg>/g, (svg) => svg.replace(/ (d|x|y|cx|cy|rx|ry|r|width|height)="([^"]*)"/g, (m, a, v) => ` ${a}="${v.replace(/\d+\.\d(?!\d)/g, (n) => Math.round(+n))}"`));
 /* The two figures are written once and used where they stand. The shop's own styles remove every `transform` inside a description, so each use sits in a small window of its own with its size and place. */
 { const defs = []; html = html.replace(/<path transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)(?: ([-\d.]+))?\)" d="([MQZ\d\s.,-]{2000,})" fill="([^"]+)"(?: fill-rule="evenodd")?\/>/g, (m, tx, ty, sx, sy, d, f) => {
     let k = defs.findIndex((x) => x.d === d); if (k < 0) { const v = d.match(/-?\d*\.?\d+/g).map(Number), X = v.filter((_, i) => !(i % 2)), Y = v.filter((_, i) => i % 2), x = Math.min(...X), y = Math.min(...Y); k = defs.push({ d, x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y }) - 1; }
