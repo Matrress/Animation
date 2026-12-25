@@ -95,3 +95,6 @@ Restore the previous description if ever needed: `backup/` (sha256 `258cedfb…`
 | `crawl.cjs <url> <shard> <shards>` | 76 screens, 2 373 clicks (4 shards), 0 page errors. Links open in a new tab only to divinedunlop.com (Botanic Dual Plush, Bio Comfort, Contacts, this product). Controls without visible change: the current view's own "Interactive View" button and Add to Bag before the selection is complete (disabled, with "Still to choose") — both by design |
 | `classic.cjs` | Classic View pickers drive the shop's selects; state kept between views; iPad and phone layouts |
 | `routes.cjs` | 24 screenshots of the main routes |
+
+## 25 Dec 2026: shared modules
+Certificates and Look Inside are added after the build by `certificates/apply.py`; the live files are in `certificates/release/`. Run it last on every build.

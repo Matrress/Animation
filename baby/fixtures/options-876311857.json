@@ -1,0 +1,334 @@
+{
+ "note": "Read-only snapshot of the native Ecwid options and per-combination prices, 25 Dec 2026, for the offline preview and the tests only. The live page is always the source.",
+ "id": 876311857,
+ "name": "Dunlop 100% Natural Baby & Junior Mattress",
+ "price": 249,
+ "options": [
+  {
+   "name": "Size",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Baby Cot Size: 60 × 110 cm (23.6″ × 43.3″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Baby Cot Size: 60 × 120 cm (23.6″ × 47.2″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Baby Cot Size: 70 × 130 cm (27.6″ × 51.2″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Baby Cot Size: 70 × 140 cm (27.6″ × 55.1″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 70 × 160 cm (27.6″ × 63.0″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 80 × 160 cm (31.5″ × 63.0″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 80 × 180 cm (31.5″ × 70.9″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 80 × 200 cm (31.5″ × 78.7″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 90 × 190 cm (35.4″ × 74.8″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Junior Size: 90 × 200 cm (35.4″ × 78.7″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "Height",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "10 cm (3.9″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "12 cm (4.7″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "14 cm (5.5″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "16 cm (6.3″)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ],
+ "combinations": [
+  {
+   "Size": "Baby Cot Size: 60 × 110 cm (23.6″ × 43.3″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 110 cm (23.6″ × 43.3″)",
+   "Height": "12 cm (4.7″)",
+   "price": 270,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 120 cm (23.6″ × 47.2″)",
+   "Height": "10 cm (3.9″)",
+   "price": 270,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 120 cm (23.6″ × 47.2″)",
+   "Height": "12 cm (4.7″)",
+   "price": 293,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 130 cm (27.6″ × 51.2″)",
+   "Height": "10 cm (3.9″)",
+   "price": 289,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 130 cm (27.6″ × 51.2″)",
+   "Height": "12 cm (4.7″)",
+   "price": 314,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 140 cm (27.6″ × 55.1″)",
+   "Height": "10 cm (3.9″)",
+   "price": 309,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 140 cm (27.6″ × 55.1″)",
+   "Height": "12 cm (4.7″)",
+   "price": 335,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 70 × 160 cm (27.6″ × 63.0″)",
+   "Height": "14 cm (5.5″)",
+   "price": 364,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 70 × 160 cm (27.6″ × 63.0″)",
+   "Height": "16 cm (6.3″)",
+   "price": 395,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 160 cm (31.5″ × 63.0″)",
+   "Height": "14 cm (5.5″)",
+   "price": 409,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 160 cm (31.5″ × 63.0″)",
+   "Height": "16 cm (6.3″)",
+   "price": 444,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 180 cm (31.5″ × 70.9″)",
+   "Height": "14 cm (5.5″)",
+   "price": 459,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 180 cm (31.5″ × 70.9″)",
+   "Height": "16 cm (6.3″)",
+   "price": 498,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 200 cm (31.5″ × 78.7″)",
+   "Height": "14 cm (5.5″)",
+   "price": 499,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 80 × 200 cm (31.5″ × 78.7″)",
+   "Height": "16 cm (6.3″)",
+   "price": 542,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 90 × 190 cm (35.4″ × 74.8″)",
+   "Height": "14 cm (5.5″)",
+   "price": 529,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 90 × 190 cm (35.4″ × 74.8″)",
+   "Height": "16 cm (6.3″)",
+   "price": 574,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 90 × 200 cm (35.4″ × 78.7″)",
+   "Height": "14 cm (5.5″)",
+   "price": 539,
+   "inStock": true
+  },
+  {
+   "Size": "Junior Size: 90 × 200 cm (35.4″ × 78.7″)",
+   "Height": "16 cm (6.3″)",
+   "price": 585,
+   "inStock": true
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 110 cm (23.6″ × 43.3″)",
+   "Height": "14 cm (5.5″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 110 cm (23.6″ × 43.3″)",
+   "Height": "16 cm (6.3″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 120 cm (23.6″ × 47.2″)",
+   "Height": "14 cm (5.5″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 60 × 120 cm (23.6″ × 47.2″)",
+   "Height": "16 cm (6.3″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 130 cm (27.6″ × 51.2″)",
+   "Height": "14 cm (5.5″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 130 cm (27.6″ × 51.2″)",
+   "Height": "16 cm (6.3″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 140 cm (27.6″ × 55.1″)",
+   "Height": "14 cm (5.5″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Baby Cot Size: 70 × 140 cm (27.6″ × 55.1″)",
+   "Height": "16 cm (6.3″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 70 × 160 cm (27.6″ × 63.0″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 70 × 160 cm (27.6″ × 63.0″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 160 cm (31.5″ × 63.0″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 160 cm (31.5″ × 63.0″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 180 cm (31.5″ × 70.9″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 180 cm (31.5″ × 70.9″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 200 cm (31.5″ × 78.7″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 80 × 200 cm (31.5″ × 78.7″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 90 × 190 cm (35.4″ × 74.8″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 90 × 190 cm (35.4″ × 74.8″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 90 × 200 cm (35.4″ × 78.7″)",
+   "Height": "10 cm (3.9″)",
+   "price": 249,
+   "inStock": false
+  },
+  {
+   "Size": "Junior Size: 90 × 200 cm (35.4″ × 78.7″)",
+   "Height": "12 cm (4.7″)",
+   "price": 249,
+   "inStock": false
+  }
+ ]
+}

@@ -2,6 +2,7 @@
 
 - Product: Ecwid 644710849, https://divinedunlop.com/products/ambient-best-price-100-natural-dunlop-latex-mattress
 - State: **published live on 24 Dec 2026** on the owner's word (media: divine-siteground-bridge PR 154; description applied and read back byte for byte; server backup `product-644710849-0b6f955aeb6e16cb69ad9594.json`, copy in `backup/`). **The television is live** since the owner pasted loader 3.0 the same evening; checked on the live shop: desktop and iPad open the television, phones the Classic page; a full selection (King, 20 cm, Extra Firm, Cashmere) gives the same £997.05 in the television and in the shop.
+- **Update live on 25 Dec 2026:** ILD 17 / 24 / 31 (lowered like the density, replacing "same ILD" below), a cut-edge mattress in place of the bare core, the latex pouring photo, "100% Natural Latex Mattress" as the purpose of every process. Description sha256 `7de3a0ab…`; way back `backup/description-live-before-2026-12-25.html` or server backup `product-644710849-7df530baf85e2a4662b61968.json`.
 - Build: `dist/ambient-tv-084c5c5517701b0a444f.js`, 30 pictures, `standard/dist/ambient-description.html` (99 384 characters, sha256 `ebce2e10…`)
 - Assets and screens: `ASSET-MANIFEST.md`
 
@@ -49,3 +50,6 @@ The zones: `tools/zones-film.py` cuts a clean 19 seconds from the shared film (n
 1. Media and television file through the bridge repository to `media.divinedunlop.com/ddtv/`.
 2. The owner pastes `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` into Ecwid Custom JS (5491 characters, limit 6000).
 3. The description through the Ecwid bridge (verify, preview, apply), then the live check. Way back: `backup/`, loader 2.8.
+
+## 25 Dec 2026: shared modules
+Certificates and Look Inside are added after the build by `certificates/apply.py`; the live files are in `certificates/release/`. Run it last on every build.

@@ -1,0 +1,173 @@
+{
+ "note": "Read-only snapshot of the native Ecwid options, 25 Dec 2026, for the offline preview and the tests only. The live page is always the source.",
+ "id": 830495507,
+ "name": "Dunlop Natural Latex Mattress for PARTNERS -Zone for Her & Zone for Him with Individual Comfort",
+ "price": 0,
+ "options": [
+  {
+   "name": "SIZES",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "UK Double – 135 x 190 cm = 2 mattresses 67.5 x 190 cm each + topper 135 x 190 cm",
+     "priceModifier": 1173,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double – 140 x 200 cm = 2 mattresses 70 x 200 cm each + topper 140 x 200 cm",
+     "priceModifier": 1211,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK King – 150 x 200 cm = 2 mattresses 75 x 200 cm each + topper 150 x 200 cm",
+     "priceModifier": 1333,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long – 150 x 210 cm = 2 mattresses 75 x 210 cm each + topper 150 x 210 cm",
+     "priceModifier": 1369,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King XL – 150 x 220 cm = 2 mattresses 75 x 220 cm each + topper 150 x 220 cm",
+     "priceModifier": 1377,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King – 160 x 200 cm = 2 mattresses 80 x 200 cm each + topper 160 x 200 cm",
+     "priceModifier": 1389,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Long – 160 x 210 cm = 2 mattresses 80 x 210 cm each + topper 160 x 210 cm",
+     "priceModifier": 1399,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL – 160 x 220 cm = 2 mattresses 80 x 220 cm each + topper 160 x 220 cm",
+     "priceModifier": 1470,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King – 180 x 200 cm = 2 mattresses 90 x 200 cm each + topper 180 x 200 cm",
+     "priceModifier": 1571,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long – 180 x 210 cm = 2 mattresses 90 x 210 cm each + topper 180 x 210 cm",
+     "priceModifier": 1640,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL – 180 x 220 cm = 2 mattresses 90 x 220 cm each + topper 180 x 220 cm",
+     "priceModifier": 1790,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor – 200 x 200 cm = 2 mattresses 100 x 200 cm each + topper 200 x 200 cm",
+     "priceModifier": 1845,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long – 200 x 210 cm = 2 mattresses 100 x 210 cm each + topper 200 x 210 cm",
+     "priceModifier": 1890,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL – 200 x 220 cm = 2 mattresses 100 x 220 cm each + topper 200 x 220 cm",
+     "priceModifier": 1913,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "MEDIUM + FIRM",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "MEDIUM + EXTRA FIRM",
+     "priceModifier": 57,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "FIRM + EXTRA FIRM",
+     "priceModifier": 57,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "DEPTH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "21 Cm Total Depth - 2 Mattresses, Each 16 Cm High + 5 Cm Topper",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "25 Cm Total Depth - 2 Mattresses, Each 20 Cm High + 5 Cm Topper",
+     "priceModifier": 218,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVER",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Organic Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Organic Cotton / 100% Wool On The Other Side",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Aloe Vera With Organic Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere With Silver Ions",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVER FINISH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Two Separate Mattresses + Topper Above (Recommended)",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Two Mattresses Inside One Cover + Separate Topper Above",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Two Mattresses And Topper Inside One Cover",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}
