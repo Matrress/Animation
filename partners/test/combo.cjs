@@ -1,4 +1,4 @@
-// all 936 combinations the page sells (13 priced sizes x 3 pairs x 2 depths x 4 covers x 3 finishes): Classic pickers -> native selects -> price -> TV state. node combo.cjs <url> [shard shards]
+// all 1008 combinations the page sells (14 priced sizes x 3 pairs x 2 depths x 4 covers x 3 finishes): Classic pickers -> native selects -> price -> TV state. node combo.cjs <url> [shard shards]
 const { chromium } = require('playwright'); const fx = require('../fixtures/options-830495507.json');
 const SH = +(process.argv[3] || 0), NS = +(process.argv[4] || 1); const val = (o, i) => (i > 0 ? fx.options[o].choices[i - 1].priceModifier || 0 : 0);
 (async () => { const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 1000 } }); const errs = []; p.on('pageerror', (e) => errs.push(e.message));

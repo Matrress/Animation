@@ -5,6 +5,8 @@
      3. CONTENT: src/content.mjs; the drawings: src/duo-figure.mjs.
    Output: dist/partners-tv-<20 hex>.js, dist/media/partners-<20 hex>.<ext>, dist/manifest.json, standard/data/partners.C.json.
    Usage: node partners/build-partners.mjs */
+import { paint } from './src/palette.mjs';
+import { touchCss, HIT } from './src/touch.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -81,7 +83,7 @@ function compile() {
   forbidden(C); routes(C);
   const used = new Set();
   const pic = (k) => { const f = IMG[k]; if (!f) throw new Error('no picture for key ' + k); used.add(f); return '__BASE__' + f; };
-  const PK = new Set(['src', 'img', 'thumb', 'poster', 'bandPhoto', 'selPhoto', 'heroPhoto', 'pic']);
+  const PK = new Set(['src', 'img', 'thumb', 'poster', 'bandPhoto', 'selPhoto', 'heroPhoto', 'pic', 'base', 'top']);
   const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') { if (PK.has(k)) o[k] = pic(v); } else walk(v); } };
   walk(C);
   C.coverTex = [0, 1, 2, 3].map((i) => pic('cv' + i));
@@ -92,7 +94,7 @@ function compile() {
 function engine(C) {
   const V3 = path.join(REPO, 'botanic-dual-plush', 'v3', 'src'), read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
   let e = read(V3, 'engine.js');
-  e = once(e, '__CSS__', JSON.stringify(css(read(V3, 'engine.css')) + css(read(HERE, 'source', 'skin-partners.css') + '\n' + liveCss('.lvf', 'u') + read(HERE, 'src', 'partners.css'))), 'css');
+  e = once(e, '__CSS__', JSON.stringify(css(read(V3, 'engine.css')) + css(read(HERE, 'source', 'skin-partners.css') + '\n' + liveCss('.lvf', 'u') + read(HERE, 'src', 'partners.css')) + touchCss('.tbs', (p) => ['.tbs.p' + p]) + Object.entries(HIT).map(([k, v]) => '.tbh.h' + k + '{clip-path:polygon(' + v + ')}').join('') + '.tbs:is(.pL,.pR,.pJ) .hT{transform:translateY(-14.24%)}'), 'css');
   e = once(e, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
   const i0 = e.indexOf('    var STD = null, STDL = false;'), i1 = e.indexOf('    /* ---------- start: test addresses ?ddat=<route json> ---------- */');
   if (i0 < 0 || i1 < i0) throw new Error('the standard kit of the V3 engine is not where expected');
@@ -182,6 +184,7 @@ function startHost() {
 const { C, used } = compile();
 const { start, host, parentSha } = startHost();
 let js = start + engine(C) + '})();\n' + host;
+js = paint(js);   /* the present colours (src/palette.mjs) */
 js = once(js, '__VERSION__', sha(js).slice(0, 10), 'version');
 /* publication names: the media host stores a file as <stem>-<first 20 hex of its sha256>.<ext>; a job publishes it as partners.<ext> */
 const pub = new Map();

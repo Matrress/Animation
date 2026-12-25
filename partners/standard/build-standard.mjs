@@ -11,7 +11,14 @@ import { fileURLToPath } from 'node:url';
 import { FORBIDDEN } from '../src/content.mjs';
 import { LIVE_FN, liveCss } from '../src/live-figure.mjs';
 import { DUO_FN } from '../src/duo-figure.mjs';
+import { NOTE_FN } from '../src/notes.mjs';
+import { TOUCH_FN, touchCss } from '../src/touch.mjs';
+import { paint } from '../src/palette.mjs';
 const liveFig = new Function(LIVE_FN + '; return liveFig;')(), duo = new Function(DUO_FN + '; return duo;')(); duo.ns = 's';
+const notes = new Function(NOTE_FN + '; return notes;')();
+const touchScene = new Function(TOUCH_FN + '; return touchScene;')();
+const legend = (l) => l && l.length ? `<ol class="ntk">${l.map((n) => `<li><b>${esc(n.t)}</b>${n.s ? ' ' + esc(n.s) : ''}</li>`).join('')}</ol>` : '';
+const numbered = (o) => { const c = Object.assign({}, o); if (c.call) { c.call = c.call.map((x) => Object.assign({}, x)); c.call.num = 1; } return c; };
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '..'), REPO = path.resolve(ROOT, '..');
 const REF = path.join(REPO, 'botanic-dual-plush/v3/release/botanic/2-LIVE-831592302-product-description.html');
@@ -81,6 +88,15 @@ function extraCss() {
     `${T} .am-cap{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;line-height:1.3;color:#2F2E2C;text-align:center}${T} .am-cap li{margin:0;padding:0}${T} .am-cap b{display:block}` +
     `${T} .am-cap.n2{grid-template-columns:1fr 1fr}${T} .am-cap.n4{grid-template-columns:repeat(4,1fr)}${T} .am-cap.n7{grid-template-columns:repeat(7,1fr);gap:3px}` +
     `@media(max-width:700px){${T} .am-cap.n7{grid-template-columns:1fr 1fr;text-align:left;gap:4px 14px}${T} .am-cap.n7 b{display:inline}${T} .am-cap.n4{font-size:12.5px}}` +
+    `${T} .ntb{position:relative;overflow:hidden;border-radius:12px}${T} .am-n .ntb img{aspect-ratio:524/232;object-fit:cover;border-radius:0}${T} .ntl{position:absolute;inset:0;width:100%;height:100%;display:none}${T} .ntn{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#8C8375;color:#FFFFFF!important;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;line-height:1;box-sizing:border-box}` +
+    `${T} .ntk{list-style:none;counter-reset:n;margin:10px 0 0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;line-height:1.35;color:#55514B;text-align:left}${T} .ntk li{counter-increment:n;margin:0;padding:0 0 0 27px;position:relative}${T} .ntk li::before{content:counter(n);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#8C8375;color:#FFFFFF;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}${T} .ntk b{color:#2F2E2C}` +
+    `@media(max-width:700px){${T} #${P}-bar{position:static!important}}` +   /* a phone: the topic bar would cover a third of the screen, and the bed under the finger */
+    touchCss(`${T} .tbs`, (p) => [`${T} .tbs:has(#${P}-tb-${p}[open])`]) +
+    `${T} .tbs{position:relative;container-type:inline-size;margin:14px 0 20px;border-radius:16px;background:#D6D0C6;overflow:hidden;color:#2F2E2C}${T} .tbs>p{margin:0!important;padding:0 18px 14px;font-size:13px;line-height:1.35;color:#55514B!important;text-align:center}${T} .tbs details{border-top:1px solid #DAD4C9;background:#FFFFFF}` +
+    `${T} .tbs summary{list-style:none;cursor:pointer;padding:15px 18px;font-size:17px;font-weight:600;color:#2F2E2C!important;display:flex;justify-content:space-between;gap:12px}${T} .tbs summary::-webkit-details-marker{display:none}${T} .tbs summary::before{display:none}${T} .tbs summary i{font-style:normal;color:#8C8375}${T} .tbs details[open] summary{background:#8C8375;color:#FFFFFF!important}${T} .tbs details[open] summary i{color:#FFFFFF}` +
+    `${T} .tbs details>div{padding:14px 18px 18px}${T} .tbs details h4{margin:0 0 6px!important;font-size:19px;color:#2F2E2C!important}${T} .tbs details :is(p,li,strong){color:#2F2E2C!important}${T} .tbs details ul{margin:10px 0 0;padding:0 0 0 18px}${T} .tbs details li{margin:5px 0}${T} .tbs .tx{font-size:50px}@media(max-width:560px){${T} .tbs .tx{font-size:66px}}` +
+    [['L', 5, 35.5, 43, 19], ['R', 48.5, 35.5, 43, 19], ['T', 8, 24, 81, 20], ['J', 45.6, 43.8, 5, 10]].map(([k, x, y, w, h]) => `${T} #${P}-tb-${k}>summary::after{content:"";position:absolute;z-index:${k === 'J' ? 4 : k === 'T' ? 3 : 2};left:${x}cqw;top:${y}cqw;width:${w}cqw;height:${h}cqw}`).join('') +
+    ['L', 'R', 'J'].map((k) => `${T} .tbs:has(#${P}-tb-${k}[open]) #${P}-tb-T>summary::after{top:13.7cqw}`).join('') +
     liveCss(`${T} .lvf`, 'px') +
     `${T} .lvf{display:flex;flex-direction:column;gap:12px;margin:14px 0 6px;padding:14px;border-radius:14px;background:#F7F5F1;border:1px solid #DAD4C9}` +
     `${T} .lvf .lft thead th,${T} .lvf .lfc li.on,${T} .lvf .lfc li.on :is(b,strong,small){color:#FFFFFF!important}` +
@@ -97,9 +113,10 @@ function extraCss() {
 /* ---------- pictures: labels of a drawing become words under it (readable on a phone) ---------- */
 function fig(f, cap) {
   if (!f) return '';
-  if (f.duos) return `<div class="du n${f.duos.length}" role="group" aria-label="${esc(plain(cap))}">${f.duos.map((d) => `<figure>${duo(Object.assign({}, d.o), esc)}${d.t ? `<figcaption><b>${esc(d.t)}</b>${d.s ? esc(d.s) : ''}</figcaption>` : ''}</figure>`).join('')}${f.foot ? `<p class="dft">${f.foot.map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : ''}</div>`;
+  if (f.duos) return `<div class="du n${f.duos.length}" role="group" aria-label="${esc(plain(cap))}">${f.duos.map((d) => `<figure>${duo(numbered(d.o), esc)}${legend(d.o.call)}${d.t ? `<figcaption><b>${esc(d.t)}</b>${d.s ? esc(d.s) : ''}</figcaption>` : ''}</figure>`).join('')}${f.foot ? `<p class="dft">${f.foot.map((x) => `<span>${esc(x)}</span>`).join('')}</p>` : ''}</div>`;
   if (f.live) return `<div class="lvf" role="group" aria-label="${esc(plain(cap))}">${liveFig(Object.assign({}, f, f.live === 'cards' ? { cards: f.cards.map((c) => (c.img ? Object.assign({}, c, { img: src(c.img) }) : c)) } : {}), esc)}</div>`;
   if (!f.src) return '';
+  if (f.notes) return `<figure class="am-f am-n"><div class="ntb"><img src="${esc(src(f.src))}" alt="${esc(plain(cap))}" loading="lazy" decoding="async" style="object-position:${f.pos || '50% 50%'}">${notes(f, esc, 1)}</div>${legend(f.notes)}</figure>`;
   return `<figure class="am-f am-c"><img src="${esc(src(f.src))}" alt="${esc(plain(cap))}" loading="lazy" decoding="async"${f.pos ? ` style="object-position:${f.pos}"` : ''}></figure>`;
 }
 
@@ -156,9 +173,13 @@ const hero = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div cla
 const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">Two Bodies. One Shared Sleep.</p><h2 class="dd-title">${title}</h2>` +
   `<p class="dd-intro">Two people rarely need the same firmness. So we make two mattresses, each chosen for one of you, and lay one topper across both.</p></div>${gallery}${hero}` +
   `<ul class="dd-key dd-n6">${key6.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` +
-  `<p class="dd-rule dd-rule--lo"><strong>Partners or Dual Plush?</strong> In Partners two firmnesses lie side by side. In Dual Plush they lie one above the other. <a href="#${P}-study-4" data-dd-jump="${P}-study-4">Compare them</a></p>` +
+  `<p class="dd-rule dd-rule--lo"><strong>Partners or Dual Plush?</strong> In Partners two firmnesses lie side by side. In Dual Plush they lie one above the other. <a href="#${P}-study-5" data-dd-jump="${P}-study-5">Compare them</a></p>` +
   `<p class="dd-how">Choose your firmness, size, depth, cover and finish in the selector, then add the mattress to your bag.</p>` +
   `<h3 class="dd-glance__t" id="${P}-glance">Your Configuration at a Glance</h3><dl class="dd-glance dd-n6">${glance.map(([k, v]) => `<div class="dd-dk"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></header>`;
+
+/* ===== Touch the Bed: the parts open as details, their lights follow in the stylesheet (no script: it works on a phone) ===== */
+const TB = C.touch, tbPart = (k, extra) => `<details id="${P}-tb-${k}" name="${P}-tb"><summary><span>${esc(TB.parts[k].n)}${extra ? ': ' + esc(extra) : ''}</span><i aria-hidden="true">+</i></summary><div><h4>${esc(TB.parts[k].h)}</h4><p>${rich(TB.parts[k].b)}</p>${TB.parts[k].pts ? `<ul>${TB.parts[k].pts.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}${k === 'L' ? `<p>${rich(TB.grades[0])}</p>` : k === 'R' ? `<p>${rich(TB.grades[1])}</p>` : ''}</div></details>`;
+const touch = `<p class="dd-grp">${esc(TB.title)}</p><p class="dd-lead">${esc(C.studies[0].sub)}</p><div class="tbs">${touchScene({ base: src(TB.base), top: src(TB.top), alt: TB.alt, parts: TB.parts }, [0, 1], esc, ['Medium', 'Firm'])}<p>${esc(TB.note)}</p>${tbPart('L', 'Medium')}${tbPart('T')}${tbPart('J')}${tbPart('R', 'Firm')}</div>`;
 
 /* ===== the selection ===== */
 const placed = new Set();
@@ -212,7 +233,7 @@ for (const [gname, names, tg] of groups) {
   if (gname === 'Support and comfort') {   /* A Closer Look and Is It for Me?: the television's studies and suitability page */
     const id = `${P}-closer`; nav.push([id, 'A Closer Look']);
     body += `<details class="dd-t dd-${tg}" id="${id}"><summary><h2 class="dd-t__h">A Closer Look</h2><span class="dd-t__s">The bed, the topper, the depths and the finishes, drawn to scale</span></summary><section><div class="dd-t__b">` +
-      C.studies.map((s, i) => `<details class="dd-m" id="${P}-study-${i}"><summary>${rich(s.title)}</summary><section><div class="dd-m__b">${fig(s.fig, s.alt || s.title)}<div class="dd-cl">${s.items.map((x) => `<div><b>${esc(x.num)}</b><strong class="h">${rich(x.h)}</strong>${rich(x.b)}</div>`).join('')}</div></div></section></details>`).join('') +
+      C.studies.map((s, i) => s.touch ? '' : `<details class="dd-m" id="${P}-study-${i}"><summary>${rich(s.title)}</summary><section><div class="dd-m__b">${fig(s.fig, s.alt || s.title)}<div class="dd-cl">${s.items.map((x) => `<div><b>${esc(x.num)}</b><strong class="h">${rich(x.h)}</strong>${rich(x.b)}</div>`).join('')}</div></div></section></details>`).join('') +
       `</div></section></details>`;
     const fid = `${P}-fit`; nav.push([fid, 'Is It for Me?']);
     const more = (x) => (x.more ? '<br>' + x.more.map((m) => `<a href="${esc(m.to.url)}" target="_blank" rel="noopener">${esc(m.text)}</a>`).join(' · ') : '');
@@ -221,7 +242,7 @@ for (const [gname, names, tg] of groups) {
   }
 }
 const endFig = C.gallery[0];
-const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${esc(src(endFig.img))}" alt="${esc(plain(endFig.alt))}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Two bodies. One shared sleep.</h3><p>Two natural Dunlop latex mattresses and one topper, made to the pair, size, depth, cover and finish you confirm.</p></div></aside>`;
+const end = `<aside class="dd-end dd-dk"><figure class="dd-end__p"><img src="${esc(src(endFig.img))}" alt="${esc(plain(endFig.alt))}" loading="lazy" decoding="async"></figure><div class="dd-end__t"><h3>Two bodies. One shared sleep.</h3><p>Two 100% natural latex mattresses and one topper, made by the Dunlop process to the pair, size, depth, cover and finish you confirm.</p></div></aside>`;
 
 /* ===== the topic bar ===== */
 const buy = [['firmness', 'Firmness'], ['size', 'Size'], ['height', 'Depth'], ['covers', 'Cover'], ['finish', 'Finish']];
@@ -231,7 +252,7 @@ const bar = `<nav id="${P}-bar" aria-label="Topics"><div class="${P}-bar__r"><sp
 
 /* rules of Botanic's sheet that match nothing on this page, nor anything the host and the engine add at run time, are left out */
 {
-  const tv = fs.readFileSync(path.join(ROOT, 'dist', man.tv), 'utf8'), live = `<div id="${P}-top" class="dd-std">` + header + bar + select + body + end + tv;
+  const tv = fs.readFileSync(path.join(ROOT, 'dist', man.tv), 'utf8'), live = `<div id="${P}-top" class="dd-std">` + header + bar + touch + select + body + end + tv;
   const has = new Set([...live.matchAll(/[A-Za-z0-9_-]+/g)].map((m) => m[0]));
   const own = new RegExp('^(' + P + '-|dd-|pk-|sc-|k-|am-)');
   const selOk = (sel) => [...sel.matchAll(/[.#]([A-Za-z0-9_-]+)/g)].every((m) => has.has(m[1]) || !own.test(m[1]));
@@ -247,7 +268,10 @@ const bar = `<nav id="${P}-bar" aria-label="Topics"><div class="${P}-bar__r"><sp
 }
 const pointer = `<div id="ddtv-pointer" hidden="" aria-label="ddtv-pointer-live" data-ddtv-v="1" data-ddtv-model="${KEY}" data-ddtv-channel="live" data-ddtv-product="${man.product}" data-ddtv-tv="${man.tv}"></div>`;
 /* Ecwid stores "&amp; " as a plain "& " (seen on the 16 Dec apply); written that way the readback is byte-for-byte */
-const html = `${pointer}<style>${css}</style><div id="${P}-top" class="dd-std">${header}${bar}${select}${body}${end}</div>`.split('&amp; ').join('& ');
+let html = paint(`${pointer}<style>${css}</style><div id="${P}-top" class="dd-std">${header}${bar}${touch}${select}${body}${end}</div>`.split('&amp; ').join('& '));
+/* the two figures are written once and used where they stand */
+{ const defs = []; html = html.replace(/<path transform="([^"]+)" d="([^"]{4000,})" fill="([^"]+)" fill-rule="evenodd"\/>/g, (m, tr, d, f) => { let k = defs.indexOf(d); if (k < 0) k = defs.push(d) - 1; return `<use href="#${P}-sil${k}" transform="${tr}" fill="${f}"/>`; });
+  html = html.replace(/<div id="[^"]+-top" class="dd-std">/, (m) => m + `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs.map((d, k) => `<path id="${P}-sil${k}" fill-rule="evenodd" d="${d}"/>`).join('')}</defs></svg>`); }
 for (const id of [`${P}-top`, `${P}-top-head`, `${P}-bar`, `${P}-size`, `${P}-height`, `${P}-firmness`, `${P}-covers`, `${P}-finish`])
   if ((html.match(new RegExp(`id="${id}"`, 'g')) || []).length !== 1) throw new Error('the host needs exactly one #' + id);
 const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) throw new Error('duplicate ids: ' + dup.join(','));
