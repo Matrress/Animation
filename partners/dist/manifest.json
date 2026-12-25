@@ -1,0 +1,36 @@
+{
+ "model": "partners",
+ "product": 830495507,
+ "tv": "partners-tv-7dd616c0b474bdf5c1ee.js",
+ "bytes": 342244,
+ "sha256": "7dd616c0b474bdf5c1ee347e94e2ff3b14c9941ea9593fe93dc2547790eae55f",
+ "parent": {
+  "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
+  "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
+ },
+ "media": {
+  "band.webp": "partners-bff8d95ffaaa95fdcbd9.webp",
+  "reveal.webp": "partners-35eb4243e6bfa4ea85ed.webp",
+  "front.webp": "partners-ddaf1770844c38ce294f.webp",
+  "couple.webp": "partners-3dc1fee9effad3c01e1d.webp",
+  "angle.webp": "partners-bc10f2ad67ca3f2c79c1.webp",
+  "side.webp": "partners-9b81ba62f54aeba034f0.webp",
+  "macro.webp": "partners-77ccf0695ba6a89981ca.webp",
+  "cv0.webp": "partners-40cb4dd10c72436ae0e9.webp",
+  "cv1.webp": "partners-82dcaa489e7b196c538f.webp",
+  "cv2.webp": "partners-9034a5720f90b7adcf4d.webp",
+  "cv3.webp": "partners-23d20ce211b81dc582e9.webp",
+  "finished.webp": "partners-6750a0ca783161a9ea51.webp",
+  "pillow.webp": "partners-48cf4e230d212dece3d4.webp",
+  "sel.webp": "partners-40126587aeda1cbd8f0a.webp",
+  "postv1.jpg": "partners-e15f5bba2a16679bab11.jpg",
+  "postz.jpg": "partners-b402dbbaafca13b7375d.jpg",
+  "postv0.jpg": "partners-9f2d140fb1108e50a0dd.jpg",
+  "postd.jpg": "partners-fb8b0667ddbc896def30.jpg",
+  "poste.jpg": "partners-5bec51f8d2d69ae100d7.jpg"
+ },
+ "topics": 12,
+ "questions": 37,
+ "gallery": 7,
+ "studies": 5
+}
