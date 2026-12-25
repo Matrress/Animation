@@ -3,7 +3,7 @@
    its present colour in the finished files. Firmness reads as depth of blue: ice, sky, azure. */
 export const ROLE = {
   '#2F2E2C': '#134A70', '#55514B': '#34617F', '#736C61': '#4F7691',   /* deep blue: text and main buttons, second text, a button that waits */
-  '#8C8375': '#0874B0',                                                /* azure: the marks, the lines under a chosen name, the first person */
+  '#8C8375': '#076DA6',                                                /* azure: the marks, the lines under a chosen name, the first person */
   '#DAD4C9': '#C5DCEB', '#EBE6DC': '#DCECF7', '#F7F5F1': '#F4F9FD', '#EFEBE3': '#EAF4FB',   /* ice and cotton white */
   '#D6D0C6': '#DDEBF5',                                                /* light air: behind the photographs */
   '#DDD1BC': '#DDEFFA', '#BBAF9A': '#A3D2EF', '#8B8172': '#5BA5D6',    /* Medium, Firm, Extra Firm */

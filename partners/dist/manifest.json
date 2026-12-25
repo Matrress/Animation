@@ -1,9 +1,9 @@
 {
  "model": "partners",
  "product": 830495507,
- "tv": "partners-tv-2deabbf02f3c49b5fccb.js",
+ "tv": "partners-tv-493a70e2a361214846aa.js",
  "bytes": 367457,
- "sha256": "2deabbf02f3c49b5fccbaf6d2d89d39f200429a7632075138afc7abc9365dc0b",
+ "sha256": "493a70e2a361214846aac628879569be02aa2eba51fe8210a328f0da9aec8522",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
