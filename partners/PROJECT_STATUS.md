@@ -52,3 +52,6 @@ Not verified: real Safari and iPadOS (WebKit is not in the build environment), p
 2. **Coconut coir in Extra Firm:** not stated and not drawn; older texts disagree.
 3. **Who sleeps on which side** is not recorded with the order. The Review screen asks customers to write if they want it confirmed.
 4. **15-year warranty:** taken from the current live text; no document in the package.
+
+## 25 Dec 2026: shared modules
+Certificates are added after the build by `certificates/apply.py`; the live files are in `certificates/release/`. Run it last on every build.

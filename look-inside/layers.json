@@ -1,0 +1,265 @@
+{
+ "botanic": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-zig",
+    "cm": 3,
+    "r": 6
+   },
+   "K": {
+    "kind": "latex-zone",
+    "cm": 22,
+    "inset": 1.5
+   },
+   "L21.5": {
+    "kind": "cotton-zig",
+    "cm": 21.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F21.5": {
+    "kind": "cotton-zig",
+    "cm": 21.5,
+    "r": 6,
+    "cut": "front"
+   }
+  },
+  "stacks": {
+   "24 cm": [
+    "U",
+    "K",
+    "L21.5"
+   ]
+  }
+ },
+ "ambient": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-zig",
+    "cm": 3,
+    "r": 6
+   },
+   "K": {
+    "kind": "latex-zone",
+    "cm": 18,
+    "inset": 1.5
+   },
+   "L17.5": {
+    "kind": "cotton-zig",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F17.5": {
+    "kind": "cotton-zig",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "front"
+   }
+  },
+  "stacks": {
+   "20 cm": [
+    "U",
+    "K",
+    "L17.5"
+   ]
+  }
+ },
+ "bio-comfort": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-block",
+    "cm": 3,
+    "r": 6
+   },
+   "S": {
+    "kind": "latex-zone",
+    "cm": 3,
+    "inset": 1.5
+   },
+   "K": {
+    "kind": "capsule",
+    "cm": 18,
+    "inset": 1.5
+   },
+   "L20.5": {
+    "kind": "cotton-block",
+    "cm": 20.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F20.5": {
+    "kind": "cotton-block",
+    "cm": 20.5,
+    "r": 6,
+    "cut": "front"
+   }
+  },
+  "stacks": {
+   "23 cm": [
+    "U",
+    "S",
+    "K",
+    "L20.5"
+   ]
+  }
+ },
+ "bio-comfort-dual-plush": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-block",
+    "cm": 3,
+    "r": 6
+   },
+   "T": {
+    "kind": "latex-zone",
+    "cm": 6,
+    "inset": 1.5
+   },
+   "K": {
+    "kind": "capsule",
+    "cm": 18,
+    "inset": 1.5
+   },
+   "L5.5": {
+    "kind": "cotton-block",
+    "cm": 5.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F5.5": {
+    "kind": "cotton-block",
+    "cm": 5.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "L17.5": {
+    "kind": "cotton-block",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F17.5": {
+    "kind": "cotton-block",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "front"
+   }
+  },
+  "stacks": {
+   "28 cm": [
+    "U",
+    "T",
+    "L5.5",
+    "U",
+    "K",
+    "L17.5"
+   ]
+  }
+ },
+ "orthopaedic": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-line",
+    "cm": 3,
+    "r": 6
+   },
+   "X4": {
+    "kind": "latex-zone",
+    "cm": 4,
+    "inset": 1.5
+   },
+   "X3": {
+    "kind": "latex-zone",
+    "cm": 3,
+    "inset": 1.5
+   },
+   "X6": {
+    "kind": "latex-zone",
+    "cm": 6,
+    "inset": 1.5
+   },
+   "X9": {
+    "kind": "latex-zone",
+    "cm": 9,
+    "inset": 1.5
+   },
+   "X8": {
+    "kind": "latex-zone",
+    "cm": 8,
+    "inset": 1.5
+   },
+   "C5": {
+    "kind": "coir",
+    "cm": 5,
+    "inset": 1.5
+   },
+   "C3": {
+    "kind": "coir",
+    "cm": 3,
+    "inset": 1.5
+   },
+   "L14.5": {
+    "kind": "cotton-line",
+    "cm": 14.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F14.5": {
+    "kind": "cotton-line",
+    "cm": 14.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "L17.5": {
+    "kind": "cotton-line",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F17.5": {
+    "kind": "cotton-line",
+    "cm": 17.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "L22.5": {
+    "kind": "cotton-line",
+    "cm": 22.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F22.5": {
+    "kind": "cotton-line",
+    "cm": 22.5,
+    "r": 6,
+    "cut": "front"
+   }
+  },
+  "stacks": {
+   "25 cm": [
+    "U",
+    "X4",
+    "C5",
+    "X3",
+    "C3",
+    "X8",
+    "L22.5"
+   ],
+   "20 cm": [
+    "U",
+    "X4",
+    "C5",
+    "X9",
+    "L17.5"
+   ],
+   "17 cm": [
+    "U",
+    "X4",
+    "C5",
+    "X6",
+    "L14.5"
+   ]
+  }
+ }
+}

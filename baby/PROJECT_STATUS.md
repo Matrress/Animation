@@ -1,6 +1,6 @@
 # Baby & Junior: project status
 
-Local preview, not published. Product 876311857 (Baby & Junior 100% Natural Latex Mattress), model key `baby`.
+**Live since 25 Dec 2026** (Interactive View and Classic View). The live files are in `certificates/release/`; run `certificates/apply.py` last on every build. Way back: product-876311857-5eac3eda33f0437d135c51ae.json on the server. The 20 combinations `DD-BJ-BLOCK-…` with quantity 0 are deliberate: they stop pairs that are not made. Safety for cots is not claimed on the page; the owner should confirm testing himself. Product 876311857 (Baby & Junior 100% Natural Latex Mattress), model key `baby`.
 
 ## What it is
 - `dist/baby-tv-<hash>.js`, `dist/media/`, `dist/manifest.json`: the interactive view (tablet and desktop).

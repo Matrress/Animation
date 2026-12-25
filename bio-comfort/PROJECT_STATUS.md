@@ -153,3 +153,6 @@ Bio Comfort and Bio Comfort Dual Plush now follow the Botanic price rules. Every
 - Home icon: absent on the Welcome screen, present on every other TV screen and in the Classic View, now for Bio Comfort too (`#bp-bar`).
 - Live: `bio-comfort-tv-037fbc71dbcd76d78797.js`, `bio-comfort-dual-plush-tv-7f606473725405c74082.js`; rollback `release/bio-r198/*/ROLLBACK-*`.
 - Tests: tv.test 302/302, tv-r1217 28/28, tv-r1219 56/56.
+
+## 25 Dec 2026: shared modules
+Certificates and Look Inside are added after the build by `certificates/apply.py`; the live files are in `certificates/release/`. Run it last on every build.

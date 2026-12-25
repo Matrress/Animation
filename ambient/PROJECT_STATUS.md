@@ -50,3 +50,6 @@ The zones: `tools/zones-film.py` cuts a clean 19 seconds from the shared film (n
 1. Media and television file through the bridge repository to `media.divinedunlop.com/ddtv/`.
 2. The owner pastes `ddtv-loader/CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` into Ecwid Custom JS (5491 characters, limit 6000).
 3. The description through the Ecwid bridge (verify, preview, apply), then the live check. Way back: `backup/`, loader 2.8.
+
+## 25 Dec 2026: shared modules
+Certificates and Look Inside are added after the build by `certificates/apply.py`; the live files are in `certificates/release/`. Run it last on every build.

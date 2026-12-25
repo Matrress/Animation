@@ -1,11 +1,14 @@
 # Certificates module
 
-One source for the certificates, laboratory tests, production standards and technology; the look comes from each model. **Preview only, not on the shop** (owner's brief of 25 Dec 2026: a working preview before publishing).
+Live in all 12 products since 25 Dec 2026. One text source, one look per model. The certificates are described exactly as the owner gave them, no more and no less (his decision of 25 Dec 2026).
 
-- `build-data.mjs` writes `data/records.json`: 12 records in four categories, each with issuer, explanation, limits, document, number, validity, materials, models, status and history. Every record is `pending`: no document has been seen.
-- `src/module.js` and `src/module.css`: Quick View, Explore Quality, Deep Dive. `src/skins.mjs`: one line of existing colours per model; toppers take their family's look.
-- `build-preview.mjs` writes `preview/index.html` (needs Chillax beside it).
+- `data.json`: the texts. `models.json`: product id, key, "Mattress" or "Topper", ten colours.
+- `src/tv.js`, `src/tv.css`: the Certificates button and panel in the Interactive View (classes `ddq`). `src/classic.css`: the block in the Classic View.
+- `apply.py <product id> <description> <tv.js or -> <out>`: adds the module to finished files and gives the bundle its new name. `apply-all.sh` does every product. For five models it also adds Look Inside (`../look-inside`).
+- `release/`: what is live. `before/`: the Baby and Ambient topper descriptions before.
 
-Rules: a customer sees only `verified` records. Test reports, management standards and Siemens monitoring are named for what they are, never as certificates of the finished product. Original marks are placed only from the licensed files; until then the name stands in plain text. GOLS is refused by the build.
-
-To verify a record: enter document, number, validity, materials and models, set `status: 'verified'`, add a line to `history`, run both scripts.
+## Rules
+- Run it **last**, on every later build of any model. Otherwise the certificates and Look Inside disappear.
+- Ecwid turns `&amp;` into `&`; the script writes a bare `&` so that the read-back is byte exact.
+- Limit 250,000 characters. Bio Comfort has about 160 left; the script shortens repeated inline styles there without a visible change (3,609 elements compared at 390 and 1280 px).
+- The shop resets position, transform and colours for everything in a description (`.ec-size .ec-store *`) and draws an arrow on every `summary`. Scope Classic rules with the block's id.

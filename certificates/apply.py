@@ -6,6 +6,7 @@
 import sys, re, json, hashlib, html, pathlib
 H = pathlib.Path(__file__).parent; D = json.loads((H/'data.json').read_text()); MODELS = json.loads((H/'models.json').read_text())
 PHOTO = 'https://media.divinedunlop.com/ddtv/partners-9202ac0db525a8dadebb.webp'; ALT = 'Natural latex milk running from the bark of a rubber tree into a collecting bowl'
+sys.path.insert(0, str(H.parent/'look-inside')); import build as inside   # Look Inside, for the models that have it
 NAMES = ['BG', 'CARD', 'SOFT', 'TEXT', 'INK2', 'LINE', 'MAIN', 'ON', 'ACC', 'ONACC']
 esc = lambda s: html.escape(s, quote=False)
 def skin(css, m):
@@ -28,10 +29,12 @@ def put_tv(js, m):
     A = 'app = global.__DDTVX_TV(R, {'; assert js.count(A) == 1 and '__DDCERT' not in js
     css = re.sub(r'(?<![\w#.])(\d+(?:\.\d+)?)u\b', r'calc(var(--u)*\1)', skin((H/'src/tv.css').read_text(), m))
     mod = (H/'src/tv.js').read_text().replace('__HTML__', json.dumps(tv_html(m), ensure_ascii=False)).replace('__CSS__', json.dumps(css, ensure_ascii=False))
-    return mod + js.replace(A, 'global.__DDCERT(R); ' + A)
+    more, call = (inside.build(m['key'], lambda c: skin(c, m))[0], 'global.__DDINSIDE(R); ') if inside.has(m['key']) else ('', '')
+    return mod + more + js.replace(A, 'global.__DDCERT(R); ' + call + A)
 def put_classic(d, pid, m):
     assert 'id="dd-cert"' not in d
     block = classic(m, not re.search(r'(partners-9202ac0d|ambient-3740f51f)', d)); link = '<a href="#dd-cert">Certificates</a>'
+    if inside.has(m['key']): block = inside.build(m['key'], lambda c: skin(c, m))[1] + block; link = '<a href="#dd-in">Look Inside</a>' + link
     if '<aside class="dd-end' in d:
         i = d.rindex('<aside class="dd-end'); d = d[:i] + block + d[i:]
         n = re.search(r'(<nav id="(?:bp|bdp)-bar"[\s\S]*?<div class="(?:bp|bdp)-bar__r">[\s\S]*?)(</div>)', d); d = d[:n.end(1)] + link + d[n.end(1):]
@@ -51,6 +54,10 @@ def put_classic(d, pid, m):
         d = once(d, 'dd-fx__c', 'aspect-ratio:730/249')
         st = ' style="left:0.14%;top:0%;width:99.86%"'
         if not re.search(r'<div class="dd-fx__c"[^>]*><img(?![^>]*style=)[^>]*>', d): d = re.sub(r'(<div class="dd-fx__c"[^>]*><img[^>]*)' + re.escape(st) + '>', r'\1>', d).replace('</style>', '#bp-top .dd-fx__c>img:not([style]){left:.14%;top:0;width:99.86%}</style>', 1)
+        if len(d) > 249900 and len(re.findall(r'<span class="dd-fx__l[ "]', d)) == len(re.findall(r'<span class="dd-fx__l(?: b)?" style="[^"]*;font-size:[\d.]+cqw">', d)):   # the usual label size becomes a rule
+            d = re.sub(r'(<span class="dd-fx__l(?: b)?" style="[^"]*);font-size:2\.47cqw">', r'\1">', d).replace('</style>', '#bp-top .dd-fx__l{font-size:2.47cqw}</style>', 1)
+            for a, b in (('dd-fx__l', 'fl'), ('dd-fx__c', 'fc'), ('dd-m__b', 'mb'), ('dd-lead', 'ld')):   # names used by this page alone, in its rules and its elements
+                assert not re.search(r'[".]%s\b' % b, d); d = re.sub(r'(?<![\w-])%s(?![\w-])' % a, b, d)
         i = d.index('</style>'); d = d[:i].replace('#bp-top.dd-std', '#bp-top.d').replace(' !important', '!important') + d[i:].replace('id="bp-top" class="dd-std"', 'id="bp-top" class="dd-std d"', 1)
     return d
 def main():
