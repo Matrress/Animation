@@ -180,7 +180,7 @@ const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd
 
 /* ===== Touch the Bed: the parts open as details, their lights follow in the stylesheet (no script: it works on a phone) ===== */
 const TB = C.touch, tbPart = (k, extra) => `<details id="${P}-tb-${k}" name="${P}-tb"><summary><span>${esc(TB.parts[k].n)}${extra ? ': ' + esc(extra) : ''}</span><i aria-hidden="true">+</i></summary><div><h4>${esc(TB.parts[k].h)}</h4><p>${rich(TB.parts[k].b)}</p>${TB.parts[k].pts ? `<ul>${TB.parts[k].pts.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : ''}${k === 'L' ? `<p>${rich(TB.grades[0])}</p>` : k === 'R' ? `<p>${rich(TB.grades[1])}</p>` : ''}</div></details>`;
-const touch = `<p class="dd-grp">${esc(TB.title)}</p><p class="dd-lead">${esc(C.studies[0].sub)}</p><div class="tbs">${touchScene({ base: src(TB.base), top: src(TB.top), alt: TB.alt, parts: TB.parts }, [0, 1], esc, ['Medium', 'Firm'])}<details id="${P}-tb-A" name="${P}-tb"><summary><span class="t0">${esc(TB.apart)}</span><span class="t1">${esc(TB.together)}</span></summary></details><p>${esc(TB.note)}</p>${tbPart('L', 'Medium')}${tbPart('T')}${tbPart('J')}${tbPart('R', 'Firm')}</div>`;
+const touch = `<p class="dd-grp">${esc(TB.title)}</p><p class="dd-lead">${esc(C.studies[0].sub)}</p><div class="tbs">${touchScene({ base: src(TB.base), top: src(TB.top), alt: TB.alt, parts: TB.parts, him: TB.him, her: TB.her }, [0, 1], esc, ['Medium', 'Firm'])}<details id="${P}-tb-A" name="${P}-tb"><summary><span class="t0">${esc(TB.apart)}</span><span class="t1">${esc(TB.together)}</span></summary></details><p>${esc(TB.note)}</p>${tbPart('L', 'Medium')}${tbPart('T')}${tbPart('J')}${tbPart('R', 'Firm')}</div>`;
 
 /* ===== the selection ===== */
 const placed = new Set();
@@ -270,9 +270,14 @@ const bar = `<nav id="${P}-bar" aria-label="Topics"><div class="${P}-bar__r"><sp
 const pointer = `<div id="ddtv-pointer" hidden="" aria-label="ddtv-pointer-live" data-ddtv-v="1" data-ddtv-model="${KEY}" data-ddtv-channel="live" data-ddtv-product="${man.product}" data-ddtv-tv="${man.tv}"></div>`;
 /* Ecwid stores "&amp; " as a plain "& " (seen on the 16 Dec apply); written that way the readback is byte-for-byte */
 let html = paint(`${pointer}<style>${css}</style><div id="${P}-top" class="dd-std">${header}${bar}${touch}${select}${body}${end}</div>`.split('&amp; ').join('& '));
-/* the two figures are written once and used where they stand */
-{ const defs = []; html = html.replace(/<path transform="([^"]+)" d="([^"]{4000,})" fill="([^"]+)" fill-rule="evenodd"\/>/g, (m, tr, d, f) => { let k = defs.indexOf(d); if (k < 0) k = defs.push(d) - 1; return `<use href="#${P}-sil${k}" transform="${tr}" fill="${f}"/>`; });
-  html = html.replace(/<div id="[^"]+-top" class="dd-std">/, (m) => m + `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs.map((d, k) => `<path id="${P}-sil${k}" fill-rule="evenodd" d="${d}"/>`).join('')}</defs></svg>`); }
+/* The two figures are written once and used where they stand. The shop's own styles remove every `transform` inside a description, so each use sits in a small window of its own with its size and place. */
+{ const defs = []; html = html.replace(/<path transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)(?: ([-\d.]+))?\)" d="([MQZ\d\s.,-]{2000,})" fill="([^"]+)"(?: fill-rule="evenodd")?\/>/g, (m, tx, ty, sx, sy, d, f) => {
+    let k = defs.findIndex((x) => x.d === d); if (k < 0) { const v = d.match(/-?\d*\.?\d+/g).map(Number), X = v.filter((_, i) => !(i % 2)), Y = v.filter((_, i) => i % 2), x = Math.min(...X), y = Math.min(...Y); k = defs.push({ d, x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y }) - 1; }
+    const q = defs[k], ax = +sx, ay = +(sy || sx), W = (ax * q.w).toFixed(1), H = (ay * q.h).toFixed(1);
+    return `<svg x="${(+tx + ax * q.x).toFixed(1)}" y="${(+ty + ay * q.y).toFixed(1)}" width="${W}" height="${H}" viewBox="${q.x} ${q.y} ${q.w} ${q.h}" preserveAspectRatio="none" style="width:${W}px;height:${H}px"><use href="#${P}-sil${k}" fill="${f}"/></svg>`;
+  });
+  html = html.replace(/<div id="[^"]+-top" class="dd-std">/, (m) => m + `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs.map((q, k) => `<path id="${P}-sil${k}" fill-rule="evenodd" d="${q.d}"/>`).join('')}</defs></svg>`); }
+if (/<(?:path|use|g|rect|text)[^>]* transform="/.test(html)) throw new Error('a transform is left in the description: the shop would remove it');
 for (const id of [`${P}-top`, `${P}-top-head`, `${P}-bar`, `${P}-size`, `${P}-height`, `${P}-firmness`, `${P}-covers`, `${P}-finish`])
   if ((html.match(new RegExp(`id="${id}"`, 'g')) || []).length !== 1) throw new Error('the host needs exactly one #' + id);
 const ids = [...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) throw new Error('duplicate ids: ' + dup.join(','));

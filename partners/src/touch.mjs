@@ -1,12 +1,14 @@
 /* Touch the Bed (the owner, 25 Dec 2026): the bed in its parts. A tap on the left side, the right side, the topper or the join lights that part, lifts the
    topper and says what the part does; each side takes its own firmness. The two pictures are cut from the owner's own photograph (tools/media.py, 1b).
    Shared by the television (state in S.tb) and the Classic View (details elements, no script, so that it works on a phone). Units: pixels of touchmats.webp. */
-export const TOUCH_FN = String.raw`function touchLayers(g, t) {
-      var h = '', X = [[316, 884, 121, 883], [889, 1456, 886, 1653]], CX = [508, 1262], TN = ['#EAF6FD', '#A5D5F2', '#62ADDF'], HT = [[250, 78, .85], [185, 58, .62], [120, 40, .42]];
+import { SIL } from './duo-figure.mjs';
+export const TOUCH_FN = 'var TSIL = ' + JSON.stringify(SIL) + ';\n    ' + String.raw`function touchLayers(g, t) {
+      var h = '', X = [[316, 884, 121, 883], [889, 1456, 886, 1653]], CX = [508, 1262], TN = ['#EAF6FD', '#A5D5F2', '#62ADDF'];
       for (var i = 0; i < 2; i++) { var q = X[i], k = g[i], P = q[0] + ',509 ' + q[1] + ',509 ' + q[3] + ',841 ' + q[3] + ',962 ' + (q[3] - 12) + ',975 ' + (q[2] + 12) + ',975 ' + q[2] + ',962 ' + q[2] + ',841', n = 'LR'.charAt(i);
         h += '<g class="s' + n + ' mv' + n + '" style="isolation:isolate"><ellipse cx="' + (i ? 1290 : 480) + '" cy="962" rx="470" ry="58" fill="url(#tbs)"/><g clip-path="url(#tb' + n + ')"><image href="' + t.base + '" y="497" width="1846" height="490"/></g><polygon points="' + P + '" fill="' + TN[k] + '" style="mix-blend-mode:multiply" opacity="' + [.35, .8, .9][k] + '"/>';
         if (k === 2) for (var c = 0; c < 2; c++) { var y = c ? 924 : 872; h += '<rect x="' + (q[2] + 3) + '" y="' + y + '" width="' + (q[3] - q[2] - 6) + '" height="19" fill="#4E3119"/><path d="' + (function () { var s = '', j; for (j = q[2] + 10; j < q[3] - 16; j += 17) s += 'M' + j + ' ' + (y + 5 + (j * 7) % 9) + 'l12 ' + ((j % 3) * 4 - 4); return s; })() + '" stroke="#B07A48" stroke-width="2.4" stroke-linecap="round" fill="none"/>'; }
-        h += '<ellipse class="ht" cx="' + CX[i] + '" cy="742" rx="' + HT[k][0] + '" ry="' + HT[k][1] + '" fill="url(#tbh)" opacity="' + HT[k][2] + '"/>';
+        var him = g[i] === g[1 - i] ? i === 1 : k > g[1 - i], who = him ? 'm' : 'w', ink = him ? '#134A70' : '#076DA6';   /* the heavier sleeper takes the firmer side */
+        h += '<g class="who"><rect x="' + (CX[i] - 340) + '" y="862" width="236" height="82" rx="41" fill="#FFFFFF" stroke="' + ink + '" stroke-width="3"/><path transform="translate(' + (CX[i] - 298) + ' 870) scale(.066)" d="' + TSIL[who].d + '" fill="' + ink + '" fill-rule="evenodd"/><text x="' + (CX[i] - 265) + '" y="916" style="font-family:inherit;font-size:38px;font-weight:600;fill:' + ink + '">' + (him ? t.him : t.her) + '</text></g>';
         for (var a = 0; a <= k; a++) { var ax = CX[i] + (a - k / 2) * 62, d = 'M' + ax + ' 958V866m-19 21l19 -23l19 23'; h += '<path d="' + d + '" stroke="#FFFDF8" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="' + d + '" stroke="#076DA6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }
         h += '<polygon class="sx" points="' + P + '" fill="#EDF6FC"/><polygon class="ol" points="' + P + '" fill="none" stroke="#076DA6" stroke-width="7" stroke-linejoin="round"/></g>'; }
       return h + '<g class="sJ"><path class="ol" d="M886.5 509L884.500 976" stroke="#076DA6" stroke-width="13" stroke-linecap="round"/></g>';
@@ -21,7 +23,7 @@ export const TOUCH_FN = String.raw`function touchLayers(g, t) {
 /* the lights: A(part) is the selector that holds when the part is open */
 export const touchCss = (T, A) => {
   const L = (p, r) => A(p).map((x) => x + ' ' + r).join(','), P = ['L', 'R', 'T'];
-  return `${T} svg{display:block;width:100%;height:auto}${T} .sx{opacity:0}${T} .ol{opacity:0}${T} .sx,${T} .ol,${T} .ht{transition:opacity .35s}${T} .tt{transition:transform .6s cubic-bezier(.3,.8,.3,1)}${T} .tx{font-family:inherit;font-size:46px;font-weight:600;fill:#2F2E2C}` +
+  return `${T} svg{display:block;width:100%;height:auto}${T} .sx{opacity:0}${T} .ol{opacity:0}${T} .sx,${T} .ol{transition:opacity .35s}${T} .tt{transition:transform .6s cubic-bezier(.3,.8,.3,1)}${T} .tx{font-family:inherit;font-size:46px;font-weight:600;fill:#2F2E2C}` +
     ['L', 'R', 'J'].map((p) => `${L(p, '.tt')}{transform:translateY(-190px)}`).join('') +
     P.map((p) => P.filter((q) => q !== p).map((q) => `${L(p, `.s${q} .sx`)}{opacity:.74}`).join('') + `${L(p, `.s${p} .ol`)}{opacity:1}`).join('') + `${L('J', '.sJ .ol')}{opacity:1}` +
     /* the bed comes apart and goes together: the two sides, then the topper; transform and opacity only, once */
