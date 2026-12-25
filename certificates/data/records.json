@@ -1,0 +1,326 @@
+{
+ "version": 1,
+ "statement": {
+  "title": "Made in Europe, for Europe",
+  "text": "Our production is a **chain of European manufacturers** certified for the European market. European laboratories, European standards, European customers. Every process serves one thing: a **100% natural latex mattress**.",
+  "note": "The latex milk itself comes from the tropics, where the rubber tree grows."
+ },
+ "highlight": {
+  "title": "Baby-Safe Certified Materials",
+  "record": "oeko-tex-class-1",
+  "text": "Tested to the strictest OEKO-TEX STANDARD 100 Product Class I requirements for materials intended for babies and young children.",
+  "limit": "Part of Product Class I, not a separate certificate, and not an approval of a finished mattress for a baby’s sleep."
+ },
+ "categories": [
+  {
+   "id": 1,
+   "name": "Material Purity & Safety",
+   "short": "What the materials are tested for"
+  },
+  {
+   "id": 2,
+   "name": "Independent Laboratory Verification",
+   "short": "Who checks them, outside our production"
+  },
+  {
+   "id": 3,
+   "name": "Manufacturing & Environmental Standards",
+   "short": "How the factories are managed"
+  },
+  {
+   "id": 4,
+   "name": "Production Technology & Monitoring",
+   "short": "What watches the process"
+  }
+ ],
+ "records": [
+  {
+   "id": "oeko-tex-100",
+   "category": 1,
+   "name": "OEKO-TEX STANDARD 100",
+   "kind": "Material certification",
+   "issuer": "OEKO-TEX Association",
+   "short": "Tested for harmful substances.",
+   "means": "The certified material has been tested against a list of harmful substances and their limits.",
+   "limits": "It covers the materials named in the document, not everything in a finished mattress.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "oeko-tex-class-1",
+   "category": 1,
+   "name": "OEKO-TEX Product Class I",
+   "kind": "Material certification",
+   "issuer": "OEKO-TEX Association",
+   "short": "The strictest requirements for materials intended for babies and young children.",
+   "means": "STANDARD 100 has four product classes. Class I sets the strictest limits, because these materials touch the skin of babies and small children.",
+   "limits": "It speaks about substances in a material. It is not an approval of a finished mattress for a baby’s sleep.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "eco-institut",
+   "category": 1,
+   "name": "ECO-Institut",
+   "kind": "Material testing",
+   "issuer": "eco-INSTITUT, Germany",
+   "short": "German laboratory verification for purity and low emissions.",
+   "means": "The laboratory measures what a material gives off into the air of a room, and what it contains.",
+   "limits": "The result belongs to the sample that was tested.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "hohenstein",
+   "category": 2,
+   "name": "Hohenstein",
+   "kind": "Laboratory analysis",
+   "issuer": "Hohenstein, Germany",
+   "short": "Independent European textile testing and quality assurance.",
+   "means": "An independent laboratory tests the textile against a stated method, away from the people who make it.",
+   "limits": "A test report describes the textile that was sent.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "intertek",
+   "category": 2,
+   "name": "Intertek",
+   "kind": "Laboratory analysis",
+   "issuer": "Intertek",
+   "short": "Independent material testing and quality verification.",
+   "means": "A third party tests the material and records the figures.",
+   "limits": "A test report is not a certificate of the finished product.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "control-union",
+   "category": 2,
+   "name": "Control Union",
+   "kind": "Laboratory analysis",
+   "issuer": "Control Union",
+   "short": "Latex foam composition verification and analytical documentation.",
+   "means": "The analysis shows what the latex foam is made of.",
+   "limits": "It confirms the composition of the analysed foam.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "tun-foam",
+   "category": 2,
+   "name": "Tun Foam Quality Research Centre, UK",
+   "kind": "Laboratory analysis",
+   "issuer": "Tun Foam Quality Research Centre, United Kingdom",
+   "short": "Specialist foam material testing and research documentation.",
+   "means": "A specialist centre tests how the foam behaves.",
+   "limits": "The findings belong to the foam that was tested.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "iso-9001",
+   "category": 3,
+   "name": "ISO 9001",
+   "kind": "Management standard",
+   "issuer": "The factory’s certification body",
+   "short": "Quality management across production.",
+   "means": "The factory works to a written quality system, and an outside auditor checks that it does.",
+   "limits": "It certifies how a factory is run, not a mattress.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "iso-14001",
+   "category": 3,
+   "name": "ISO 14001",
+   "kind": "Management standard",
+   "issuer": "The factory’s certification body",
+   "short": "Environmental management standards.",
+   "means": "The factory measures and manages its effect on the environment.",
+   "limits": "It certifies the management system, not a product.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "iso-45001",
+   "category": 3,
+   "name": "OHSAS / ISO 45001",
+   "kind": "Management standard",
+   "issuer": "The factory’s certification body",
+   "short": "Occupational health and safety management.",
+   "means": "The factory manages the safety of the people who work there. ISO 45001 has taken the place of the older OHSAS 18001.",
+   "limits": "OHSAS 18001 has been withdrawn, so a current document should name ISO 45001.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "grs",
+   "category": 3,
+   "name": "Global Recycled Standard",
+   "kind": "Material certification",
+   "issuer": "Textile Exchange",
+   "short": "Recycled material verification, supply-chain sustainability and traceability.",
+   "means": "It verifies recycled content and follows it through the supply chain.",
+   "limits": "It is shown only for the recycled materials it covers, never for the natural latex.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  },
+  {
+   "id": "siemens",
+   "category": 4,
+   "name": "Siemens Monitoring",
+   "kind": "Production technology",
+   "issuer": "Siemens equipment in the factory",
+   "short": "Automated production monitoring and process consistency.",
+   "means": "Automated controls follow the process, so each batch is made the same way.",
+   "limits": "It is a technology used in production, not a certificate.",
+   "mark": null,
+   "document": null,
+   "number": null,
+   "validUntil": null,
+   "materials": null,
+   "manufacturers": null,
+   "models": null,
+   "status": "pending",
+   "history": [
+    {
+     "date": "2026-12-25",
+     "note": "Entered from the owner’s brief. No document seen yet."
+    }
+   ]
+  }
+ ]
+}
