@@ -1,9 +1,9 @@
 {
  "model": "partners",
  "product": 830495507,
- "tv": "partners-tv-493a70e2a361214846aa.js",
- "bytes": 367457,
- "sha256": "493a70e2a361214846aac628879569be02aa2eba51fe8210a328f0da9aec8522",
+ "tv": "partners-tv-9c6ae205b47481998e92.js",
+ "bytes": 371343,
+ "sha256": "9c6ae205b47481998e92bc9e168ad01267d1b5ebe80a3e8536a1d4d3f1d3872c",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
@@ -24,7 +24,7 @@
   "finished.webp": "partners-464b942a71a0a41983f1.webp",
   "pillow.webp": "partners-48cf4e230d212dece3d4.webp",
   "sel.webp": "partners-858e6f7095bade6fb450.webp",
-  "touchbase.webp": "partners-63859b52aa2ab2be822b.webp",
+  "touchmats.webp": "partners-a0b686581e90093fb88c.webp",
   "touchtop.webp": "partners-eac75abdaa1096559e50.webp",
   "postv1.jpg": "partners-e15f5bba2a16679bab11.jpg",
   "postz.jpg": "partners-b402dbbaafca13b7375d.jpg",

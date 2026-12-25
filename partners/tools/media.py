@@ -53,7 +53,9 @@ yy = np.mgrid[0:H, 0:W2][0]; face = m0 * np.clip((yy - 760) / 6.0, 0, 1); T *= n
 def ground(h, w):
     y, x = np.mgrid[0:h, 0:w].astype(np.float32); return GROUND * (1.42 - .52 * np.clip(np.hypot((x - w * .5) / w, (y - h * .42) / h), 0, 1))[..., None]
 big = ground(H + 2 * PAD, W2); mm = np.maximum(tops, face); sh = cv2.GaussianBlur(cv2.warpAffine(mm, np.float32([[1, 0, 0], [0, 1, 26]]), (W2, H)), (0, 0), 22)
-R = big[PAD:PAD + H]; R *= (1 - .42 * sh)[..., None]; R[:] = R * (1 - tops[..., None]) + T * tops[..., None]; R[:] = R * (1 - face[..., None]) + latex * face[..., None]; save(big, 'touchbase', 1846, 86)
+R = big[PAD:PAD + H]; R *= (1 - .42 * sh)[..., None]; R[:] = R * (1 - tops[..., None]) + T * tops[..., None]; R[:] = R * (1 - face[..., None]) + latex * face[..., None]
+M2 = T * tops[..., None] + latex * face[..., None] * (1 - tops[..., None]); am = np.maximum(tops, face); t = np.dstack([M2 / np.maximum(am, .02)[..., None], am * 255]).clip(0, 255).astype(np.uint8)   # the two mattresses alone, for the take-apart motion
+Image.fromarray(t, 'RGBA').crop((0, 420, W2, 910)).save(os.path.join(OUT, 'touchmats.webp'), 'WEBP', quality=86, method=6)
 al = m0 * np.clip((733 - yy) / 2.5, 0, 1); t = np.dstack([latex, al * 255]).clip(0, 255).astype(np.uint8)[370:745, 110:1665]; Image.fromarray(t, 'RGBA').save(os.path.join(OUT, 'touchtop.webp'), 'WEBP', quality=86, method=6)
 # 2. the three-quarter view (A08): the leader lines are taken out of the latex, the words outside it are left behind
 a = rgb(os.path.join(A, 'Untitled.webp'))[300:1700, 0:1930].copy()

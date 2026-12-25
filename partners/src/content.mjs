@@ -211,7 +211,7 @@ export function content() {
       ['side', 'Side sleeping', 'A sleeper on their side on natural latex', Q(3, 0)],
       ['bucket', 'Where it begins', 'Natural latex runs from the bark of a rubber tree into a collecting bowl', Q(9, 0)]].map(([img, title, alt, about]) => ({ img, thumb: img, title, caption: title, alt, about })),
     selPhoto: 'sel',
-    touch: { title: 'Touch the Bed', base: 'touchbase', top: 'touchtop', alt: 'The bed in its three parts: two separate natural latex mattresses side by side and one shared topper above them',
+    touch: { title: 'Touch the Bed', base: 'touchmats', apart: 'Take It Apart', together: 'Put It Together', done: 'Complete', top: 'touchtop', alt: 'The bed in its three parts: two separate natural latex mattresses side by side and one shared topper above them',
       note: 'The glow shows how far a body settles, the arrows how firmly the latex answers. An illustration.',
       intro: { h: 'Two mattresses, one bridge', b: 'Below, a **100% natural latex mattress** for each of you. Above, the topper that joins them. Tap a part of the picture: it lights up and tells you what it does.' },
       parts: {
