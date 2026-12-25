@@ -272,6 +272,9 @@ const pointer = `<div id="ddtv-pointer" hidden="" aria-label="ddtv-pointer-live"
 let html = paint(`${pointer}<style>${css}</style><div id="${P}-top" class="dd-std">${header}${bar}${touch}${select}${body}${end}</div>`.split('&amp; ').join('& '));
 /* A drawing's coordinates to whole units: the page has a limit of characters, and half a unit cannot be seen. */
 html = html.replace(/<svg class="duo[\s\S]*?<\/svg>/g, (svg) => svg.replace(/ (d|x|y|cx|cy|rx|ry|r|width|height)="([^"]*)"/g, (m, a, v) => ` ${a}="${v.replace(/\d+\.\d(?!\d)/g, (n) => Math.round(+n))}"`));
+/* The sleeper, the pillow and its base line are the same in every drawing: written once, used where they stand. */
+{ const one = {}; html = html.replace(/<path class="(sl-[a-z])" d="([^"]+)"([^>]*)\/>/g, (m, cls, d, rest) => { if (one[cls] && one[cls] !== d) throw new Error('two shapes for ' + cls); one[cls] = d; return `<use href="#${P}-${cls}"${rest}/>`; });
+  html = html.replace(/<div id="[^"]+-top" class="dd-std">/, (m) => m + `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(one).map(([cls, d]) => `<path id="${P}-${cls}" d="${d}"/>`).join('')}</defs></svg>`); }
 /* The two figures are written once and used where they stand. The shop's own styles remove every `transform` inside a description, so each use sits in a small window of its own with its size and place. */
 { const defs = []; html = html.replace(/<path transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)(?: ([-\d.]+))?\)" d="([MQZ\d\s.,-]{2000,})" fill="([^"]+)"(?: fill-rule="evenodd")?\/>/g, (m, tx, ty, sx, sy, d, f) => {
     let k = defs.findIndex((x) => x.d === d); if (k < 0) { const v = d.match(/-?\d*\.?\d+/g).map(Number), X = v.filter((_, i) => !(i % 2)), Y = v.filter((_, i) => i % 2), x = Math.min(...X), y = Math.min(...Y); k = defs.push({ d, x, y, w: Math.max(...X) - x, h: Math.max(...Y) - y }) - 1; }

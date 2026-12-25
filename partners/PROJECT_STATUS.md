@@ -61,3 +61,6 @@ The blue glow on Touch the Bed is gone (owner: it looked like a stain). Each mat
 
 ## 25 Dec 2026, later still: sleepers drawn as people
 The cross-section's ellipse and two circles read as a cut-up animal (owner). A sleeper is now drawn along the length of the mattress, lying on their side, the mattress giving way under shoulder and hip; two sleepers are two lanes. Under the plan view the section carries no figure. Live: `partners-tv-28a4997d1dce8636ded1.js`, description sha256 `15795f81…` (236,496 characters); server backup before it: product-830495507-7d43e884b8894fad85060f29.json. The written page rounds drawing coordinates to whole units to stay under the limit.
+
+## 25 Dec 2026, last: the owner's own sleeper
+The hand-drawn side sleeper was rejected (owner: a puffed, sexless figure). Every sleeper in a drawing is now his figure, traced without change of shape from the drawing he supplied (`src/sleeper.mjs`): body, pillow and the line the mattress takes under them. It is only ever scaled evenly (by height); man and woman are told apart by colour and by For Him / For Her. Never draw a human figure by hand for this shop; ask for his drawing. Live: `partners-tv-6a7c2cc5cf87d958dada.js`, description sha256 `5ce6ab80…` (235,415 characters); server backup before it: product-830495507-dc7448b88d16e4cb242d7c74.json.
