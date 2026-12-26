@@ -28,7 +28,7 @@ LINKS = [
  ('670336950', 'Classic 90 cm', 'p', 'pillow-classic-100-latex-90x40x14-cm-35-4-x-15-7-x-5-5', '90 × 40 × 14 cm'),
  ('670344884', 'Classic 150 cm', 'p', 'pillow-classic-100-latex-150x40x14-cm-59-1-x-15-7-x-5-5-super-king-size', '150 × 40 × 14 cm'),
  ('670346291', 'Baby', 'p', '100-latex-baby-pillow-30x50x6-cm', '30 × 50 × 6 cm, from 12 months')]
-GROUPS = {'m': 'Latex Mattresses', 't': 'Latex Toppers', 'p': 'Latex Pillows'}
+GROUPS = {'m': 'Custom Made Latex Mattresses', 't': 'Custom Made Latex Toppers', 'p': 'Latex Pillows'}
 # The section drawn under the sleeper: (height in cm, kind). l latex, L firmer latex, c coconut coir, k capsules, y your own mattress, p pillow only. True to scale with the sleeper.
 # Each text: title, sentences, the fact it stands on.
 B = {}
