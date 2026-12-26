@@ -10,14 +10,16 @@ Media: `tools/publish-jobs.py <media-inbox> <prefix>` writes one bridge job for 
 ## What is live
 | Product | Description sha256 | Television |
 |---|---|---|
-| 647618428 | `57598de1cdc092e9f02f6703fd448a3d72ceea6ff8c18d90c103cf6d198f834b` | `bio-support-tv-e0d70daacc5e1d8deae8.js` |
-| 644988233 | `175344e353280336bcd4374b5c2d9763099f628b765805b86e7e32469ae371c0` | `bio-support-dual-tv-ee0b4ad6b12a96a87bd0.js` |
-| 830537767 | `bec3dd9090576fcde155fb6011501ae1d786f02dd2ea0455573a1f48f2bbd2b2` | `partners-topper-tv-f831496dd40df120a6bb.js` |
+| 647618428 | `1ab027dda683eebcf2c7a61a6ffa6a78f7d5af802f46d236e34c7267d8a85ace` | `bio-support-tv-4cf5ae0b2b5aaf33b106.js` |
+| 644988233 | `96757ed8e972c1b16311988557246c6ced826d248241ec5d60852f342edab727` | `bio-support-dual-tv-89bb69565e892a2bcba8.js` |
+| 830537767 | `3403881f0da435ffda6ec5ffbce9e3ab5b53fbe7192ea0c8d3645d08f2958824` | `partners-topper-tv-236517a9bc9bc7ddbec3.js` |
 
 Only the description field was written. Names, options, prices and SEO fields were not touched.
 
 ## Way back
-Server backups: `product-647618428-54afc4483206de6c7a5336ff.json`, `product-644988233-4c163d9a0290e7969408a54c.json`, `product-830537767-386c3b115f700299501afd3a.json`. The same descriptions are in git: `git show b39ff08:certificates/release/<id>.desc.html`.
+The first release of the day (git `8aaeef8`): `product-647618428-70f45ab297792b3425f2139e.json`, `product-644988233-d6b68118e99064ddf32c9a39.json`, `product-830537767-704660a1bcef6063c4ee0f36.json`.
+
+Before the Interactive View: `product-647618428-54afc4483206de6c7a5336ff.json`, `product-644988233-4c163d9a0290e7969408a54c.json`, `product-830537767-386c3b115f700299501afd3a.json`. The same descriptions are in git: `git show b39ff08:certificates/release/<id>.desc.html`.
 
 `ecwid_apply_staged_html` wants the fingerprint of name, description, price and enabled (from `ecwid_get_product`), not the `snapshot_sha256` of `ecwid_catalog_get`.
 
@@ -25,10 +27,10 @@ Server backups: `product-647618428-54afc4483206de6c7a5336ff.json`, `product-6449
 `test/{routes,combo,guide,classic,contrast,crawl,inside}.cjs <key> <preview url>`; `test/live.cjs <key> <png folder>` for the shop page. Every combination the shop offers was checked in the preview: 1,408, 528 and 224.
 
 ## Decisions to know
-- Firmness by weight is the mattress standard. Dual: under 60 kg Medium-Soft, 60 to under 95 kg Firm-Medium, from 95 kg "ask us first".
-- Extra Firm is recommended from 115 kg but not selected for the customer, because it has its own price.
-- The pages do not say whether the stated height includes the cover, so no core height is printed, only that the cover adds about 1 cm above and 1 cm below.
-- The Dual page states no warranty period; the text says to ask for the terms.
+- Every height the shop states includes the cover: 2 cm, 1 above and 1 below (owner, 26 Dec 2026). So 8 / 10 / 12 / 14 cm hold 6 / 8 / 10 / 12 cm of latex.
+- Firmness by weight is the mattress standard. Dual follows the mixes of Botanic Dual Plush: Light Mix (Medium + Soft) under 60 kg, Safe Mix (Firm + Medium) from 60 to 95 kg. Dual is **not** offered with Extra Firm (owner, 26 Dec 2026); from 95 kg the page points to Bio Support in Firm or Extra Firm.
+- Extra Firm toppers are latex only, without coconut (owner). Extra Firm is recommended from 115 kg but not selected for the customer, because it has its own price.
+- Warranty: Bio Support and Partners 15 years, Dual 10 years (owner).
 
 ## Open
 - A small window with the toppers only, opened from a menu of models (owner's earlier wish). It changes the other live products as well, so it needs its own approval.

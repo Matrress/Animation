@@ -6,12 +6,12 @@ med = lambda k, n: next(v for f, v in json.loads((R/'toppers/dist'/k/'manifest.j
 def cover(cm): return {'U': {'kind': 'cotton-zig', 'cm': 3, 'r': 6}, f'L{cm - 2.5}': {'kind': 'cotton-zig', 'cm': cm - 2.5, 'r': 6, 'cut': 'well'}, f'F{cm - 2.5}': {'kind': 'cotton-zig', 'cm': cm - 2.5, 'r': 6, 'cut': 'front'}}
 def put(key, cert, cm, inner, sub, intro, parts):
     L = f'L{cm - 2.5}'; lay[cert] = {'pictures': {**cover(cm), **{n: {'kind': k, 'cm': c, 'inset': 1.5} for n, k, c in inner}}, 'stacks': {f'{cm} cm': ['U', *[n for n, _, _ in inner], L]}}
-    cov = ['Cover', ['U', L], 'It comes off for washing', 'The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.', med(key, 'zip'), 'The zip of the quilted cover, partly open']
+    cov = ['Cover', ['U', L], 'It comes off for washing', 'The quilted cover is **included in the height**: **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.', med(key, 'zip'), 'The zip of the quilted cover, partly open']
     zon = ['Seven Zones', ['K'], 'Seven areas from head to foot', 'The pattern of openings changes along the body, so each area is held a little differently.', med(key, 'zones-row'), 'A person lying on their side above the seven support zones']
     air = ['Channels', ['K'], 'Air moves through the latex', '**Open cells** and **ventilation channels** let air move through the latex, not only across its top.', 'ambient-a61b131f0bac8bc3a376.webp', 'Cut latex block with its open ventilation channels']
     txt[cert] = {'sub': sub, 'intro': intro, 'parts': [cov, *parts, zon, air]}
 put('bio-support', 'bio-support-topper', 10, [('K', 'latex-zone', 8)], 'One latex layer and one cover. Take the topper apart, and put it together again.',
-    ['One layer, one cover', 'Open the zip and the whole topper is in view: **seven-zone natural latex** inside a quilted cover.'],
+    ['One layer, one cover', 'Open the zip and the whole topper is in view: **seven-zone natural latex** inside a quilted cover. The drawing shows the 10 cm topper: **8 cm of latex** and 2 cm of cover.'],
     [['Latex', ['K'], 'One layer of natural latex', '**100% natural Dunlop latex** in one of four firmness levels, chosen by your **body weight**. Nothing is glued to it.', med('bio-support', 'core'), 'The bare seven-zone latex core of the topper']])
 put('bio-support-dual', 'bio-support-dual-topper', 12, [('K', 'latex-zone', 5), ('B', 'latex-zone', 5)], 'Two latex layers and one cover. Take the topper apart, and put it together again.',
     ['Two layers, one cover', 'Open the zip and the two layers are in view: a **softer** one above, a **firmer** one below, **not glued**. The drawing shows the 12 cm topper.'],

@@ -1,9 +1,9 @@
 {
  "model": "bio-support",
  "product": 647618428,
- "tv": "bio-support-tv-97b62ff3c4fb4dce621a.js",
- "bytes": 295682,
- "sha256": "97b62ff3c4fb4dce621aa30084ce5250481f50b1552256b0b2d270f11e67fd5b",
+ "tv": "bio-support-tv-19b9b6cf8cb7b8f7f831.js",
+ "bytes": 296382,
+ "sha256": "19b9b6cf8cb7b8f7f831ae3a586e151a9d6dddd65f54d734da529ae668cedcc3",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
@@ -25,7 +25,6 @@
   "block.webp": "ambient-a61b131f0bac8bc3a376.webp",
   "side.webp": "ambient-9b81ba62f54aeba034f0.webp",
   "rear.webp": "ambient-1ece01c653adc9e291e0.webp",
-  "core.webp": "bio-support-6259208af4da1ad96316.webp",
   "depths-two.webp": "bio-support-3bdf5379896ca6fbb2c1.webp",
   "perforation.webp": "topper-f5155732a934e0431f1a.webp",
   "zones-row.webp": "topper-8e828336abf8c12779e1.webp",
@@ -36,6 +35,7 @@
   "cv3.webp": "ambient-23d20ce211b81dc582e9.webp",
   "pillow.webp": "ambient-48cf4e230d212dece3d4.webp",
   "finished.webp": "bio-support-6ea0c86b90999ec8ad5d.webp",
+  "core.webp": "bio-support-6259208af4da1ad96316.webp",
   "depths-all.webp": "bio-support-46c6c54fdae5d03d01f4.webp",
   "zones-study.webp": "topper-6bc85f0df73e7a311012.webp",
   "postv0.jpg": "ambient-9f2d140fb1108e50a0dd.jpg",

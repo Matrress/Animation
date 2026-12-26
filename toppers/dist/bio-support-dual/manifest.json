@@ -1,9 +1,9 @@
 {
  "model": "bio-support-dual",
  "product": 644988233,
- "tv": "bio-support-dual-tv-b2e300dfab2f8cd058ea.js",
- "bytes": 295744,
- "sha256": "b2e300dfab2f8cd058ea4dbd9d3a333f777c8025db287474d1863c6132296581",
+ "tv": "bio-support-dual-tv-955798d5d13dfecaea12.js",
+ "bytes": 295989,
+ "sha256": "955798d5d13dfecaea1255a2642fbb0fc9a50dc01951116c0ac72a6ed7ac9ed7",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"

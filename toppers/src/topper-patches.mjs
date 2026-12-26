@@ -15,13 +15,14 @@ export function patchTopper(e, once, key) {
   e = once(e, "'</span>' + lvBar(k, 4) + '<span class=\"rg\">'", "'</span>' + lvBar(k, M.firmness.bands.length) + '<span class=\"rg\">'", 'firmness bars');
   e = once(e, ": Extra Firm.</b> It adds coconut coir and needs a flat base. Tap its card to choose it.'", ": Extra Firm.</b> It has its own price, shown on its card. Tap the card to choose it.'", 'extra firm');
   if (key === 'bio-support-dual') { e = once(e, 'Find Your Firmness</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="\' + esc(S.kg) + \'"></label><p class="sgl" aria-live="polite">\' + sugLine(sq)', 'Find Your Mix</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="\' + esc(S.kg) + \'"></label><p class="sgl" aria-live="polite">\' + sugLine(sq)', 'mix heading');
-    e = once(e, "'Type your weight: the recommended firmness is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide. Choose by hand, or ask us.'", "'Type your weight: the recommended mix is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide for Dual. Please ask us before you choose.'", 'mix words'); }
+    e = once(e, "'Type your weight: the recommended firmness is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide. Choose by hand, or ask us.'", "'Type your weight: the recommended mix is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide for Dual. From 95 kg, compare Bio Support in Firm or Extra Firm, or ask us.'", 'mix words');
+    e = once(e, "return b ? (DP ? b.title + ' / ' + b.show : b.title)", "return b ? (b.title + ' / ' + b.show)", 'mix in the selection'); }
   return e;
 }
 export function patchTopperHost(h, once) {
   h = once(h, "match(/(\\d{2})\\s*cm/i)", "match(/(\\d{1,2})\\s*cm/i)", 'host heights under 10 cm');
   /* "Base Layer MEDIUM -Top Layer SOFT": the shop's two mixes, named lower layer first */
-  h = once(h, "function firmOf(t) { t = String(t || ''); return ", "function firmOf(t) { t = String(t || ''); if (/base\\s+layer\\s+medium/i.test(t)) return 'Medium-Soft'; if (/base\\s+layer\\s+firm/i.test(t)) return 'Firm-Medium'; return ", 'mix keys');
+  h = once(h, "function firmOf(t) { t = String(t || ''); return ", "function firmOf(t) { t = String(t || ''); if (/base\\s+layer\\s+medium/i.test(t)) return 'Medium + Soft'; if (/base\\s+layer\\s+firm/i.test(t)) return 'Firm + Medium'; return ", 'mix keys');
   /* an option the shop draws as radio buttons answers like a dropdown: the customer's choice is the shop's own button, pressed */
   h = once(h, "if (ROLE[role].test(t)) return bs[i].querySelector('select');", "if (ROLE[role].test(t)) return bs[i].querySelector('select') || radioFor(bs[i]);", 'radio option');
   h = once(h, '  function selectFor(role) {', `  function radioFor(box) {
@@ -39,7 +40,7 @@ export function patchTopperHost(h, once) {
 export function patchStandard(s, once, key) {
   const M = MODELS[key], n = M.depths.length, two = key === 'bio-support-dual';
   s = s.split('Mattress edge').join('Topper edge');
-  s = once(s, "' The quilted cover is included in the height. The same choice as the shop\\'s DEPTH selector.</p>'", key === 'bio-support' ? "' The quilted cover adds about 1 cm above and 1 cm below the latex. The same choice as the shop\\'s DEPTH selector.</p>'" : "' The quilted cover is included in the height. The same choice as the shop\\'s DEPTH selector.</p>'", 'height words');
+  s = once(s, "' The quilted cover is included in the height. The same choice as the shop\\'s DEPTH selector.</p>'", "' The quilted cover is included: it is 2 cm of every height. The same choice as the shop\\'s DEPTH selector.</p>'", 'height words');
   s = once(s, "'Your depth: <b>'", "'Your height: <b>'", 'your height'); s = once(s, "'No depth chosen yet.'", "'No height chosen yet.'", 'no height');
   s = once(s, '<div class="pk-row pk-dpr">', `<div class="pk-row pk-dpr pk-n${n}">`, 'heights in a row');
   s = once(s, "return '<div class=\"pk-row pk-n4\">' + B.map(", "return '<div class=\"pk-row pk-n' + B.length + '\">' + B.map(", 'levels in a row');
