@@ -1,0 +1,39 @@
+{
+ "model": "pillow",
+ "key": "super-king",
+ "product": 670344884,
+ "tv": "pillow-tv-23708e3c06d71b6935f7.js",
+ "bytes": 285623,
+ "sha256": "23708e3c06d71b6935f718258d62122dbc67ceb4dd5a3416d4a409f24d42fe50",
+ "parent": {
+  "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
+  "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
+ },
+ "media": {
+  "band.webp": "pillow-7e55a6eccebb8d821b31.webp",
+  "d-onbed.webp": "pillow-6c5d3f05e40570f3e23e.webp",
+  "d-heights.webp": "pillow-c32b0ea62335d6f2b2df.webp",
+  "weave.webp": "pillow-971582874fcded9102a6.webp",
+  "hero.webp": "pillow-fb0d4ae84d7b04361c30.webp",
+  "open.webp": "pillow-220d6e8afb262e7ed5ce.webp",
+  "d-press.webp": "pillow-05157f9891e2f51ab652.webp",
+  "model3d.webp": "pillow-0283f605310db815dbd1.webp",
+  "block.webp": "ambient-a61b131f0bac8bc3a376.webp",
+  "cv0.webp": "pillow-7b17ed81ede40b64ddb4.webp",
+  "d-section.webp": "pillow-2f0b4a25d4fb653a072a.webp",
+  "cv1.webp": "ambient-40cb4dd10c72436ae0e9.webp",
+  "cv2.webp": "ambient-9034a5720f90b7adcf4d.webp",
+  "cv3.webp": "ambient-23d20ce211b81dc582e9.webp",
+  "bucket.webp": "ambient-3740f51fe180bda4006a.webp",
+  "finished.webp": "pillow-c3849d06b331299e238d.webp",
+  "d-press-big.webp": "pillow-ffe2f1e87375f622304c.webp",
+  "d-heights-big.webp": "pillow-fef85a65851ebd64b512.webp",
+  "d-onbed-big.webp": "pillow-fae16b7bea25158b7099.webp",
+  "postv0.jpg": "ambient-9f2d140fb1108e50a0dd.jpg",
+  "postv1.jpg": "ambient-e15f5bba2a16679bab11.jpg"
+ },
+ "topics": 11,
+ "questions": 33,
+ "gallery": 5,
+ "studies": 4
+}

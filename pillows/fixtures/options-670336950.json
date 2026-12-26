@@ -1,0 +1,36 @@
+{
+ "note": "The live options of the shop, read on 26 Dec 2026 (read only).",
+ "id": 670336950,
+ "name": "Pillow Classic 100% Latex 90x40x14 cm. / 35.4” × 15.7” × 5.5”",
+ "price": 147.77,
+ "options": [
+  {
+   "name": "Pillow CASE variations Not Necessarily Optional",
+   "type": "SELECT",
+   "required": false,
+   "defaultChoice": 0,
+   "choices": [
+    {
+     "text": "SELECT Your Cover",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 20,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination between Aloe Vera + Cotton + Viscose",
+     "priceModifier": 20,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 37,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}

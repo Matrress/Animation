@@ -5,7 +5,7 @@ H = pathlib.Path(__file__).parent; LAY = json.loads((H/'layers.json').read_text(
 BASE, CM, VH, TOP = 'https://media.divinedunlop.com/ddtv/', 6, 1080, 446
 Q = [(34, 262), (742, 8), (1166, 120), (470, 432)]
 esc = lambda s: html.escape(s, quote=False); rich = lambda s: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(s))
-def has(key): return key in TXT
+def has(key): return key in TXT or key.startswith('pillow-')
 def lay(key, names):
     """[(picture, closed y, apart y, order from the top, position)] from the lowest to the highest in the drawing"""
     P = LAY[key]['pictures']; at, groups, g = 0, [], []
@@ -35,16 +35,16 @@ def pt(u, v):   # a point of the top, u along 200 cm, v along 100 cm (the same p
 # The owner's ventilation arrows (his drawing of 25 Dec 2026): straight, warm orange at the foot and light blue at the head, standing where he placed them.
 # A band of colour travels up each one; at rest it looks exactly as he drew it. Only transform moves.
 ARROWS = ((127, 296), (267, 302), (371, 383), (481, 418), (563, 348), (675, 292), (781, 283), (890, 213), (977, 171), (1096, 144))
-def airflow(key):
+def airflow(key, arrows=ARROWS):
     H9, P9 = 96, 154
     band = ((0, '#00F2FF'), (.18, '#00F2FF'), (.34, '#4BD8B4'), (.50, '#FF9800'), (.625, '#FF9800'), (.78, '#4BD8B4'), (.94, '#00F2FF'), (1, '#00F2FF'))
     stops = ''.join('<stop offset="%.3f" stop-color="%s"/>' % ((n + f) / 2, c) for n in (0, 1) for f, c in band)
     out = '<defs><linearGradient id="va-%s" x1="0" y1="0" x2="0" y2="1">%s</linearGradient>' % (key, stops)
-    for k, (x, y) in enumerate(ARROWS):
+    for k, (x, y) in enumerate(arrows):
         t = y - H9
         out += '<clipPath id="vc-%s-%d"><path d="M%d %dL%d %dH%dV%dH%dV%dH%dZ"/></clipPath>' % (key, k, x, t, x + 19, t + 19, x + 10, y, x - 9, t + 19, x - 19)
     out += '</defs>'
-    for k, (x, y) in enumerate(ARROWS):
+    for k, (x, y) in enumerate(arrows):
         out += '<g clip-path="url(#vc-%s-%d)"><rect class="ddi-fl" style="animation-delay:-%.2fs" x="%d" y="%d" width="38" height="%d" fill="url(#va-%s)"/></g>' % (key, k, (k * .53) % 2.2, x - 19, y - H9, 2 * P9, key)
     return out
 def overlay(key, name, hgt):
@@ -70,6 +70,7 @@ def scene(key, names, tv):
         out += ('<div class="ddi-l" data-p="%s" data-h="%d" style="--c:%d;--a:%d;--i:%d;--n:%d">' % (' '.join(map(str, own)), h - TOP - 14, c, a, i, n) if tv else '<div class="ddi-l" style="--c:%d;--a:%d;--i:%d;--n:%d">' % (c, a, i, n)) + img + (overlay(key, x, h) if tv else '') + num + '</div>'
     return '<div class="ddi-m">%s</div>' % out
 def build(key, skin):
+    if key.startswith('pillow-'): import pillow, build as me; return pillow.build(key, skin, me)   # pillows/: their own parts, the same module
     T = TXT[key]; st = LAY[key]['stacks']; sc = [scene(key, v, True) for v in st.values()]; u = lambda css: re.sub(r'(?<![\w#.])(\d+(?:\.\d+)?)u\b', r'calc(var(--u)*\1)', css)
     head = '<div class="ddi-h"><div><h2>Look Inside</h2><p>%s</p></div><button type="button" class="ddi-b" data-ddi="x">Close</button></div>' % esc(T['sub'])
     tabs = '<div class="ddi-k" role="group" aria-label="Height">%s</div>' % ''.join('<button type="button" class="ddi-b" data-ddi="s%d">%s</button>' % (i, esc(n)) for i, n in enumerate(st)) if len(st) > 1 else ''

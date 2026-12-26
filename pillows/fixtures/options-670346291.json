@@ -1,0 +1,36 @@
+{
+ "note": "The live options of the shop, read on 26 Dec 2026 (read only).",
+ "id": 670346291,
+ "name": "100% Latex BABY Pillow 30x50x6 cm. 11.8” × 19.7” × 2.4",
+ "price": 40,
+ "options": [
+  {
+   "name": "Baby Pillow Case",
+   "type": "SELECT",
+   "required": true,
+   "defaultChoice": null,
+   "choices": [
+    {
+     "text": "No Pillow Case",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Organic Cotton",
+     "priceModifier": 10,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Aloe Vera + Cotton blended",
+     "priceModifier": 10,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 17,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}
