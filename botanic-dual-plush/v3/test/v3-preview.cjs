@@ -119,7 +119,9 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
       /* D: the full film */
       await p.evaluate(() => window.__ddtvApp.go({ k: 'film' }));
       await p.waitForTimeout(300);
-      ok(tag + ' D1 the film screen does not load YouTube by itself', !net.some((u) => /youtube/.test(u)) && !(await p.evaluate(() => !!document.querySelector('#ddtv-experience').shadowRoot.querySelector('iframe'))));
+      const hasFrame = await p.evaluate(() => !!document.querySelector('#ddtv-experience').shadowRoot.querySelector('iframe'));
+      if (/dual-plush/.test(tag)) ok(tag + ' D1 (Revision 19.9, owner) Botanic Dual Plush: the film screen opens with the YouTube film already playing', hasFrame);
+      else ok(tag + ' D1 the film screen does not load YouTube by itself', !net.some((u) => /youtube/.test(u)) && !hasFrame);
       await shot(p, pre + '8-film');
       await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; r.querySelector('.fmh [data-back]').click(); });
       await p.waitForTimeout(300);
@@ -133,7 +135,7 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
         await click(p, '[data-pick="size"]', 9);
         await p.waitForTimeout(1000);
         ok(tag + ' E1 a size chosen moves on to Depth', /Depth/.test(await q(p, '.sth h1')), await q(p, '.sth h1'));
-        const dl = await p.evaluate(() => [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('.dc .pr')].map((e) => e.textContent.trim()));
+        const dl = await p.evaluate(() => [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('.ld .pr')].map((e) => e.textContent.trim()));
         ok(tag + ' E1b each depth shows the shop\'s own price step (Included / + £)', dl.length >= 2 && dl[0] === 'Included' && dl.slice(1).every((x) => /^\+ £\d/.test(x)), JSON.stringify(dl));
         await click(p, '[data-pick="depth"]', 1);
         await p.waitForTimeout(1000);
@@ -143,7 +145,7 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
           /* 130 kg: the regulation names Extra Firm, which is the specialist model: nothing is chosen by itself */
           await typeIn('kg', '130'); await typeIn('cm', '180');
           await p.waitForTimeout(1300);
-          const sp = await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; const a = r.querySelector('a.fcd.spec'); return { href: a && a.getAttribute('href'), sug: !!r.querySelector('a.fcd.spec.sug'), on: r.querySelectorAll('.fcd.on').length }; });
+          const sp = await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; const a = r.querySelector('a.lv.spec'); return { href: a && a.getAttribute('href'), sug: !!r.querySelector('a.lv.spec.sug'), on: r.querySelectorAll('.lv.on').length }; });
           ok(tag + ' E2a Extra Firm is the specialist link and is never chosen by itself', sp.sug && sp.on === 0 && /orthopaedic-coconut/.test(sp.href || '') && !(await firm()), JSON.stringify(sp));
         }
         await typeIn('kg', '72'); if (model === 'botanic') await typeIn('cm', '176');
@@ -151,20 +153,20 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
         ok(tag + ' E2b before 0.9 s nothing is chosen yet', !(await firm()));
         await p.waitForTimeout(1000);
         const want = model === 'botanic' ? 'Medium' : 'Firm + Medium';
-        const au = await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; return { on: r.querySelectorAll('.fcd.on').length, sugOn: !!r.querySelector('.fcd.sug.on'), h: r.querySelector('.sth h1').textContent, toast: r.querySelector('#toast').textContent, tag: (r.querySelector('.fcd.on .tag') || {}).textContent }; });
+        const au = await p.evaluate(() => { const r = document.querySelector('#ddtv-experience').shadowRoot; return { on: r.querySelectorAll('.lv.on').length, sugOn: !!r.querySelector('.lv.sug.on'), h: r.querySelector('.sth h1').textContent, toast: r.querySelector('#toast').textContent, tag: (r.querySelector('.lv.on .tag') || {}).textContent }; });
         const shopFirm = await p.evaluate(() => { const s = [...document.querySelectorAll('.details-product-option')].find((o) => /firm/i.test(o.textContent)); const sel = s && s.querySelector('select'); return sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].text : null; });
         ok(tag + ' E2 the weight chooses the recommended ' + want + ' (Revision 18 rule), the step stays open', (await firm()) === want && au.on === 1 && au.sugOn && /Firmness|Mix/.test(au.h) && /recommended by the Dunlop regulation/.test(au.toast) && /Recommended/.test(au.tag || ''), JSON.stringify(au));
         ok(tag + ' E2c the shop\'s firmness option is set too', !!shopFirm && new RegExp('\\b' + want.toUpperCase().replace(' + ', ' - ') + '\\b').test(shopFirm.toUpperCase()), shopFirm);
         await shot(p, pre + '9-firmness-auto');
         /* the customer's own choice wins and is kept */
-        const other = await p.evaluate(() => { const b = [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('button.fcd:not(.sug)')][0]; b.click(); return b.getAttribute('data-v'); });
+        const other = await p.evaluate(() => { const b = [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('button.lv:not(.sug)')][0]; b.click(); return b.getAttribute('data-v'); });
         await p.waitForTimeout(1500);
         ok(tag + ' E2d the customer can choose another firmness: ' + other, (await firm()) === other, await firm());
         await p.evaluate(() => window.__ddtvApp.go({ k: 'step', role: 'firmness' }));
         await p.waitForTimeout(1200);
-        const own = await p.evaluate(() => (document.querySelector('#ddtv-experience').shadowRoot.querySelector('.fcd.on .tag') || {}).textContent || '');
+        const own = await p.evaluate(() => (document.querySelector('#ddtv-experience').shadowRoot.querySelector('.lv.on .tag') || {}).textContent || '');
         ok(tag + ' E2e back on the step: the own choice is kept and marked', (await firm()) === other && /Your Own Choice/.test(own), own);
-        await p.evaluate(() => document.querySelector('#ddtv-experience').shadowRoot.querySelector('.fcd.sug').click());
+        await p.evaluate(() => document.querySelector('#ddtv-experience').shadowRoot.querySelector('.lv.sug').click());
         await p.waitForTimeout(1000);
         await click(p, '[data-pick="cover"]', 2);
         if (model === 'botanic-dual-plush') { await p.waitForTimeout(200); await click(p, '[data-pick="finish"]', 0); }
@@ -200,7 +202,7 @@ async function shot(p, name) { const el = await p.$('#ddtv-experience'); await e
       ok(model + ' P1 with a promotion: the shop\'s price and its struck price', t && t.indexOf(shopNow[0]) >= 0 && t.indexOf(shopNow[1]) >= 0, t);
       await p.evaluate(() => window.__ddtvApp.go({ k: 'step', role: 'depth' }));
       await p.waitForTimeout(500);
-      const pd = await p.evaluate(() => [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('.dc .pr')].map((e) => e.textContent.trim()));
+      const pd = await p.evaluate(() => [...document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('.ld .pr')].map((e) => e.textContent.trim()));
       ok(model + ' P2 with a promotion: the extra price of a depth carries the shop\'s offer', pd.slice(1).every((x) => /^\+ £\d.*15% off included/.test(x)), JSON.stringify(pd));
       await shot(p, model + '-promo-15');
       await ctx.close();

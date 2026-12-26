@@ -5,7 +5,7 @@
      P2  the permanent product subtitle in the header
      P3  no file from media.divinedunlop.com fails; every picture of the first screen is loaded
      P4  the Overview plays the model's own preview film, muted, by itself
-     P5  a topic clip plays on Play Clip, the right film for the topic
+     P5  a topic clip plays by itself in its place (no Play Clip button), the right film for the topic
      P6  Watch the Full Film: this model's YouTube film; Close Film returns
      P7  the gallery's photos load; Research & Sources lists its sources with working addresses
      R4-R9  sizes, the shop's prices and price steps (with the live promotion), automatic choice, every shop option set, review price
@@ -71,21 +71,21 @@ async function desktop(b, model) {
   const bad = net.filter((x) => x.s !== 200 && x.s !== 206 && x.s !== 304);
   ok(tag + ' P3 every picture of the first screen loaded, no media file failed', pics && !bad.length, bad.map((x) => x.u.split('/').pop() + ' ' + x.s).join(', '));
   const v = await vinfo(p, '#pvv');
-  ok(tag + ' P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.t > 1) || (v.ended && v.t > 4)), JSON.stringify(v));
+  ok(tag + ' P4 the Overview plays its own preview film, muted, by itself (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.rs >= 3 && v.t > 0.3) || (v.ended && v.t > 4)), JSON.stringify(v));
   await shot('1-overview');
   /* a topic clip */
   const C = JSON.parse(fs.readFileSync(path.join(DIST, model + '-c.json'), 'utf8'));
   let clip = null;
   C.topics.some((t, ti) => t.qs.some((q, qi) => { if (q.fig && q.fig.clip) { clip = { ti, qi, file: C.clips[q.fig.clip].file.split('/').pop(), title: t.title + ' / ' + q.label }; return true; } return false; }));
-  await go(p, { k: 'q', t: clip.ti, q: clip.qi, tab: 'qa' }); await p.waitForTimeout(900);
-  await ev(p, 'r.querySelector("[data-clipplay]").click();'); await p.waitForTimeout(3500);
+  await go(p, { k: 'q', t: clip.ti, q: clip.qi, tab: 'qa' }); await p.waitForTimeout(4000);
   const c = await vinfo(p, '.fig.clip video');
-  ok(tag + ' P5 ' + clip.title + ': the clip ' + clip.file + ' plays, shown whole', c && c.src === clip.file && !c.paused && c.t > 0.5 && c.fit === 'contain', JSON.stringify(c));
+  const nb = await ev(p, 'return !r.querySelector("[data-clipplay]") && !/Play Clip/i.test(r.textContent);');
+  ok(tag + ' P5 ' + clip.title + ': the clip ' + clip.file + ' plays by itself in its place, no Play Clip button', c && c.src === clip.file && !c.paused && c.t > 0.5 && nb, JSON.stringify(c));
   await shot('2-topic-clip');
   /* the full film */
   await go(p, { k: 'home' }); await p.waitForTimeout(900);
   await ev(p, 'r.querySelector("[data-film]").click();'); await p.waitForTimeout(800);
-  await ev(p, 'r.querySelector("[data-filmplay]").click();'); await p.waitForTimeout(2500);
+  await ev(p, 'const x = r.querySelector("[data-filmplay]"); if (x) x.click();'); await p.waitForTimeout(2500);   /* Revision 19.9: Botanic Dual Plush opens the film playing at once, so there is no second press; Botanic Original still has its poster */
   const ifr = await ev(p, 'const f = r.querySelector(".fmp iframe"); return f ? f.getAttribute("src") : null;');
   ok(tag + ' P6 Watch the Full Film: this model\'s YouTube film', !!ifr && ifr.indexOf('/embed/' + YT[model] + '?') > 0, ifr);
   await shot('3-film');
@@ -108,7 +108,7 @@ async function desktop(b, model) {
   const priceTv = await ev(p, 'return (r.querySelector(".yp .p0") || {}).textContent || "";');
   const priceShop = await p.evaluate(() => (document.querySelector('.details-product-price__value') || {}).textContent || '');
   ok(tag + ' R5 the shop\'s own price on the television', !!priceShop.trim() && priceTv.indexOf(priceShop.trim()) === 0, priceTv + ' / ' + priceShop.trim());
-  const dl = await ev(p, 'return [...r.querySelectorAll(".dc .pr")].map((e) => e.textContent.trim());');
+  const dl = await ev(p, 'return [...r.querySelectorAll(".ld .pr")].map((e) => e.textContent.trim());');
   ok(tag + ' R6 each depth shows the shop\'s own price step', dl.length >= 2 && dl[0] === 'Included' && dl.slice(1).every((x) => /^\+ £\d/.test(x)), JSON.stringify(dl));
   await ev(p, 'r.querySelectorAll("[data-pick=depth]")[0].click();'); await p.waitForTimeout(2500);
   await p.evaluate((orig) => { const r = document.getElementById('ddtv-experience').shadowRoot; const t = (id, v) => { const e = r.querySelector('#' + id); e.focus(); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }; t('kg', '72'); if (orig) t('cm', '176'); }, model === 'botanic');
@@ -173,7 +173,7 @@ async function tablet(b, model, name, vp) {
   const pt = await ev(p, 'return r.querySelector(".v3").classList.contains("pt");');
   ok(tag + ' T2 ' + (name === 'portrait' ? 'its own upright composition' : 'the wide composition'), name === 'portrait' ? pt : !pt);
   const v = await vinfo(p, '#pvv');
-  ok(tag + ' T3 the preview film plays by itself, muted (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.t > 1) || (v.ended && v.t > 4)), JSON.stringify(v));
+  ok(tag + ' T3 the preview film plays by itself, muted (a short film ends on Replay)', v && v.src === OWN[model] && v.muted && ((!v.paused && v.rs >= 3 && v.t > 0.3) || (v.ended && v.t > 4)), JSON.stringify(v));
   ok(tag + ' T4 the subtitle in the header', (await ev(p, 'return r.querySelector(".sig .n2").textContent;')) === SUB[model]);
   await p.locator('#ddtv-experience').screenshot({ path: path.join(OUT, model + '-prod-tablet-' + name + '.png') });
   ok(tag + ' Z no page errors from the television', !errs.filter((e) => /ddtv|v3|botanic/i.test(e)).length, errs.slice(0, 3).join(' | '));

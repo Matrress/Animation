@@ -4,7 +4,9 @@
      L2  nothing lies outside the stage
      L3  no words spill out of their own button or card
      L4  in portrait the text is larger than the 1560 frame scaled to the same width (the reading size of a topic's lead)
-     L5  in portrait Your Selection sits under the screen, with all its steps, the price and Add to Bag in view of the stage */
+     L5  in portrait Your Selection sits under the screen, with all its steps, the price and Add to Bag in view of the stage
+   Revision 19.1: L6 every choice step says how to choose (sizes as tick tiles), L7/L8 depth and firmness are dark buttons, each of its own colour and edge,
+     white words, rounded corners; L9 the fabrics show their texture tiles and the Dual Plush finish its two drawings; L10 the Your Selection photo is whole */
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs');
 const [PREV, SHOTS] = process.argv.slice(2);
@@ -55,6 +57,54 @@ function ok(name, cond, note) { results.push({ name, ok: !!cond, note: note || '
         if (size === 'tablet-portrait' && r.rt) ok(tag + ' ' + name + ' L5 Your Selection under the screen, complete', r.rt.below && r.rt.steps === 4 && r.rt.bag && r.rt.inside, JSON.stringify(r.rt));
         if (size === 'tablet-portrait' || name === 'cover') await (await p.$('#ddtv-experience')).screenshot({ path: path.join(SHOTS, model + '-' + size + '-' + name + '.png') });
       }
+      /* Revision 19.1 (the owner, 15 Dec): the choice steps read as buttons to tap */
+      const steps = {};
+      for (const role of ['size', 'depth', 'firmness', 'cover']) {
+        await p.evaluate((r) => window.__ddtvApp.go({ k: 'step', role: r }), role); await p.waitForTimeout(400);
+        steps[role] = await p.evaluate(() => {
+          const R = document.querySelector('#ddtv-experience').shadowRoot, bg = (e) => getComputedStyle(e).backgroundImage + '|' + getComputedStyle(e).backgroundColor;
+          const lum = (c) => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c) || [0, 255, 255, 255]; return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255; };
+          const lt = [...R.querySelectorAll('.lv')];
+          const parts = lt.every((e, n) => e.querySelectorAll('.dots s').length === n + 1 && e.querySelectorAll('.lvb s').length === lt.length && e.querySelectorAll('.lvb s.f').length === n + 1);
+          return { how: !!R.querySelector('.how') && R.querySelector('.how').textContent.includes('Tap'),
+            lt: lt.length, parts, light: lt.filter((e) => !e.classList.contains('on')).every((e) => lum(getComputedStyle(e).backgroundColor) > 0.9),
+            dark: lt.filter((e) => e.classList.contains('on')).every((e) => lum(getComputedStyle(e).backgroundColor) < 0.35 && lum(getComputedStyle(e.querySelector('b')).color) > 0.9),
+            on: lt.filter((e) => e.classList.contains('on')).length, plain: lt.every((e) => !/(rgb\([^)]*\) )?0px 0px/.test(getComputedStyle(e).boxShadow)),
+            round: lt.every((e) => { const r = parseFloat(getComputedStyle(e).borderTopLeftRadius); return r > 8 && r < e.getBoundingClientRect().height / 2; }),
+            inside: lt.every((e) => { const b = e.getBoundingClientRect(); return [...e.querySelectorAll('b,span.rg,.pr,.tag')].every((x) => { const q = x.getBoundingClientRect(); return !q.width || (q.left >= b.left - 1 && q.right <= b.right + 1 && q.bottom <= b.bottom + 1 && q.top >= b.top - 1); }); }),
+            sw: [...R.querySelectorAll('.cc.fab .sw')].filter((e) => /covers\/[a-z-]+-cover-texture\.webp/.test(getComputedStyle(e).backgroundImage)).length,
+            fdr: [...R.querySelectorAll('.cc.fdr .fd svg')].filter((e) => e.querySelector('path')).length,
+            zt: R.querySelectorAll('.zt .rd').length };
+        });
+      }
+      for (const role of ['depth', 'firmness']) {
+        await p.evaluate((r) => window.__ddtvApp.go({ k: 'step', role: r }), role); await p.waitForTimeout(300);
+        await p.evaluate(() => { document.querySelector('#ddtv-experience').shadowRoot.querySelectorAll('.lv:not(.spec)')[1].click(); }); await p.waitForTimeout(1800);
+        await p.evaluate((r) => window.__ddtvApp.go({ k: 'step', role: r }), role); await p.waitForTimeout(400);
+        steps[role].sel = await p.evaluate(() => { const R = document.querySelector('#ddtv-experience').shadowRoot, on = [...R.querySelectorAll('.lv.on')]; const lum = (c) => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c); return (0.2126 * m[1] + 0.7152 * m[2] + 0.0722 * m[3]) / 255; };
+          return { n: on.length, bgDark: on.length === 1 && lum(getComputedStyle(on[0]).backgroundColor) < 0.35, white: on.length === 1 && lum(getComputedStyle(on[0].querySelector('b')).color) > 0.9, dotsWhite: on.length === 1 && lum(getComputedStyle(on[0].querySelector('.dots s')).backgroundColor) > 0.9 }; });
+      }
+      for (const role of ['depth', 'firmness', 'cover']) {
+        await p.evaluate((r) => window.__ddtvApp.go({ k: 'step', role: r }), role); await p.waitForTimeout(400);
+        const ov = await p.evaluate(() => { const R = document.querySelector('#ddtv-experience').shadowRoot; const hit = [];
+          const txt = [...R.querySelectorAll('.dn h2,.dn p,.dr .lv,.fc .lv,.cv .cc,.gl2 *,.inp')]; const btns = [...R.querySelectorAll('.ft .fb,.m-step .fb,.row .fb,.ft .lk,.rowl')].filter((x) => !x.closest('.dn'));
+          txt.forEach((x) => { const a = x.getBoundingClientRect(); if (!a.width) return; btns.forEach((y) => { const b = y.getBoundingClientRect(); if (!b.width || x.contains(y) || y.contains(x)) return; if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) hit.push((x.className || x.tagName) + ' x ' + (y.className || y.tagName)); }); });
+          return hit; });
+        ok(tag + ' L11 ' + role + ': the choices and their text never run under a button', !ov.length, ov.slice(0, 4).join(' | '));
+      }
+      const ph = await p.evaluate(() => { const i = document.querySelector('#ddtv-experience').shadowRoot.querySelector('.yph img'); if (!i) return null; const q = i.getBoundingClientRect(), f = getComputedStyle(i).objectFit, nat = i.naturalWidth / i.naturalHeight, box = q.width / q.height;
+        return { f, nat, box, whole: f === 'contain' || Math.abs(nat - box) / nat < 0.08 }; });
+      ok(tag + ' L6 every choice step says how to choose', ['size', 'depth', 'firmness', 'cover'].every((r) => steps[r].how), JSON.stringify(Object.keys(steps).map((r) => r + ':' + steps[r].how)));
+      ok(tag + ' L6 the sizes are tiles with a tick mark', steps.size.zt >= 10, String(steps.size.zt));
+      const nD = model === 'botanic' ? 3 : 2, nF = model === 'botanic' ? 4 : 3;
+      for (const [role, n, L] of [['depth', nD, 'L7'], ['firmness', nF, 'L8']]) {
+        const x = steps[role];
+        ok(tag + ' ' + L + ' each ' + role + ' is a light level tile: dots, bar, rounded, no glow, words inside', x.lt === n && x.parts && x.light && x.plain && x.round && x.inside, JSON.stringify(x));
+        ok(tag + ' ' + L + ' the chosen ' + role + ' is the one dark tile with white words, dots and bar', x.sel && x.sel.n === 1 && x.sel.bgDark && x.sel.white && x.sel.dotsWhite, JSON.stringify(x.sel));
+      }
+      ok(tag + ' L9 every fabric shows its own texture tile (Revision 18 pictures)', steps.cover.sw === 4, String(steps.cover.sw));
+      if (model === 'botanic-dual-plush') ok(tag + ' L9 the finish shows the two Revision 18 drawings', steps.cover.fdr === 2, String(steps.cover.fdr));
+      ok(tag + ' L10 the photo of Your Selection is whole, not cropped', ph && ph.whole, JSON.stringify(ph));
       ok(tag + ' Z no page errors', !errs.length, errs.slice(0, 3).join(' | '));
       await ctx.close();
     }

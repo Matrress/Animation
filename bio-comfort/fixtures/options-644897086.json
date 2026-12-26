@@ -1,0 +1,196 @@
+{
+ "note": "Read-only snapshot of the native Ecwid options, 13 Dec 2026, for the offline preview only. The live page is always the source.",
+ "id": 644897086,
+ "name": "BIO COMFORT 100% Organic Latex Mattress Innovation Cloud Comfort",
+ "price": 0,
+ "options": [
+  {
+   "name": "SIZE",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm. 29.5” x 74.8”",
+     "priceModifier": 861,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Special Single 75x200",
+     "priceModifier": 1039,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 1050,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Single 90x190 cm 35.4” x 74.8”",
+     "priceModifier": 1108,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 1340,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 1533,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Double 120x190 cm. 47.2” x 74.8”",
+     "priceModifier": 1980,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 2017,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Double 135x190 cm.  53.1” x 74.8”",
+     "priceModifier": 2111,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 2117,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Compact Double – 140×190 cm",
+     "priceModifier": 2150,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK King 150x200 cm.  59.1” x 78.7”",
+     "priceModifier": 2157,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long – 150×210 cm",
+     "priceModifier": 2150,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King 160x200 cm. 63.0” x 78.7”",
+     "priceModifier": 2170,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Long – 160×210 cm",
+     "priceModifier": 2155,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL – 160×220 cm",
+     "priceModifier": 2231,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King 180x200 cm.  70.9” x 78.7”",
+     "priceModifier": 2233,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long – 180×210 cm",
+     "priceModifier": 2355,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL – 180×220 cm",
+     "priceModifier": 2777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor 200x200 cm.  78.7” x 78.7”",
+     "priceModifier": 2777,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long – 200×210 cm",
+     "priceModifier": 2835,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL – 200×220 cm",
+     "priceModifier": 2888,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "For Custom Size  CONTACT US",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "DEPTH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "H - 23 cm./ 9” Deep adaptive comfort",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H - 26 cm./10\"  Premium deep comfort",
+     "priceModifier": 230,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS BY BODY WEIGHT",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Up to 47 kg / up to 7.4 st body weight – SOFT",
+     "priceModifier": 0,
+     "priceModifierType": "PERCENT"
+    },
+    {
+     "text": "48–85 kg / 7.6–13.4 st body weight – MEDIUM",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "85–110 kg / 13.4–17.3 st body weight – FIRM",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}

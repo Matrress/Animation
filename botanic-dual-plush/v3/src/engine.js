@@ -11,7 +11,8 @@
     'use strict';
     var CSS = __CSS__;
     var C = JSON.parse(__DATA__.split('__BASE__').join(window.__DDTVX_CONFIG.base));
-    var D18 = __D18__;   /* the Revision 18 product data, used only to hand the Classic View's own drawings the objects they know */
+    var D18 = __D18__;
+    var FIN = __FIN__;   /* Revision 19.1: the Dual Plush finish drawings of Revision 18 (Two covers / One cover), as published there */   /* the Revision 18 product data, used only to hand the Classic View's own drawings the objects they know */
     var M = C.model, STEPS = M.steps, ROLES = STEPS.reduce(function (a, s) { a.push(s.role); if (s.also) a.push(s.also); return a; }, []);
     var KEY = 'ddtv-v3:' + M.key, DP = M.key === 'botanic-dual-plush';
     var BW = 1560, BH = 960;
@@ -25,7 +26,7 @@
     function $$(s) { return [].slice.call(R.querySelectorAll(s)); }
     function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     /* the book's emphasis: **word** is Chillax 600 */
-    function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>'); }
+    function rich(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<span class="pbr"></span>'); }   /* Revision 19.2: a line break in the copy is a paragraph break */
     function plain(s) { return String(s || '').replace(/\*\*/g, ''); }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -56,10 +57,13 @@
 
     var IC = {
       ch: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      hm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 11.4L12 4.2l8.4 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.2 10v9h4.1v-5.2h3.4V19h4.1v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       bk: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.6 10.4l2.9 2.9 5.9-6.1" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       pl: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="currentColor"/></svg>',
-      x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+      x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+      cam: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h2l1-1.5h5L13.5 5h2A1.5 1.5 0 0117 6.5v8A1.5 1.5 0 0115.5 16h-11A1.5 1.5 0 013 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+      tap: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5V5.2a1.7 1.7 0 013.4 0v5.3m0-1.3a1.7 1.7 0 013.4 0v1.6m0-.6a1.7 1.7 0 013.2.8v4.2c0 3.6-2.5 6.3-6 6.3h-.6c-2.1 0-3.6-.9-4.8-2.6L4.6 15a1.6 1.6 0 012.5-2l1.9 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 4.6l-1.6-1M3.6 7.6H1.8M14.6 4.6l1.6-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
     };
 
     /* ---------- the shop's options -> the television's data (D). The host maps both sides with the same keys. ---------- */
@@ -185,6 +189,8 @@
       /* the gallery, A Closer Look, the film and Is It for Me? remember where the customer came from (the real entry, not the book's sample) */
       if (opts.remember !== false && AWAY.test(at.k) && !AWAY.test(S.at.k)) S.ret = S.at;
       if (at.k === 'home' && at.ht != null) S.ht = at.ht;
+      /* Revision 19.9 (owner, 19 Dec), Botanic Dual Plush: one press on Watch the Full Film opens the film already playing from YouTube (the press itself is the touch that lets it play with sound) */
+      if (DP && at.k === 'film' && at.play == null) at = { k: 'film', play: 1 };
       S.at = at; keep(); draw();
       if (opts.focus !== false) { var h = $('#mn h1, #ov h1'); if (h) { h.setAttribute('tabindex', '-1'); try { h.focus({ preventScroll: true }); } catch (e) { /* older browser */ } } }
     }
@@ -200,7 +206,9 @@
     function header() {
       var k = S.at.k, nav = [['Explore', { k: 'home' }, k === 'home'], ['Gallery', { k: 'gal', i: -1 }, k === 'gal' || k === 'big'], ['All Topics', { k: 'all', p: 0 }, k === 'all' || k === 'q' || k === 'study' || k === 'fit' || k === 'research'],
         ['Select & Buy', firstOpenStep(), k === 'step' || k === 'review']];
-      return btn('sig', a({ k: 'home' }) + ' aria-label="' + esc(M.name.join(' ')) + ': back to the Overview"', '<span class="n1">' + esc(M.name[0]) + ' <em>' + esc(M.name[1]) + '</em></span><span class="n2">' + esc(M.sub) + '</span>') +
+      /* Revision 19.8 (owner, 17 Dec): the Home icon leads to the start, so it stands on every screen but the start itself */
+      var hi = DP && k !== 'home';
+      return (hi ? btn('hmb', a({ k: 'home' }) + ' aria-label="Home: back to the start of the Interactive View" title="Home"', IC.hm) : '') + btn('sig' + (hi ? ' hh' : ''), a({ k: 'home' }) + ' aria-label="' + esc(M.name.join(' ')) + ': back to the Overview"', '<span class="n1">' + esc(M.name[0]) + ' <em>' + esc(M.name[1]) + '</em></span><span class="n2">' + esc(M.sub) + '</span>') +
         '<nav class="nav" aria-label="Experience">' + nav.map(function (n) { return btn('nv' + (n[2] ? ' on' : ''), a(n[1]) + (n[2] ? ' aria-current="page"' : ''), esc(n[0])); }).join('') + '</nav>' +
         '<div class="vw" role="group" aria-label="View">' + btn('vt on', 'aria-pressed="true"', 'Interactive View') + btn('vt', 'data-classic aria-pressed="false"', 'Classic View') + '</div>';
     }
@@ -210,7 +218,9 @@
       if (!f) return '';
       opts = opts || {};
       var clip = f.clip ? C.clips[f.clip] : null;
-      var h = '<div class="fig ' + (cls || '') + (clip ? ' clip' : '') + '" style="width:' + u(f.w) + ';height:' + u(f.h) + '"' + (clip ? ' data-clip="' + esc(f.clip) + '"' : '') + '>';
+      if (clip) return filmBox(f.clip, cls, 'width:' + u(f.w) + ';height:' + u(f.h));   /* Revision 19.3: the film is the figure, playing in its place */
+      var gi = opts.nogal ? -1 : galleryOf(f.src);   /* Revision 19.6: a picture that is also a gallery photo opens the gallery at it */
+      var h = '<div class="fig ' + (cls || '') + '"' + (gi >= 0 ? ' data-gi="' + gi + '"' : '') + ' style="width:' + u(f.w) + ';height:' + u(f.h) + '">';
       h += '<img src="' + f.src + '" alt="' + esc(alt || '') + '" draggable="false"' + (opts.lazy ? ' loading="lazy"' : '') + '>';
       (f.labels || []).forEach(function (l, i) {
         var mk = /^0\d$/.test(plain(l.text));
@@ -218,8 +228,17 @@
         else h += '<span class="lb' + (l.light ? ' w' : '') + '"' + (/^0\d\s/.test(plain(l.text)) ? ' data-lg="' + plain(l.text).slice(0, 2) + '"' : '') + ' style="left:' + u(l.x) + ';top:' + u(l.y) + ';font-size:' + u(l.size) + '">' + rich(l.text) + '</span>';
       });
       (f.links || []).forEach(function (l) { if (l.to) h += '<button type="button" class="hot" ' + a(l.to) + ' aria-label="Open" style="left:' + u(l.x) + ';top:' + u(l.y) + ';width:' + u(l.w) + ';height:' + u(l.h) + '"></button>'; });
-      if (clip) h += btn('cpl', 'data-clipplay aria-label="Play the short film: ' + esc(clip.cap) + '"', IC.pl + '<span>Play Clip <i>/</i> ' + esc(clip.cap) + '</span>');
+      if (gi >= 0 && !(f.links || []).length) h += btn('gz', a({ k: 'gal', i: gi }) + ' aria-label="Open this picture in the Gallery"', IC.cam + 'Gallery');
       return h + '</div>';
+    }
+    function galleryOf(src) { for (var i = 0; i < C.gallery.length; i++) { if (C.gallery[i].img === src || C.gallery[i].thumb === src) return i; } return -1; }
+    /* Revision 19.3 (owner): a topic's film is shown, playing, where its picture was: no Play Clip button, no loading. The box holds the film's first frame
+       (a poster of a few KB) until the player, warmed in the background, is in it; one transparent control over it pauses and resumes (and plays it
+       where the browser holds back an autoplay), so the film can always be stopped */
+    function filmBox(id, cls, st) {
+      var c = C.clips[id];
+      return '<div class="fig clip ' + (cls || '') + (c.fit === 'contain' ? ' ct' : '') + '" data-clip="' + esc(id) + '" style="' + st + '"><img class="fp" src="' + c.poster + '" alt="" draggable="false">' +
+        '<span class="fcap">' + esc(c.cap) + '</span>' + btn('cpl', 'data-cliptoggle aria-label="Pause or play the short film: ' + esc(c.cap) + '"', '<i>' + IC.pl + '</i>') + '</div>';
     }
 
     /* ---------- the preview film (V1 / V0): one active player, muted, in place, while it is visible ---------- */
@@ -229,7 +248,7 @@
     function preview(box) {   /* box: the place in frame units; the same player for the Overview and Discover */
       var st = PV.state === 'idle' && (REDUCED || SAVE) ? 'poster' : PV.state;
       var lab = st === 'playing' ? 'Pause Preview' : st === 'paused' ? 'Resume Preview' : st === 'ended' ? 'Replay Preview' : st === 'error' ? 'Try Again' : 'Play Preview';
-      return '<div class="pv" style="width:' + u(box.w) + ';height:' + u(box.h) + '"><video id="pvv" muted playsinline preload="none" poster="' + C.film.poster + '" aria-label="' + esc(M.name.join(' ')) + ': a short preview without sound"></video>' +
+      return '<div class="pv" style="width:' + u(box.w) + ';height:' + u(box.h) + '"><video id="pvv" muted playsinline' + (DP ? ' loop' : '') + ' preload="' + (REDUCED || SAVE ? 'none' : 'auto') + '"' + (REDUCED || SAVE || st === 'error' ? '' : ' src="' + C.film.preview + '"') + ' poster="' + C.film.poster + '" aria-label="' + esc(M.name.join(' ')) + ': a short preview without sound"></video>' +
         (st === 'error' ? '<p class="pve">The preview could not load. The picture and the text stay here.</p>' : '') + '</div>' +
         '<div class="pvb" style="width:' + u(box.w) + '">' + btn('pvc', 'data-pv aria-pressed="' + (st === 'playing') + '"', esc(lab)) + '<span>' + pad(C.film.secs) + ' sec <i>/</i> Sound Off</span></div>';
     }
@@ -239,6 +258,7 @@
       v.addEventListener('playing', function () { setPV('playing'); });
       v.addEventListener('pause', function () { if (!v.ended && v.isConnected && PV.state === 'playing') setPV('paused'); });   /* a player taken off the screen by a move keeps its state */
       v.addEventListener('ended', function () { setPV('ended'); });
+      if (DP) v.loop = true;   /* Revision 19.7 (owner, 17 Dec): on Dual Plush the preview film plays on in a loop, not once */
       v.addEventListener('error', function () { setPV('error'); }, true);
       if (PV.state === 'playing' || (PV.state === 'paused' && PV.t)) { v.src = C.film.preview; try { v.currentTime = PV.t || 0; } catch (e) { /* from the start */ } if (PV.state === 'playing') safePlay(v); }
       if (IO) IO.disconnect();
@@ -263,7 +283,7 @@
       function go() { if (!done) { done = true; cb(); } }
       if (!n) return go();
       imgs.forEach(function (i) { var f = function () { if (--n <= 0) go(); }; i.addEventListener('load', f, { once: true }); i.addEventListener('error', f, { once: true }); });
-      setTimeout(go, 2500);
+      setTimeout(go, 500);   /* Revision 19.3: the preview film is not held back for long: it is on screen almost at once */
     }
     function safePlay(v) {
       v.muted = true;
@@ -287,28 +307,76 @@
       if (PV.state === 'ended') { try { v.currentTime = 0; } catch (e) { /* reload */ } }
       if (PV.state === 'error') { v.removeAttribute('src'); v.load(); }
       if (!v.getAttribute('src')) v.src = C.film.preview;
-      stopClips(); safePlay(v);
+      safePlay(v);
     }
-    /* a topic clip loads only when asked for; one player at a time */
-    function stopClips(except) { $$('.fig.clip video').forEach(function (x) { if (x !== except) { try { x.pause(); } catch (e) { /* stopped */ } } }); }
-    function playClip(fig) {
-      var c = C.clips[fig.getAttribute('data-clip')]; if (!c) return;
-      var v = fig.querySelector('video');
-      var pv = $('#pvv'); if (pv && PV.state === 'playing') { pv.pause(); setPV('paused'); PV.user = true; }
+    /* ---------- the topic films (Revision 19.3): muted, looping, in place, from the first moment ---------- */
+    var CV = {}, FIO = null, WARM = false;
+    function filmPlayer(id) {   /* one warm player per film, kept for the whole visit: a screen that shows it again gets it already loaded */
+      var c = C.clips[id], v = CV[id];
+      if (v && v.error) { delete CV[id]; v = null; }   /* a player that failed is not kept: the next screen asks the network again */
+      if (v && v.isConnected) v = null;   /* already on this screen (the same film twice): a second player, not kept */
       if (!v) {
-        v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.controls = true; v.preload = 'auto';
-        v.setAttribute('aria-label', c.alt); v.poster = fig.querySelector('img').src; v.src = c.file;
-        v.addEventListener('error', function () { fig.classList.add('err'); var b = fig.querySelector('.cpl span'); if (b) b.innerHTML = 'Try Again'; v.remove(); }, true);
-        fig.appendChild(v); fig.classList.add('on');
+        v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute('muted', ''); v.setAttribute('loop', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('aria-label', c.alt);
+        v.preload = REDUCED || SAVE ? 'none' : 'auto'; v.poster = c.poster; v.src = c.file;
+        if (c.t0) v.addEventListener('loadedmetadata', function () { try { if (!v.__go && v.currentTime < c.t0) v.currentTime = c.t0; } catch (e) { /* from the start */ } }, { once: true });
+        v.addEventListener('playing', function () { v.__go = true; if (v.__fig) v.__fig.classList.remove('hold', 'err'); });
+        v.addEventListener('error', function () { if (v.__fig) v.__fig.classList.add('hold', 'err'); }, true);
+        if (!CV[id]) CV[id] = v;
       }
-      stopClips(v); var p = v.play(); if (p && p.catch) p.catch(function () { /* the controls are there */ });
+      return v;
+    }
+    function filmPlay(v) {
+      v.muted = true;
+      var p; try { p = v.play(); } catch (e) { p = null; }
+      if (p && p.catch) p.catch(function (e) { if (e && e.name !== 'AbortError' && v.__fig) v.__fig.classList.add('hold'); });   /* the browser held the start back: the play sign, one touch */
+    }
+    function mountFilms() {
+      var figs = $$('.fig.clip[data-clip]');
+      if (FIO) { FIO.disconnect(); FIO = null; }
+      figs.forEach(function (fig) {
+        var id = fig.getAttribute('data-clip'); if (!C.clips[id] || fig.querySelector('video')) return;
+        var v = filmPlayer(id); v.__fig = fig; v.__user = false; fig.insertBefore(v, fig.querySelector('.fcap'));
+        if (REDUCED || SAVE) { fig.classList.add('hold'); return; }   /* reduced motion or data saving: the first frame, and one touch to play */
+        fig.classList.remove('hold', 'err'); filmPlay(v);
+      });
+      if (!figs.length || !window.IntersectionObserver) return;
+      FIO = new IntersectionObserver(function (es) {   /* a film out of sight rests (battery); back in sight it carries on, unless the customer stopped it */
+        es.forEach(function (e) {
+          var v = e.target.querySelector('video'); if (!v) return;
+          if (e.isIntersecting) { if (!v.__user && !REDUCED && !SAVE && v.paused) filmPlay(v); } else if (!v.paused) { try { v.pause(); } catch (er) { /* stopped */ } }
+        });
+      }, { threshold: [0, 0.25] });
+      figs.forEach(function (fig) { FIO.observe(fig); });
+    }
+    function toggleFilm(fig) {
+      var v = fig && fig.querySelector('video'); if (!v) return;
+      if (v.paused || v.error) { v.__user = false; fig.classList.remove('hold', 'err'); if (v.error) v.load(); filmPlay(v); }
+      else { v.__user = true; try { v.pause(); } catch (e) { /* stopped */ } fig.classList.add('hold'); }
+    }
+    /* warm-up: after the first screen is on, the posters and then each film are fetched in the background, one at a time, so a screen's film starts at once */
+    function warmFilms() {
+      if (WARM || REDUCED || SAVE) return; WARM = true;
+      var net = navigator.connection && navigator.connection.effectiveType; if (net && /(^|-)2g$/.test(net)) return;
+      var ids = Object.keys(C.clips).sort(function (x, y) { return C.clips[x].id < C.clips[y].id ? -1 : 1; });
+      ids.forEach(function (id) { var im = new Image(); im.src = C.clips[id].poster; });
+      var i = 0;
+      function next() {
+        if (i >= ids.length) return;
+        var id = ids[i++], v = filmPlayer(id);
+        var go = function () { setTimeout(next, 120); }, to = setTimeout(go, 6000);
+        v.addEventListener('canplaythrough', function () { clearTimeout(to); go(); }, { once: true });
+        v.addEventListener('error', function () { clearTimeout(to); go(); }, { once: true });
+        try { v.load(); } catch (e) { go(); }
+      }
+      next();
     }
 
     /* ----- the right column: Your Selection, on every screen but All Topics and A Closer Look ----- */
     function right() {
       var onStep = S.at.k === 'step' ? stepOf(S.at.role) : null, n = STEPS.length - missing().length, light = S.at.k === 'q';
       var h = '<div class="ysh' + (light ? ' lt' : '') + '"><h2>Your Selection</h2>' + (light ? '' : '<p>' + (n ? n + ' of ' + STEPS.length + ' Chosen' : 'Start with Any Step') + '</p>') + '</div>';
-      h += btn('yph', a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false" fetchpriority="high">') +
+      h += btn('yph' + (C.selCut ? ' cut' : ''), a({ k: 'gal', i: -1 }) + ' aria-label="View the gallery, ' + C.gallery.length + ' photos"', '<img src="' + C.selPhoto + '" alt="" draggable="false" fetchpriority="high">') +
         (light ? '' : btn('ygl', a({ k: 'gal', i: -1 }), 'View Gallery <i>/</i> ' + C.gallery.length + ' Photos'));
       h += '<ol class="ys">';
       STEPS.forEach(function (s, i) {
@@ -336,53 +404,74 @@
       return btn('bag ok', 'data-bag="add"', 'Add to Bag');
     }
 
+    /* Revision 19.11 (owner, 25 Dec), Botanic Dual Plush: a Look Inside button on the opening film, as on the other models; it opens the module that already exists (A Closer Look, How Is Dual Plush Built?) */
+    function lookInside() {
+      if (!DP) return '';
+      var i; for (i = 0; i < C.studies.length; i++) { if (C.studies[i].layers) return btn('pvl', a({ k: 'study', i: i }), 'Look Inside'); }
+      return '';
+    }
     /* ----- Overview: the first screen ----- */
     function home() {
       var O = C.home, t = O.tabs[S.ht] || O.tabs[0];
-      var h = '<section class="ovm"><div class="ovt" style="width:' + u(O.video.x - 26 - 56) + '"><p class="kk">' + esc(O.kicker) + '</p><h1 class="ott">' + O.title.map(function (l) {
+      var h = '<section class="ovm"><div class="ovt' + (plain(O.text).length > 160 ? ' tight' : '') + '" style="width:' + u(O.video.x - 26 - 56) + '"><p class="kk' + (O.kicker.length > 40 ? ' kl' : '') + '">' + esc(O.kicker) + '</p><h1 class="ott">' + O.title.map(function (l) {
         return '<span style="font-size:' + u(l.size) + ';font-weight:' + (l.bold ? 600 : 400) + '">' + esc(l.t) + '</span>'; }).join('') + '</h1>' +
-        '<p class="otx">' + rich(O.text) + '</p><div class="oac">' + btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film') + btn('fb', a(O.deeper), 'Explore Deeper') + '</div>' +
+        '<p class="otx' + (plain(O.text).length > 160 ? ' l1' : '') + '">' + rich(O.text) + '</p><div class="oac">' + btn('fb dk', 'data-film', IC.pl + 'Watch the Full Film') + btn('fb ed', a(O.deeper), 'Explore Deeper<span class="ec">' + IC.ch + '</span>') + '</div>' +
         btn('olk', a({ k: 'fit' }), esc(O.fitLabel) + ' ' + IC.ch) + '</div>' +
-        '<div class="pvw" style="left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '">' + preview(O.video) + '</div></section>';
+        '<div class="pvw" style="left:' + u(O.video.x - 26) + ';top:' + u(O.video.y - 104) + '">' + preview(O.video) + lookInside() + '</div></section>';
       h += '<nav class="oband" aria-label="About ' + esc(M.name.join(' ')) + '">' + O.band.map(function (b, i) {
         return i === 0 ? btn('ob o0', a(b.to), '<img src="' + O.bandPhoto + '" alt="" draggable="false"><span><b>' + esc(b.text) + '</b><small>' + esc(b.sub) + ' ' + IC.ch + '</small></span>') : btn('ob', a(b.to), '<b>' + esc(b.text) + '</b>');
       }).join('') + '</nav>';
       h += '<section class="olow"><div class="otabs" role="tablist" aria-label="Comfort, Adaptation and Support">' + O.tabs.map(function (x, i) {
         var on = i === S.ht; return btn('otab' + (on ? ' on' : ''), 'role="tab" aria-selected="' + on + '" data-ht="' + i + '"', esc(x.name)); }).join('') + '</div>' +
         '<div class="omode">' + btn('om on', 'aria-pressed="true"', 'Quick Answer') + btn('om', a(t.depth), 'In Depth') + '</div>' +
-        '<div class="olim">' + btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">') + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
-        '<div class="ocard" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
+        '<div class="olim">' + (t.clip && C.clips[t.clip] ? filmBox(t.clip, 'oim', '') : btn('oim', a(t.imgTo), '<img src="' + t.img.src + '" alt="' + esc(t.img.alt) + '" draggable="false" fetchpriority="high">')) + btn('olk2', a(t.imgTo), esc(t.imgLabel) + ' ' + IC.ch) + '</div>' +
+        '<div class="ocard' + (plain(t.body).length > 300 ? ' l2' : plain(t.body).length > 210 ? ' l1' : '') + '" role="tabpanel" aria-live="polite"><h2>' + esc(t.title) + '</h2><p>' + rich(t.body) + '</p>' + btn('olk3', a(t.explore.to), esc(t.explore.text) + ' ' + IC.ch) + '</div></section>';
       return h;
     }
 
     /* ----- the reading: two rows of topics, the questions of the topic, Quick Answer / Deep Dive ----- */
     function band() {
-      var cur = S.at.k === 'q' ? C.topics[S.at.t].bandAs : -1;
-      return '<nav class="band" aria-label="Topics">' + C.band.map(function (ti) {
+      var cur = S.at.k === 'q' ? C.topics[S.at.t].bandAs : -1, X = C.bandExtra || [], cells = [];
+      C.band.forEach(function (ti) {
         var t = C.topics[ti], on = ti === cur;
-        return btn('tb' + (on ? ' on' : ''), a({ k: 'q', t: ti, q: 0, tab: 'qa' }) + (on ? ' aria-current="true"' : ''), esc(t.title));
-      }).join('') + btn('tb gv', a({ k: 'gal', i: -1 }), 'View Gallery') + '</nav>';
+        cells.push(btn('tb' + (on ? ' on' : ''), a({ k: 'q', t: ti, q: 0, tab: 'qa' }) + (on ? ' aria-current="true"' : ''), esc(t.title)));
+        X.forEach(function (x) { if (x.after === ti) cells.push(btn('tb ex', a(x.to), esc(x.text))); });   /* a section that opens its own screen (Dual Plush Concept) */
+      });
+      cells.push(btn('tb gv', a({ k: 'gal', i: -1 }), 'View Gallery'));
+      return '<nav class="band' + (cells.length > 12 ? ' b7' : '') + '" aria-label="Topics">' + cells.join('') + '</nav>';
+    }
+    /* Revision 19.10 (owner, 20 Dec), Botanic Dual Plush: a topic's picture or film (not wide: up to 1.55 to 1) is drawn as large as its place allows, with the text beside it instead of
+       under it. scaleFig scales a figure whole (size, words, markers, hot spots) so nothing on it moves against the picture. */
+    function scaleFig(f, bw, bh) {
+      var k = Math.min(bw / f.w, bh / f.h, 1.7), r = function (n) { return Math.round(n * k * 10) / 10; }, o = {}, i;
+      for (i in f) { if (Object.prototype.hasOwnProperty.call(f, i)) o[i] = f[i]; }
+      o.w = r(f.w); o.h = r(f.h);
+      if (f.labels) o.labels = f.labels.map(function (l) { var c = {}, j; for (j in l) { if (Object.prototype.hasOwnProperty.call(l, j)) c[j] = l[j]; } c.x = r(l.x); c.y = r(l.y); if (l.size != null) c.size = r(l.size); return c; });
+      if (f.links) o.links = f.links.map(function (l) { var c = {}, j; for (j in l) { if (Object.prototype.hasOwnProperty.call(l, j)) c[j] = l[j]; } c.x = r(l.x); c.y = r(l.y); c.w = r(l.w); c.h = r(l.h); return c; });
+      return o;
     }
     function reading() {
       var t = C.topics[S.at.t], q = qOf(S.at), dd = S.at.tab === 'dd', p = Math.min(S.at.p || 0, q.dd.length - 1);
-      var h = band() + '<div class="lc"><h2 class="lh">' + esc(t.title) + '</h2>' + (S.at.t === 0 ? btn('lk cmo', a({ k: 'step', role: 'size' }), 'Custom Made to Order ' + IC.ch) : '') + '<ul class="ql' + (t.qs.length > 7 ? ' dn' : '') + '">';
+      var h = band() + '<div class="lc"><h2 class="lh">' + esc(t.title) + '</h2>' + (S.at.t === 0 && !DP ? btn('lk cmo', a({ k: 'step', role: 'size' }), 'Custom Made to Order ' + IC.ch) : '') + '<ul class="ql' + (t.qs.length > 7 ? ' dn' : '') + '">';
       t.qs.forEach(function (x, i) { var on = i === S.at.q; h += '<li>' + btn('qb' + (on ? ' on' : ''), a({ k: 'q', t: S.at.t, q: i, tab: 'qa' }) + (on ? ' aria-current="true"' : ''), '<span>' + esc(x.label) + '</span>' + IC.ch) + '</li>'; });
       h += '</ul>' + btn('fb sm all', a({ k: 'all', p: C.topics[S.at.t].page || 0 }), 'All Topics') + '</div>';
-      h += '<div class="cc"><div class="tabs" role="tablist" aria-label="Answer">' + btn('tab' + (!dd ? ' on' : ''), 'role="tab" aria-selected="' + !dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
+      var fig = dd && q.dd[p].fig ? q.dd[p].fig : q.fig;
+      var side = DP && !(q.lay && !dd) && fig && fig.w / fig.h <= 1.55;   /* Revision 19.10: the picture or film large on the left, the text beside it */
+      if (side) fig = scaleFig(fig, 400, fig.preview ? 292 : 322);
+      h += '<div class="cc' + (side ? ' sd' : '') + '"><div class="tabs" role="tablist" aria-label="Answer">' + btn('tab' + (!dd ? ' on' : ''), 'role="tab" aria-selected="' + !dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer') +
         btn('tab' + (dd ? ' on' : ''), 'role="tab" aria-selected="' + dd + '" ' + a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: 0 }) + (q.dd.length ? '' : ' disabled'), 'Deep Dive') + '</div>';
       h += '<h1 class="qt">' + esc(q.title) + '</h1>';
-      var fig = dd && q.dd[p].fig ? q.dd[p].fig : q.fig;
-      h += '<div class="qf">' + (fig && fig.preview ? '<div class="pvw in">' + preview({ w: fig.w, h: fig.h }) + '</div>' : figure(fig, q.figAlt, 'qa')) + '</div>';
+      h += '<div class="qf' + (q.lay && !dd ? ' lq' : '') + '">' + (q.lay && !dd ? layerCompact() : fig && fig.preview ? '<div class="pvw in">' + preview({ w: fig.w, h: fig.h }) + '</div>' : figure(fig, q.figAlt, 'qa')) + '</div>';
       h += '<div class="row' + (q.row.length === 1 ? ' one' : '') + '">' + q.row.map(function (b, i) {
         if (b.film) return btn('fb dk', 'data-film', IC.pl + esc(b.text));
         return b.to ? btn('fb' + (q.row.length === 1 ? ' wide' : ''), a(b.to), esc(b.text) + ' ' + IC.ch) : '';
       }).join('') + '</div>';
       if (!dd) {
-        h += '<p class="lead">' + rich(q.lead) + '</p>';
+        h += (side ? '<div class="sc">' : '') + '<p class="lead">' + rich(q.lead) + '</p>' + (side ? '</div>' : '');
         h += '<div class="ft">' + (q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: 0 }), 'Read the Full Answer ' + IC.ch) : '<span></span>') + btn('fb', a({ k: 'fit' }), 'Is It for Me?') + '</div>';
       } else {
         var part = q.dd[p];
-        h += '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body">' + rich(part.b) + '</p>';
+        h += (side ? '<div class="sc">' : '') + '<div class="part"><h2>' + esc(part.h) + '</h2><p class="pn">' + (p + 1) + ' / ' + q.dd.length + '</p></div><p class="body' + (/\n/.test(part.b) ? ' two' : '') + '">' + rich(part.b) + '</p>' + (side ? '</div>' : '');
         h += '<div class="ft">' + (p > 0 ? btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p - 1 }), 'Previous') : btn('fb', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Quick Answer')) +
           (p + 1 < q.dd.length ? btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'dd', p: p + 1 }), 'Next <i>/</i> ' + esc(q.dd[p + 1].h)) : btn('fb dk', a({ k: 'q', t: S.at.t, q: S.at.q, tab: 'qa' }), 'Back to ' + esc(q.label))) + '</div>';
       }
@@ -410,15 +499,20 @@
     function gallery() {
       var i = S.at.i, G = C.gallery, h;
       if (i < 0) {
-        h = '<div class="gh"><h1>Gallery</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div><ul class="gg">';
+        h = '<div class="gh"><h1>Gallery</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div><ul class="gg' + (G.length > 12 ? ' dg' : '') + '">';
         G.forEach(function (g, k) { h += '<li>' + btn('gt', a({ k: 'gal', i: k }), '<span class="im"><img src="' + g.thumb + '" alt="" loading="lazy" draggable="false"></span><span class="cp">' + esc(g.caption) + '</span>') + '</li>'; });
         return h + '</ul>';
       }
-      var g = G[i];
+      var g = G[i], P = (i + G.length - 1) % G.length, N = (i + 1) % G.length;
+      /* Revision 19.6: a side arrow each side of the photo, a strip of all the photos under it (the one shown is marked) and a way back to the selection */
       h = '<div class="gh"><h1>' + esc(g.title) + '</h1>' + btn('fb', 'data-back', esc(backLabel())) + btn('fb', a({ k: 'gal', i: -1 }), 'All Photos') + '</div>';
+      h += btn('gx pr', a({ k: 'gal', i: P }) + ' aria-label="Previous photo: ' + esc(G[P].title) + '"', IC.bk + '<span>Prev</span>');
       h += btn('gm', a({ k: 'big', i: i }) + ' aria-label="Enlarge Photo: ' + esc(g.title) + '"', '<img src="' + g.img + '" alt="' + esc(g.alt) + '" draggable="false">');
-      h += '<div class="gn">' + btn('fb', a({ k: 'gal', i: (i + G.length - 1) % G.length }), 'Previous') + '<p>' + (i + 1) + ' / ' + G.length + '</p>' + btn('fb', a({ k: 'big', i: i }), 'Enlarge Photo') +
-        (g.about ? btn('fb', a(g.about), 'Read About It') : '') + btn('fb', a({ k: 'gal', i: (i + 1) % G.length }), 'Next') + '</div>';
+      h += btn('gx nx', a({ k: 'gal', i: N }) + ' aria-label="Next photo: ' + esc(G[N].title) + '"', '<span>Next</span>' + IC.ch);
+      h += '<ul class="gs" aria-label="All photos">' + G.map(function (x, k) {
+        return '<li>' + btn('gsb' + (k === i ? ' on' : ''), a({ k: 'gal', i: k }) + ' aria-label="' + esc(x.title) + '"' + (k === i ? ' aria-current="true"' : ''), '<img src="' + x.thumb + '" alt="" loading="lazy" draggable="false">') + '</li>'; }).join('') + '</ul>';
+      h += '<div class="gn"><p>' + (i + 1) + ' / ' + G.length + '</p>' + btn('fb', a({ k: 'big', i: i }), 'Enlarge Photo') +
+        (g.about ? btn('fb', a(g.about), 'Read About It') : '') + btn('fb dk', a(firstOpenStep()), 'Continue Your Selection ' + IC.ch) + '</div>';
       return h;
     }
     function enlarged() {
@@ -427,11 +521,57 @@
         '<div class="bgi"><img src="' + g.img + '" alt="' + esc(g.alt) + '" draggable="false"></div>';
     }
 
+    /* ----- A Closer Look 08, the exploded view (Revision 19.5): the picture has no words in it; the numbers, the two group names, the six layer bands and the
+       five chips are live text. A number, a band and its point in the list light together (hover, focus, touch); the 888 x 642 card is laid out in frame units */
+    function layerBoard(s) {
+      var L = s.layers, f = s.fig, PX = 120, PY = 12, PW = 744, K = PW / f.w, PH = f.h * K;   /* the picture sits right of a 120-unit gutter that holds the bracket, the group names and the numbers */
+      var h = '<div class="lyb" style="width:' + u(888) + ';height:' + u(642) + '"><img class="lyp" src="' + f.src + '" alt="' + esc(s.alt) + '" draggable="false" style="left:' + u(PX) + ';top:' + u(PY) + ';width:' + u(PW) + ';height:' + u(PH) + '">';
+      var seen = {};
+      L.bands.forEach(function (b) {   /* every band of a selection is a button of that selection: a touch or a click on either lights both */
+        var y0 = PY + b.y0 * K, y1 = PY + b.y1 * K;
+        h += '<button type="button" class="bd" data-mk="' + b.num + '" tabindex="-1" aria-hidden="true" style="left:' + u(PX + 10) + ';top:' + u(y0) + ';width:' + u(PW - 20) + ';height:' + u(y1 - y0) + '"></button>';
+      });
+      L.groups.forEach(function (g) {
+        var y0 = PY + g.y0 * K + 4, y1 = PY + g.y1 * K - 4;
+        h += '<div class="gb" style="top:' + u(y0) + ';height:' + u(y1 - y0) + '"></div><p class="gl" style="top:' + u(y0) + ';height:' + u(y1 - y0) + '">' + esc(g.label) + '</p>';
+      });
+      L.bands.forEach(function (b) {
+        var mid = PY + (b.y0 + b.y1) / 2 * K, first = !seen[b.num], it = nameOf(s, b.num); seen[b.num] = 1;
+        h += '<i class="ld" style="top:' + u(mid) + ';left:' + u(88) + ';width:' + u(PX + 14 - 88) + '"></i>' +
+          (first ? btn('mk', 'data-mk="' + b.num + '" aria-label="' + esc(it.h) + '" style="left:' + u(58) + ';top:' + u(mid - 15) + '"', esc(b.num))
+            : '<span class="mk ek" data-mk="' + b.num + '" aria-hidden="true" style="left:' + u(58) + ';top:' + u(mid - 15) + '">' + esc(b.num) + '</span>');   /* the same number again on the selection's second band: it lights with it */
+      });
+      h += '<ul class="chs" aria-label="' + esc(L.pill) + '" style="top:' + u(PY + PH + 14) + '">' + L.chips.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>';
+      return h;
+    }
+    function nameOf(s, num) { for (var i = 0; i < s.items.length; i++) { if (s.items[i].num === num) return s.items[i]; } return { h: num }; }
+    /* the same picture and the same four selections as a compact board, for Combined Comfort: the picture left with its numbers, the four buttons right */
+    function layerCompact() {
+      var s = null, i; for (i = 0; i < C.studies.length; i++) { if (C.studies[i].layers) s = C.studies[i]; }
+      if (!s) return '';
+      var L = s.layers, f = s.fig, PH = 233, K = PH / f.h, PW = f.w * K, PX = 40, seen = {};
+      var h = '<div class="lyb lyc" style="width:' + u(700) + ';height:' + u(233) + '"><img class="lyp" src="' + f.src + '" alt="' + esc(s.alt) + '" draggable="false" style="left:' + u(PX) + ';top:0;width:' + u(PW) + ';height:' + u(PH) + '">';
+      L.bands.forEach(function (b) {
+        var y0 = b.y0 * K, y1 = b.y1 * K;
+        h += '<button type="button" class="bd" data-mk="' + b.num + '" tabindex="-1" aria-hidden="true" style="left:' + u(PX + 4) + ';top:' + u(y0) + ';width:' + u(PW - 8) + ';height:' + u(y1 - y0) + '"></button>';
+      });
+      L.bands.forEach(function (b) {
+        var mid = (b.y0 + b.y1) / 2 * K, first = !seen[b.num]; seen[b.num] = 1;
+        h += '<i class="ld" style="top:' + u(mid) + ';left:' + u(26) + ';width:' + u(PX + 8 - 26) + '"></i>' +
+          (first ? btn('mk', 'data-mk="' + b.num + '" aria-label="' + esc(nameOf(s, b.num).h) + '" style="left:' + u(4) + ';top:' + u(mid - 10) + '"', esc(b.num))
+            : '<span class="mk ek" data-mk="' + b.num + '" aria-hidden="true" style="left:' + u(4) + ';top:' + u(mid - 10) + '">' + esc(b.num) + '</span>');
+      });
+      h += '<ol class="lyl" style="left:' + u(PX + PW + 24) + ';width:' + u(700 - PX - PW - 24) + '">' + s.items.map(function (it) {
+        return '<li>' + btn('lyi', 'data-mk="' + it.num + '"', '<b>' + esc(it.num) + '</b><span>' + esc(it.h) + '</span>') + '</li>'; }).join('') + '</ol></div>';
+      return h;
+    }
+
     /* ----- A Closer Look ----- */
     function study() {
       var s = C.studies[S.at.i], n = C.studies.length;
-      var h = '<div class="sh"><p class="kk">' + esc(s.kicker) + '</p><h1>' + esc(s.title) + '</h1>' + btn('fb', 'data-back', esc(backLabel())) + '</div>';
-      h += '<div class="sfig">' + figure(s.fig, s.alt, 'sf') + '</div><div class="sic"><ol class="si">' + s.items.map(function (it) {
+      var L = s.layers;
+      var h = '<div class="sh' + (s.sub ? ' hs' : '') + '"><p class="kk">' + esc(s.kicker) + '</p><h1>' + esc(s.title) + '</h1>' + (s.sub ? '<p class="sb">' + rich(s.sub) + '</p>' : '') + btn('fb', 'data-back', esc(backLabel())) + '</div>';
+      h += '<div class="sfig' + (L ? ' lay' : '') + '">' + (L ? layerBoard(s) : figure(s.fig, s.alt, 'sf', { nogal: true })) + '</div><div class="sic"><ol class="si' + (L ? ' six' : '') + '">' + s.items.map(function (it) {
         return '<li data-it="' + esc(it.num) + '"><p class="no">' + esc(it.num) + '</p><h2>' + esc(it.h) + '</h2><p>' + rich(it.b) + '</p></li>'; }).join('') + '</ol>';
       if (s.cta) h += (s.cta.film ? btn('fb dk cta', 'data-film', IC.pl + esc(s.cta.text)) : btn('fb dk cta', a(s.cta.to), esc(s.cta.text) + ' ' + IC.ch));
       h += '</div><div class="sn">' + btn('lk', a({ k: 'gal', i: -1 }), 'View Gallery ' + IC.ch) + '<nav aria-label="A Closer Look">' + C.studies.map(function (x, k) {
@@ -479,42 +619,46 @@
       var s = stepOf(S.at.role), i = STEPS.indexOf(s), P = C.stepPages[s.kind] || {}, h = '';
       h += '<div class="sth"><h1>' + esc(s.title) + '</h1><p>Custom Made to Order <i>/</i> Step ' + (i + 1) + ' of ' + STEPS.length + '</p></div><div class="sbody k-' + s.kind + '">';
       if (s.kind === 'size') {
-        h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2><div class="sz">';
+        h += '<h2 class="s2 szh">Width × Length in cm<span>Custom Made to Order' + (D.sizes.length ? ' <i>/</i> ' + D.sizes.length + ' Sizes' : '') + '</span></h2>' +
+          how('<b>Tap a size to select it.</b> Your size is ticked, added to Your Selection, and the shop\'s price appears.') + '<div class="sz">';
         D.sizes.forEach(function (z) { var on = S.size && S.size.dims.join('x') === z.dims.join('x');
-          h += btn('zt' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '"', '<span>' + esc(z.name || 'Size') + '</span><b>' + z.dims[0] + ' × ' + z.dims[1] + '</b>' + (on ? IC.ok : '')); });
-        h += '<a class="zt cu" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener"><span>Contact Us</span><b>More Sizes</b></a></div>';
+          h += btn('zt' + (on ? ' on' : ''), 'data-pick="size" data-v="' + z.dims.join('x') + '" aria-pressed="' + on + '"', '<i class="rd">' + (on ? IC.ok : '') + '</i><span>' + esc(z.name || 'Size') + '</span><b>' + z.dims[0] + ' × ' + z.dims[1] + '</b>'); });
+        h += '<a class="zt cu" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener"><i class="rd"></i><span>Contact Us</span><b>More Sizes</b></a></div>';
         if (!D.sizes.length) h += '<p class="note">The sizes appear as soon as the shop has loaded its options.</p>';
       } else if (s.kind === 'depth') {
-        h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">';
-        D.depths.forEach(function (d) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
-          h += btn('dc' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<b>' + d.cm + ' cm</b><span>' + esc(w.line || '') + '</span>' + (on ? IC.ok : IC.ch) + '<em class="pr">' + delta(d.mod) + '</em>'); });
+        h += '<div class="dl">' + (P.fig ? figure(P.fig, P.alt, 'dfig') : '') + '<div class="dr">' + how('<b>Tap a depth to select it.</b>');
+        D.depths.forEach(function (d, n) { var on = S.depth && S.depth.cm === d.cm, w = M.depths[d.cm] || {};
+          h += btn('lv ld' + (on ? ' on' : ''), 'data-pick="depth" data-v="' + d.cm + '" aria-pressed="' + on + '"', '<span class="lvg">' + lvDots(n) + lvBar(n, D.depths.length) + '</span><span class="lvx"><b>' + d.cm + ' cm</b><span class="rg">' + esc(w.line || '') + '</span></span><span class="lvr"><em class="pr">' + delta(d.mod) + '</em>' + (on ? IC.ok : '') + '</span>'); });
         h += (P.syn ? btn('lk', a(P.syn.to), esc(P.syn.text) + ' ' + IC.ch) : '') + '</div></div>';
         h += '<div class="dn"><h2>' + esc(P.head || '') + '</h2>' + (P.compare ? btn('fb', a(P.compare.to), esc(P.compare.text)) : '') + '<p>' + rich(P.text || '') + '</p></div>';
       } else if (s.kind === 'mix' || s.kind === 'firmness') {
         var sg = suggestion(), B = M.firmness.bands, mix = s.kind === 'mix';
         h += '<h2 class="s2">' + (mix ? 'Find Your Mix' : 'Find Your Firmness') + '</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="' + esc(S.kg) + '"></label>' +
           (mix ? '' : '<label><span>Height (cm)</span><input type="number" inputmode="decimal" min="120" max="230" id="cm" value="' + esc(S.cm) + '"></label>') + '<p class="sgl" aria-live="polite">' + sugLine(sg) + '</p></div>';
-        h += '<h3 class="s3">' + (mix ? 'Latex Mattress First <i>/</i> Latex Topper Second' : 'Compare Firmness Options') + '</h3><div class="fc n' + B.length + '">';
+        h += '<h3 class="s3">' + (mix ? 'Latex Mattress First <i>/</i> Latex Topper Second' : 'Compare Firmness Options') + '</h3>' +
+          how('<b>Tap a ' + (mix ? 'mix' : 'firmness') + ' to select it.</b> Or type your details above: the recommended one is selected for you, and you can still choose any other.') + '<div class="fc n' + B.length + '">';
         B.forEach(function (b, k) {
           var on = S.firmness === b.key, rec = sg && !sg.outside && sg.i === k, spec = !mix && b.key === 'Extra Firm' && D18.specialist;
-          var body = '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + '<span class="rg">' + esc(b.label) + '</span>';
-          if (spec) { h += '<a class="fcd spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended' : 'Specialist') + '</em></a>'; return; }
+          var body = lvDots(k) + '<b>' + esc(b.title) + '</b>' + (mix ? '<span class="sh2">' + esc(b.show) + '</span>' : '') + lvBar(k, B.length) + '<span class="rg">' + esc(b.label) + '</span>';
+          if (spec) { h += '<a class="lv lf spec' + (rec ? ' sug' : '') + '" href="' + esc(D18.specialist.url) + '" target="_blank" rel="noopener">' + body + '<span class="sp">' + esc(D18.specialist.label) + '</span><em class="tag">' + (rec ? 'Recommended for You' : 'Specialist') + '</em></a>'; return; }
           var md = mix ? D.firmMod[b.key] : null;
-          h += btn('fcd' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
+          h += btn('lv lf' + (on ? ' on' : '') + (rec ? ' sug' : ''), 'data-pick="firmness" data-v="' + esc(b.key) + '" aria-pressed="' + on + '"', body +
             '<span class="pr">' + (mix ? delta(md) : '<span class="dl0">Included</span> <small>same price</small>') + '</span>' +
-            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended' : sg && !sg.outside ? ' Your Own Choice' : ' Chosen') + '</em>' : rec ? '<em class="tag">Recommended</em>' : ''));
+            (on ? '<em class="tag on">' + IC.ok + (rec ? ' Recommended for You' : sg && !sg.outside ? ' Your Own Choice' : ' Selected') + '</em>' : rec ? '<em class="tag">Recommended for You</em>' : ''));
         });
-        h += '</div><p class="gd">' + (mix ? 'Type your weight: the mix recommended for your body is selected for you. You can still choose any other mix.' : 'Type your weight and height: the firmness recommended for your body is selected for you. You can still choose any other firmness.') + '</p>';
+        h += '</div>';   /* Revision 19.1: the instruction line above the buttons says it; the paragraph that repeated it is gone */
         h += '<div class="gl2">' + (P.order ? btn('lk', a(P.order.to), esc(P.order.text) + ' ' + IC.ch) : '') + (sg && (sg.outside || sg.specialist) ? '<a class="lk" href="' + esc(M.contactUrl) + '" target="_blank" rel="noopener">Outside the Guide? Ask Us ' + IC.ch + '</a>' : '') + '</div>';
       } else if (s.kind === 'covers' || s.kind === 'cover') {
-        h += '<h2 class="s2">Choose Your Fabric</h2><div class="cv">';
-        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i;
-          h += btn('cc' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', '<b>' + esc(c.name) + '</b><span>' + delta(c.mod) + '</span>' + (on ? IC.ok : IC.ch)); });
+        h += '<h2 class="s2">Choose Your Fabric</h2>' + how('<b>Tap a fabric to select it.</b>' + (s.also ? ' Then choose the finish below.' : '')) + '<div class="cv">';
+        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i, f18 = (D18.covers || [])[c.i] || {};
+          h += btn('cc fab' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"',
+            '<i class="sw"' + (f18.img ? ' style="background-image:url(\'' + esc(f18.img) + '\')"' : '') + '></i><b>' + esc(c.name) + '</b><span>' + delta(c.mod) + '</span>' + (on ? IC.ok : IC.ch)); });
         h += '</div>';
         if (s.also) {
           h += '<h2 class="s2">Choose Your Finish</h2><div class="cv">';
           D.finishes.forEach(function (f) { if (!f) return; var on = S.finish && S.finish.i === f.i;
-            h += btn('cc fin' + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + (f.mod ? ' ' + delta(f.mod) : '') + '</span>' + (on ? IC.ok : IC.ch)); });
+            var fg = FIN && FIN[f.i ? 'one' : 'sep'];
+            h += btn('cc fin' + (fg ? ' fdr' : '') + (on ? ' on' : ''), 'data-pick="finish" data-v="' + f.i + '" aria-pressed="' + on + '"', (fg ? '<i class="fd"><em>' + (f.i ? 'One cover' : 'Two covers') + '</em><svg viewBox="' + fg.vb + '" role="img" aria-label="' + esc(f.name) + ' drawing">' + fg.body + '</svg></i>' : '') + '<b>' + esc(f.name) + '</b><span>' + esc(M.finishes[f.i].line) + (f.mod ? ' ' + delta(f.mod) : '') + '</span>' + (on ? IC.ok : IC.ch)); });
           h += '</div>';
         }
       }
@@ -523,6 +667,12 @@
       h += '<div class="ft">' + btn('fb', a({ k: 'home' }), 'Overview') + btn('fb dk', a(nx), i + 1 < STEPS.length ? 'Next <i>/</i> ' + esc(STEPS[i + 1].title) : 'Review Selection') + '</div>';
       return h;
     }
+    /* Revision 19.1: every choice step says plainly that its buttons are chosen by a tap (the owner, 15 Dec: "not just a table of sizes") */
+    /* Revision 19.2: the level tiles of the owner's reference (light tile, dots, the name, a segmented bar, the range; dark with white words when chosen).
+   The dots and the bar count the position among the options the shop offers: nothing is typed here. */
+  function lvDots(i) { var h = '<i class="dots" aria-hidden="true">'; for (var k = 0; k <= i; k++) h += '<s></s>'; return h + '</i>'; }
+  function lvBar(i, n) { var h = '<i class="lvb" aria-hidden="true">'; for (var k = 0; k < n; k++) h += '<s' + (k <= i ? ' class="f"' : '') + '></s>'; return h + '</i>'; }
+  function how(t) { return '<p class="how">' + IC.tap + '<span>' + t + '</span></p>'; }
     function recName(i) { var b = M.firmness.bands[i]; return b.title + (b.show ? ' / ' + b.show : ''); }
     function sugLine(sg) {
       var mix = M.firmness.rule === 'dual';
@@ -568,7 +718,7 @@
       k = S.at.k;
       if (k === 'research' && !C.research) S.at = { k: 'home' }, k = 'home';
       var full = k === 'all' || k === 'study' || k === 'research';
-      W.className = 'v3 k-' + k + (full ? ' full' : '');
+      W.className = 'v3 k-' + k + (full ? ' full' : '') + (M.palette.dsel ? ' dsel' : '') + (DP ? ' dp' : '');
       var pv0 = $('#pvv'); if (pv0 && pv0.getAttribute('src')) PV.t = pv0.currentTime || PV.t || 0;   /* where the preview was, before the screen changes */
       $('#hd').innerHTML = header();
       var html = k === 'home' ? home() : k === 'q' ? reading() : k === 'all' ? allTopics() : (k === 'gal' || k === 'big') ? gallery() : k === 'study' ? study() :
@@ -579,6 +729,7 @@
       $('#rt').innerHTML = full ? '' : right();
       $('#rt').hidden = full;
       wirePreview();
+      mountFilms();
       fit();
     }
     function drawPrice() {   /* the shop's price changed (an offer arrived or ended): only what shows a price follows */
@@ -589,6 +740,7 @@
 
     /* ---------- input ---------- */
     R.addEventListener('click', function (e) {
+      var gp = e.target.closest && e.target.closest('.fig[data-gi]'); if (gp && !e.target.closest('button,a')) { go({ k: 'gal', i: +gp.getAttribute('data-gi') }); return; }   /* the picture itself, not a control on it */
       var el = e.target.closest ? e.target.closest('button,a') : null; if (!el || !R.contains(el)) return;
       var g = el.getAttribute('data-go');
       if (g) { e.preventDefault(); go(JSON.parse(g)); return; }
@@ -596,11 +748,11 @@
       if (el.hasAttribute('data-film')) { go({ k: 'film' }); return; }
       if (el.hasAttribute('data-filmplay')) { var pv = $('#pvv'); if (pv) pv.pause(); S.at.play = 1; draw(); return; }
       if (el.hasAttribute('data-pv')) { pvButton(); return; }
-      if (el.hasAttribute('data-clipplay')) { playClip(el.closest('.fig')); return; }
+      if (el.hasAttribute('data-cliptoggle')) { toggleFilm(el.closest('.fig')); return; }
       if (el.hasAttribute('data-back')) { back(); return; }
       if (el.hasAttribute('data-close')) { go({ k: 'gal', i: S.at.i }, { remember: false }); return; }
       var ht = el.getAttribute('data-ht');
-      if (ht != null) { S.ht = +ht; keep(); var mn = $('#mn'), lo = mn.querySelector('.olow'), tmp = document.createElement('div'); tmp.innerHTML = home(); lo.parentNode.replaceChild(tmp.querySelector('.olow'), lo); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
+      if (ht != null) { S.ht = +ht; keep(); var mn = $('#mn'), lo = mn.querySelector('.olow'), tmp = document.createElement('div'); tmp.innerHTML = home(); lo.parentNode.replaceChild(tmp.querySelector('.olow'), lo); mountFilms(); var f3 = $('[data-ht="' + ht + '"]'); if (f3) f3.focus({ preventScroll: true }); return; }
       var mk = el.getAttribute('data-mk');
       if (mk) { markers(mk, true); return; }
       var pk = el.getAttribute('data-pick');
@@ -615,8 +767,10 @@
       if (!on) return;
       $$('[data-lg="' + n + '"],[data-it="' + n + '"],[data-mk="' + n + '"]').forEach(function (x) { x.classList.add('hi'); });
     }
+    R.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.six [data-it]'); if (t) markers(t.getAttribute('data-it'), true); });   /* a touch on a point lights its layer */
     R.addEventListener('focusin', function (e) { var m = e.target.getAttribute && e.target.getAttribute('data-mk'); if (m) markers(m, true); });
-    R.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-mk]'); if (t) markers(t.getAttribute('data-mk'), true); });
+    R.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-mk],.six [data-it]'); if (t) markers(t.getAttribute('data-mk') || t.getAttribute('data-it'), true); });
+    R.addEventListener('mouseout', function (e) { var t = e.target.closest && e.target.closest('.lyb [data-mk],.six [data-it]'); if (t && !(e.relatedTarget && t.contains && t.contains(e.relatedTarget))) markers('', false); });
     function valueOf(pk, val) {
       var i;
       if (pk === 'size') for (i = 0; i < D.sizes.length; i++) { if (D.sizes[i].dims.join('x') === val) return D.sizes[i]; }
@@ -682,7 +836,13 @@
       if (/[?&]ddhome=1/.test(location.search)) S.at = { k: 'home' };
     })();
     draw();
-    H.attach({ S: S, draw: draw, drawPrice: drawPrice, D: D, art: art, pick: pick });
+    H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: art, pick: pick });
+    /* Revision 19.3: the preview film comes first; once it is loaded (or after 3.5 s) the topic films are fetched in the background, one by one */
+    setTimeout(function () {
+      var pv = $('#pvv');
+      if (pv && pv.readyState < 4 && !pv.error && !REDUCED && !SAVE) { var t = setTimeout(warmFilms, 3500); pv.addEventListener('canplaythrough', function () { clearTimeout(t); setTimeout(warmFilms, 300); }, { once: true }); }
+      else warmFilms();
+    }, 600);
     var app = { S: S, draw: draw, go: go, C: C, PV: PV };
     window.__ddtvApp = app;   /* for the checks and for support: read the state, open a screen (no shop data is changed through it) */
     return app;

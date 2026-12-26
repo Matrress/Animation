@@ -10,11 +10,17 @@
      2. The start-up animation ("ignition") is no longer started: the Overview with its preview film is the start (Master Protocol).
         firstTime() answers false, so the Standard Module's own copy of the start-up never plays either. The standard files are unchanged.
      3. The names of the two views: Interactive View / Classic View (V3), in the buttons and the box between the television and the page. */
+import { patchHostHome } from './src/host-home.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { MODELS, FABRICS, CLIPS, PREVIEW_POSTERS } from './src/models.mjs';
+import { applyContent } from './src/content-r192.mjs';
+import { applyAmendments } from './src/content-r194.mjs';
+import { LAYERS, PICTURE, DP as LAYERS_MODEL } from './src/layers-r195.mjs';
+import { applyVideos, TAB_VIDEO } from './src/video-map.mjs';
+const SUPPLIED = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'source', 'rev192', 'content.json'), 'utf8'));
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');            // /home/user/Animation
@@ -22,6 +28,21 @@ const DIST = path.join(HERE, 'dist');
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 function once(s, a, b, what) { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + 1) >= 0) throw new Error('host patch "' + what + '": expected exactly one match'); return s.slice(0, i) + b + s.slice(i + a.length); }
 function onceRe(s, re, b, what) { const m = s.match(new RegExp(re.source, re.flags.replace('g', '') + 'g')); if (!m || m.length !== 1) throw new Error('patch "' + what + '": expected exactly one match, found ' + (m ? m.length : 0)); return s.replace(re, b); }
+
+/* Revision 19.1: the finish drawings exactly as the published Revision 18 bundle carries them (FIN = {sep, one}); null where it has none */
+function fin18(src) {
+  const i = src.indexOf(' FIN = {'); if (i < 0) return null;
+  let k = src.indexOf('{', i), d = 0, q = false;
+  for (let j = k; j < src.length; j++) {
+    const c = src[j];
+    if (q) { if (c === '\\') j++; else if (c === '"') q = false; continue; }
+    if (c === '"') q = true; else if (c === '{') d++; else if (c === '}' && --d === 0) { const f = JSON.parse(src.slice(k, j + 1)); if (!Object.keys(f).length) return null; if (!f.sep || !f.one) throw new Error('finish drawings incomplete');
+      /* Revision 19.2 (owner): the drawings are outlines only, no fill */
+      ['sep', 'one'].forEach((n) => { f[n].body = f[n].body.replace(/ fill=\\"#[0-9A-Fa-f]{3,8}\\"/g, ' fill=\\"none\\"').replace(/ fill="#[0-9A-Fa-f]{3,8}"/g, ' fill="none"'); });
+      return f; }
+  }
+  throw new Error('finish drawings not closed');
+}
 
 /* "Nu" -> calc(var(--u)*N): every length of the stage is in units of the book's 1560 x 960 frame */
 function css(src) {
@@ -38,6 +59,10 @@ for (const key of Object.keys(MODELS)) {
   const dump = JSON.parse(fs.readFileSync(path.join(HERE, 'source', key, 'dump.json'), 'utf8'));
   const PG = {}; dump.pages.forEach((p) => { PG[p.page] = p; });
   const special = book.special;
+  /* Revision 19.2: the owner's content revision (source/rev192/content.json + his Preview corrections), checked entry by entry */
+  const crep = applyContent(key, book, M.live, SUPPLIED);
+  /* Revision 19.4: the owner's Review V3 (Dual Plush), targeted route amendments on top of Revision 19.2/19.3 */
+  crep.amend = applyAmendments(key, book);
 
   /* ---------- the parent bundle (Revision 18) ---------- */
   const hostBuf = fs.readFileSync(path.join(ROOT, M.host.src));
@@ -55,7 +80,7 @@ for (const key of Object.keys(MODELS)) {
   const D18all = JSON.parse(JSON.parse(engine18.slice(dJ, dK + 1)));
   const D18 = {}; ['sizes', 'depths', 'covers', 'finishes', 'mixes', 'firmness', 'product', 'specialist'].forEach((k) => { if (D18all[k] !== undefined) D18[k] = D18all[k]; });
 
-  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day). Built by v3/build-v3.mjs from the published Revision 18
+  start = onceRe(start, /^\/\*[\s\S]*?\*\/\n/, `/* ${M.name.join(' ')} Experience, Revision 19.2 (the owner's V3 book, 15 Dec 2026, with his corrections of the same day, the select-module corrections from his iPad and his content revision of the Preview and topic copy). Built by v3/build-v3.mjs from the published Revision 18
    start and host (${path.basename(M.host.src)}, sha256 ${sha(hostBuf).slice(0, 16)}) and the V3 engine. Ecwid stays the executor: options, price,
    bag and checkout are the shop's own; the Classic View is the shop page with its Standard Module, unchanged. Never on phones. ?ddtv=off switches it off. */\n`, 'header');
 
@@ -67,6 +92,8 @@ for (const key of Object.keys(MODELS)) {
     '/* Version 3: the start-up animation is not played; the Overview with its preview film is the start */\n', 'no ignition');
   host = onceRe(host, /firstTime: function \(\) \{ if \(ignited\) return false; ignited = true; return true; \},[^\n]*\n/,
     'firstTime: function () { return false; },   // Version 3: no start-up animation\n', 'firstTime');
+  /* HOST 4 (17 Dec): Botanic Dual Plush only: the Classic View's Home icon and its name lead to the Interactive View's start */
+  if (key === 'botanic-dual-plush') host = patchHostHome(host, once);
   /* HOST 3: the two views' names */
   host = onceRe(host, /function infoHtml\(inStd\) \{[\s\S]*?\n  \}\n/, `function infoHtml(inStd) {
     if (inStd) return '<div class="ddtv-sw__t"><p class="ddtv-info__h">You are in the Classic View</p><p>The full page: every detail, every question in a menu and the drop-down selectors beside the text. Prefer a guided screen? The Interactive View shows the same mattress and the same choices.</p></div>';
@@ -81,12 +108,22 @@ for (const key of Object.keys(MODELS)) {
 
   /* ---------- media: the book's pictures, content-addressed, flat beside the bundle ---------- */
   const MEDIA = path.join(HERE, 'source', key, 'media');
+  const MEDIA195 = path.join(HERE, 'source', key, 'media-r195');   /* Revision 19.5: the cleaned exploded view of Dual Plush (src/layers-r195.mjs) */
+  const MEDIA193 = path.join(HERE, 'source', key, 'media-r193');   /* Revision 19.3: the drawings with their old green fills moved to the owner's palette (tools/recolor-r193.py); the sources stay as they are */
   function media(file) {
     if (!file) return null;
-    const p = path.join(MEDIA, file); if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
+    let p = path.join(MEDIA195, file); if (!fs.existsSync(p)) p = path.join(MEDIA193, file); if (!fs.existsSync(p)) p = path.join(MEDIA, file);
+    if (!fs.existsSync(p)) throw new Error('missing medium ' + file + ' (' + key + ')');
     /* published as <stem>-<sha256 first 20 hex>.webp, the name the media publisher of the bridge gives it */
     const mm = /^([a-z]+)-[0-9a-f]{16}(-[a-z0-9]+)?\.(webp)$/.exec(file); if (!mm) throw new Error('unexpected medium name ' + file);
     const out = 'v3-' + mm[1] + (mm[2] || '') + '-' + sha(fs.readFileSync(p)).slice(0, 20) + '.' + mm[3]; usedMedia.add(out);
+    if (!fs.existsSync(path.join(DIST, out))) fs.copyFileSync(p, path.join(DIST, out));
+    return '__BASE__' + out;
+  }
+
+  function posterOf(id) {
+    const p = path.join(HERE, 'source', 'rev193', 'posters', id + '.webp'); if (!fs.existsSync(p)) throw new Error('missing film poster ' + id);
+    const out = 'v3-p-' + sha(fs.readFileSync(p)).slice(0, 20) + '.webp'; usedMedia.add(out);
     if (!fs.existsSync(path.join(DIST, out))) fs.copyFileSync(p, path.join(DIST, out));
     return '__BASE__' + out;
   }
@@ -156,6 +193,8 @@ for (const key of Object.keys(MODELS)) {
       dd: (q.dd || []).map((d) => ({ h: d.h, b: d.b, fig: fig(d.fig) }))
     }))
   }));
+  /* Revision 19.2: the short films in every topic whose subject they show */
+  const vkey = applyVideos(topics, CLIPS, crep);
   /* All Topics: the book's two index pages, rows of four */
   const index = [special['Topic Index 1'], special['Topic Index 2']].map((pn, p) => {
     const heads = PG[pn].lines.filter((l) => l.size >= 21 && l.y > 150).sort((a, b) => a.y - b.y || a.x - b.x);
@@ -178,15 +217,36 @@ for (const key of Object.keys(MODELS)) {
     bandPhoto: media(o0.bandPhoto.src),
     tabs: O.map((o, i) => ({
       name: o.tabs[i].text, title: o.q.title, body: o.q.body,
-      img: { src: media(o.q.img.src), alt: o.q.title }, imgTo: R(o.q.imgLink[0].to), imgLabel: o.q.imgLink[0].text,
-      explore: { text: o.q.more[0].text, to: R(o.q.more[0].to) }, depth: R(o.tabs[4].to)
+      img: { src: media(o.q.img.src), alt: o.q.title }, clip: TAB_VIDEO[i] ? vkey[TAB_VIDEO[i]] : null, imgTo: R(o.q.imgLink[0].to), imgLabel: o.q.imgLink[0].text,
+      explore: { text: o.q.more[0].text, to: R(crep.reuse[i] != null ? crep.reuse[i] : o.q.more[0].to) }, depth: R(o.tabs[4].to)
     }))
   };
   if (!b0.sub) throw new Error('the band\'s first entry has no second line');
 
   /* ---------- gallery, A Closer Look, Is It for Me? ---------- */
+  const bandExtra = [];
   const gallery = book.gallery.map((g) => ({ caption: g.caption, title: g.title, img: media(g.img.src), thumb: media(g.thumb.src), alt: g.title, about: R(g.about) }));
   const studies = book.closer.map((c) => ({ kicker: c.kicker, title: c.title, fig: fig(c.fig), alt: c.title, items: c.items, cta: button(c.cta) }));
+  /* Revision 19.5 (Botanic Dual Plush only): the exploded view as A Closer Look 08, one more photo at the end of the gallery (so no gallery number moves),
+     and a link to it on the row of "What Goes into Your Latex Mattress?" */
+  if (key === LAYERS_MODEL) {
+    if (studies.length !== 7 || gallery.length !== 12) throw new Error('the layers (Revision 19.5) expect 7 studies and 12 photos, found ' + studies.length + ' / ' + gallery.length);
+    studies.push({
+      kicker: LAYERS.kicker, title: LAYERS.title, sub: LAYERS.sub, alt: LAYERS.alt,
+      fig: { src: media(PICTURE.src), w: PICTURE.w, h: PICTURE.h, labels: [], links: [] },
+      layers: { pill: LAYERS.pill, groups: LAYERS.groups.map((g) => Object.assign({}, g)), bands: LAYERS.items.reduce((a, it) => a.concat(it.bands.map((b) => ({ num: it.num, y0: b[0], y1: b[1] }))), []), chips: LAYERS.chips.slice() },
+      items: LAYERS.items.map((it) => ({ num: it.num, h: it.h, b: it.b })),
+      cta: { text: LAYERS.cta.text, to: LAYERS.cta.to }
+    });
+    gallery.push({ caption: LAYERS.gallery.caption, title: LAYERS.gallery.caption, img: media(PICTURE.src), thumb: media(PICTURE.thumb), alt: LAYERS.alt, about: LAYERS.gallery.about });
+    const qrow = topics[0].qs[1].row;
+    if (qrow.length !== 2 || qrow[1].to.k !== 'study') throw new Error('the row of topic 0, question 1 is not the expected two links');
+    qrow.push({ text: LAYERS.link.text, to: LAYERS.link.to });
+    /* Revision 19.6: Combined Comfort (Why Dual Plush?, and its mirror under What to Expect) shows the same picture as a compact board with its four buttons;
+       and the topic bar gets one more section, Dual Plush Concept, after Why Dual Plush?, which opens the screen */
+    [[1, 2], [7, 1]].forEach(([ti, qi]) => { const q = topics[ti].qs[qi]; if (q.label !== 'Combined Comfort') throw new Error('expected Combined Comfort at ' + ti + '.' + qi + ', found ' + q.label); q.lay = 1; });
+    bandExtra.push({ after: tIndex('Why Dual Plush?'), text: LAYERS.concept.text, to: LAYERS.concept.to });
+  }
   const F = book.fit;
   const fit = { kicker: F.kicker, title: F.title, img: fig(F.img), alt: F.title, items: F.items, how: button(F.buttons[1]), choose: button(F.buttons[2]) };
 
@@ -235,11 +295,14 @@ for (const key of Object.keys(MODELS)) {
     if (items.length < 1 || !note) throw new Error('the evidence page did not read: ' + JSON.stringify(research));
   }
 
-  const clips = {}; Object.keys(CLIPS).forEach((h) => { clips[h] = CLIPS[h]; });
+  /* Revision 19.3: every topic film plays in its place from the start, so each carries its first frame as a poster (source/rev193/posters/<V#>.webp, published like the book's pictures) */
+  const clips = {}; Object.keys(CLIPS).forEach((h) => { clips[h] = Object.assign({}, CLIPS[h], { poster: posterOf(CLIPS[h].id) }); });
   const poster = media(o0.video.poster.src);
   const C = {
     model: { key, name: M.name, sub: M.sub, palette: M.palette, steps: M.steps, depths: M.depths, firmness: M.firmness, finishes: M.finishes || [], film: { youtube: M.film.youtube }, contactUrl: M.contactUrl },
-    topics, band, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
+    topics, band, bandExtra, index, gallery, studies, fit, home, selPhoto: media(book.selection.photo.src),
+    /* Revision 19.1: a cut-out that is taller than the rail's photo band is shown whole (contained), never cropped */
+    selCut: book.selection.photo.pw / book.selection.photo.ph < 2.5,
     film: { poster, preview: M.film.preview, secs: M.film.secs }, clips, fabrics: FABRICS, stepPages, research
   };
   if (lost.size) console.warn(`  ${key}: book pages with no screen of their own (links to them are left out): ${[...lost].sort((a, b) => a - b).join(', ')}`);
@@ -250,6 +313,7 @@ for (const key of Object.keys(MODELS)) {
   eng = once(eng, '__CSS__', JSON.stringify(cssText), 'css');
   eng = once(eng, '__DATA__', JSON.stringify(JSON.stringify(C)), 'data');
   eng = once(eng, '__D18__', JSON.stringify(D18), 'd18');
+  eng = once(eng, '__FIN__', JSON.stringify(fin18(src)), 'fin');
   if (!/\}\)\(\);\s*$/.test(engine18)) throw new Error('unexpected end of the Revision 18 engine part');
   const bundle = start + '\n' + eng + '})();\n' + host;   /* the start opens the wrapper that the Revision 18 engine part closed */
   const hash = sha(bundle).slice(0, 20);
@@ -257,7 +321,7 @@ for (const key of Object.keys(MODELS)) {
   fs.readdirSync(DIST).filter((f) => (f.startsWith(key + '-tv-v3-') || f.startsWith(key + '-tv-r19-')) && f.endsWith('.js')).forEach((f) => fs.unlinkSync(path.join(DIST, f)));
   fs.writeFileSync(path.join(DIST, name), bundle);
   fs.writeFileSync(path.join(DIST, `${key}-c.json`), JSON.stringify(C, null, 1));
-  manifest.models[key] = { file: name, bytes: bundle.length, parent: path.basename(M.host.src), stdUrl: (start.match(/stdUrl: base \+ "([^"]+)"/) || [])[1] || null,
+  manifest.models[key] = { content: crep, file: name, bytes: bundle.length, parent: path.basename(M.host.src), stdUrl: (start.match(/stdUrl: base \+ "([^"]+)"/) || [])[1] || null,
     topics: topics.length, entries: topics.reduce((n, t) => n + t.qs.length, 0), gallery: gallery.length, studies: studies.length, lostPages: [...lost].sort((a, b) => a - b) };
   console.log(`${key}: ${name} (${(bundle.length / 1024).toFixed(1)} KB), ${topics.length} topics, ${manifest.models[key].entries} entries, ${gallery.length} photos`);
 }
