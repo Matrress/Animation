@@ -16,7 +16,8 @@ export function patchTopper(e, once, key) {
   e = once(e, ": Extra Firm.</b> It adds coconut coir and needs a flat base. Tap its card to choose it.'", ": Extra Firm.</b> It has its own price, shown on its card. Tap the card to choose it.'", 'extra firm');
   if (key === 'bio-support-dual') { e = once(e, 'Find Your Firmness</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="\' + esc(S.kg) + \'"></label><p class="sgl" aria-live="polite">\' + sugLine(sq)', 'Find Your Mix</h2><div class="inp"><label><span>Body Weight (kg)</span><input type="number" inputmode="decimal" min="30" max="250" id="kg" value="\' + esc(S.kg) + \'"></label><p class="sgl" aria-live="polite">\' + sugLine(sq)', 'mix heading');
     e = once(e, "'Type your weight: the recommended firmness is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide. Choose by hand, or ask us.'", "'Type your weight: the recommended mix is selected for you.';\n        if (sg.outside) return 'This weight is outside the guide for Dual. From 95 kg, compare Bio Support in Firm or Extra Firm, or ask us.'", 'mix words');
-    e = once(e, "return b ? (DP ? b.title + ' / ' + b.show : b.title)", "return b ? (b.title + ' / ' + b.show)", 'mix in the selection'); }
+    e = once(e, "return b ? (DP ? b.title + ' / ' + b.show : b.title)", "return b ? (b.title + ' / ' + b.show)", 'mix in the selection');
+    e = once(e, "'</b><span class=\"sh2\">' + esc(b.show) + '</span>' + lvBar(k, " , "'</b><span class=\"sh2\">' + esc(b.long) + '</span>' + lvBar(k, ", 'mix by task'); }
   if (key === 'bio-support') {   /* two films of the owner: the screen switches between them */
     e = once(e, "esc(M.film.youtube) + '?autoplay=1", "esc((M.film.list[S.at.n || 0] || M.film).youtube) + '?autoplay=1", 'which film');
     e = once(e, "'<div class=\"fmf\"><p>Watch the Full Film <small>The film opens from YouTube with sound and captions.</small></p>' + btn(", "'<div class=\"fmf\">' + M.film.list.map(function (f, i) { var cur = i === (S.at.n || 0); return btn(cur ? 'fb dk' : 'fb', a({ k: 'film', n: i }) + ' aria-pressed=\"' + cur + '\"', esc(f.label)); }).join('') + btn(", 'film switch'); }
@@ -47,7 +48,7 @@ export function patchStandard(s, once, key) {
   s = once(s, "'Your depth: <b>'", "'Your height: <b>'", 'your height'); s = once(s, "'No depth chosen yet.'", "'No height chosen yet.'", 'no height');
   s = once(s, '<div class="pk-row pk-dpr">', `<div class="pk-row pk-dpr pk-n${n}">`, 'heights in a row');
   s = once(s, "return '<div class=\"pk-row pk-n4\">' + B.map(", "return '<div class=\"pk-row pk-n' + B.length + '\">' + B.map(", 'levels in a row');
-  if (two) { s = once(s, "'Your firmness: <b>'", "'Your mix: <b>'", 'your mix'); s = once(s, "'No firmness chosen yet.'", "'No mix chosen yet.'", 'no mix'); s = once(s, "' Between two levels? <a", "' Between the two, or over 95 kg? <a", 'between'); }
+  if (two) { s = once(s, "'Your firmness: <b>'", "'Your mix: <b>'", 'your mix'); s = once(s, "'</b><span class=\"pk-dk\">' + esc(b.show)", "'</b><span class=\"pk-dk\">' + esc(b.long)", 'mix by task'); s = once(s, "'No firmness chosen yet.'", "'No mix chosen yet.'", 'no mix'); s = once(s, "' Between two levels? <a", "' Between the two, or over 95 kg? <a", 'between'); }
   s = once(s, "shop\\'s COVERS selector", `shop\\'s ${M.coverName} selector`, 'cover option');
   return s;
 }

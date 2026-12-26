@@ -44,9 +44,13 @@ const ROOT = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdi
     jobs.push(['depths-two', 1048, 464, svg(1048, 464, block(80, 368, 340, M.rows(M.depths[0]), 15, 62, 32) + block(570, 368, 340, M.rows(max), 15, 62, 32) + `<line x1="50" y1="371" x2="998" y2="371" stroke="${INK}" stroke-width="3"/>`)]);
     /* where the topper works: on the mattress the customer already has */
     jobs.push(['onmattress', 1048, 464, svg(1048, 464, bed(40, 190, 968, [...M.rows(M.mid), { cm: 18, bed: 1 }], 8.6, 0.6))]);
-    if (key === 'bio-support-dual') { const mix = (x, w, u, y, k, up, lo) => block(x, y, w, [{ cm: 1, k: 'cover' }, { cm: 5, k: 'latex', t: up }, { cm: 5, k: 'latex', t: lo }, { cm: 1, k: 'cover' }], k, u, u * 0.5);
+    if (key === 'bio-support-dual') { const mix = (x, w, u, y, k, up, lo) => block(x, y, w, [{ cm: 1, k: 'cover' }, { cm: 5, k: 'latex', t: up }, { cm: 5, k: 'latex', t: lo }, { cm: 1, k: 'cover' }], k, u, u * 0.5, true);   /* words lie over these layers, so the channels are left out */
       jobs.push(['mixes', 1048, 464, svg(1048, 464, mix(50, 400, 60, 330, 21, 'Soft', 'Medium') + mix(560, 400, 60, 330, 21, 'Medium', 'Firm'))]);
-      jobs.push(['mixes-big', 1684, 1232, svg(1684, 1232, mix(80, 640, 90, 900, 46, 'Soft', 'Medium') + mix(900, 640, 90, 900, 46, 'Medium', 'Firm'))]); }
+      jobs.push(['mixes-big', 1684, 1232, svg(1684, 1232, mix(80, 640, 90, 900, 46, 'Soft', 'Medium') + mix(900, 640, 90, 900, 46, 'Medium', 'Firm'))]);
+      /* the same two layers in both orders: they are not glued, so either can lie on top */
+      const turn = (cx, cy, h, g, w) => [[-g, 1], [g, -1]].map(([dx, up]) => { const x = cx + dx, a = cy + up * h, b = cy - up * h; return `<path d="M${x} ${a} V${b} M${x - w * 1.8} ${b + up * w * 2} L${x} ${b} L${x + w * 1.8} ${b + up * w * 2}" fill="none" stroke="#234C68" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; }).join('');
+      jobs.push(['swap', 1048, 464, svg(1048, 464, mix(50, 400, 60, 330, 21, 'Medium', 'Firm') + mix(560, 400, 60, 330, 21, 'Firm', 'Medium') + turn(535, 214, 34, 10, 4.5))]);
+      jobs.push(['swap-big', 1684, 1232, svg(1684, 1232, mix(80, 640, 90, 900, 46, 'Medium', 'Firm') + mix(900, 640, 90, 900, 46, 'Firm', 'Medium') + turn(855, 640, 74, 19, 8))]); }
     if (key === 'partners-topper') { const side = (x, y, w, t, u, sc) => bed(x, y, w, [{ cm: 1, k: 'cover' }, { cm: 2, k: 'latex', t: '' }, { cm: 8, k: 'latex', t }, { cm: 1, k: 'cover' }], u, sc);
       jobs.push(['pair', 1048, 464, svg(1048, 464, side(24, 150, 488, 'Medium', 15, 0.285) + side(536, 150, 488, 'Firm', 15, 0.315))]);
       jobs.push(['pair-big', 1684, 1232, svg(1684, 1232, side(60, 260, 1050, 'Medium', 18, 0.62) + side(60, 830, 1050, 'Firm', 18, 0.685))]);
