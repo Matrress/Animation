@@ -1,6 +1,6 @@
 {
  "831592302": { "key": "botanic", "thing": "Mattress", "skin": ["#F1EFE2", "#FBFBEF", "#E5E3D4", "#42423A", "#5E5E50", "#CFCDBB", "#58584A", "#FFFFFF", "#AFC153", "#2B2B24"] },
- "775209252": { "key": "botanic-dual-plush", "thing": "Mattress", "skin": ["#F8F5F1", "#FFFFFF", "#F3E9DF", "#392F2B", "#6E5E56", "#D6BCA7", "#784E3D", "#FFFFFF", "#EAD9CB", "#392F2B"] },
+ "775209252": { "key": "botanic-dual-plush", "thing": "Mattress", "skin": ["#EFFFEC", "#FBFFFA", "#F1E7DC", "#382F2A", "#6E5E56", "#D2B7A3", "#79503E", "#FFFFFF", "#F1E7DC", "#382F2A"] },
  "644897086": { "key": "bio-comfort", "thing": "Mattress", "skin": ["#EEF5FC", "#FFFFFF", "#D8E9F4", "#154963", "#3F627A", "#C6DBE8", "#006591", "#FFFFFF", "#D8E9F4", "#154963"] },
  "775209253": { "key": "bio-comfort-dual-plush", "thing": "Mattress", "skin": ["#F1F8FD", "#FFFFFF", "#E2F0FA", "#26445B", "#4A6880", "#C9DDEA", "#154963", "#FFFFFF", "#CFE6F2", "#26445B"] },
  "644846882": { "key": "orthopaedic", "thing": "Mattress", "skin": ["#F7F7F7", "#FAF7ED", "#E7E3E2", "#3C2313", "#594030", "#D1C3B8", "#3C2313", "#FFFFFF", "#D1C3B8", "#200D03"] },
