@@ -107,7 +107,7 @@ if (caseOpt.choices.length !== 4) throw new Error('the shop does not list three 
 
 const topics = C.topics, M = C.model;
 const tByTitle = (t) => { const i = topics.findIndex((x) => x.title === t); if (i < 0) throw new Error('no topic ' + t); return i; };
-const T_SUP = 4, T_SIZE = tByTitle('Size & Height'), T_CASE = tByTitle('Pillow Case');
+const T_SUP = 4, T_SIZE = tByTitle('Size & Height'), T_CASE = tByTitle('Pillow Case'), T_BODY = tByTitle('Your Body at Night');
 const qid = (t, q) => `${P}-q-${t}-${q}`;
 const NOFIG = new Set([T_CASE + '.1']);   /* the selection above already shows this picture */
 
@@ -154,6 +154,7 @@ const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd
   `<p class="dd-intro">${rich(C.home.text)}</p></div>${gallery}${hero}` +
   `<ul class="dd-key dd-n6">${key6.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` +
   `<p class="dd-rule dd-rule--lo"><strong>${rule[0]}</strong> ${rule[1]} <a href="#${P}-study-${rule[2]}" data-dd-jump="${P}-study-${rule[2]}">${rule[3]}</a></p>` +
+  `<p class="dd-rule dd-rule--lo"><strong>${BB ? 'How does it help my child?' : 'How does it help my body?'}</strong> ${rich(C.topics[T_BODY].qs[0].lead)} <a href="#${qid(T_BODY, 0)}" data-dd-jump="${qid(T_BODY, 0)}">See how</a></p>` +
   `<p class="dd-how">${SUP ? 'Choose Medium or Firm and, if you like, a pillow case' : 'Choose a pillow case, or none,'} in the selector, then add the pillow to your bag.</p>` +
   `<h3 class="dd-glance__t" id="${P}-glance">Your Pillow at a Glance</h3><dl class="dd-glance dd-n6">${glance.map(([k, v]) => `<div class="dd-dk"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></header>`;
 

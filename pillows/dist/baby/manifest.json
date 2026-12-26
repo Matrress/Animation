@@ -2,22 +2,22 @@
  "model": "pillow",
  "key": "baby",
  "product": 670346291,
- "tv": "pillow-tv-7ac736ad9872a11d430e.js",
- "bytes": 284679,
- "sha256": "7ac736ad9872a11d430e23038c184356f9082a7c0e9d17cd772af67c005f9b66",
+ "tv": "pillow-tv-0d0a858699757f9ed4b6.js",
+ "bytes": 288412,
+ "sha256": "0d0a858699757f9ed4b6cfe1f0d226553d879d427b5c01e21f3f903c8cf58a30",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
  },
  "media": {
   "band.webp": "pillow-1a7b6d1b387fb1e7ba8f.webp",
+  "girl.webp": "pillow-e94c71462c8331664bde.webp",
   "d-section.webp": "pillow-fadeaa96361e23e195f5.webp",
-  "d-heights.webp": "pillow-9c265cf229b65063bfdc.webp",
   "weave.webp": "pillow-971582874fcded9102a6.webp",
   "hero.webp": "pillow-4322b659f96e1179452f.webp",
   "d-press.webp": "pillow-bca552065ed915a01262.webp",
-  "girl.webp": "pillow-e94c71462c8331664bde.webp",
   "block.webp": "ambient-a61b131f0bac8bc3a376.webp",
+  "d-heights.webp": "pillow-9c265cf229b65063bfdc.webp",
   "cv0.webp": "pillow-7b17ed81ede40b64ddb4.webp",
   "cv1.webp": "ambient-40cb4dd10c72436ae0e9.webp",
   "cv2.webp": "ambient-9034a5720f90b7adcf4d.webp",
@@ -31,7 +31,7 @@
   "postv1.jpg": "ambient-e15f5bba2a16679bab11.jpg"
  },
  "topics": 11,
- "questions": 33,
+ "questions": 36,
  "gallery": 5,
  "studies": 4
 }

@@ -2,9 +2,9 @@
  "model": "pillow",
  "key": "classic",
  "product": 645868022,
- "tv": "pillow-tv-5ad54b866b6526c9de85.js",
- "bytes": 288604,
- "sha256": "5ad54b866b6526c9de85fcf78c8935ff8d026506f446ec3cd593f05b09350f88",
+ "tv": "pillow-tv-7e17e97e7f1bb084e62c.js",
+ "bytes": 292412,
+ "sha256": "7e17e97e7f1bb084e62c11c474f5279b74a99e0be3e7a451002acf941fbd371b",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
@@ -13,16 +13,16 @@
   "d-give.webp": "pillow-cafe2bf15e11e773675b.webp",
   "d-hold.webp": "pillow-72f8a500bb875bed2cc0.webp",
   "band.webp": "pillow-1a7b6d1b387fb1e7ba8f.webp",
+  "sleeper.webp": "pillow-49be41a771a93e64b8f3.webp",
   "d-press.webp": "pillow-bb31918b22ff23ab2763.webp",
-  "d-heights.webp": "pillow-43fb660689e03d3af07e.webp",
   "weave.webp": "pillow-971582874fcded9102a6.webp",
   "hero.webp": "pillow-e07a439e452d18de09f0.webp",
-  "sleeper.webp": "pillow-49be41a771a93e64b8f3.webp",
   "child.webp": "pillow-bed82c21754a50826042.webp",
   "d-section.webp": "pillow-25e5a430b52edabcdddf.webp",
   "block.webp": "ambient-a61b131f0bac8bc3a376.webp",
   "cased.webp": "pillow-6544deac949f3308e441.webp",
   "d-mf.webp": "pillow-c8dc197d988b50b386c0.webp",
+  "d-heights.webp": "pillow-43fb660689e03d3af07e.webp",
   "cv0.webp": "pillow-7b17ed81ede40b64ddb4.webp",
   "cv1.webp": "ambient-40cb4dd10c72436ae0e9.webp",
   "cv2.webp": "ambient-9034a5720f90b7adcf4d.webp",
@@ -39,7 +39,7 @@
   "postv1.jpg": "ambient-e15f5bba2a16679bab11.jpg"
  },
  "topics": 11,
- "questions": 33,
+ "questions": 36,
  "gallery": 10,
  "studies": 4
 }
