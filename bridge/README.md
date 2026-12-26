@@ -20,7 +20,9 @@ Interactive View: a button in the menu on every screen, a button and a link on t
 Wording rules: no promise to treat, cure, prevent or relieve; circulation is "left free", never "improved". Colours come from `certificates/models.json`.
 Botanic Dual Plush first gets the owner's colours: `botanic-dual-plush/colours/apply.py` (called by `make.sh`).
 
-## Live since 26 December 2026
+## First release, 26 December 2026
+
+**What is live now: the table in `custom/README.md`** (later the same day). The table below is the release before it.
 
 Published on the owner's word. Media: divine-siteground-bridge pull requests 189 to 193, five runs of its upload workflow; `publish-jobs.py` says "new jobs 0" when everything the pages ask for is live with the right hash. `test/live.cjs` checks the shop's own pages. The shop may answer the first visit after a write with the old page: test twice.
 

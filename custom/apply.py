@@ -22,7 +22,7 @@ def tv(s):
     if pid == '876311857':
         s = once(s, "'</h1><p>Step '", "'</h1><p>Custom Made to Order <i>/</i> Step '"); s = once(s, "' <i>/</i> Medium</p>", "' <i>/</i> Custom Made to Order</p>")
     return once(s, "'<style>' + CSS + '</style>", "'<style>' + CSS + '" + PILL + "</style>")
-PILL = '.cmk{display:inline-block;background:var(--dark,#0A3D62);color:#fff;border-radius:calc(var(--u)*6);padding:calc(var(--u)*3) calc(var(--u)*10);margin-right:calc(var(--u)*8);font-size:calc(var(--u)*15);line-height:1.2;font-weight:600;letter-spacing:.02em;text-transform:none;flex:none}.ovt .kk:has(.cmk){display:flex;align-items:center;line-height:1.15}p.cmk{margin-bottom:calc(var(--u)*5)}.ysh p i{margin:0 calc(var(--u)*4)}'
+PILL = '.cmk{display:inline-block;background:var(--dark,#0A3D62);color:#fff;border-radius:calc(var(--u)*6);padding:calc(var(--u)*3) calc(var(--u)*10);margin-right:calc(var(--u)*8);font-size:calc(var(--u)*15);line-height:1.2;font-weight:600;letter-spacing:.02em;text-transform:none;flex:none}.ovt .kk:has(.cmk){display:flex;align-items:center;line-height:1.15}p.cmk{font-size:calc(var(--u)*13);padding:calc(var(--u)*2) calc(var(--u)*9);display:block;width:fit-content;margin:calc(var(--u)*-3) 0 calc(var(--u)*3)}.ysh p i{margin:0 calc(var(--u)*4)}'
 def main():
     global d
     m = re.search(r'data-ddtv-tv="([^" ]+)([^"]*)"(?: data-ddtv-phone="([^"]*)")?', d)
