@@ -1,0 +1,5 @@
+/* What a topper adds to Ambient's rules: three heights, two mixes, and labels on the drawings of two layers and two sides */
+.dpg.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pt .dpg.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k-firmness .fc.n2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18u}
+.pt .k-firmness .fc.n2{gap:12u}

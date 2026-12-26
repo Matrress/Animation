@@ -178,5 +178,81 @@
    1200,
    595
   ]
+ },
+ "bio-support-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L7.5": [
+   "inside-c9d4979dfd05d0ceb23b.webp",
+   1200,
+   505
+  ],
+  "F7.5": [
+   "inside-665ea561c943850d1c9d.webp",
+   1200,
+   505
+  ],
+  "K": [
+   "inside-6ca0a94ff8f8daa92ca1.webp",
+   1200,
+   508
+  ]
+ },
+ "bio-support-dual-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L9.5": [
+   "inside-2435a0f7c14cd1f521a4.webp",
+   1200,
+   517
+  ],
+  "F9.5": [
+   "inside-50988e33cbaf18d98662.webp",
+   1200,
+   517
+  ],
+  "K": [
+   "inside-c103ca33898e2be489b4.webp",
+   1200,
+   490
+  ],
+  "B": [
+   "inside-c103ca33898e2be489b4.webp",
+   1200,
+   490
+  ]
+ },
+ "partners-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L9.5": [
+   "inside-2435a0f7c14cd1f521a4.webp",
+   1200,
+   517
+  ],
+  "F9.5": [
+   "inside-50988e33cbaf18d98662.webp",
+   1200,
+   517
+  ],
+  "S": [
+   "inside-38610e2f70fdd3d7641a.webp",
+   1200,
+   472
+  ],
+  "K": [
+   "inside-53865235559f773314e4.webp",
+   1200,
+   508
+  ]
  }
 }

@@ -256,5 +256,175 @@
     "Cut through the 20 cm mattress with its latex and coir layers"
    ]
   ]
+ },
+ "bio-support-topper": {
+  "sub": "One latex layer and one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "One layer, one cover",
+   "Open the zip and the whole topper is in view: **seven-zone natural latex** inside a quilted cover."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L7.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Latex",
+    [
+     "K"
+    ],
+    "One layer of natural latex",
+    "**100% natural Dunlop latex** in one of four firmness levels, chosen by your **body weight**. Nothing is glued to it.",
+    "bio-support-6259208af4da1ad96316.webp",
+    "The bare seven-zone latex core of the topper"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "topper-8e828336abf8c12779e1.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "bio-support-dual-topper": {
+  "sub": "Two latex layers and one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "Two layers, one cover",
+   "Open the zip and the two layers are in view: a **softer** one above, a **firmer** one below, **not glued**. The drawing shows the 12 cm topper."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L9.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Upper Layer",
+    [
+     "K"
+    ],
+    "The layer you feel first",
+    "The **softer** of the two. It adapts to your shoulder and hip and returns as you turn.",
+    "bio-support-dual-987a6e8a571a64067602.webp",
+    "The upper latex layer lifting away from the lower one"
+   ],
+   [
+    "Lower Layer",
+    [
+     "B"
+    ],
+    "The layer that carries you",
+    "One step **firmer** and **equal in height**. It holds your weight and steadies the layer above it.",
+    "bio-support-dual-4f5fc30a698f02d01385.webp",
+    "The cut corner of one latex layer lying on another"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "topper-8e828336abf8c12779e1.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "partners-topper": {
+  "sub": "Two sides, one shared layer and one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "Two sides, one cover",
+   "Open the zip and all the parts are in view: a **shared layer** across the whole width and **two sides** beneath it, **not glued**. The drawing shows the 12 cm topper."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L9.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Shared Layer",
+    [
+     "S"
+    ],
+    "One surface for both of you",
+    "**2 cm** of natural latex lies across both sides and softens the feel of the line between them.",
+    "partners-topper-96135d0dbe7ba0f2e007.webp",
+    "The shared latex layer rolled back over the two sides"
+   ],
+   [
+    "Two Sides",
+    [
+     "K"
+    ],
+    "Medium and Firm",
+    "**Medium** is for a body weight of 49–83 kg, **Firm** for 84–114 kg. Either side can lie on the left or on the right.",
+    "partners-topper-df02307164c1fbaa4969.webp",
+    "The two latex sides under the shared layer"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "partners-topper-42e859afb23bd7fc9ef7.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
  }
 }

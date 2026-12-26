@@ -44,7 +44,7 @@ def top(kind):
         return col(250, 249, 245) * (s * (.95 + .055 * h) * (1 - .10 * blur(st, 1)))[..., None] + (g * 1.2)[..., None]
     if kind.startswith('latex'):
         o = holes('zone' in kind); lip = np.roll(o, 4, 0); a = col(253, 249, 238) * (1 + .012 * noise(TH, TW, 30, 8))[..., None] + (g * 1.7)[..., None]
-        a = a + 10 * np.clip(lip - o, 0, 1)[..., None]; dk = .72 * o * (.75 + .25 * np.clip(np.roll(o, -5, 0), 0, 1)); return a * (1 - dk[..., None]) + col(150, 130, 92) * dk[..., None]
+        a = a + 10 * np.clip(lip - o, 0, 1)[..., None]; dk = .72 * o * (.75 + .25 * np.clip(np.roll(o, -5, 0), 0, 1)); a = a * (1 - dk[..., None]) + col(150, 130, 92) * dk[..., None]; j = np.exp(-((ty - 50) / .42) ** 2)[..., None] * .5 if 'split' in kind else 0; return a * (1 - j) + col(128, 112, 82) * j   # split: two sides lying next to each other, not glued
     if kind == 'capsule':
         c, ch = 10.4, 9.4; row = np.floor((ty - 3) / ch); ox = (row % 2) * c / 2; cx_ = (np.floor((tx - 4.5 - ox) / c) + .5) * c + 4.5 + ox; cy_ = (row + .5) * ch + 3
         X, Y = (tx - cx_) / (c / 2), (ty - cy_) / (ch / 2); inn = (cx_ > 9) & (cx_ < 191) & (cy_ > 7) & (cy_ < 93); r = np.hypot(X, Y); sq = (np.abs(X) ** 3.4 + np.abs(Y) ** 3.4) ** (1 / 3.4)
@@ -80,6 +80,7 @@ def layer(kind, cm, inset, r):
     t0 = (tex[b, a] * (1 - fu) + tex[b, np.minimum(a + 1, TW - 1)] * fu) * (1 - fv) + (tex[np.minimum(b + 1, TH - 1), a] * (1 - fu) + tex[np.minimum(b + 1, TH - 1), np.minimum(a + 1, TW - 1)] * fu) * fv
     t0 = t0 * (.985 + .03 * (1 - np.clip(Y / 446, 0, 1)))[..., None]
     sd = side(kind, np.repeat(arc[None], h, 0), np.clip(z, 0, 1), cm); lit = np.where(cx < 470, .93, .985); lit = blur(np.repeat(lit[None].astype(float), 3, 0), 22)[1]; sd = sd * (lit[None] * (1 - .05 * np.clip(z, 0, 1)))[..., None]
+    if 'split' in kind: x0 = pr(Hm, inset, 50)[0]; j = (np.exp(-((cx - x0) / 1.5) ** 2) * .6)[None, :, None] * np.ones((h, 1, 1)); sd = sd * (1 - j) + np.array([128., 112, 82]) * j
     m = np.asarray(mt.filter(ImageFilter.GaussianBlur(.6)), float)[..., None] / 255; rgb = t0 * m + sd * (1 - m)
     e = Image.new('L', (w, h)); ImageDraw.Draw(e).line([(x * SS, y * SS) for x, y in zip(cx[rim > 0], rim[rim > 0])], fill=255, width=4 if kind != 'coir' else 2); e = np.asarray(e.filter(ImageFilter.GaussianBlur(2.2)), float)[..., None] / 255 * (.45 if kind != 'coir' else .12); rgb = rgb * (1 - e) + 255 * e
     al = np.maximum(m[..., 0], blur(ms.astype(float), .8)); return np.dstack([np.clip(rgb, 0, 255), al * 255])

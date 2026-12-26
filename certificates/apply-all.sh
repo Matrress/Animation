@@ -9,4 +9,4 @@ go 644846882 $L/644846882.html $W/orthopaedic-tv-70d623b364f77fed4be8.js
 go 644710849 ambient/standard/dist/ambient-description.html ambient/dist/ambient-tv-*.js
 go 830495507 partners/standard/dist/partners-description.html partners/dist/partners-tv-*.js
 go 876311857 baby/standard/dist/baby-description.html baby/dist/baby-tv-*.js
-for i in 647618428 644988233 830537767 645573429; do go $i $L/$i.html -; done
+go 645573429 $L/645573429.html -   # the other three toppers: toppers/make.sh

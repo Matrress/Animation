@@ -261,5 +261,116 @@
     "L14.5"
    ]
   }
+ },
+ "bio-support-topper": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-zig",
+    "cm": 3,
+    "r": 6
+   },
+   "L7.5": {
+    "kind": "cotton-zig",
+    "cm": 7.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F7.5": {
+    "kind": "cotton-zig",
+    "cm": 7.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "K": {
+    "kind": "latex-zone",
+    "cm": 8,
+    "inset": 1.5
+   }
+  },
+  "stacks": {
+   "10 cm": [
+    "U",
+    "K",
+    "L7.5"
+   ]
+  }
+ },
+ "bio-support-dual-topper": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-zig",
+    "cm": 3,
+    "r": 6
+   },
+   "L9.5": {
+    "kind": "cotton-zig",
+    "cm": 9.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F9.5": {
+    "kind": "cotton-zig",
+    "cm": 9.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "K": {
+    "kind": "latex-zone",
+    "cm": 5,
+    "inset": 1.5
+   },
+   "B": {
+    "kind": "latex-zone",
+    "cm": 5,
+    "inset": 1.5
+   }
+  },
+  "stacks": {
+   "12 cm": [
+    "U",
+    "K",
+    "B",
+    "L9.5"
+   ]
+  }
+ },
+ "partners-topper": {
+  "pictures": {
+   "U": {
+    "kind": "cotton-zig",
+    "cm": 3,
+    "r": 6
+   },
+   "L9.5": {
+    "kind": "cotton-zig",
+    "cm": 9.5,
+    "r": 6,
+    "cut": "well"
+   },
+   "F9.5": {
+    "kind": "cotton-zig",
+    "cm": 9.5,
+    "r": 6,
+    "cut": "front"
+   },
+   "S": {
+    "kind": "latex",
+    "cm": 2,
+    "inset": 1.5
+   },
+   "K": {
+    "kind": "latex-zone-split",
+    "cm": 8,
+    "inset": 1.5
+   }
+  },
+  "stacks": {
+   "12 cm": [
+    "U",
+    "S",
+    "K",
+    "L9.5"
+   ]
+  }
  }
 }
