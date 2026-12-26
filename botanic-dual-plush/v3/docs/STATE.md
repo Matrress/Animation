@@ -143,3 +143,9 @@ Owner Review V3 на Dual Plush: 17 маршрута в `src/content-r194.mjs` (
 **Тестове:** `v3-r1911` 33/33 (3 размера, DP + Original), `v3-layout` 391/391, `v3-r196` 196/196, `v3-r197` 30/30, `v3-r199` 22/22, `v3-r1910` 12/12, `v3-walk` 1209 екрана 0 проблема, `v3-preview` 165/183 (само известните A3–A5), финалният файл върху preview: 33/33 + Certificates и Look Inside заедно; живо: pointer новият, бутонът е на страницата, отваря Closer Look 08; `v3-prod` 34/35 (единствената „грешка" е P1, който сравнява с хеша на preview build-а вместо с публикувания).
 **i18n:** нов UI низ „Look Inside" (UI 71→72, 13 езика 0%); DP 1048 / Original 761 непроменени.
 **Откат:** `release/botanic-dual-plush-r1911/ROLLBACK-*`; Ecwid backup `product-775209252-4fb043220232050589735915.json`.
+
+## Лого на Bio Comfort картата „Your Selection“: по-тънък контур (ПУБЛИКУВАНО 26 дек 2026)
+**Искане на собственика:** контурът на логото при двете Bio Comfort да е по-тънък и по-деликатен; останалите лога са добри.
+**Направено:** само дебелината на линията 2.5 → 1.4 (viewBox 118×110, около 0.7 px на 1440 px екран), цветът `#22384B` без запълване остава. Само Bio Comfort (644897086) и Bio Comfort Dual Plush (775209253). Живи файлове: `bio-comfort-tv-f546086e8328dd246f1e.js`, `bio-comfort-dual-plush-tv-d8a13d772837a519ce6d.js` (мост PR #187 и #188). Ecwid backup: `product-644897086-1f82fe4c1d8c6e90375624cb.json`, `product-775209253-07e3638ae914722db2f3b60a.json`.
+**Източник:** `card-logo/mark-outline.svg` тук е с 1.4. Програмата `card-logo/apply.py` е на клон `claude/wonderful-fermat-1emufy`, където файлът още е 2.5: при следващ build да се вземе тази версия.
+**Капан:** адресът на нов медиен файл не бива да се пита преди успешен publish job (сървърът помни 404).
