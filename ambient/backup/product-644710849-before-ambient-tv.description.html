@@ -1,0 +1,3724 @@
+<!-- ============================================================
+ ECWID FULL DESCRIPTION OVERRIDE
+ Removes only Ecwid's automatic Show More / Show Less collapse.
+ Internal details / summary menus remain fully functional.
+ Ambient scoped wrapper: .dd-ambient-page
+============================================================ --><style>
+.ec-store .product-details-module__content,
+.ec-store .product-details-module__content--collapsed,
+.ec-store .product-details-module__content-wrapper,
+.ec-store .product-details__product-description,
+.ec-store .product-details__description,
+.ec-store .product-details__description-content{
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+
+.ec-store .product-details-module__content::before,
+.ec-store .product-details-module__content::after,
+.ec-store .product-details-module__content--collapsed::before,
+.ec-store .product-details-module__content--collapsed::after,
+.ec-store .product-details__product-description::before,
+.ec-store .product-details__product-description::after,
+.ec-store .product-details__description::before,
+.ec-store .product-details__description::after{
+  display:none!important;
+  content:none!important;
+  background:none!important;
+  opacity:0!important;
+}
+
+.ec-store .product-details-module__btn-more,
+.ec-store .product-details-module__btn-more-wrapper,
+.ec-store [class*="product-details-module__btn-more"]{
+  display:none!important;
+  visibility:hidden!important;
+  width:0!important;
+  height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+
+.dd-ambient-page{
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+</style><!-- ============================================================
+ DIVINE DUNLOPDREAMS - AMBIENT v27.1
+ Ecwid-safe scoped block · No JavaScript · British English
+
+ Corrections:
+ - Main YouTube player explicitly fixed to 1280 x 720 / 16:9
+ - Main video fills the complete player area inside the page
+ - Micro proof videos show the complete original frame
+ - No video zoom, crop or inherited Ecwid object-fit
+ - Micro TVs enlarged to a readable but controlled size
+ - 7-zone diagram restored through CSS background-image URL
+============================================================ --><style>
+@import url('https://api.fontshare.com/v2/css?f[]=chillax@400,500,600,700&display=swap');
+
+.dd-ambient-page{
+  --dd-bg:#F7FAFB;
+  --dd-bg-soft:#EEF6F8;
+  --dd-card:#DDEBED;
+  --dd-card-2:#D2E4EA;
+  --dd-deep:#2D5E7D;
+  --dd-deeper:#234C68;
+  --dd-aqua:#6E91AA;
+  --dd-aqua-2:#008CB4;
+  --dd-ink:#2D5E7D;
+  --dd-ink-soft:#55758B;
+  --dd-white:#FFFFFF;
+  --dd-line:rgba(110,145,170,.38);
+  --dd-line-strong:rgba(110,145,170,.68);
+  --dd-shadow:0 16px 38px rgba(45,94,125,.11);
+  --dd-radius:20px;
+  --dd-radius-sm:14px;
+  --dd-font:'Chillax','Comfortaa','Helvetica Neue',Arial,sans-serif;
+
+  display:block;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:0 0 32px;
+  background:var(--dd-bg);
+  color:var(--dd-ink);
+  font-family:var(--dd-font);
+  font-size:18px;
+  font-weight:400;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow:visible;
+}
+
+.dd-ambient-page *,
+.dd-ambient-page *::before,
+.dd-ambient-page *::after{
+  box-sizing:border-box;
+}
+
+.dd-ambient-page img,
+.dd-ambient-page video,
+.dd-ambient-page iframe{
+  max-width:100%;
+}
+
+.dd-ambient-page p{
+  margin:0 0 14px;
+  color:var(--dd-ink);
+  font-family:var(--dd-font);
+  font-size:18px;
+  line-height:1.7;
+}
+
+.dd-ambient-page p:last-child{
+  margin-bottom:0;
+}
+
+.dd-ambient-page strong{
+  font-weight:600;
+  color:inherit;
+}
+
+.dd-ambient-page em{
+  font-style:normal;
+  color:inherit;
+  opacity:.95;
+}
+
+.dd-ambient-page a,
+.dd-ambient-page a:link,
+.dd-ambient-page a:visited,
+.dd-ambient-page a:hover,
+.dd-ambient-page a:active,
+.dd-ambient-page a:focus{
+  text-decoration:none!important;
+}
+
+.dd-ambient-page [id]{
+  scroll-margin-top:18px;
+}
+
+/* WRAPPERS */
+
+.dd-ambient-page .dd-section,
+.dd-ambient-page .dd-wrap{
+  width:100%;
+  max-width:980px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:20px;
+  padding-right:20px;
+}
+
+.dd-ambient-page .dd-section{
+  margin-top:30px;
+  margin-bottom:30px;
+}
+
+.dd-ambient-page .dd-section:first-child{
+  margin-top:0;
+}
+
+/* TITLES */
+
+.dd-ambient-page .dd-h2,
+.dd-ambient-page .dd-h3,
+.dd-ambient-page .dd-header h1{
+  margin:0;
+  color:var(--dd-deeper);
+  font-family:var(--dd-font);
+  font-weight:700;
+  letter-spacing:.01em;
+}
+
+.dd-ambient-page .dd-h2{
+  font-size:clamp(28px,3.4vw,36px);
+  line-height:1.18;
+  margin-bottom:12px;
+}
+
+.dd-ambient-page .dd-h3{
+  font-size:23px;
+  line-height:1.3;
+  margin-bottom:12px;
+}
+
+.dd-ambient-page .dd-eyebrow{
+  display:inline-block;
+  margin-bottom:10px;
+  color:var(--dd-aqua);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
+.dd-ambient-page .dd-lede{
+  max-width:800px;
+  margin:0 0 24px;
+  color:var(--dd-ink-soft);
+  font-size:19px;
+  line-height:1.65;
+}
+
+/* HEADER */
+
+.dd-ambient-page .dd-header{
+  position:relative;
+  overflow:hidden;
+  padding:32px 38px 42px;
+  border:1px solid var(--dd-line);
+  border-radius:24px;
+  background:
+    radial-gradient(
+      circle at 0 0,
+      rgba(255,255,255,.88),
+      rgba(255,255,255,0) 45%
+    ),
+    linear-gradient(
+      180deg,
+      #EAF4F6 0%,
+      #DDEBED 55%,
+      #D2E4EA 100%
+    );
+  box-shadow:0 18px 48px rgba(45,94,125,.12);
+}
+
+.dd-ambient-page .dd-header::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:28px;
+  right:28px;
+  height:3px;
+  border-radius:0 0 999px 999px;
+  background:rgba(45,94,125,.20);
+}
+
+.dd-ambient-page .dd-header-eyebrow{
+  display:inline-block;
+  margin:0 0 16px;
+  padding:7px 16px;
+  border:1px solid var(--dd-line);
+  border-radius:999px;
+  background:rgba(255,255,255,.58);
+  color:var(--dd-deeper);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+}
+
+.dd-ambient-page .dd-header h1{
+  margin-bottom:14px;
+  font-size:clamp(44px,6vw,68px);
+  line-height:1.02;
+  letter-spacing:.04em;
+}
+
+.dd-ambient-page .dd-header-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);
+  gap:28px;
+  align-items:start;
+  margin-top:24px;
+}
+
+.dd-ambient-page .dd-header-copy,
+.dd-ambient-page .dd-header-media-column{
+  min-width:0;
+}
+
+.dd-ambient-page .dd-header-sub{
+  margin:0 0 8px;
+  color:var(--dd-deeper);
+  font-size:clamp(19px,2.2vw,23px);
+  font-weight:600;
+}
+
+.dd-ambient-page .dd-header-tag{
+  margin:0 0 22px;
+  color:var(--dd-ink-soft);
+  font-size:18px;
+  font-weight:500;
+  font-style:italic;
+}
+
+.dd-ambient-page .dd-header-divider{
+  width:220px;
+  height:1px;
+  margin:22px 0;
+  background:rgba(45,94,125,.18);
+}
+
+.dd-ambient-page .dd-header-points{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px 18px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+.dd-ambient-page .dd-header-right-points{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin-top:0;
+}
+
+.dd-ambient-page .dd-header-points li{
+  position:relative;
+  padding-left:21px;
+  color:var(--dd-deeper);
+  font-size:16px;
+  font-weight:600;
+  line-height:1.45;
+}
+
+.dd-ambient-page .dd-header-points li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:9px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--dd-aqua);
+  box-shadow:0 0 10px rgba(110,145,170,.38);
+}
+
+/* MAIN INLINE YOUTUBE VIDEO */
+
+.dd-ambient-page .dd-main-video-card{
+  width:min(100%,840px);
+  margin:20px auto 22px;
+  padding:10px;
+  overflow:hidden;
+  border:1px solid var(--dd-line);
+  border-radius:20px;
+  background:rgba(255,255,255,.64);
+  box-shadow:
+    0 14px 34px rgba(45,94,125,.13),
+    inset 0 0 0 1px rgba(255,255,255,.52);
+}
+
+.dd-ambient-page .dd-main-video-frame{
+  position:relative;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  border:1px solid rgba(45,94,125,.16);
+  border-radius:15px;
+  background:#15232A;
+  line-height:0;
+}
+
+.dd-ambient-page .dd-main-video-frame iframe{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  background:#15232A;
+  transform:none!important;
+}
+
+.dd-ambient-page .dd-main-video-caption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:13px 6px 3px;
+  color:var(--dd-deeper);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.35;
+}
+
+.dd-ambient-page .dd-main-video-caption span:last-child{
+  color:var(--dd-aqua);
+  text-align:right;
+}
+
+/* TOP NAVIGATION */
+
+.dd-ambient-page .dd-nav{
+  margin:0;
+  padding:11px;
+  overflow:hidden;
+  border:1.5px solid rgba(255,255,255,.54);
+  border-radius:18px;
+  background:
+    radial-gradient(
+      circle at 12% 0,
+      rgba(110,145,170,.58),
+      transparent 42%
+    ),
+    linear-gradient(135deg,#2D5E7D,#234C68);
+  box-shadow:
+    0 0 0 1px rgba(110,145,170,.34),
+    0 0 28px rgba(110,145,170,.24),
+    0 12px 28px rgba(45,94,125,.18),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+.dd-ambient-page .dd-nav-inner{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
+}
+
+.dd-ambient-page .dd-nav a,
+.dd-ambient-page .dd-nav a:link,
+.dd-ambient-page .dd-nav a:visited,
+.dd-ambient-page .dd-nav a:active{
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 7px;
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  color:#FFF!important;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.2;
+  text-align:center;
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    transform .2s ease;
+}
+
+.dd-ambient-page .dd-nav a:hover,
+.dd-ambient-page .dd-nav a:focus{
+  background:rgba(255,255,255,.16);
+  border-color:rgba(255,255,255,.56);
+  transform:translateY(-1px);
+  outline:none;
+}
+
+/* HEADER CONFIGURATION */
+
+.dd-ambient-page .dd-header-config{
+  max-width:840px;
+  margin:30px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.dd-ambient-page .dd-header-config-box,
+.dd-ambient-page .dd-header-covers{
+  min-width:0;
+  padding:20px;
+  border:1px solid var(--dd-line);
+  border-radius:20px;
+  background:rgba(255,255,255,.46);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+
+.dd-ambient-page .dd-header-config-title{
+  margin:0 0 14px;
+  color:var(--dd-deeper);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  text-align:center;
+}
+
+.dd-ambient-page .dd-header-spec-row,
+.dd-ambient-page .dd-header-covers-row{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.dd-ambient-page .dd-header-spec,
+.dd-ambient-page .dd-header-cover{
+  min-height:84px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:12px;
+  background:rgba(255,255,255,.68);
+  color:var(--dd-deeper);
+  text-align:center;
+  box-shadow:0 8px 18px rgba(45,94,125,.07);
+}
+
+.dd-ambient-page .dd-header-cover{
+  min-height:62px;
+}
+
+.dd-ambient-page .dd-header-spec-main,
+.dd-ambient-page .dd-header-cover-main{
+  font-size:16px;
+  font-weight:700;
+  line-height:1.25;
+}
+
+.dd-ambient-page .dd-header-spec-sub{
+  margin-top:6px;
+  color:var(--dd-ink-soft);
+  font-size:13px;
+  font-weight:600;
+  line-height:1.25;
+}
+
+.dd-ambient-page .dd-header-covers{
+  max-width:840px;
+  margin:16px auto 0;
+}
+
+.dd-ambient-page .dd-header-pillows{
+  margin-top:24px;
+  color:var(--dd-deeper);
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.02em;
+  text-align:center;
+}
+
+/* FREE LABEL + SIGNALS */
+
+.dd-ambient-page .dd-bar-row{
+  text-align:center;
+  margin:30px auto 20px;
+}
+
+.dd-ambient-page .dd-bar{
+  display:inline-block;
+  padding:0 0 10px;
+  border-bottom:2px solid rgba(45,94,125,.28);
+  color:var(--dd-deeper);
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+}
+
+.dd-ambient-page .dd-signals{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+
+.dd-ambient-page .dd-signal,
+.dd-ambient-page .dd-card,
+.dd-ambient-page .dd-text-block,
+.dd-ambient-page .dd-card-warm,
+.dd-ambient-page .dd-proof-card{
+  border:1.5px solid var(--dd-line);
+  border-radius:var(--dd-radius);
+  background:var(--dd-card);
+  box-shadow:
+    var(--dd-shadow),
+    inset 0 0 0 1px rgba(255,255,255,.38);
+}
+
+.dd-ambient-page .dd-signal{
+  padding:23px 20px;
+  text-align:center;
+}
+
+.dd-ambient-page .dd-signal-title{
+  margin:0 0 8px;
+  color:var(--dd-deeper);
+  font-size:19px;
+  font-weight:700;
+}
+
+.dd-ambient-page .dd-signal-text{
+  margin:0;
+  color:var(--dd-ink-soft);
+  font-size:16px;
+  line-height:1.6;
+}
+
+.dd-ambient-page .dd-card,
+.dd-ambient-page .dd-text-block,
+.dd-ambient-page .dd-card-warm{
+  padding:30px 32px;
+}
+
+.dd-ambient-page .dd-card p,
+.dd-ambient-page .dd-text-block p,
+.dd-ambient-page .dd-card-warm p{
+  color:var(--dd-ink-soft);
+}
+
+.dd-ambient-page .dd-two-col{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.dd-ambient-page .dd-three-col{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+/* CALLOUT */
+
+.dd-ambient-page .dd-callout{
+  margin-top:18px;
+  padding:19px 23px;
+  border:1.5px solid var(--dd-line);
+  border-left:4px solid var(--dd-aqua);
+  border-radius:12px;
+  background:var(--dd-card);
+  color:var(--dd-ink-soft);
+  font-size:17px;
+  font-weight:500;
+  line-height:1.68;
+  box-shadow:
+    0 10px 26px rgba(45,94,125,.08),
+    inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.dd-ambient-page .dd-callout strong{
+  color:var(--dd-deeper);
+  font-weight:700;
+}
+
+/* TABLE */
+
+.dd-ambient-page .dd-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:var(--dd-radius);
+  background:var(--dd-card);
+  font-size:17px;
+  box-shadow:
+    var(--dd-shadow),
+    inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.dd-ambient-page .dd-table thead th{
+  padding:15px 18px;
+  border-bottom:1.5px solid rgba(255,255,255,.26);
+  background:var(--dd-deep);
+  color:#FFF;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-align:left;
+  text-transform:uppercase;
+}
+
+.dd-ambient-page .dd-table tbody td{
+  padding:16px 18px;
+  border-top:1px solid rgba(110,145,170,.28);
+  color:var(--dd-ink-soft);
+  line-height:1.58;
+  vertical-align:top;
+}
+
+.dd-ambient-page .dd-table tbody tr:first-child td{
+  border-top:0;
+}
+
+.dd-ambient-page .dd-table .dd-cell-strong{
+  color:var(--dd-deeper);
+  font-size:17px;
+  font-weight:700;
+}
+
+/* DETAILS */
+
+.dd-ambient-page details.dd-acc{
+  margin-bottom:12px;
+  overflow:hidden;
+  border:1.5px solid var(--dd-line);
+  border-radius:var(--dd-radius);
+  background:var(--dd-card);
+  box-shadow:
+    0 10px 26px rgba(45,94,125,.09),
+    inset 0 0 0 1px rgba(255,255,255,.34);
+}
+
+.dd-ambient-page details.dd-acc[open]{
+  background:#EAF4F6;
+  border-color:var(--dd-line-strong);
+}
+
+.dd-ambient-page details.dd-acc>summary{
+  position:relative;
+  list-style:none;
+  cursor:pointer;
+  padding:21px 62px 21px 25px;
+  color:var(--dd-deeper);
+  font-size:20px;
+  font-weight:700;
+  line-height:1.4;
+  user-select:none;
+}
+
+.dd-ambient-page details.dd-acc>summary::-webkit-details-marker{
+  display:none;
+}
+
+.dd-ambient-page details.dd-acc>summary::after{
+  content:"+";
+  position:absolute;
+  right:22px;
+  top:50%;
+  width:31px;
+  height:31px;
+  display:grid;
+  place-items:center;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:50%;
+  background:rgba(255,255,255,.66);
+  color:var(--dd-deeper);
+  font-size:22px;
+  font-weight:500;
+  line-height:1;
+  transform:translateY(-50%);
+}
+
+.dd-ambient-page details.dd-acc[open]>summary::after{
+  content:"−";
+  background:var(--dd-deep);
+  border-color:var(--dd-deep);
+  color:#FFF;
+}
+
+.dd-ambient-page .dd-acc-body{
+  padding:6px 28px 28px;
+  color:var(--dd-ink);
+  font-size:18px;
+  line-height:1.72;
+}
+
+.dd-ambient-page .dd-acc-body p,
+.dd-ambient-page .dd-acc-body li{
+  color:var(--dd-ink-soft);
+  font-size:18px;
+  line-height:1.72;
+}
+
+/* PERSONAL NOTE */
+
+.dd-ambient-page #dd-personal-note{
+  position:relative;
+  overflow:hidden;
+  padding:30px 28px 32px;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:26px;
+  background:linear-gradient(
+    180deg,
+    var(--dd-card),
+    var(--dd-card-2)
+  );
+  box-shadow:
+    0 18px 44px rgba(45,94,125,.12),
+    inset 0 0 0 1px rgba(255,255,255,.34);
+}
+
+.dd-ambient-page #dd-personal-note::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:28px;
+  right:28px;
+  height:4px;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(
+    90deg,
+    rgba(110,145,170,.22),
+    rgba(255,255,255,.92),
+    rgba(110,145,170,.22)
+  );
+}
+
+.dd-ambient-page .dd-note-intro,
+.dd-ambient-page .dd-firmness-highlight{
+  margin:4px 0 18px;
+  padding:18px 22px;
+  border:1.5px solid var(--dd-line);
+  border-left:4px solid var(--dd-aqua);
+  border-radius:14px;
+  background:rgba(255,255,255,.60);
+}
+
+.dd-ambient-page .dd-note-intro p,
+.dd-ambient-page .dd-firmness-highlight p{
+  margin:0;
+  color:var(--dd-deeper);
+  font-weight:600;
+}
+
+.dd-ambient-page .dd-note-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:14px 0 18px;
+  padding:0;
+  list-style:none;
+}
+
+.dd-ambient-page .dd-note-list li{
+  padding:13px 15px;
+  border:1.5px solid var(--dd-line);
+  border-radius:var(--dd-radius-sm);
+  background:rgba(255,255,255,.60);
+  color:var(--dd-deeper);
+  font-size:17px;
+  font-weight:600;
+  line-height:1.55;
+}
+
+/* FIRMNESS PHILOSOPHY */
+
+.dd-ambient-page details.dd-firmness-philosophy{
+  margin-top:24px;
+  border-color:rgba(255,255,255,.42);
+  background:var(--dd-deep);
+  box-shadow:0 14px 32px rgba(45,94,125,.18);
+}
+
+.dd-ambient-page details.dd-firmness-philosophy[open]{
+  background:var(--dd-deep);
+  border-color:rgba(255,255,255,.52);
+}
+
+.dd-ambient-page details.dd-firmness-philosophy>summary{
+  background:var(--dd-deep);
+  color:#FFF;
+}
+
+.dd-ambient-page details.dd-firmness-philosophy>summary::after{
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.52);
+  color:#FFF;
+}
+
+.dd-ambient-page details.dd-firmness-philosophy[open]>summary::after{
+  background:#FFF;
+  border-color:#FFF;
+  color:var(--dd-deep);
+}
+
+.dd-ambient-page details.dd-firmness-philosophy .dd-acc-body{
+  background:var(--dd-deeper);
+  border-top:1.5px solid rgba(255,255,255,.18);
+}
+
+.dd-ambient-page details.dd-firmness-philosophy .dd-acc-body p,
+.dd-ambient-page details.dd-firmness-philosophy .dd-acc-body li{
+  color:rgba(255,255,255,.94);
+}
+
+.dd-ambient-page details.dd-firmness-philosophy .dd-firmness-highlight{
+  background:rgba(255,255,255,.10);
+  border-color:rgba(255,255,255,.24);
+  border-left-color:#FFF;
+}
+
+.dd-ambient-page details.dd-firmness-philosophy .dd-firmness-highlight p{
+  color:#FFF;
+}
+
+/* MICRO TV PROOF CARDS */
+
+.dd-ambient-page .dd-proof-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(340px,420px);
+  gap:24px;
+  align-items:center;
+  margin:18px 0;
+  padding:24px;
+  border-left:4px solid var(--dd-aqua);
+}
+
+.dd-ambient-page .dd-proof-copy{
+  min-width:0;
+}
+
+.dd-ambient-page .dd-proof-title{
+  display:block;
+  margin:0 0 8px;
+  color:var(--dd-deeper);
+  font-size:clamp(21px,2.5vw,27px);
+  font-weight:700;
+  line-height:1.18;
+}
+
+.dd-ambient-page .dd-proof-text{
+  margin:0;
+  color:var(--dd-ink-soft);
+  font-size:17px;
+  line-height:1.62;
+}
+
+.dd-ambient-page .dd-proof-video{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  height:auto;
+  aspect-ratio:16 / 9;
+  justify-self:end;
+  align-self:center;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;
+  background:#15232A;
+  line-height:0;
+  box-shadow:
+    0 10px 24px rgba(45,94,125,.15),
+    inset 0 0 0 1px rgba(255,255,255,.08);
+}
+
+.dd-ambient-page .dd-proof-video video{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+  scale:1!important;
+  filter:none!important;
+  background:#15232A!important;
+  pointer-events:none!important;
+}
+
+/* ZONES */
+
+.dd-ambient-page .dd-zones{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(112px,1fr));
+  gap:10px;
+  margin-top:18px;
+}
+
+.dd-ambient-page .dd-zone{
+  padding:18px 13px;
+  border:1.5px solid var(--dd-line);
+  border-radius:var(--dd-radius-sm);
+  background:var(--dd-card);
+  color:var(--dd-ink);
+  text-align:center;
+  box-shadow:
+    0 10px 24px rgba(45,94,125,.08),
+    inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.dd-ambient-page .dd-zone-num{
+  width:34px;
+  height:34px;
+  display:inline-grid;
+  place-items:center;
+  margin-bottom:9px;
+  border-radius:50%;
+  background:var(--dd-deep);
+  color:#FFF;
+  font-size:15px;
+  font-weight:700;
+}
+
+.dd-ambient-page .dd-zone-name{
+  margin:0 0 7px;
+  color:var(--dd-deeper);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.22;
+}
+
+.dd-ambient-page .dd-zone-text{
+  margin:0;
+  color:var(--dd-ink-soft);
+  font-size:14px;
+  font-weight:500;
+  line-height:1.48;
+}
+
+.dd-ambient-page .dd-zone-visual{
+  margin-top:18px;
+  padding:10px;
+  overflow:hidden;
+  border:1.5px solid var(--dd-line);
+  border-radius:20px;
+  background:#234C68;
+  box-shadow:var(--dd-shadow);
+}
+
+.dd-ambient-page .dd-zone-visual-media{
+  width:100%;
+  min-height:180px;
+  aspect-ratio:2048 / 601;
+  display:block;
+  border-radius:13px;
+  background-color:#234C68;
+  background-image:url('https://media.divinedunlop.com/latex-mattresses/botanic-dual-plush/7-zones.webp');
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:contain;
+}
+
+/* BENEFITS */
+
+.dd-ambient-page .dd-benefits{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:14px 0 0;
+  padding:0;
+  list-style:none;
+}
+
+.dd-ambient-page .dd-benefits li{
+  padding:15px 17px;
+  border:1.5px solid var(--dd-line);
+  border-radius:var(--dd-radius-sm);
+  background:rgba(255,255,255,.56);
+  color:var(--dd-ink-soft);
+  font-size:17px;
+  line-height:1.6;
+}
+
+.dd-ambient-page .dd-benefits li strong{
+  display:block;
+  margin-bottom:5px;
+  color:var(--dd-deeper);
+  font-weight:700;
+}
+
+/* APPROVED UNIVERSAL COVER MODULE */
+
+.dd-ambient-page .dd-cover-module{
+  --cms-bg:#162327;
+  --cms-bg-soft:#203238;
+  --cms-text:#F8FCFC;
+  --cms-muted:#D6E6E8;
+  --cms-line:rgba(55,199,242,.46);
+  --cms-line-soft:rgba(255,255,255,.14);
+  --cms-blue:#37C7F2;
+  --cms-active-bg:rgba(55,199,242,.16);
+
+  width:100%;
+  padding:clamp(18px,3vw,30px);
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:26px;
+  background:linear-gradient(145deg,#2D5E7D,#234C68);
+  box-shadow:0 22px 48px rgba(45,94,125,.18);
+}
+
+.dd-ambient-page .dd-cover-micro{
+  width:min(100%,760px);
+  margin:0 auto;
+  padding:clamp(15px,2.4vw,23px);
+  overflow:hidden;
+  border:1px solid rgba(55,199,242,.22);
+  border-radius:24px;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(55,199,242,.16),
+      transparent 42%
+    ),
+    linear-gradient(145deg,var(--cms-bg),#10191C);
+  color:var(--cms-text);
+  box-shadow:0 16px 36px rgba(0,0,0,.28);
+}
+
+.dd-ambient-page .dd-cover-micro input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.dd-ambient-page .dd-cover-micro-body{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+
+.dd-ambient-page .dd-cover-micro-frame{
+  position:relative;
+  width:min(100%,520px);
+  aspect-ratio:1/1;
+  margin:0 auto;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:20px;
+  background:#11191C;
+  line-height:0;
+}
+
+.dd-ambient-page .dd-cover-micro-slide{
+  position:absolute;
+  inset:0;
+  margin:0!important;
+  padding:0!important;
+  opacity:0;
+  overflow:hidden;
+  border-radius:inherit;
+  transition:opacity .35s ease;
+}
+
+.dd-ambient-page .dd-cover-micro-slide img{
+  position:absolute;
+  inset:0;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:scale(1.12);
+}
+
+.dd-ambient-page #ambient-cover-1:checked~.dd-cover-micro-body .dd-cover-micro-slide:nth-child(1),
+.dd-ambient-page #ambient-cover-2:checked~.dd-cover-micro-body .dd-cover-micro-slide:nth-child(2),
+.dd-ambient-page #ambient-cover-3:checked~.dd-cover-micro-body .dd-cover-micro-slide:nth-child(3),
+.dd-ambient-page #ambient-cover-4:checked~.dd-cover-micro-body .dd-cover-micro-slide:nth-child(4){
+  opacity:1;
+}
+
+.dd-ambient-page .dd-cover-micro-copy{
+  position:relative;
+  width:min(100%,520px);
+  min-height:128px;
+  margin:14px auto 0;
+  overflow:hidden;
+  border:1px solid var(--cms-line-soft);
+  border-radius:18px;
+  background:var(--cms-bg-soft);
+}
+
+.dd-ambient-page .dd-cover-micro-text{
+  position:absolute;
+  inset:0;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+
+.dd-ambient-page #ambient-cover-1:checked~.dd-cover-micro-body .dd-cover-micro-text:nth-child(1),
+.dd-ambient-page #ambient-cover-2:checked~.dd-cover-micro-body .dd-cover-micro-text:nth-child(2),
+.dd-ambient-page #ambient-cover-3:checked~.dd-cover-micro-body .dd-cover-micro-text:nth-child(3),
+.dd-ambient-page #ambient-cover-4:checked~.dd-cover-micro-body .dd-cover-micro-text:nth-child(4){
+  opacity:1;
+}
+
+.dd-ambient-page .dd-cover-micro-text strong{
+  display:block;
+  margin:0 0 8px;
+  color:var(--cms-text);
+  font-size:1.14rem;
+  font-weight:700;
+  line-height:1.25;
+}
+
+.dd-ambient-page .dd-cover-micro-text span{
+  display:block;
+  color:var(--cms-muted);
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.45;
+}
+
+.dd-ambient-page .dd-cover-micro-tabs{
+  width:min(100%,520px);
+  margin:14px auto 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+}
+
+.dd-ambient-page .dd-cover-micro-tabs label{
+  min-height:56px;
+  display:grid;
+  place-items:center;
+  padding:8px;
+  border:1px solid var(--cms-line);
+  border-radius:14px;
+  background:rgba(255,255,255,.035);
+  color:var(--cms-muted);
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.2;
+  text-align:center;
+  cursor:pointer;
+}
+
+.dd-ambient-page #ambient-cover-1:checked~.dd-cover-micro-body label[for="ambient-cover-1"],
+.dd-ambient-page #ambient-cover-2:checked~.dd-cover-micro-body label[for="ambient-cover-2"],
+.dd-ambient-page #ambient-cover-3:checked~.dd-cover-micro-body label[for="ambient-cover-3"],
+.dd-ambient-page #ambient-cover-4:checked~.dd-cover-micro-body label[for="ambient-cover-4"]{
+  background:var(--cms-active-bg);
+  border-color:var(--cms-blue);
+  color:var(--cms-text);
+}
+
+.dd-ambient-page .dd-cover-menus{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:18px;
+}
+
+.dd-ambient-page .dd-cover-menu{
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:18px;
+  background:#234C68;
+}
+
+.dd-ambient-page .dd-cover-menu summary{
+  position:relative;
+  list-style:none;
+  cursor:pointer;
+  display:block;
+  padding:16px 56px 16px 18px;
+  background:linear-gradient(135deg,#234C68,#2D5E7D);
+  color:#FFF;
+}
+
+.dd-ambient-page .dd-cover-menu summary::-webkit-details-marker{
+  display:none;
+}
+
+.dd-ambient-page .dd-cover-menu summary::after{
+  content:"";
+  position:absolute;
+  right:22px;
+  top:50%;
+  width:10px;
+  height:10px;
+  border-right:2px solid #FFF;
+  border-bottom:2px solid #FFF;
+  transform:translateY(-60%) rotate(45deg);
+  transition:transform .18s ease;
+}
+
+.dd-ambient-page .dd-cover-menu details[open] summary::after{
+  transform:translateY(-35%) rotate(-135deg);
+}
+
+.dd-ambient-page .dd-cover-menu strong{
+  display:block;
+  color:#FFF;
+  font-size:16.5px;
+  font-weight:700;
+  line-height:1.25;
+}
+
+.dd-ambient-page .dd-cover-menu-tag{
+  display:block;
+  margin-top:3px;
+  color:rgba(255,255,255,.76);
+  font-size:13.5px;
+  font-weight:500;
+}
+
+.dd-ambient-page .dd-cover-menu-body{
+  padding:16px 18px 18px;
+  border-top:1px solid rgba(255,255,255,.16);
+  background:#18384D;
+  color:rgba(255,255,255,.90);
+  font-size:16px;
+  line-height:1.58;
+}
+
+.dd-ambient-page .dd-cover-note{
+  margin-top:14px;
+  padding:16px 18px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:18px;
+  background:rgba(255,255,255,.08);
+  color:rgba(255,255,255,.92);
+  font-size:16px;
+  line-height:1.55;
+}
+
+/* CERTIFICATIONS */
+
+.dd-ambient-page .dd-cert-section,
+.dd-ambient-page .dd-warranty{
+  position:relative;
+  overflow:hidden;
+  padding:38px 34px;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:26px;
+  background:linear-gradient(
+    180deg,
+    var(--dd-card),
+    var(--dd-card-2)
+  );
+  box-shadow:
+    0 16px 42px rgba(45,94,125,.10),
+    inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+.dd-ambient-page .dd-cert-section::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:28px;
+  right:28px;
+  height:4px;
+  border-radius:0 0 999px 999px;
+  background:linear-gradient(
+    90deg,
+    rgba(110,145,170,.22),
+    rgba(255,255,255,.90),
+    rgba(110,145,170,.22)
+  );
+}
+
+.dd-ambient-page .dd-cert-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin:28px 0 18px;
+}
+
+.dd-ambient-page .dd-cert-card{
+  min-height:138px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px 14px;
+  border:1.5px solid var(--dd-line);
+  border-radius:16px;
+  background:rgba(255,255,255,.58);
+  color:var(--dd-deeper);
+  text-align:center;
+}
+
+.dd-ambient-page .dd-cert-tick{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  margin-bottom:12px;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:10px;
+  background:rgba(255,255,255,.68);
+  color:var(--dd-deep);
+  font-size:19px;
+  font-weight:700;
+}
+
+.dd-ambient-page .dd-cert-card-title{
+  margin:0;
+  color:var(--dd-deeper);
+  font-size:16px;
+  font-weight:600;
+  line-height:1.38;
+}
+
+/* WARRANTY */
+
+.dd-ambient-page .dd-warranty{
+  text-align:center;
+}
+
+.dd-ambient-page .dd-warranty-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin:24px 0;
+}
+
+.dd-ambient-page .dd-warranty-stat{
+  padding:20px 14px;
+  border:1.5px solid var(--dd-line);
+  border-radius:16px;
+  background:rgba(255,255,255,.55);
+}
+
+.dd-ambient-page .dd-warranty-num{
+  margin-bottom:8px;
+  color:var(--dd-deeper);
+  font-size:clamp(38px,4.8vw,54px);
+  font-weight:700;
+  line-height:1;
+}
+
+.dd-ambient-page .dd-warranty-label{
+  color:var(--dd-ink-soft);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.dd-ambient-page .dd-warranty-copy{
+  max-width:780px;
+  margin:4px auto 22px;
+  color:var(--dd-ink-soft);
+  font-size:19px;
+  font-weight:500;
+  line-height:1.72;
+}
+
+.dd-ambient-page .dd-pillow-card{
+  margin-top:12px;
+  padding:24px 28px;
+  border:1.5px solid var(--dd-line-strong);
+  border-radius:var(--dd-radius);
+  background:rgba(255,255,255,.58);
+  text-align:left;
+}
+
+/* CLOSING */
+
+.dd-ambient-page .dd-closing{
+  padding:40px 34px;
+  border:1.5px solid rgba(255,255,255,.38);
+  border-radius:22px;
+  background:var(--dd-deep);
+  color:#FFF;
+  text-align:center;
+  box-shadow:
+    0 16px 38px rgba(45,94,125,.18),
+    inset 0 0 0 1px rgba(255,255,255,.10);
+}
+
+.dd-ambient-page .dd-closing h2{
+  margin:0 0 14px;
+  color:#FFF;
+  font-size:clamp(25px,3vw,32px);
+  font-weight:700;
+}
+
+.dd-ambient-page .dd-closing p{
+  max-width:760px;
+  margin:0 auto 10px;
+  color:rgba(255,255,255,.92);
+  font-size:18px;
+  font-weight:500;
+  line-height:1.7;
+}
+
+.dd-ambient-page .dd-production-note{
+  max-width:720px;
+  margin:18px auto 0;
+  color:var(--dd-ink-soft);
+  font-size:16px;
+  font-style:italic;
+  text-align:center;
+}
+
+/* FIXED BACK TO TOP */
+
+.dd-ambient-page .dd-back-top,
+.dd-ambient-page .dd-back-top:link,
+.dd-ambient-page .dd-back-top:visited,
+.dd-ambient-page .dd-back-top:hover,
+.dd-ambient-page .dd-back-top:active,
+.dd-ambient-page .dd-back-top:focus{
+  position:fixed;
+  left:18px;
+  bottom:28px;
+  z-index:30;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border:1px solid rgba(255,255,255,.40);
+  border-radius:12px;
+  background:rgba(45,94,125,.95);
+  color:#FFF!important;
+  box-shadow:0 2px 18px rgba(0,0,0,.22);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.05em;
+}
+
+.dd-ambient-page .dd-back-top::before{
+  content:"↑";
+  font-size:15px;
+  line-height:1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+  .dd-ambient-page .dd-header-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dd-ambient-page .dd-header-right-points{
+    max-width:620px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .dd-ambient-page .dd-nav-inner{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .dd-ambient-page .dd-proof-card{
+    grid-template-columns:minmax(0,1fr) minmax(310px,390px);
+  }
+
+  .dd-ambient-page .dd-proof-video{
+    max-width:390px;
+  }
+
+  .dd-ambient-page .dd-zones{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+@media(max-width:760px){
+
+  .dd-ambient-page{
+    font-size:17px;
+  }
+
+  .dd-ambient-page p{
+    font-size:17px;
+  }
+
+  .dd-ambient-page .dd-section,
+  .dd-ambient-page .dd-wrap{
+    padding-left:14px;
+    padding-right:14px;
+  }
+
+  .dd-ambient-page .dd-section{
+    margin-top:24px;
+    margin-bottom:24px;
+  }
+
+  .dd-ambient-page .dd-header{
+    padding:26px 20px 32px;
+    border-radius:20px;
+  }
+
+  .dd-ambient-page .dd-header::before{
+    left:18px;
+    right:18px;
+  }
+
+  .dd-ambient-page .dd-main-video-card{
+    margin-top:18px;
+    margin-bottom:20px;
+    padding:8px;
+  }
+
+  .dd-ambient-page .dd-main-video-caption{
+    font-size:13px;
+  }
+
+  .dd-ambient-page .dd-header-points,
+  .dd-ambient-page .dd-header-right-points{
+    grid-template-columns:1fr;
+  }
+
+  .dd-ambient-page .dd-header-config{
+    grid-template-columns:1fr;
+  }
+
+  .dd-ambient-page .dd-signals,
+  .dd-ambient-page .dd-two-col,
+  .dd-ambient-page .dd-three-col,
+  .dd-ambient-page .dd-benefits,
+  .dd-ambient-page .dd-note-list,
+  .dd-ambient-page .dd-warranty-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dd-ambient-page .dd-nav-inner{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+
+  .dd-ambient-page .dd-nav a{
+    font-size:12px;
+    padding:8px 5px;
+  }
+
+  .dd-ambient-page .dd-card,
+  .dd-ambient-page .dd-text-block,
+  .dd-ambient-page .dd-card-warm{
+    padding:24px 22px;
+  }
+
+  .dd-ambient-page details.dd-acc>summary{
+    padding:19px 56px 19px 20px;
+    font-size:18px;
+  }
+
+  .dd-ambient-page .dd-acc-body{
+    padding:6px 20px 24px;
+  }
+
+  .dd-ambient-page .dd-acc-body p,
+  .dd-ambient-page .dd-acc-body li{
+    font-size:17px;
+  }
+
+  .dd-ambient-page .dd-proof-card{
+    grid-template-columns:1fr;
+    gap:18px;
+    padding:20px;
+  }
+
+  .dd-ambient-page .dd-proof-video{
+    width:100%;
+    max-width:560px;
+    justify-self:center;
+  }
+
+  .dd-ambient-page .dd-zones{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .dd-ambient-page .dd-cert-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .dd-ambient-page .dd-cert-section,
+  .dd-ambient-page .dd-warranty{
+    padding:30px 22px;
+    border-radius:22px;
+  }
+
+  .dd-ambient-page .dd-cover-module{
+    padding:14px;
+  }
+
+  .dd-ambient-page .dd-cover-micro{
+    padding:12px;
+  }
+
+  .dd-ambient-page .dd-cover-micro-frame,
+  .dd-ambient-page .dd-cover-micro-copy,
+  .dd-ambient-page .dd-cover-micro-tabs{
+    width:100%;
+  }
+
+  .dd-ambient-page .dd-zone-visual-media{
+    min-height:145px;
+  }
+
+  .dd-ambient-page .dd-back-top{
+    left:12px;
+    bottom:80px;
+    padding:9px 13px;
+    font-size:12px;
+  }
+}
+
+@media(max-width:480px){
+
+  .dd-ambient-page .dd-nav-inner{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .dd-ambient-page .dd-header-spec-row,
+  .dd-ambient-page .dd-header-covers-row,
+  .dd-ambient-page .dd-cover-micro-tabs,
+  .dd-ambient-page .dd-cert-grid,
+  .dd-ambient-page .dd-zones{
+    grid-template-columns:1fr;
+  }
+
+  .dd-ambient-page .dd-main-video-caption{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:3px;
+  }
+
+  .dd-ambient-page .dd-main-video-caption span:last-child{
+    text-align:left;
+  }
+
+  .dd-ambient-page .dd-zone-visual-media{
+    min-height:115px;
+  }
+
+  .dd-ambient-page .dd-table{
+    font-size:14px;
+  }
+
+  .dd-ambient-page .dd-table thead th,
+  .dd-ambient-page .dd-table tbody td{
+    padding:12px 10px;
+  }
+}
+</style><div class="dd-ambient-page" id="dd-top">
+
+  <a class="dd-back-top" href="#dd-top" aria-label="Back to top of Ambient product page">
+    Back to Top
+  </a>
+
+  <section class="dd-section">
+
+    <div class="dd-header">
+
+      <span class="dd-header-eyebrow">
+        Divine DunlopDreams · Pro Latex
+      </span>
+
+      <h1>AMBIENT</h1>
+
+      <div class="dd-main-video-card">
+
+        <div class="dd-main-video-frame">
+
+          <iframe width="1280" height="720" style="width:100%;height:100%;display:block;border:0;" src="https://www.youtube.com/embed/8HRe0XjVPWc?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="Ambient 100% Natural Dunlop Latex Mattress main video" loading="eager" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
+          </iframe>
+
+        </div>
+
+        <div class="dd-main-video-caption">
+          Ambient Main Video
+          Play Here · Full Screen Available
+        </div>
+
+      </div>
+
+      <nav class="dd-nav" aria-label="Ambient product guide">
+
+        <div class="dd-nav-inner">
+
+          <a href="#dd-overview">Overview</a>
+          <a href="#dd-personal-note">Before You Choose</a>
+          <a href="#dd-comfort">Comfort</a>
+          <a href="#dd-firmness">Firmness</a>
+          <a href="#dd-heights">Heights</a>
+          <a href="#dd-compare">Botanic vs Ambient</a>
+          <a href="#dd-zones">7-Zone Support</a>
+          <a href="#dd-benefits">Latex Benefits</a>
+          <a href="#dd-breathability">Breathability</a>
+          <a href="#dd-covers">Covers</a>
+          <a href="#dd-certifications">Certifications</a>
+          <a href="#dd-warranty">Warranty</a>
+          <a href="#dd-made-to-order">Made to Order</a>
+
+        </div>
+
+      </nav>
+
+      <div class="dd-header-grid">
+
+        <div class="dd-header-copy">
+
+          <p class="dd-header-sub">
+            100% Natural Dunlop Latex Mattress
+          </p>
+
+          <p class="dd-header-tag">
+            Optimised 100% Latex Sleep System · Engineered Custom Made to Order
+          </p>
+
+          <div class="dd-header-divider"></div>
+
+          <ul class="dd-header-points">
+
+            <li>100% Natural Dunlop Latex</li>
+            <li>Optimised 100% Latex Sleep System</li>
+            <li>Instant Latex Adaptation</li>
+            <li>Anatomical Balance</li>
+
+          </ul>
+
+        </div>
+
+        <div class="dd-header-media-column">
+
+          <ul class="dd-header-points dd-header-right-points">
+
+            <li>No Springs</li>
+            <li>No Memory Foam</li>
+            <li>No Hybrid Layers</li>
+            <li>No Hidden Fillers</li>
+            <li>7-Zone Anatomical Support</li>
+            <li>Breathable Air Channels</li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="dd-header-config">
+
+        <div class="dd-header-config-box">
+
+          <p class="dd-header-config-title">
+            Firmness By Body Weight
+          </p>
+
+          <div class="dd-header-spec-row">
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">Up to 48 kg</span>
+              <span class="dd-header-spec-sub">Soft</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">49–87 kg</span>
+              <span class="dd-header-spec-sub">Medium</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">88–114 kg</span>
+              <span class="dd-header-spec-sub">Firm</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">115 kg and above</span>
+              <span class="dd-header-spec-sub">Extra Firm</span>
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="dd-header-config-box">
+
+          <p class="dd-header-config-title">
+            Available Heights
+          </p>
+
+          <div class="dd-header-spec-row">
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">16 cm</span>
+              <span class="dd-header-spec-sub">14 cm latex core</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">18 cm</span>
+              <span class="dd-header-spec-sub">16 cm latex core</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">20 cm</span>
+              <span class="dd-header-spec-sub">18 cm latex core</span>
+            </span>
+
+            <span class="dd-header-spec">
+              <span class="dd-header-spec-main">26 cm</span>
+              <span class="dd-header-spec-sub">24 cm latex core</span>
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="dd-header-covers">
+
+        <p class="dd-header-config-title">
+          Cover Options
+        </p>
+
+        <div class="dd-header-covers-row">
+
+          <span class="dd-header-cover">
+            <span class="dd-header-cover-main">
+              100% Natural Cotton
+            </span>
+          </span>
+
+          <span class="dd-header-cover">
+            <span class="dd-header-cover-main">
+              Cotton / Wool
+            </span>
+          </span>
+
+          <span class="dd-header-cover">
+            <span class="dd-header-cover-main">
+              Aloe Vera Blend
+            </span>
+          </span>
+
+          <span class="dd-header-cover">
+            <span class="dd-header-cover-main">
+              Cashmere + Silver Ions
+            </span>
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="dd-header-pillows">
+        2 Classic Latex Pillows Included
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section">
+
+    <div class="dd-bar-row">
+      <span class="dd-bar">The Ambient Sleep System</span>
+    </div>
+
+    <div class="dd-signals">
+
+      <div class="dd-signal">
+        <h3 class="dd-signal-title">Pure Latex Core</h3>
+        <p class="dd-signal-text">
+          Latex Rubber Foam from the first to the last centimetre.
+          No springs, no foams, no hidden fillers.
+        </p>
+      </div>
+
+      <div class="dd-signal">
+        <h3 class="dd-signal-title">Anatomical & Orthopaedic</h3>
+        <p class="dd-signal-text">
+          7-zone support with the precise balance between adaptation
+          and structural reliability.
+        </p>
+      </div>
+
+      <div class="dd-signal">
+        <h3 class="dd-signal-title">Custom Made to Order</h3>
+        <p class="dd-signal-text">
+          Each mattress is configured and built to your size,
+          height, firmness and cover.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-overview">
+
+    <span class="dd-eyebrow">What Ambient Is</span>
+
+    <h2 class="dd-h2">
+      An Efficient 100% Natural Latex Mattress
+    </h2>
+
+    <p class="dd-lede">
+      Ambient is a full 100% Natural Dunlop Latex Rubber Foam mattress
+      with anatomical and orthopaedic behaviour. It is placed in a more
+      accessible price segment, but as a product it behaves like a
+      high-class mattress.
+    </p>
+
+    <div class="dd-two-col">
+
+      <div class="dd-card">
+        <h3 class="dd-h3">A Complete Latex Sleep System</h3>
+        <p>
+          7 zones, orthopaedic support, anatomical behaviour,
+          reflexive adaptive comfort and instant latex response –
+          in an accessible configuration with high-class real performance.
+        </p>
+      </div>
+
+      <div class="dd-card">
+        <h3 class="dd-h3">
+          Different From Most "Latex" Mattresses
+        </h3>
+        <p>
+          Many mattresses are called latex but are actually spring or
+          petroleum foam constructions with only a thin latex layer on top.
+          Ambient is a full 100% Natural Dunlop Latex core.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="dd-callout">
+      <strong>
+        No hybrids. No springs. No memory foam. No hidden fillers.
+      </strong>
+      No compromise in the core material. In real use, Ambient calmly
+      competes with – and often outperforms – much more expensive spring
+      and memory foam models from famous brands.
+    </div>
+
+  </section>
+
+  <section class="dd-section">
+
+    <span class="dd-eyebrow">Positioning</span>
+
+    <h2 class="dd-h2">
+      Why Ambient Is An Optimised 100% Latex Model
+    </h2>
+
+    <div class="dd-text-block">
+
+      <p>
+        Ambient is built on the same natural latex sleep philosophy used
+        across the Divine DunlopDreams system. It is not a hybrid, not a
+        spring mattress, not memory foam, not petroleum foam. The core is
+        Latex Rubber Foam from the first to the last centimetre.
+      </p>
+
+      <p>
+        Where Ambient is distinct is the latex density regulation.
+        By using an optimised natural latex density line, Ambient becomes
+        lighter, slightly softer in feel, more forgiving and more accessible
+        in price – while keeping the essential 100% latex logic:
+        anatomical adaptation, orthopaedic support, 7-zone comfort and
+        instant elastic response.
+      </p>
+
+      <p>
+        This is the meaning of <strong>optimised</strong> in this context.
+        Not reduced. Not stripped down. A different density regulation
+        within the same natural latex sleep philosophy.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-personal-note">
+
+    <span class="dd-eyebrow">Before You Choose</span>
+
+    <h2 class="dd-h2">
+      What We’d Like You To Know Before Choosing This Mattress
+    </h2>
+
+    <p class="dd-lede">
+      A direct note about why Ambient exists, who it is made for,
+      and how it should be understood inside our latex mattress range.
+    </p>
+
+    <details class="dd-acc">
+
+      <summary>
+        What We’d Like You To Know Before Choosing This Mattress
+      </summary><section>
+
+      <div class="dd-acc-body">
+
+        <div class="dd-note-intro">
+          <p>Ambient exists for one very clear reason.</p>
+        </div>
+
+        <p>
+          We know that genuine natural latex mattresses usually sit in one
+          of the most expensive segments of the mattress market. We also
+          know that many customers want the real benefits of latex, but not
+          everyone wants, or is ready, to move directly into the highest
+          price class.
+        </p>
+
+        <p>That is why we created Ambient.</p>
+
+        <p>
+          <strong>
+            This is not a cheap mattress. This is not a compromise mattress.
+          </strong>
+          This is our more accessible 100% Natural Dunlop Latex model,
+          created with one clear purpose: to give real latex value at a
+          more reasonable price point.
+        </p>
+
+        <p>
+          If you are already considering spending around £700, £800,
+          £1,000 or more on a mattress from a large chain store,
+          especially a spring, memory foam, hybrid or polyurethane foam
+          model, we believe Ambient is a much more meaningful investment.
+        </p>
+
+        <p>
+          Because here you are not paying for a complicated spring
+          construction, a thin latex layer, memory foam behaviour or
+          marketing language.
+        </p>
+
+        <p><strong>Here you receive:</strong></p>
+
+        <ul class="dd-note-list">
+          <li>100% Natural Dunlop Latex</li>
+          <li>7-zone anatomical support</li>
+          <li>Orthopaedic balance</li>
+          <li>Instant latex adaptation</li>
+          <li>Breathable channels</li>
+          <li>No springs</li>
+          <li>No memory foam</li>
+          <li>No hybrid layers</li>
+          <li>No hidden fillers</li>
+        </ul>
+
+        <p>
+          Ambient is made for people who want a real latex mattress at a
+          good price. It is for people who think practically, but do not
+          want to fall into low quality. It is for customers who want a
+          clean, worthy and stable sleep solution.
+        </p>
+
+        <p>
+          Yes, Ambient is an optimised model. But optimised does not mean
+          weak. It means correctly positioned.
+        </p>
+
+        <p>
+          It uses a lighter latex density than Botanic, which allows it to
+          be more accessible in price. But its main logic remains the same:
+          real Natural Dunlop Latex, 7 zones, adaptation, support and a
+          breathable structure.
+        </p>
+
+        <p>
+          If you want our most innovative model, Bio Comfort sits above it.
+          If you want a richer comfort system with mattress and topper,
+          Botanic Dual Plush sits above it. If you want the densest and
+          most solid latex feel, Botanic may be the better choice.
+        </p>
+
+        <p>
+          But if you want a real latex mattress that is accessible, stable,
+          clean and highly competitive against most mid-high street
+          mattresses, Ambient is a very correct choice.
+        </p>
+
+        <p><strong>That is its function.</strong></p>
+
+        <p>
+          To be the honest, accessible and strong entry into
+          100% Natural Dunlop Latex.
+        </p>
+
+        <p>
+          <strong>Not as a compromise. As a smart solution.</strong>
+        </p>
+
+      </div>
+
+    </section></details>
+
+  </section>
+
+  <section class="dd-section" id="dd-compare">
+
+    <span class="dd-eyebrow">Within the Pro Latex System</span>
+
+    <h2 class="dd-h2">Ambient In Context</h2>
+
+    <p class="dd-lede">
+      For customers comparing the two 100% Natural Dunlop Latex models
+      in the system, the difference is calm, technical and precise.
+    </p>
+
+    <details class="dd-acc">
+
+      <summary>
+        What Is The Difference Between Botanic And Ambient?
+      </summary><section>
+
+      <div class="dd-acc-body">
+
+        <p>
+          Ambient follows the same natural latex sleep philosophy as
+          Botanic. Both models are made from 100% Natural Dunlop Latex,
+          without springs, memory foam, hybrid layers or hidden fillers.
+        </p>
+
+        <p>
+          The main difference is the
+          <strong>latex density regulation</strong>.
+        </p>
+
+        <p>
+          Botanic uses a denser natural latex line. This gives a more solid,
+          compact and substantial feel. Ambient uses an optimised natural
+          latex density line. This makes the mattress lighter, slightly
+          softer in feel and more accessible in price, while keeping the
+          same essential 100% latex logic: anatomical adaptation,
+          orthopaedic support, 7-zone comfort and instant elastic response.
+        </p>
+
+        <p><strong>An indicative example:</strong></p>
+
+        <table class="dd-table" style="margin:6px 0 14px;">
+
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Configuration</th>
+              <th>Approx. Weight</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td class="dd-cell-strong">Botanic</td>
+              <td>King Size · Medium</td>
+              <td>≈ 59 kg</td>
+            </tr>
+
+            <tr>
+              <td class="dd-cell-strong">Ambient</td>
+              <td>King Size · Medium</td>
+              <td>≈ 50 kg</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <p>
+          The lower weight does not mean a lower-class mattress.
+          It means a different latex density regulation. Ambient is designed
+          as an optimised 100% latex model for customers who want the real
+          benefits of Natural Dunlop Latex in a more accessible configuration.
+        </p>
+
+        <p><strong>In short:</strong></p>
+
+        <p>
+          Botanic feels denser, more solid and more substantial.
+          Ambient feels lighter, slightly softer and more forgiving.
+          Both are full 100% Natural Dunlop Latex mattresses. The choice
+          is not between good and cheap. The choice is between two different
+          density regulations within the same natural latex sleep philosophy.
+        </p>
+
+      </div>
+
+    </section></details>
+
+  </section>
+
+  <section class="dd-section" id="dd-heights">
+
+    <span class="dd-eyebrow">Heights & Core Structure</span>
+
+    <h2 class="dd-h2">
+      Four Heights, One Pure Latex Core
+    </h2>
+
+    <p class="dd-lede">
+      The Latex core is always 2 cm lower than the final mattress height.
+      The remaining approx. 2 cm come from the quilted cover.
+    </p>
+
+    <table class="dd-table">
+
+      <thead>
+        <tr>
+          <th>Total Height</th>
+          <th>Latex Core</th>
+          <th>Quilted Cover</th>
+          <th>Behaviour</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td class="dd-cell-strong">16 cm</td>
+          <td>14 cm</td>
+          <td>≈ 2 cm</td>
+          <td>Compact profile, balanced adaptive response.</td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">18 cm</td>
+          <td>16 cm</td>
+          <td>≈ 2 cm</td>
+          <td>Increased latex volume, deeper zoning.</td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">20 cm</td>
+          <td>18 cm</td>
+          <td>≈ 2 cm</td>
+          <td>
+            More pronounced comfort gradient and side-sleeping adaptation.
+          </td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">26 cm</td>
+          <td>24 cm</td>
+          <td>≈ 2 cm</td>
+          <td>
+            Maximum latex depth and material response under the body.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <div class="dd-callout">
+      The higher the profile, the more Latex volume the mattress has to
+      work with – giving deeper zoning, more comfort depth and a more
+      pronounced comfort gradient.
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-firmness">
+
+    <span class="dd-eyebrow">Firmness & Densities</span>
+
+    <h2 class="dd-h2">
+      Firmness Regulation By Body Weight
+    </h2>
+
+    <p class="dd-lede">
+      Firmness is selected according to Dunlop weight guidance.
+      The choice is regulated, not random.
+    </p>
+
+    <table class="dd-table">
+
+      <thead>
+        <tr>
+          <th>Firmness</th>
+          <th>Density</th>
+          <th>Recommended For</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td class="dd-cell-strong">Soft</td>
+          <td>≈ 55 kg/m³</td>
+          <td>Individuals up to 48 kg</td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">Medium</td>
+          <td>≈ 65 kg/m³</td>
+          <td>Individuals from 49 kg to 87 kg</td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">Firm</td>
+          <td>≈ 72 kg/m³</td>
+          <td>Individuals from 88 kg to 114 kg</td>
+        </tr>
+
+        <tr>
+          <td class="dd-cell-strong">Extra Firm</td>
+          <td>≈ 72 kg/m³ + 2 cm coconut coir</td>
+          <td>
+            Individuals from 115 kg and above, with additional reinforcement
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <div class="dd-callout">
+
+      <strong>
+        Firmness is calculated for each individual person,
+        not combined partner weight.
+      </strong>
+
+      If one person weighs 78 kg and the partner weighs 65 kg,
+      each person is considered individually. You do not add both weights
+      together. Every body has its own need for adaptation and its own
+      need for support.
+
+    </div>
+
+    <details class="dd-acc dd-firmness-philosophy">
+
+      <summary>
+        Firmness Is Not Hardness. It Is Body Regulation.
+      </summary><section>
+
+      <div class="dd-acc-body">
+
+        <div class="dd-firmness-highlight">
+          <p>
+            What every person is really looking for when choosing
+            a mattress is comfort.
+          </p>
+        </div>
+
+        <p>
+          We know and understand that you want to correct the way your
+          sleep surface feels. We understand very well how important
+          this is for you.
+        </p>
+
+        <p>And this is exactly where we come in.</p>
+
+        <p>Please remember one important thing.</p>
+
+        <p>For us, firmness works in two directions only.</p>
+
+        <p>
+          In the first direction, based on body weight and body proportions,
+          we choose the firmness that is suitable for you.
+        </p>
+
+        <p>This is very important to understand.</p>
+
+        <p>
+          Do not think of firmness as “hard” or “soft” in an absolute way.
+          Think of it in relation to your weight, your proportions,
+          and how your body needs to be supported.
+        </p>
+
+        <p>
+          When a person falls into the Medium category, this does not mean
+          “a hard mattress”. It means the suitable mattress for their body
+          weight and the correct balance between adaptability and support.
+        </p>
+
+        <p>It is the same as clothing.</p>
+
+        <p>
+          Imagine you wear size L. If needed, you may choose XL or even XXL
+          if you want a looser feel. This is not always recommended,
+          but it is possible.
+        </p>
+
+        <p>
+          But you cannot choose size S and expect the garment to work
+          correctly for your body. Your body will not fit properly.
+          The garment will be under pressure, it will deform, and it will
+          not perform as it was designed to perform.
+        </p>
+
+        <p>The same principle applies to latex foam.</p>
+
+        <p>
+          Firmness can move one step higher when needed, especially if
+          someone prefers a more stable feel. But going too far below the
+          correct category is not the right direction, because the material
+          will no longer be able to support the body correctly.
+        </p>
+
+        <p>
+          When someone chooses a firmness that is too soft for their weight,
+          the material cannot work properly underneath the body. Instead of
+          correct elasticity, reflection and support, the result becomes
+          deformation and loss of balance.
+        </p>
+
+        <p>And this is the key point.</p>
+
+        <p>
+          <strong>
+            Comfort is not only softness. Comfort is balance.
+          </strong>
+        </p>
+
+        <p>
+          Balance between adaptation on an orthopaedic level and adaptation
+          on an anatomical level.
+        </p>
+
+        <p>
+          The orthopaedic level gives stability, correct support and a strong
+          load-bearing base. The anatomical level gives adaptation,
+          pressure relief and the correct response to the shape of the body.
+        </p>
+
+        <p>These two types of adaptation must stay in balance.</p>
+
+        <p>
+          There is no real comfort without support.
+          There is no healthy softness without a stable base.
+        </p>
+
+        <p>
+          This is what we achieve when firmness is selected correctly
+          according to body weight and body proportions.
+        </p>
+
+        <p>
+          This is also why we approach firmness with engineering logic,
+          not with marketing logic or guesswork.
+        </p>
+
+        <p>
+          For us, these are not marketing firmness labels.
+          These are body-regulated comfort regulations.
+        </p>
+
+        <p>And this is a major advantage.</p>
+
+        <p>
+          Because these regulations create safety. They create direction.
+          They create security that the mattress is being selected correctly
+          for the body.
+        </p>
+
+        <p>This is the difference.</p>
+
+        <p>
+          Most people are used to choosing mattresses emotionally or based
+          on simple “soft” and “firm” marketing descriptions.
+        </p>
+
+        <p>We do not work this way.</p>
+
+        <p>
+          We work through regulation between body weight, proportions,
+          elasticity, density, support and adaptation.
+        </p>
+
+        <p>
+          That is why these regulations are not a limitation.
+          They are actually a protection.
+        </p>
+
+        <p>
+          If these regulations are followed correctly, they become a very
+          strong guarantee that the mattress will be suitable for the
+          person using it.
+        </p>
+
+        <p>
+          And this is exactly why there is no need for fear when choosing
+          online if the regulation system is respected properly.
+        </p>
+
+        <p>Because the goal is always the same:</p>
+
+        <p>
+          <strong>
+            Balance between orthopaedic support and anatomical adaptation.
+          </strong>
+        </p>
+
+        <p>Support and adaptation must work together.</p>
+
+        <p>One cannot exist correctly without the other.</p>
+
+        <p>
+          Too much softness without support creates instability.
+          Too much support without adaptation creates pressure and discomfort.
+        </p>
+
+        <p>
+          The correct comfort exists exactly in the balance between the two.
+        </p>
+
+        <p>
+          This is the engineering philosophy behind the way we work.
+        </p>
+
+        <p>
+          So please do not look at Medium, Firm or Soft as ordinary firmness
+          labels. Look at them as a regulation system for the body.
+        </p>
+
+        <p>
+          <strong>
+            Firmness is not simply “hard” or “soft”. Firmness is either
+            correct or incorrect for your weight, proportions and need
+            for balance.
+          </strong>
+        </p>
+
+      </div>
+
+    </section></details>
+
+    <p style="margin-top:16px;font-size:16px;color:var(--dd-ink-soft);">
+      <em>
+        Note: Extra Firm is designed for stable, flat frames and is not
+        suitable for adjustable or lifting bed bases.
+      </em>
+    </p>
+
+  </section>
+
+  <section class="dd-section" id="dd-comfort">
+
+    <span class="dd-eyebrow">The Feel</span>
+
+    <h2 class="dd-h2">
+      What Comfort Should You Expect?
+    </h2>
+
+    <div class="dd-card">
+
+      <h3 class="dd-h3">
+        Always On The Surface – Never Inside The Mattress.
+      </h3>
+
+      <p>
+        This mattress and the latex foam will always keep the sleeper on the
+        surface of the mattress. No matter which firmness is selected,
+        the behaviour of latex foam is focused on one thing: the exact
+        balance between adaptation and support.
+      </p>
+
+      <p>
+        The customer receives the right dose of adaptation, comfort,
+        anatomical support, orthopaedic support and spinal alignment –
+        with lightness, softness without sinking, and stability without
+        a hard board feel. Latex foam is a natural tool used in a precise way.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section">
+
+    <span class="dd-eyebrow">Engineering Logic</span>
+
+    <h2 class="dd-h2">
+      Comfort, Support And Adaptation
+    </h2>
+
+    <div class="dd-text-block">
+
+      <p>
+        Latex foam provides both support and adaptation. On one hand,
+        it is a foam with very high density. On the other hand, it is also
+        one of the most elastic and flexible foams found in nature.
+        This is not generic marketing – it is a physical and engineering
+        reality.
+      </p>
+
+      <p>
+        The question is not whether the mattress should simply feel soft or
+        firm. At an engineering level, what matters is the exact
+        <strong>balance between adaptation and support</strong>.
+      </p>
+
+      <p>
+        Firmness values are set according to body weight. The goal is to
+        create the most precise anatomical and orthopaedic balance possible.
+        Support is the reliable bearing force that holds the body and keeps
+        it above the mattress surface. Adaptation is the fine tuning,
+        regulated according to body weight and proportions.
+      </p>
+
+      <p>
+        This is why the firmness regulation system matters. Following the
+        regulation reduces the risk of making the wrong choice and creates
+        confidence in online shopping.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section">
+
+    <span class="dd-eyebrow">The Latex Triad</span>
+
+    <h2 class="dd-h2">
+      Density · Elasticity · Instant Response
+    </h2>
+
+    <p class="dd-lede">
+      Three engineering qualities that work together inside every Ambient core.
+    </p>
+
+    <article class="dd-proof-card">
+
+      <div class="dd-proof-copy">
+
+        <span class="dd-proof-title">
+          Elasticity And Instant Response
+        </span>
+
+        <p class="dd-proof-text">
+          Natural latex adapts immediately to movement and pressure.
+          The surface follows the body without swallowing it, then returns
+          instantly when the load changes.
+        </p>
+
+      </div>
+
+      <div class="dd-proof-video">
+
+        <video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="auto" aria-label="Natural latex elasticity and adjustable bed response">
+
+          <source src="https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4" type="video/mp4">
+
+        </video>
+
+      </div>
+
+    </article>
+
+    <details class="dd-acc">
+
+      <summary>The Magic Of Density</summary><section>
+
+      <div class="dd-acc-body">
+
+        <p>
+          Latex foam has a density almost twice as high as standard
+          polyurethane foam, conventional foam, visco foam or memory foam.
+          Because of this, the body remains above the surface and receives
+          the right dose of support.
+        </p>
+
+        <p>
+          This support is important for the skeletal system, the spine,
+          posture, stable sleep and pressure distribution.
+        </p>
+
+      </div>
+
+    </section></details>
+
+    <details class="dd-acc">
+
+      <summary>The Magic Of Elasticity</summary><section>
+
+      <div class="dd-acc-body">
+
+        <p>
+          Latex foam combines density with elasticity. At first glance,
+          compared with some spring mattresses, latex may appear softer –
+          almost like firm jelly. But the real behaviour is different when
+          the person lies down.
+        </p>
+
+        <p>
+          When sitting, the body may visibly compress the mattress in one
+          point. When lying down, the weight is distributed across the full
+          surface. At that point, the body does not sink. The body stays on
+          the surface. The mattress does not create a slow memory foam hole.
+          The mattress does not wrap around the body unnecessarily.
+        </p>
+
+        <p>
+          The shoulders settle only as much as needed. The pelvis stays
+          lifted. The lower back receives the required support. The spine
+          receives stability and alignment. The feeling is
+          <strong>lightness in support</strong> – comfort, support and
+          adaptive support working together.
+        </p>
+
+      </div>
+
+    </section></details>
+
+    <details class="dd-acc">
+
+      <summary>Instant Adaptation</summary><section>
+
+      <div class="dd-acc-body">
+
+        <p>
+          The adaptive response is instant. There is no waiting to sink
+          before a memory effect starts. Latex reacts immediately.
+        </p>
+
+        <p>
+          <strong>
+            Immediate adaptation. Immediate support.
+            Immediate pressure response.
+          </strong>
+        </p>
+
+      </div>
+
+    </section></details>
+
+  </section>
+
+  <section class="dd-section">
+
+    <span class="dd-eyebrow">Material Origin</span>
+
+    <h2 class="dd-h2">
+      A Gift From Nature, Processed With Dunlop Technology
+    </h2>
+
+    <article class="dd-proof-card">
+
+      <div class="dd-proof-copy">
+
+        <span class="dd-proof-title">
+          Natural Latex Origin
+        </span>
+
+        <p class="dd-proof-text">
+          The material begins as natural latex milk from the rubber tree
+          and is transformed through Dunlop technology into a stable,
+          breathable and elastic foam structure.
+        </p>
+
+      </div>
+
+      <div class="dd-proof-video">
+
+        <video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="auto" aria-label="Natural latex milk to foam origin">
+
+          <source src="https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4" type="video/mp4">
+
+        </video>
+
+      </div>
+
+    </article>
+
+    <div class="dd-card-warm">
+
+      <p>
+        Nature gives the material – the milk of the rubber tree.
+        Dunlop technology turns it into foam. Ambient uses this natural
+        material in a practical, precise and regulated way, based on
+        anatomy and body support.
+      </p>
+
+      <p>
+        <strong>
+          Latex foam is naturally aligned on multiple levels:
+        </strong>
+        anatomical, orthopaedic and ecological.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-zones">
+
+    <span class="dd-eyebrow">7-Zone System</span>
+
+    <h2 class="dd-h2">
+      7-Zone Anatomical Support
+    </h2>
+
+    <p class="dd-lede">
+      One Latex firmness, tuned by perforation so each body zone receives
+      its own level of resistance.
+    </p>
+
+    <article class="dd-proof-card">
+
+      <div class="dd-proof-copy">
+
+        <span class="dd-proof-title">
+          7-Zone Spinal Alignment
+        </span>
+
+        <p class="dd-proof-text">
+          Each zone has a defined function: shoulder adaptation,
+          lumbar support, pelvic stability and anatomical-orthopaedic
+          balance across the full body line.
+        </p>
+
+      </div>
+
+      <div class="dd-proof-video">
+
+        <video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="auto" aria-label="Natural latex 7-zone spinal alignment">
+
+          <source src="https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4" type="video/mp4">
+
+        </video>
+
+      </div>
+
+    </article>
+
+    <div class="dd-zones">
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">1</div>
+        <h4 class="dd-zone-name">Head / Neck</h4>
+        <p class="dd-zone-text">
+          Light, stabilising support without sharp pressure points.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">2</div>
+        <h4 class="dd-zone-name">Shoulders</h4>
+        <p class="dd-zone-text">
+          Softer area for nesting, especially in side sleeping.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">3</div>
+        <h4 class="dd-zone-name">Back</h4>
+        <p class="dd-zone-text">
+          Balanced support along the upper back.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">4</div>
+        <h4 class="dd-zone-name">Pelvic / Lumbar</h4>
+        <p class="dd-zone-text">
+          Reinforced load-bearing to prevent sagging and twisting.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">5</div>
+        <h4 class="dd-zone-name">Knees</h4>
+        <p class="dd-zone-text">
+          Medium elasticity that supports circulation.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">6</div>
+        <h4 class="dd-zone-name">Legs</h4>
+        <p class="dd-zone-text">
+          Adaptive stability for the large muscle groups.
+        </p>
+      </div>
+
+      <div class="dd-zone">
+        <div class="dd-zone-num">7</div>
+        <h4 class="dd-zone-name">Ankles / Feet</h4>
+        <p class="dd-zone-text">
+          Softer finish zone, releasing pressure.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="dd-zone-visual">
+
+      <div class="dd-zone-visual-media" role="img" aria-label="Seven-zone anatomical support and spinal alignment diagram">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section">
+
+    <span class="dd-eyebrow">Postural Effect</span>
+
+    <h2 class="dd-h2">
+      A Gentle Stretching Effect Along The Spine
+    </h2>
+
+    <div class="dd-text-block">
+
+      <p>
+        The 7-zone system creates a gentle stretching effect along the
+        spine. The zones hold posture, distribute body weight proportionally,
+        reduce unnecessary pressure and support spinal alignment –
+        allowing the spine to lengthen slightly during sleep.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-benefits">
+
+    <span class="dd-eyebrow">Why Natural Latex</span>
+
+    <h2 class="dd-h2">
+      Benefits Of 100% Natural Latex Rubber Foam
+    </h2>
+
+    <p class="dd-lede">
+      Clear engineering advantages over memory foam, HR foam,
+      standard PU foam, springs and hybrid constructions.
+    </p>
+
+    <details class="dd-acc">
+
+      <summary>
+        Read The Full Set Of Benefits
+      </summary><section>
+
+      <div class="dd-acc-body">
+
+        <ul class="dd-benefits">
+
+          <li>
+            <strong>Different from memory foam</strong>
+            Does not swallow the body, does not trap heat, reacts instantly.
+          </li>
+
+          <li>
+            <strong>Different from springs</strong>
+            No metal noise, no coil fatigue and no vibrations over time.
+          </li>
+
+          <li>
+            <strong>High density and elasticity</strong>
+            One of the densest but also most elastic comfort materials.
+          </li>
+
+          <li>
+            <strong>Health-related comfort support</strong>
+            Supports the skeletal system and spinal alignment,
+            helps muscles relax and supports circulation.
+          </li>
+
+          <li>
+            <strong>Hypoallergenic behaviour</strong>
+            Naturally resistant to dust mites and mould,
+            odour-free when properly cured.
+          </li>
+
+          <li>
+            <strong>Eco value</strong>
+            Bio-based material from the rubber tree,
+            with real environmental added value.
+          </li>
+
+          <li>
+            <strong>Durability</strong>
+            Retains shape and elasticity for many years.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </section></details>
+
+  </section>
+
+  <section class="dd-section" id="dd-breathability">
+
+    <span class="dd-eyebrow">Microclimate</span>
+
+    <h2 class="dd-h2">
+      Temperature Comfort And Breathability
+    </h2>
+
+    <article class="dd-proof-card">
+
+      <div class="dd-proof-copy">
+
+        <span class="dd-proof-title">
+          Open Ventilation Channels
+        </span>
+
+        <p class="dd-proof-text">
+          The latex core is not a sealed block. Vertical and horizontal
+          channels allow air to move through the structure and help keep
+          the sleep surface fresh, dry and temperature-balanced.
+        </p>
+
+      </div>
+
+      <div class="dd-proof-video">
+
+        <video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="auto" aria-label="Natural latex airflow and ventilation channels">
+
+          <source src="https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4" type="video/mp4">
+
+        </video>
+
+      </div>
+
+    </article>
+
+    <div class="dd-two-col">
+
+      <div class="dd-card">
+
+        <h3 class="dd-h3">
+          Open-Cell Latex Structure
+        </h3>
+
+        <p>
+          Latex foam has an open-cell structure. Together with vertical
+          and horizontal air channels in the core, this supports air
+          circulation through the mattress and keeps the microclimate
+          dry and fresh.
+        </p>
+
+      </div>
+
+      <div class="dd-card">
+
+        <h3 class="dd-h3">
+          A Calm Sleep Climate
+        </h3>
+
+        <p>
+          Ambient helps keep body temperature close to room temperature,
+          reduces the oven effect typical for some memory foams,
+          supports a dry, fresh sleeping environment, and is suitable
+          for people who tend to sweat at night.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-covers">
+
+    <span class="dd-eyebrow">Covers & Surface</span>
+
+    <h2 class="dd-h2">
+      Cover Options And Fire Safety
+    </h2>
+
+    <p class="dd-lede">
+      All covers are zip-off and washable up to 40°C.
+      The needed fire performance is integrated inside the quilted
+      padding with wool fibres and graphite – without aggressive
+      chemical sprays on the surface.
+    </p>
+
+    <div class="dd-cover-module">
+
+      <div class="dd-cover-micro" aria-label="Ambient cover texture preview">
+
+        <input type="radio" name="ambient-cover" id="ambient-cover-1" checked="">
+
+        <input type="radio" name="ambient-cover" id="ambient-cover-2">
+
+        <input type="radio" name="ambient-cover" id="ambient-cover-3">
+
+        <input type="radio" name="ambient-cover" id="ambient-cover-4">
+
+        <div class="dd-cover-micro-body">
+
+          <div>
+
+            <div class="dd-cover-micro-frame">
+
+              <figure class="dd-cover-micro-slide">
+                <img src="https://media.divinedunlop.com/covers/natural-cotton-cover-texture.webp" alt="Natural cotton cover texture" loading="lazy">
+              </figure>
+
+              <figure class="dd-cover-micro-slide">
+                <img src="https://media.divinedunlop.com/covers/cotton-wool-cover-texture.webp" alt="Cotton and wool cover texture" loading="lazy">
+              </figure>
+
+              <figure class="dd-cover-micro-slide">
+                <img src="https://media.divinedunlop.com/covers/aloe-vera-cotton-viscose-cover-texture.webp" alt="Aloe Vera cotton viscose cover texture" loading="lazy">
+              </figure>
+
+              <figure class="dd-cover-micro-slide">
+                <img src="https://media.divinedunlop.com/covers/cashmere-silver-ions-cover-texture.webp" alt="Cashmere and silver ions cover texture" loading="lazy">
+              </figure>
+
+            </div>
+
+            <div class="dd-cover-micro-copy">
+
+              <div class="dd-cover-micro-text">
+                <strong>100% Organic Cotton</strong>
+                
+                  Maximum natural ventilation with a clean, breathable
+                  and neutral surface feel.
+                
+              </div>
+
+              <div class="dd-cover-micro-text">
+                <strong>Cotton & Wool</strong>
+                
+                  A double-sided seasonal configuration with cotton
+                  and natural wool surface behaviour.
+                
+              </div>
+
+              <div class="dd-cover-micro-text">
+                <strong>Aloe Vera + Cotton + Viscose</strong>
+                
+                  More elasticity, softness and a gentle adaptable
+                  surface for sensitive sleepers.
+                
+              </div>
+
+              <div class="dd-cover-micro-text">
+                <strong>Cashmere + Silver Ions</strong>
+                
+                  Premium softness, elasticity and anti-static surface
+                  performance.
+                
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="dd-cover-micro-tabs" aria-label="Choose cover texture">
+
+            <label for="ambient-cover-1">
+              Organic Cotton
+            </label>
+
+            <label for="ambient-cover-2">
+              Cotton & Wool
+            </label>
+
+            <label for="ambient-cover-3">
+              Aloe Vera + Cotton
+            </label>
+
+            <label for="ambient-cover-4">
+              Cashmere + Silver
+            </label>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="dd-cover-menus">
+
+        <div class="dd-cover-menu">
+
+          <details>
+
+            <summary>
+              <strong><span style="color: rgb(255, 255, 255);">100% Natural Cotton</span></strong>
+              <span style="color: rgb(255, 255, 255);">
+                Maximum Breathability
+              
+            </span></summary><section>
+
+            <div class="dd-cover-menu-body"><span style="color: rgb(255, 255, 255);">
+              Maximum breathability and a very natural touch.
+              A neutral, calm choice that allows the natural latex core
+              and its ventilation channels to work without unnecessary
+              surface insulation.
+            </span></div>
+
+          </section></details>
+
+        </div>
+
+        <div class="dd-cover-menu">
+
+          <details>
+
+            <summary>
+              <strong><span style="color: rgb(255, 255, 255);">Double-Sided Cotton / Wool</span></strong>
+              <span style="color: rgb(255, 255, 255);">
+                Summer And Winter Versatility
+              </span>
+            </summary><section>
+
+            <div class="dd-cover-menu-body"><span style="color: rgb(255, 255, 255);">
+              Cotton on one side and wool on the other for summer and
+              winter use. Rotate the mattress to change the surface
+              character according to the season and your preferred
+              temperature balance.
+            </span></div>
+
+          </section></details>
+
+        </div>
+
+        <div class="dd-cover-menu">
+
+          <details>
+
+            <summary>
+              <strong><span style="color: rgb(255, 255, 255);">Aloe Vera + Cotton + Viscose</span></strong>
+              <span style="color: rgb(255, 255, 255);">
+                Elastic, Soft And Adaptable
+              </span>
+            </summary><section>
+
+            <div class="dd-cover-menu-body"><span style="color: rgb(255, 255, 255);">
+              An elastic and soft surface configuration combining
+              Aloe Vera, cotton and viscose. It is suitable for customers
+              who want a gentler textile response and more surface
+              adaptability around the natural latex core.
+            </span></div>
+
+          </section></details>
+
+        </div>
+
+        <div class="dd-cover-menu">
+
+          <details>
+
+            <summary>
+              <strong><span style="color: rgb(255, 255, 255);">Cashmere + Silver Ions</span></strong>
+              <span style="color: rgb(255, 255, 255);">
+                Premium Softness And Anti-Static Performance
+              </span>
+            </summary><section>
+
+            <div class="dd-cover-menu-body"><span style="color: rgb(255, 255, 255);">
+              A premium surface configuration with cashmere softness
+              and silver-ion textile technology. It provides an elastic,
+              refined touch with anti-static surface behaviour.
+            </span></div>
+
+          </section></details>
+
+        </div>
+
+        <div class="dd-cover-menu">
+
+          <details>
+
+            <summary>
+              <strong><span style="color: rgb(255, 255, 255);">Why The Cover Is Part Of The Mattress System</span></strong>
+              <span style="color: rgb(255, 255, 255);">
+                Height, Cotton Wadding, Washing And Fire Compliance
+              </span>
+            </summary><section>
+
+            <div class="dd-cover-menu-body"><span style="color: rgb(255, 255, 255);">
+              The cover is the final outer comfort and protection layer
+              of the mattress. It contributes approximately 2 cm to the
+              finished mattress height, with around 1 cm of quilted
+              structure on the upper side and around 1 cm on the lower
+              side. The internal quilting includes cotton wadding, which
+              supports breathability, moisture balance and a calmer textile
+              surface. The cover is removable and washable up to 40°C.
+              Use hand washing or a delicate programme and allow the cover
+              to dry completely before fitting it back onto the latex core.
+              The required fire-compliance performance is integrated inside
+              the quilted construction through wool fibres and graphite,
+              without aggressive chemical sprays applied directly to the
+              sleeping surface.
+            </span></div>
+
+          </section></details>
+
+        </div>
+
+      </div>
+
+      <div class="dd-cover-note">
+        <span style="color: rgb(255, 255, 255);"><strong>Cover details:</strong>
+</span>        All four cover options are zip-off, washable up to 40°C and include
+        quilted cotton wadding. The complete cover construction adds
+        approximately 2 cm to the finished mattress height and integrates
+        the required fire-performance system inside the quilting.
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-certifications">
+
+    <div class="dd-cert-section">
+
+      <span class="dd-eyebrow">
+        Certifications & Standards
+      </span>
+
+      <h2 class="dd-h2">
+        European Manufacturing, Controlled Production,
+        Recognised Standards.
+      </h2>
+
+      <p class="dd-lede">
+        The certificates and standards listed here support EU and UK
+        market use, confirming controlled production, material safety
+        and recognised manufacturing discipline.
+      </p>
+
+      <div class="dd-cert-grid">
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">
+            OEKO-TEX®<br>Standard 100
+          </p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">ECO-Institut</p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">Hohenstein</p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">ISO 9001</p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">ISO 14001</p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">OHSAS</p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">
+            Global Recycled<br>Standard
+          </p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">
+            Siemens<br>Monitoring
+          </p>
+        </div>
+
+        <div class="dd-cert-card">
+          <div class="dd-cert-tick">✓</div>
+          <p class="dd-cert-card-title">
+            Certified Safe<br>For Babies
+          </p>
+        </div>
+
+      </div>
+
+      <details class="dd-acc">
+        <summary>OEKO-TEX® Standard 100</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            OEKO-TEX® Standard 100 is one of the most widely recognised
+            testing systems for materials that come into contact with the
+            human body. It verifies that the tested material has been
+            checked for harmful substances and is suitable for long-term
+            human contact.
+          </p>
+          <p>
+            For a mattress, this matters because the body spends many hours
+            every night in direct contact with the sleep surface.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>ECO-Institut</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            ECO-Institut testing focuses on emissions and indoor air quality.
+            It evaluates whether the material releases unwanted substances
+            into the sleeping environment.
+          </p>
+          <p>
+            This is especially important for natural latex products because
+            the mattress is not only a comfort product. It is part of the air
+            and microclimate around the body during sleep.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>Hohenstein</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            Hohenstein is an independent testing and research institute
+            connected with textile quality, safety and human body
+            contact standards.
+          </p>
+          <p>
+            In practical terms, this supports confidence in the material
+            and cover system used around the latex core, especially where
+            comfort, hygiene and body contact are important.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>ISO 9001</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            ISO 9001 relates to quality management. It shows that the
+            production process follows controlled procedures, internal
+            checks and repeatable quality standards.
+          </p>
+          <p>
+            For the customer, this means the mattress is not produced
+            casually. The process is monitored, organised and built
+            around consistency.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>ISO 14001</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            ISO 14001 relates to environmental management. It confirms
+            that production is organised with attention to environmental
+            responsibility, process control and resource management.
+          </p>
+          <p>
+            This supports the ecological value of natural latex as a
+            material sourced from the rubber tree and processed within
+            a controlled European production framework.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>OHSAS</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            OHSAS is connected with occupational health and safety
+            management. It confirms that production takes place inside
+            a structured working environment with safety procedures
+            and responsible internal control.
+          </p>
+          <p>
+            This matters because quality does not come only from the
+            material. It also comes from the discipline of the
+            production environment.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>Global Recycled Standard</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            The Global Recycled Standard supports responsible material
+            control where recycled textile components or auxiliary
+            materials are part of the wider production and supply framework.
+          </p>
+          <p>
+            This does not change the latex core. Ambient remains a
+            100% Natural Dunlop Latex mattress. The standard supports
+            the wider discipline around textiles, responsible material
+            handling and verified supply practice.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>Siemens Monitoring</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            Siemens Monitoring refers to production monitoring and process
+            control used to support consistency during manufacturing.
+          </p>
+          <p>
+            For a latex mattress, consistency matters. Density, firmness,
+            core behaviour and long-term performance must stay within the
+            intended technical parameters.
+          </p>
+        </div>
+      </section></details>
+
+      <details class="dd-acc">
+        <summary>Certified Safe For Babies</summary><section>
+        <div class="dd-acc-body">
+          <p>
+            Certified Safe For Babies indicates that the material has
+            passed a level of safety control suitable for sensitive
+            human contact.
+          </p>
+          <p>
+            This gives additional confidence for customers who care about
+            clean materials, family use and a sleep surface designed for
+            continuous contact with the body.
+          </p>
+        </div>
+      </section></details>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-warranty">
+
+    <span class="dd-eyebrow">Warranty & Lifespan</span>
+
+    <h2 class="dd-h2">
+      Engineered For The Long Term
+    </h2>
+
+    <article class="dd-proof-card">
+
+      <div class="dd-proof-copy">
+
+        <span class="dd-proof-title">
+          Durability Under Pressure
+        </span>
+
+        <p class="dd-proof-text">
+          Natural Dunlop latex is built for long-term elasticity and recovery.
+          It keeps its support structure and surface response far longer
+          than ordinary foam or spring systems.
+        </p>
+
+      </div>
+
+      <div class="dd-proof-video">
+
+        <video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="auto" aria-label="Natural latex durability and pressure test">
+
+          <source src="https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4" type="video/mp4">
+
+        </video>
+
+      </div>
+
+    </article>
+
+    <div class="dd-warranty">
+
+      <div class="dd-warranty-grid">
+
+        <div class="dd-warranty-stat">
+          <div class="dd-warranty-num">10</div>
+          <div class="dd-warranty-label">Year Warranty</div>
+        </div>
+
+        <div class="dd-warranty-stat">
+          <div class="dd-warranty-num">≈ 20</div>
+          <div class="dd-warranty-label">Years Working Life</div>
+        </div>
+
+        <div class="dd-warranty-stat">
+          <div class="dd-warranty-num">2</div>
+          <div class="dd-warranty-label">Latex Pillows Included</div>
+        </div>
+
+      </div>
+
+      <p class="dd-warranty-copy">
+        10-year warranty on the Latex core against abnormal deformation.
+        Expected working life around 20 years under normal daily use.
+        Durability comes from the combination of density and elasticity,
+        with strong resistance against permanent holes in the hip area
+        when used correctly.
+      </p>
+
+      <div class="dd-pillow-card">
+
+        <h3 class="dd-h3">
+          A Complete Sleep System, Not Just A Bare Mattress
+        </h3>
+
+        <p>
+          With every Ambient mattress, you receive
+          <strong>2 Classic Latex pillows 60 × 40 × 14 cm</strong>
+          at no extra cost. The pillows follow the same Latex logic –
+          stable neck support and proper alignment for head and spine.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="dd-section" id="dd-made-to-order">
+
+    <div class="dd-closing">
+
+      <h2>
+        Engineered Custom Made-to-Order Sleep System
+      </h2>
+
+      <p>
+        <span style="color: rgb(255, 255, 255);">Ambient is built as a configurable sleep system rather than a
+        fixed stock product. Each order is prepared individually according
+        to selected size, selected height, selected firmness, internal
+        comfort setup, possible firmness combinations and cover option.
+      </span></p>
+
+      <p><span style="color: rgb(255, 255, 255);">
+        Because the final build is based on the customer's confirmed
+        configuration, the product is prepared to order rather than
+        supplied as a generic stock item.</span>
+      </p>
+
+    </div>
+
+    <p class="dd-production-note">
+      Production begins on the basis of the customer's confirmed
+      configuration. Delivery timing is coordinated according to
+      the final confirmed order build.
+    </p>
+
+  </section>
+
+</div>

@@ -1,0 +1,6 @@
+{
+ "bridgePullRequest": "https://github.com/Matrress/divine-siteground-bridge/pull/147",
+ "644897086": {"tv": "bio-comfort-tv-4cc910ebbfd5b2fdb654.js", "replaces": "bio-comfort-tv-037fbc71dbcd76d78797.js", "descriptionSha256": "62c8e51c16eb210a6b1249eb5ec4fe9e671dc181d4939a1a3812e73cf25c9198", "ecwidBackup": "product-644897086-80efe81dbf7c7365fdc7fb79.json"},
+ "775209253": {"tv": "bio-comfort-dual-plush-tv-7a09de4550a51ba2aeec.js", "replaces": "bio-comfort-dual-plush-tv-7f606473725405c74082.js", "descriptionSha256": "107ccb2ee20ed69c4f93d1c6bd5f53d09e13093b20f12cfdaab4fad150080836", "ecwidBackup": "product-775209253-a9cdb4d88cfba2b05eca8b9b.json"},
+ "note": "only the TV file name in each pointer changed; rollback = publish the ROLLBACK description of that product"
+}

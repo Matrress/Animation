@@ -1,0 +1,27 @@
+/* Orthopaedic Coconut Coir, Revision 10 (21 Dec 2026): the depth selection as the owner's three pictures. Step "Choose Depth" of Select & Buy:
+   three buttons in a row, each a cutaway drawing (17 / 20 / 25 cm, same canvas, same base line), its title and the shop's price difference,
+   the core, the layers and the owner's note, as live text. Available = light card, Selected = the model's dark with white words (the level
+   tiles of Revision 19.2, so no new state). "u" is the stage unit of the engine's compiler. */
+.m-step .dpx{display:block;margin-top:6u}
+.m-step .sth .how{margin:0;align-self:center}
+.dpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16u;align-items:stretch}
+.lv.dpc{display:flex;flex-direction:column;align-items:stretch;gap:3u;padding:9u 11u 11u;text-align:left;border-radius:16u;font-size:14u}
+.dpc .dpa{display:block;border-radius:10u;overflow:hidden;background:#EBE3D9;margin-bottom:4u;aspect-ratio:1100/745}
+.dpc .dpa img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.dpc .dph{display:grid;grid-template-columns:minmax(0,1fr) auto 22u;align-items:center;column-gap:8u}
+.dpc .dph b{font-size:21u;line-height:1.15;font-weight:600}
+.dpc .dph .pr{font-style:normal;font-size:14.5u;color:var(--ink2);text-align:right}
+.dpc .dph .rd{width:20u;height:20u;border-radius:50%;border:2u solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--w);box-sizing:border-box}
+.dpc .dph .rd svg{width:18u;height:18u;color:var(--dark)}
+.dpc .dpk{font-size:13.5u;line-height:1.25;color:var(--ink2)}
+.dpc .dpy{display:flex;flex-direction:column;gap:1u;margin-top:3u;font-size:13.5u;line-height:1.28}
+.dpc .dpy span{position:relative;padding-left:12u}
+.dpc .dpy span::before{content:'';position:absolute;left:1u;top:.5em;width:5u;height:5u;border-radius:50%;background:currentColor}
+.dpc .dpn{margin-top:auto;padding-top:5u;font-size:13u;line-height:1.25;font-style:italic;color:var(--ink2)}
+.lv.dpc:hover .dpa{box-shadow:0 0 0 2u var(--text)}
+.lv.dpc.on,.lv.dpc.on:hover{background:var(--text);color:#fff;border-color:var(--text);transform:none}
+.lv.dpc.on .dph b,.lv.dpc.on .dph .pr,.lv.dpc.on .dph .pr .dl0,.lv.dpc.on .dpk,.lv.dpc.on .dpy,.lv.dpc.on .dpn{color:#fff}
+.lv.dpc.on .dph .rd{background:#fff;border-color:#fff}
+.lv.dpc.on .dph .rd svg{color:var(--text)}
+.lv.dpc.on .dpa{box-shadow:0 0 0 2u rgba(255,255,255,.9)}
+.k-depth .dn{margin-top:24u}

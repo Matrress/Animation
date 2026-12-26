@@ -1,0 +1,3410 @@
+<style>
+/* ============================================================
+   ECWID PRODUCT DESCRIPTION
+   ALWAYS FULLY EXPANDED
+   Removes Ecwid Show More / Show Less only.
+   Does not affect internal product-page <details> menus.
+============================================================ */
+.ec-size.ec-size--s .ec-store .product-details-module__content--collapsed {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.ec-size .ec-store .product-details-module,
+.ec-size .ec-store .product-details-module__content,
+.ec-size .ec-store .product-details-module__content--collapsed,
+.ec-size .ec-store .product-details-module__content-wrapper,
+.ec-size .ec-store .product-details-module__content-container,
+.ec-size .ec-store .product-details-module__content-inner,
+.ec-size .ec-store .product-details__product-description,
+.ec-size .ec-store [class*="product-details-module__content"],
+.ec-size .ec-store [class*="product-details__product-description"] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  content-visibility: visible !important;
+}
+.ec-size .ec-store .product-details-module__content::before,
+.ec-size .ec-store .product-details-module__content::after,
+.ec-size .ec-store .product-details-module__content--collapsed::before,
+.ec-size .ec-store .product-details-module__content--collapsed::after,
+.ec-size .ec-store .product-details-module__content-wrapper::before,
+.ec-size .ec-store .product-details-module__content-wrapper::after,
+.ec-size .ec-store .product-details__product-description::before,
+.ec-size .ec-store .product-details__product-description::after,
+.ec-size .ec-store [class*="product-details-module__content"]::before,
+.ec-size .ec-store [class*="product-details-module__content"]::after {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  background: none !important;
+  background-image: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  pointer-events: none !important;
+}
+.ec-size .ec-store .product-details-module__btn-more,
+.ec-size .ec-store .product-details-module__btn-less,
+.ec-size .ec-store [class*="product-details-module__btn-more"],
+.ec-size .ec-store [class*="product-details-module__btn-less"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+}
+/* ============================================================
+   PARTNERS MATTRESS WRAPPER PROTECTION
+   Scoped wrapper: .pmx-root
+============================================================ */
+.ec-size .ec-store .product-details-module__content .pmx-root,
+.ec-size .ec-store .product-details-module__content--collapsed .pmx-root,
+.ec-size .ec-store .product-details__product-description .pmx-root,
+.ec-size .ec-store [class*="product-details-module__content"] .pmx-root {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  content-visibility: visible !important;
+}
+</style><style>
+@import url('https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap');
+/* ============================================================
+   PARTNERS MATTRESS
+   Approved architecture with BIO SUPPORT Topper light colour system
+   Main ink: #203B53
+   Secondary ink: #4E657A
+   Light page backgrounds: #E8F0F5 / #F2F7FA
+   White cards: #FFFFFF
+   Deep blue controls: #1C5E82 / #123F60
+   Scoped wrapper: .pmx-root
+   No JavaScript. No body/html styling. Ecwid-safe.
+============================================================ */
+.pmx-root {
+  --pmx-accent: #1C5E82;
+  --pmx-accent-bright: #2B7FA2;
+  --pmx-accent-soft: #A8DCE8;
+  --pmx-accent-pale: #EAF6FA;
+  --pmx-bg: #E8F0F5;
+  --pmx-bg-lift: #F2F7FA;
+  --pmx-bg-card: #FFFFFF;
+  --pmx-bg-card-2: #F8FBFD;
+  --pmx-bg-deep: #DDE8EF;
+  --pmx-bg-nav: #DCE9F0;
+  --pmx-white: #203B53;
+  --pmx-white-soft: #4E657A;
+  --pmx-white-mid: #63798C;
+  --pmx-white-muted: #7A8FA0;
+  --pmx-line: rgba(32,59,83,.15);
+  --pmx-line-strong: rgba(32,59,83,.27);
+  --pmx-line-accent: rgba(28,94,130,.40);
+  --pmx-shadow-sm: 0 3px 12px rgba(32,59,83,.09);
+  --pmx-shadow-md: 0 10px 28px rgba(32,59,83,.13);
+  --pmx-shadow-lg: 0 18px 46px rgba(32,59,83,.16);
+  --pmx-font: 'Chillax', 'Helvetica Neue', Arial, sans-serif;
+  --pmx-s1: .375rem;
+  --pmx-s2: .75rem;
+  --pmx-s3: 1.25rem;
+  --pmx-s4: 2rem;
+  --pmx-s5: 3rem;
+  --pmx-s6: 4rem;
+  --pmx-r: 12px;
+  --pmx-rl: 18px;
+  font-family: var(--pmx-font);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--pmx-white);
+  background: var(--pmx-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.pmx-root *,
+.pmx-root *::before,
+.pmx-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.pmx-root a {
+  text-decoration: none;
+}
+.pmx-root img,
+.pmx-root video,
+.pmx-root iframe {
+  max-width: 100%;
+}
+.pmx-root .pmx-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--pmx-s4);
+}
+.pmx-root .pmx-section {
+  padding: var(--pmx-s6) 0;
+  background: var(--pmx-bg);
+  scroll-margin-top: 24px;
+}
+.pmx-root .pmx-section--lift {
+  background: var(--pmx-bg-lift);
+}
+.pmx-root .pmx-over {
+  font-family: var(--pmx-font);
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--pmx-accent-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: var(--pmx-s3);
+  font-weight: 700;
+}
+.pmx-root .pmx-over::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--pmx-accent);
+  display: inline-block;
+}
+.pmx-root .pmx-title {
+  font-family: var(--pmx-font);
+  font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  color: var(--pmx-white);
+  line-height: 1.12;
+  margin-bottom: var(--pmx-s3);
+  letter-spacing: -.015em;
+}
+.pmx-root .pmx-sub {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--pmx-white-soft);
+  max-width: 760px;
+}
+.pmx-root .pmx-prose {
+  font-size: 1.02rem;
+  line-height: 1.82;
+  color: var(--pmx-white-soft);
+}
+.pmx-root .pmx-prose p {
+  margin-bottom: var(--pmx-s3);
+}
+.pmx-root .pmx-prose p:last-child {
+  margin-bottom: 0;
+}
+.pmx-root .pmx-prose strong {
+  color: var(--pmx-white);
+  font-weight: 700;
+}
+.pmx-root .pmx-prose h4 {
+  font-family: var(--pmx-font);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--pmx-white);
+  margin: var(--pmx-s4) 0 var(--pmx-s1);
+}
+/* ============================================================
+   HERO
+============================================================ */
+.pmx-root .pmx-hero {
+  background: var(--pmx-bg);
+  padding: 0;
+}
+.pmx-root .pmx-hero-card {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--pmx-s4) var(--pmx-s5);
+  background:
+    radial-gradient(circle at 84% 12%, rgba(0,249,255,.16), transparent 36%),
+    linear-gradient(135deg, #171A1B 0%, #101314 58%, #252A2B 100%);
+  color: var(--pmx-white);
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+  box-shadow: var(--pmx-shadow-lg);
+}
+/* NAVIGATION */
+.pmx-root .pmx-nav {
+  padding: 1rem 0 1.1rem;
+  border-bottom: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .65rem;
+}
+.pmx-root .pmx-nav a,
+.pmx-root .pmx-nav a:link,
+.pmx-root .pmx-nav a:visited {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: .72rem .75rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.22);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-family: var(--pmx-font);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.pmx-root .pmx-nav a:hover {
+  background: rgba(0,156,174,.24);
+  border-color: rgba(0,249,255,.72);
+  transform: translateY(-1px);
+}
+/* HERO MAIN */
+.pmx-root .pmx-hero-main {
+  position: relative;
+  z-index: 2;
+  padding-top: var(--pmx-s5);
+}
+.pmx-root .pmx-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--pmx-s2);
+  margin-bottom: var(--pmx-s3);
+}
+.pmx-root .pmx-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pmx-accent-bright);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 5px rgba(0,249,255,.14);
+}
+.pmx-root .pmx-hero-over {
+  font-family: var(--pmx-font);
+  font-size: .7rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.80);
+  font-weight: 700;
+}
+.pmx-root .pmx-logo-text {
+  font-family: var(--pmx-font);
+  font-size: clamp(2.35rem, 6vw, 4.05rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: var(--pmx-s3);
+  letter-spacing: -.045em;
+  display: block;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.pmx-root .pmx-h1 {
+  font-family: var(--pmx-font);
+  font-size: clamp(1.45rem, 2.55vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  margin-bottom: var(--pmx-s3);
+  letter-spacing: -.02em;
+  max-width: 760px;
+}
+.pmx-root .pmx-intro {
+  font-size: 1.05rem;
+  line-height: 1.82;
+  color: rgba(255,255,255,.92) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.92) !important;
+  margin-bottom: var(--pmx-s4);
+  max-width: 800px;
+}
+.pmx-root .pmx-intro strong {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700;
+}
+/* HERO SYSTEM VISUAL */
+.pmx-root .pmx-system-visual {
+  width: 100%;
+  margin-bottom: var(--pmx-s4);
+  background: rgba(255,255,255,.07);
+  border: 1.5px solid rgba(255,255,255,.20);
+  border-radius: 22px;
+  padding: var(--pmx-s3);
+  box-shadow: var(--pmx-shadow-md);
+}
+.pmx-root .pmx-system-label {
+  font-family: var(--pmx-font);
+  font-size: .68rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.72);
+  font-weight: 700;
+  margin-bottom: .85rem;
+}
+.pmx-root .pmx-system-topper {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .8rem 1rem;
+  border-radius: 14px;
+  background: rgba(0,156,174,.22);
+  border: 1.5px solid rgba(0,249,255,.62);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.pmx-root .pmx-system-topper small {
+  color: var(--pmx-white-mid);
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.pmx-root .pmx-system-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.pmx-root .pmx-system-side {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .35rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.20);
+}
+.pmx-root .pmx-system-side strong {
+  color: #FFFFFF;
+  font-size: 1.02rem;
+}
+.pmx-root .pmx-system-side span {
+  color: var(--pmx-white-mid);
+  font-size: .84rem;
+  line-height: 1.4;
+}
+/* HERO INFO PREVIEW */
+.pmx-root .pmx-hero-info {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1.5px solid rgba(255,255,255,.20);
+  border-radius: 22px;
+  padding: var(--pmx-s3);
+  margin-bottom: var(--pmx-s3);
+  box-shadow: var(--pmx-shadow-md);
+}
+.pmx-root .pmx-hero-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.pmx-root .pmx-hero-info-item {
+  display: grid;
+  grid-template-columns: minmax(105px, .36fr) minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  min-height: 76px;
+  padding: .95rem 1rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16);
+}
+.pmx-root .pmx-hero-info-label {
+  font-family: var(--pmx-font);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--pmx-accent-bright);
+  font-weight: 700;
+}
+.pmx-root .pmx-hero-info-value {
+  font-family: var(--pmx-font);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.pmx-root .pmx-hero-info-value small {
+  display: block;
+  margin-top: .18rem;
+  font-size: .78rem;
+  line-height: 1.25;
+  color: var(--pmx-white-mid);
+  font-weight: 600;
+}
+/* HERO FIRMNESS */
+.pmx-root .pmx-hero-panel {
+  width: 100%;
+  background: rgba(255,255,255,.07);
+  border: 1.5px solid rgba(255,255,255,.20);
+  border-radius: 22px;
+  padding: var(--pmx-s3);
+  margin-bottom: var(--pmx-s3);
+  box-shadow: var(--pmx-shadow-md);
+}
+.pmx-root .pmx-hero-panel-title {
+  font-family: var(--pmx-font);
+  font-size: .7rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.74);
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.pmx-root .pmx-hero-combos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.pmx-root .pmx-hero-combo {
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  gap: .9rem;
+  padding: 1rem;
+  border-radius: 15px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+}
+.pmx-root .pmx-hero-combo-line {
+  width: 6px;
+  height: 100%;
+  min-height: 76px;
+  border-radius: 999px;
+  background: var(--pmx-accent);
+  box-shadow: 0 0 0 5px rgba(0,156,174,.15);
+}
+.pmx-root .pmx-hero-combo-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .7rem;
+}
+.pmx-root .pmx-hero-combo-name {
+  font-size: clamp(1.03rem, 2vw, 1.25rem);
+  line-height: 1.22;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.pmx-root .pmx-hero-combo-meta {
+  font-size: .78rem;
+  line-height: 1.38;
+  color: var(--pmx-white-mid);
+  font-weight: 600;
+}
+/* HERO COVER FINISH */
+.pmx-root .pmx-hero-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+.pmx-root .pmx-hero-cover-item {
+  min-height: 86px;
+  padding: .9rem 1rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.17);
+}
+.pmx-root .pmx-hero-cover-name {
+  color: #FFFFFF;
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: .25rem;
+}
+.pmx-root .pmx-hero-cover-desc {
+  color: var(--pmx-white-mid);
+  font-size: .78rem;
+  line-height: 1.38;
+  font-weight: 600;
+}
+/* HERO BOTTOM */
+.pmx-root .pmx-hero-bottom {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .75rem;
+}
+.pmx-root .pmx-hero-bottom-item {
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: minmax(110px, .34fr) minmax(0, 1fr);
+  gap: .7rem;
+  align-items: center;
+  padding: .8rem .95rem;
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.17);
+}
+.pmx-root .pmx-hero-bottom-label {
+  font-size: .58rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--pmx-accent-bright);
+  font-weight: 700;
+}
+.pmx-root .pmx-hero-bottom-value {
+  font-size: .92rem;
+  line-height: 1.28;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+/* KEY BAR */
+.pmx-root .pmx-keybar {
+  background: var(--pmx-bg-nav);
+  border-top: 1px solid var(--pmx-line);
+  border-bottom: 1px solid var(--pmx-line);
+  padding: 1.25rem 0 1.35rem;
+}
+.pmx-root .pmx-keybar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--pmx-s4);
+}
+.pmx-root .pmx-keybar-title {
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--pmx-white);
+  font-weight: 700;
+  margin-bottom: .8rem;
+}
+.pmx-root .pmx-keybar-grid {
+  display: grid;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(225px, 1fr);
+  gap: .65rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: .25rem;
+  scrollbar-width: thin;
+}
+.pmx-root .pmx-keybar-item,
+.pmx-root .pmx-keybar-item:link,
+.pmx-root .pmx-keybar-item:visited {
+  scroll-snap-align: start;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 700;
+  font-size: .88rem;
+  line-height: 1.35;
+  background: var(--pmx-bg-card) !important;
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-r);
+  padding: .72rem .9rem;
+  white-space: normal;
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-keybar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pmx-accent);
+  box-shadow: 0 0 0 4px rgba(0,156,174,.14);
+  flex: 0 0 auto;
+}
+/* ============================================================
+   DETAILS
+============================================================ */
+.pmx-root details {
+  border-bottom: 1.5px solid var(--pmx-line);
+  overflow: hidden;
+}
+.pmx-root summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pmx-s3) 0;
+  cursor: pointer;
+  gap: var(--pmx-s3);
+  font-family: var(--pmx-font);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pmx-white);
+  line-height: 1.3;
+}
+.pmx-root summary::-webkit-details-marker {
+  display: none;
+}
+.pmx-root summary::marker {
+  display: none;
+}
+.pmx-root .pmx-arr {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  border: 1.5px solid rgba(0,249,255,.62);
+  border-radius: 50%;
+  position: relative;
+  transition: transform .25s ease, background .25s ease;
+  flex-shrink: 0;
+}
+.pmx-root .pmx-arr::before,
+.pmx-root .pmx-arr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--pmx-accent-bright);
+  transform: translate(-50%, -50%);
+}
+.pmx-root .pmx-arr::before {
+  width: 7px;
+  height: 1.5px;
+}
+.pmx-root .pmx-arr::after {
+  width: 1.5px;
+  height: 7px;
+}
+.pmx-root details[open] > summary .pmx-arr {
+  transform: rotate(45deg);
+  background: rgba(0,156,174,.14);
+}
+.pmx-root .pmx-dbody {
+  padding: var(--pmx-s2) 0 var(--pmx-s4);
+}
+/* ============================================================
+   SHARED CARDS
+============================================================ */
+.pmx-root .pmx-row-cards,
+.pmx-root .pmx-combo-cards,
+.pmx-root .pmx-size-cards,
+.pmx-root .pmx-zone-grid {
+  display: grid;
+  gap: var(--pmx-s2);
+}
+.pmx-root .pmx-row-cards {
+  grid-template-columns: 1fr;
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-row-card {
+  display: grid;
+  grid-template-columns: minmax(190px, .34fr) minmax(0, 1fr);
+  gap: var(--pmx-s4);
+  align-items: start;
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-left: 4px solid var(--pmx-accent);
+  border-radius: var(--pmx-r);
+  padding: var(--pmx-s4);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-row-card h4 {
+  font-size: 1.14rem;
+  color: var(--pmx-white);
+  line-height: 1.25;
+}
+.pmx-root .pmx-row-card p {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--pmx-white-soft);
+  font-weight: 500;
+}
+.pmx-root .pmx-callout {
+  font-size: 1.03rem;
+  font-weight: 700;
+  color: var(--pmx-white);
+  line-height: 1.7;
+  padding: var(--pmx-s4);
+  background: var(--pmx-bg-card);
+  border-left: 4px solid var(--pmx-accent);
+  border-radius: 0 var(--pmx-r) var(--pmx-r) 0;
+  box-shadow: var(--pmx-shadow-sm);
+  margin: var(--pmx-s3) 0;
+}
+/* ============================================================
+   FIRMNESS
+============================================================ */
+.pmx-root .pmx-combo-cards {
+  grid-template-columns: 1fr;
+  margin: var(--pmx-s4) 0;
+}
+.pmx-root .pmx-combo-card {
+  display: grid;
+  grid-template-columns: minmax(185px, .36fr) minmax(0, 1fr);
+  gap: var(--pmx-s3);
+  align-items: center;
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-left: 4px solid var(--pmx-accent);
+  border-radius: var(--pmx-r);
+  padding: var(--pmx-s4);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-combo-card h4 {
+  font-size: 1.26rem;
+  color: var(--pmx-white);
+  line-height: 1.15;
+  margin-bottom: .25rem;
+}
+.pmx-root .pmx-combo-tag {
+  font-size: .9rem;
+  color: var(--pmx-accent-bright);
+  font-weight: 700;
+}
+.pmx-root .pmx-combo-copy {
+  font-size: 1.02rem;
+  color: var(--pmx-white-soft);
+  font-weight: 600;
+  line-height: 1.58;
+}
+.pmx-root .pmx-firmness-law {
+  margin-top: var(--pmx-s4);
+  border: 1px solid var(--pmx-line-accent);
+  border-radius: var(--pmx-rl);
+  background: linear-gradient(145deg, rgba(0,156,174,.15), rgba(255,255,255,.04));
+  overflow: hidden;
+  box-shadow: var(--pmx-shadow-md);
+}
+.pmx-root .pmx-firmness-law summary {
+  padding: var(--pmx-s4);
+}
+.pmx-root .pmx-firmness-law .pmx-dbody {
+  padding: 0 var(--pmx-s4) var(--pmx-s4);
+}
+/* ============================================================
+   SIZES
+============================================================ */
+.pmx-root .pmx-size-cards {
+  grid-template-columns: 1fr 1fr;
+  margin: var(--pmx-s4) 0;
+}
+.pmx-root .pmx-size-card {
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-top: 3px solid var(--pmx-accent);
+  border-radius: var(--pmx-r);
+  padding: var(--pmx-s4);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-size-card h4 {
+  font-size: 1.55rem;
+  color: var(--pmx-white);
+  margin-bottom: .5rem;
+}
+.pmx-root .pmx-size-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--pmx-white-soft);
+}
+.pmx-root .pmx-size-menu {
+  margin-top: var(--pmx-s3);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-rl);
+  background: var(--pmx-bg-card);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-size-menu summary {
+  padding: var(--pmx-s3) var(--pmx-s4);
+}
+.pmx-root .pmx-size-menu .pmx-dbody {
+  padding: 0 var(--pmx-s4) var(--pmx-s4);
+}
+.pmx-root .pmx-size-groups {
+  display: grid;
+  gap: .9rem;
+}
+.pmx-root .pmx-size-group {
+  background: var(--pmx-bg-deep);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-r);
+  overflow: hidden;
+}
+.pmx-root .pmx-size-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding: .85rem 1rem;
+  background: rgba(0,156,174,.14);
+  border-bottom: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-size-group-title {
+  color: var(--pmx-accent-bright);
+  font-size: .72rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.pmx-root .pmx-size-group-range {
+  color: var(--pmx-white-mid);
+  font-size: .78rem;
+  font-weight: 600;
+}
+.pmx-root .pmx-size-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+}
+.pmx-root .pmx-size-item {
+  padding: .9rem 1rem;
+  border-right: 1px solid var(--pmx-line);
+  border-bottom: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-size-name {
+  color: var(--pmx-white);
+  font-size: .92rem;
+  font-weight: 700;
+  margin-bottom: .16rem;
+}
+.pmx-root .pmx-size-dim {
+  color: var(--pmx-white-mid);
+  font-size: .8rem;
+  font-weight: 600;
+}
+/* ============================================================
+   STRUCTURE AND COVER FINISH
+============================================================ */
+.pmx-root .pmx-structure-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--pmx-s3);
+  align-items: stretch;
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-rl);
+  padding: var(--pmx-s4);
+  box-shadow: var(--pmx-shadow-sm);
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-bridge {
+  background: var(--pmx-bg-deep);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-r);
+  padding: var(--pmx-s3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .65rem;
+}
+.pmx-root .pmx-bridge-topper {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(0,249,255,.65);
+  border-radius: 10px;
+  background: rgba(0,156,174,.18);
+  color: var(--pmx-white);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pmx-root .pmx-bridge-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem;
+}
+.pmx-root .pmx-bridge-half {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: .75rem;
+  border: 1px solid var(--pmx-line-strong);
+  border-radius: 10px;
+  background: rgba(255,255,255,.07);
+  color: var(--pmx-white);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.pmx-root .pmx-structure-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .8rem;
+}
+.pmx-root .pmx-structure-copy h4 {
+  color: var(--pmx-white);
+  font-size: 1.28rem;
+}
+.pmx-root .pmx-structure-copy p {
+  color: var(--pmx-white-soft);
+  font-size: 1rem;
+  line-height: 1.68;
+}
+.pmx-root .pmx-structure-points {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.pmx-root .pmx-structure-point {
+  padding: 1rem;
+  border-radius: var(--pmx-r);
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--pmx-line);
+  border-left: 3px solid var(--pmx-accent);
+  color: var(--pmx-white-soft);
+  font-size: .93rem;
+  line-height: 1.55;
+}
+.pmx-root .pmx-structure-point strong {
+  display: block;
+  color: var(--pmx-white);
+  margin-bottom: .25rem;
+}
+/* COVER FINISH OPTIONS */
+.pmx-root .pmx-finish-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pmx-s2);
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-finish-card {
+  display: grid;
+  grid-template-columns: minmax(230px, .38fr) minmax(0, 1fr);
+  gap: var(--pmx-s4);
+  align-items: center;
+  padding: var(--pmx-s4);
+  border-radius: var(--pmx-rl);
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-finish-card--recommended {
+  border-color: rgba(0,249,255,.58);
+  box-shadow: 0 12px 30px rgba(0,156,174,.14);
+}
+.pmx-root .pmx-finish-side {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+.pmx-root .pmx-finish-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: .28rem .7rem;
+  border-radius: 8px;
+  background: var(--pmx-accent);
+  color: #101314;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.pmx-root .pmx-finish-num {
+  color: var(--pmx-accent-bright);
+  font-size: .68rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.pmx-root .pmx-finish-title {
+  color: var(--pmx-white);
+  font-size: 1.05rem;
+  line-height: 1.32;
+  font-weight: 700;
+}
+.pmx-root .pmx-finish-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.pmx-root .pmx-finish-topper {
+  height: 12px;
+  border-radius: 6px;
+  background: rgba(0,156,174,.42);
+  border: 1.5px solid rgba(0,249,255,.72);
+}
+.pmx-root .pmx-finish-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .4rem;
+  height: 46px;
+}
+.pmx-root .pmx-finish-half {
+  border-radius: 7px;
+  border: 1px solid var(--pmx-line-strong);
+  background: rgba(255,255,255,.08);
+}
+.pmx-root .pmx-finish-shared {
+  height: 46px;
+  border-radius: 7px;
+  border: 1px solid var(--pmx-line-strong);
+  background: rgba(255,255,255,.08);
+  position: relative;
+}
+.pmx-root .pmx-finish-shared::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--pmx-line-strong);
+}
+.pmx-root .pmx-finish-full {
+  height: 62px;
+  border-radius: 7px;
+  border: 1px solid var(--pmx-line-strong);
+  background: rgba(255,255,255,.06);
+  padding: .25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+.pmx-root .pmx-finish-full-top {
+  flex: .7;
+  border-radius: 4px;
+  background: rgba(0,156,174,.26);
+  border: 1px solid rgba(0,249,255,.42);
+}
+.pmx-root .pmx-finish-full-pair {
+  flex: 1.3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .2rem;
+}
+.pmx-root .pmx-finish-full-half {
+  border-radius: 4px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-airflow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .6rem;
+  padding: .7rem .85rem;
+  border: 1px solid rgba(0,249,255,.34);
+  border-radius: 10px;
+  background: rgba(0,156,174,.08);
+  color: var(--pmx-white);
+  font-size: .8rem;
+  font-weight: 700;
+}
+.pmx-root .pmx-airflow-dots {
+  display: flex;
+  gap: .5rem;
+}
+.pmx-root .pmx-airflow-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,.38);
+  background: transparent;
+}
+.pmx-root .pmx-airflow-dots span.on {
+  background: var(--pmx-accent);
+  border-color: var(--pmx-accent-bright);
+}
+.pmx-root .pmx-finish-list {
+  list-style: none;
+  display: grid;
+  gap: .55rem;
+}
+.pmx-root .pmx-finish-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: var(--pmx-white-soft);
+  font-size: .96rem;
+  line-height: 1.5;
+}
+.pmx-root .pmx-finish-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55rem;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--pmx-accent-bright);
+  border-bottom: 2px solid var(--pmx-accent-bright);
+  transform: rotate(-45deg);
+}
+/* ============================================================
+   COVER MODULE
+============================================================ */
+.pmx-root .pmx-cover-module {
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-cover-viewer {
+  --pcv-bg: #0C1011;
+  --pcv-bg-soft: #151B1C;
+  width: 100%;
+  background:
+    radial-gradient(circle at top right, rgba(0,156,174,.22), transparent 42%),
+    linear-gradient(145deg, var(--pcv-bg), #080A0B);
+  color: var(--pmx-white);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--pmx-shadow-lg);
+  border: 1px solid rgba(0,249,255,.26);
+  overflow: hidden;
+}
+.pmx-root .pmx-cover-viewer input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pmx-root .pmx-cover-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .75fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.pmx-root .pmx-cover-frame {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0E1213;
+  border: 1px solid rgba(255,255,255,.16);
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.035);
+  line-height: 0;
+  font-size: 0;
+}
+.pmx-root .pmx-cover-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  overflow: hidden;
+  background: #0E1213;
+  border-radius: inherit;
+  transition: opacity .35s ease;
+}
+.pmx-root .pmx-cover-slide img {
+  position: absolute;
+  inset: 0;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  transform: scale(1.05);
+  border-radius: inherit;
+}
+.pmx-root #pmx-cover-1:checked ~ .pmx-cover-body .pmx-cover-frame .pmx-cover-slide:nth-child(1),
+.pmx-root #pmx-cover-2:checked ~ .pmx-cover-body .pmx-cover-frame .pmx-cover-slide:nth-child(2),
+.pmx-root #pmx-cover-3:checked ~ .pmx-cover-body .pmx-cover-frame .pmx-cover-slide:nth-child(3),
+.pmx-root #pmx-cover-4:checked ~ .pmx-cover-body .pmx-cover-frame .pmx-cover-slide:nth-child(4) {
+  opacity: 1;
+}
+.pmx-root .pmx-cover-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.pmx-root .pmx-cover-copy {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  background: var(--pcv-bg-soft);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pmx-root .pmx-cover-text {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.pmx-root #pmx-cover-1:checked ~ .pmx-cover-body .pmx-cover-copy .pmx-cover-text:nth-child(1),
+.pmx-root #pmx-cover-2:checked ~ .pmx-cover-body .pmx-cover-copy .pmx-cover-text:nth-child(2),
+.pmx-root #pmx-cover-3:checked ~ .pmx-cover-body .pmx-cover-copy .pmx-cover-text:nth-child(3),
+.pmx-root #pmx-cover-4:checked ~ .pmx-cover-body .pmx-cover-copy .pmx-cover-text:nth-child(4) {
+  opacity: 1;
+}
+.pmx-root .pmx-cover-text strong {
+  display: block;
+  color: var(--pmx-white);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.22;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.pmx-root .pmx-cover-text span {
+  display: block;
+  color: var(--pmx-white-soft);
+  font-size: clamp(.96rem, 1.45vw, 1.06rem);
+  line-height: 1.5;
+  font-weight: 600;
+}
+.pmx-root .pmx-cover-tabs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+.pmx-root .pmx-cover-tabs label {
+  min-height: 58px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid rgba(0,249,255,.48);
+  background: rgba(255,255,255,.035);
+  color: var(--pmx-white-soft);
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 9px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.pmx-root .pmx-cover-tabs label:hover {
+  background: rgba(0,156,174,.12);
+  color: var(--pmx-white);
+  border-color: var(--pmx-accent-bright);
+  transform: translateY(-1px);
+}
+.pmx-root #pmx-cover-1:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-1"],
+.pmx-root #pmx-cover-2:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-2"],
+.pmx-root #pmx-cover-3:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-3"],
+.pmx-root #pmx-cover-4:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-4"] {
+  background: rgba(0,156,174,.22);
+  color: var(--pmx-white);
+  border-color: var(--pmx-accent-bright);
+  box-shadow: inset 0 0 0 1px rgba(0,249,255,.16);
+}
+.pmx-root .pmx-cover-menus {
+  display: grid;
+  gap: var(--pmx-s2);
+  margin-top: var(--pmx-s3);
+}
+.pmx-root .pmx-cover-menu {
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-r);
+  overflow: hidden;
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-cover-menu details {
+  border-bottom: none;
+}
+.pmx-root .pmx-cover-menu summary {
+  padding: var(--pmx-s3) var(--pmx-s4);
+}
+.pmx-root .pmx-cover-menu-title {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.pmx-root .pmx-cover-menu-title strong {
+  color: var(--pmx-white);
+  font-size: 1.02rem;
+}
+.pmx-root .pmx-cover-menu-tag {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--pmx-accent-bright);
+}
+.pmx-root .pmx-cover-menu-body {
+  padding: var(--pmx-s2) var(--pmx-s4) var(--pmx-s3);
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--pmx-white-soft);
+  border-top: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-cover-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: var(--pmx-s3);
+}
+.pmx-root .pmx-cover-fact {
+  padding: 1rem;
+  border-radius: var(--pmx-r);
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-cover-fact strong {
+  display: block;
+  color: var(--pmx-accent-bright);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .35rem;
+}
+.pmx-root .pmx-cover-fact span {
+  color: var(--pmx-white-soft);
+  font-size: .93rem;
+  line-height: 1.5;
+}
+/* ============================================================
+   PROOF VIDEO CARD
+============================================================ */
+.pmx-root .pmx-proof-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+  gap: var(--pmx-s4);
+  align-items: center;
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-left: 4px solid var(--pmx-accent);
+  border-radius: var(--pmx-rl);
+  padding: var(--pmx-s4);
+  box-shadow: var(--pmx-shadow-sm);
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-proof-card h4 {
+  font-size: 1.28rem;
+  color: var(--pmx-white);
+  margin-bottom: var(--pmx-s2);
+}
+.pmx-root .pmx-proof-card p {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--pmx-white-soft);
+}
+.pmx-root .pmx-proof-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--pmx-bg-deep);
+  border: 1px solid var(--pmx-line);
+}
+.pmx-root .pmx-proof-video video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+  background: var(--pmx-bg-deep) !important;
+  pointer-events: none;
+}
+/* ============================================================
+   ZONES
+============================================================ */
+.pmx-root .pmx-zone-image {
+  width: 100%;
+  margin-top: var(--pmx-s4);
+  border-radius: var(--pmx-rl);
+  overflow: hidden;
+  background: var(--pmx-bg-deep);
+  border: 1px solid var(--pmx-line);
+  box-shadow: var(--pmx-shadow-md);
+}
+.pmx-root .pmx-zone-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: var(--pmx-bg-deep);
+}
+.pmx-root .pmx-zone-grid {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-zone-card {
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-top: 3px solid var(--pmx-accent);
+  border-radius: var(--pmx-r);
+  padding: var(--pmx-s3) var(--pmx-s2);
+  text-align: center;
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-zone-card span {
+  font-size: .7rem;
+  letter-spacing: .08em;
+  color: var(--pmx-accent-bright);
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 700;
+}
+.pmx-root .pmx-zone-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pmx-white);
+  margin-bottom: .2rem;
+}
+.pmx-root .pmx-zone-card p {
+  font-size: .9rem;
+  color: var(--pmx-white-soft);
+  line-height: 1.4;
+}
+/* ============================================================
+   CERTIFICATIONS
+============================================================ */
+.pmx-root .pmx-cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-cert-card {
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .75rem;
+  text-align: center;
+  padding: 1rem;
+  border-radius: var(--pmx-r);
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-cert-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(0,156,174,.14);
+  border: 1px solid rgba(0,249,255,.42);
+  position: relative;
+}
+.pmx-root .pmx-cert-mark::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid var(--pmx-accent-bright);
+  border-bottom: 2px solid var(--pmx-accent-bright);
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.pmx-root .pmx-cert-card h4 {
+  color: var(--pmx-white);
+  font-size: .92rem;
+  line-height: 1.28;
+}
+.pmx-root .pmx-cert-card p {
+  color: var(--pmx-white-mid);
+  font-size: .78rem;
+  line-height: 1.42;
+}
+/* ============================================================
+   WARRANTY, GIFT AND CTA
+============================================================ */
+.pmx-root .pmx-warranty-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--pmx-s2);
+  margin-top: var(--pmx-s4);
+}
+.pmx-root .pmx-warranty-card {
+  background: var(--pmx-bg-card);
+  border: 1px solid var(--pmx-line);
+  border-radius: var(--pmx-rl);
+  padding: var(--pmx-s5);
+  text-align: center;
+  box-shadow: var(--pmx-shadow-sm);
+}
+.pmx-root .pmx-warranty-card--accent {
+  background: linear-gradient(145deg, #2D3334, #202425);
+  border-color: rgba(0,249,255,.46);
+}
+.pmx-root .pmx-warranty-value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--pmx-white);
+  line-height: 1;
+  margin-bottom: .25rem;
+}
+.pmx-root .pmx-warranty-label {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--pmx-accent-bright);
+  margin-bottom: var(--pmx-s2);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pmx-root .pmx-warranty-card p {
+  color: var(--pmx-white-soft);
+  font-size: .96rem;
+  line-height: 1.6;
+}
+.pmx-root .pmx-cta {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(0,249,255,.14), transparent 36%),
+    linear-gradient(135deg, #171A1B 0%, #101314 60%, #252A2B 100%);
+  padding: var(--pmx-s6) var(--pmx-s4);
+  text-align: center;
+}
+.pmx-root .pmx-cta h3 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin-bottom: var(--pmx-s3);
+}
+.pmx-root .pmx-cta p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--pmx-white-soft);
+  max-width: 620px;
+  margin: 0 auto var(--pmx-s4);
+}
+.pmx-root .pmx-cta-btns {
+  display: flex;
+  gap: var(--pmx-s2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.pmx-root .pmx-btn,
+.pmx-root .pmx-btn:link,
+.pmx-root .pmx-btn:visited {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .9rem 1.6rem;
+  border-radius: 12px;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none !important;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+.pmx-root .pmx-btn--accent,
+.pmx-root .pmx-btn--accent:link,
+.pmx-root .pmx-btn--accent:visited {
+  background: var(--pmx-accent) !important;
+  color: #101314 !important;
+  -webkit-text-fill-color: #101314 !important;
+  border: 1px solid var(--pmx-accent);
+}
+.pmx-root .pmx-btn--outline,
+.pmx-root .pmx-btn--outline:link,
+.pmx-root .pmx-btn--outline:visited {
+  background: rgba(255,255,255,.04) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.48);
+}
+.pmx-root .pmx-btn:hover {
+  transform: translateY(-2px);
+}
+/* BACK TO TOP */
+.pmx-root .pmx-back-top,
+.pmx-root .pmx-back-top:link,
+.pmx-root .pmx-back-top:visited {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: var(--pmx-bg-deep) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--pmx-shadow-md);
+  border: 1px solid rgba(0,249,255,.42);
+  opacity: 1 !important;
+}
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 900px) {
+  .pmx-root .pmx-nav-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pmx-root .pmx-proof-card {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-keybar-grid {
+    grid-auto-columns: minmax(215px, 44vw);
+  }
+  .pmx-root .pmx-cover-body {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, .7fr);
+  }
+  .pmx-root .pmx-zone-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .pmx-root .pmx-nav-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pmx-root .pmx-hero-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-hero-combos,
+  .pmx-root .pmx-hero-cover-grid {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-hero-combo {
+    min-height: 94px;
+  }
+  .pmx-root .pmx-finish-card {
+    grid-template-columns: minmax(210px, .42fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 680px) {
+  .pmx-root .pmx-size-cards,
+  .pmx-root .pmx-warranty-row,
+  .pmx-root .pmx-structure-card {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-row-card,
+  .pmx-root .pmx-combo-card,
+  .pmx-root .pmx-finish-card {
+    grid-template-columns: 1fr;
+    gap: var(--pmx-s2);
+  }
+  .pmx-root .pmx-structure-points {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-cover-body {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-cover-frame {
+    width: min(100%, 430px);
+  }
+  .pmx-root .pmx-cover-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pmx-root .pmx-cover-facts {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .pmx-root {
+    font-size: 16px;
+  }
+  .pmx-root .pmx-wrap,
+  .pmx-root .pmx-hero-card,
+  .pmx-root .pmx-keybar-inner {
+    padding-left: var(--pmx-s3);
+    padding-right: var(--pmx-s3);
+  }
+  .pmx-root .pmx-hero-card {
+    border-radius: 0 0 22px 22px;
+    padding-bottom: var(--pmx-s4);
+  }
+  .pmx-root .pmx-logo-text {
+    font-size: clamp(1.72rem, 8vw, 2.25rem);
+    letter-spacing: -0.05em;
+  }
+  .pmx-root .pmx-h1 {
+    font-size: clamp(1.25rem, 6vw, 1.65rem);
+  }
+  .pmx-root .pmx-intro {
+    font-size: .96rem;
+    line-height: 1.72;
+  }
+  .pmx-root .pmx-nav-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pmx-root .pmx-nav a {
+    min-height: 44px;
+    font-size: .8rem;
+    padding: .65rem .55rem;
+  }
+  .pmx-root .pmx-system-pair {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-hero-info-item {
+    grid-template-columns: minmax(88px, .35fr) minmax(0, 1fr);
+    min-height: 64px;
+    padding: .78rem .82rem;
+  }
+  .pmx-root .pmx-hero-bottom {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-hero-bottom-item {
+    grid-template-columns: minmax(92px, .34fr) minmax(0, 1fr);
+  }
+  .pmx-root .pmx-keybar-grid {
+    grid-auto-columns: minmax(190px, 78vw);
+  }
+  .pmx-root .pmx-size-table {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pmx-root .pmx-cert-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pmx-root .pmx-back-top,
+  .pmx-root .pmx-back-top:link,
+  .pmx-root .pmx-back-top:visited {
+    left: 12px;
+    bottom: 12px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 390px) {
+  .pmx-root .pmx-logo-text {
+    font-size: clamp(1.48rem, 7.2vw, 1.86rem);
+    letter-spacing: -0.05em;
+  }
+  .pmx-root .pmx-cover-tabs {
+    grid-template-columns: 1fr;
+  }
+  .pmx-root .pmx-size-table {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================================
+   BIO SUPPORT TOPPER LIGHT PALETTE
+   Visual reference: light blue page, white cards, navy text,
+   deep blue controls and soft blue-grey borders.
+   Structure and content remain unchanged.
+============================================================ */
+.pmx-root {
+  color: var(--pmx-white);
+  background: var(--pmx-bg);
+}
+.pmx-root .pmx-section {
+  background: var(--pmx-bg);
+}
+.pmx-root .pmx-section--lift {
+  background: var(--pmx-bg-lift);
+}
+.pmx-root .pmx-title,
+.pmx-root .pmx-prose h4,
+.pmx-root summary,
+.pmx-root .pmx-row-card h4,
+.pmx-root .pmx-combo-card h4,
+.pmx-root .pmx-size-card h4,
+.pmx-root .pmx-size-name,
+.pmx-root .pmx-structure-copy h4,
+.pmx-root .pmx-structure-point strong,
+.pmx-root .pmx-finish-title,
+.pmx-root .pmx-cover-menu-title strong,
+.pmx-root .pmx-proof-card h4,
+.pmx-root .pmx-zone-card h4,
+.pmx-root .pmx-cert-card h4,
+.pmx-root .pmx-warranty-value {
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-sub,
+.pmx-root .pmx-prose,
+.pmx-root .pmx-row-card p,
+.pmx-root .pmx-combo-copy,
+.pmx-root .pmx-size-card p,
+.pmx-root .pmx-size-group-range,
+.pmx-root .pmx-size-dim,
+.pmx-root .pmx-structure-copy p,
+.pmx-root .pmx-structure-point,
+.pmx-root .pmx-finish-list li,
+.pmx-root .pmx-cover-menu-body,
+.pmx-root .pmx-cover-fact span,
+.pmx-root .pmx-proof-card p,
+.pmx-root .pmx-zone-card p,
+.pmx-root .pmx-cert-card p,
+.pmx-root .pmx-warranty-card p {
+  color: #4E657A !important;
+  -webkit-text-fill-color: #4E657A !important;
+}
+/* Hero becomes light, like BIO SUPPORT */
+.pmx-root .pmx-hero {
+  background: #E8F0F5;
+}
+.pmx-root .pmx-hero-card {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(168,220,232,.30), transparent 38%),
+    linear-gradient(180deg, #F9FCFE 0%, #E8F0F5 100%);
+  color: #203B53;
+  border: 1px solid rgba(32,59,83,.14);
+  box-shadow: 0 18px 46px rgba(32,59,83,.14);
+}
+.pmx-root .pmx-nav {
+  border-bottom: 1px solid rgba(32,59,83,.12);
+}
+.pmx-root .pmx-nav a,
+.pmx-root .pmx-nav a:link,
+.pmx-root .pmx-nav a:visited {
+  background: linear-gradient(180deg, #1F668B 0%, #154968 100%) !important;
+  border: 1px solid rgba(255,255,255,.20) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(32,59,83,.16);
+}
+.pmx-root .pmx-nav a:hover {
+  background: linear-gradient(180deg, #2B7FA2 0%, #1C5E82 100%) !important;
+  border-color: #A8DCE8 !important;
+}
+.pmx-root .pmx-hero-over {
+  color: #4E657A !important;
+  -webkit-text-fill-color: #4E657A !important;
+}
+.pmx-root .pmx-logo-text,
+.pmx-root .pmx-h1,
+.pmx-root .pmx-intro,
+.pmx-root .pmx-intro strong {
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-system-visual,
+.pmx-root .pmx-hero-info,
+.pmx-root .pmx-hero-panel {
+  background: rgba(255,255,255,.76);
+  border: 1px solid rgba(32,59,83,.15);
+  box-shadow: 0 8px 24px rgba(32,59,83,.10);
+}
+.pmx-root .pmx-system-label,
+.pmx-root .pmx-hero-panel-title {
+  color: #4E657A !important;
+  -webkit-text-fill-color: #4E657A !important;
+}
+.pmx-root .pmx-system-topper {
+  background: linear-gradient(180deg, #2A769A 0%, #164B6B 100%);
+  border-color: rgba(255,255,255,.34);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(32,59,83,.18);
+}
+.pmx-root .pmx-system-topper small {
+  color: rgba(255,255,255,.80) !important;
+  -webkit-text-fill-color: rgba(255,255,255,.80) !important;
+}
+.pmx-root .pmx-system-side,
+.pmx-root .pmx-hero-info-item,
+.pmx-root .pmx-hero-combo,
+.pmx-root .pmx-hero-cover-item,
+.pmx-root .pmx-hero-bottom-item {
+  background: #FFFFFF;
+  border-color: rgba(32,59,83,.15);
+  box-shadow: 0 3px 10px rgba(32,59,83,.06);
+}
+.pmx-root .pmx-system-side strong,
+.pmx-root .pmx-hero-info-value,
+.pmx-root .pmx-hero-combo-name,
+.pmx-root .pmx-hero-cover-name,
+.pmx-root .pmx-hero-bottom-value {
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-system-side span,
+.pmx-root .pmx-hero-info-value small,
+.pmx-root .pmx-hero-combo-meta,
+.pmx-root .pmx-hero-cover-desc {
+  color: #63798C !important;
+  -webkit-text-fill-color: #63798C !important;
+}
+.pmx-root .pmx-hero-info-label,
+.pmx-root .pmx-hero-bottom-label,
+.pmx-root .pmx-combo-tag,
+.pmx-root .pmx-size-group-title,
+.pmx-root .pmx-finish-num,
+.pmx-root .pmx-cover-menu-tag,
+.pmx-root .pmx-cover-fact strong,
+.pmx-root .pmx-zone-card span,
+.pmx-root .pmx-warranty-label {
+  color: #1C5E82 !important;
+  -webkit-text-fill-color: #1C5E82 !important;
+}
+.pmx-root .pmx-hero-combo-line {
+  background: #1C5E82;
+  box-shadow: 0 0 0 5px rgba(168,220,232,.38);
+}
+/* Key features bar */
+.pmx-root .pmx-keybar {
+  background: #DDE8EF;
+  border-color: rgba(32,59,83,.13);
+}
+.pmx-root .pmx-keybar-title {
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-keybar-item,
+.pmx-root .pmx-keybar-item:link,
+.pmx-root .pmx-keybar-item:visited {
+  background: #FFFFFF !important;
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+  border-color: rgba(32,59,83,.15);
+  box-shadow: 0 3px 12px rgba(32,59,83,.08);
+}
+.pmx-root .pmx-keybar-dot {
+  background: #2B7FA2;
+  box-shadow: 0 0 0 4px rgba(168,220,232,.40);
+}
+/* Cards and menus */
+.pmx-root .pmx-row-card,
+.pmx-root .pmx-combo-card,
+.pmx-root .pmx-size-card,
+.pmx-root .pmx-size-menu,
+.pmx-root .pmx-structure-card,
+.pmx-root .pmx-finish-card,
+.pmx-root .pmx-cover-menu,
+.pmx-root .pmx-proof-card,
+.pmx-root .pmx-zone-card,
+.pmx-root .pmx-cert-card,
+.pmx-root .pmx-warranty-card {
+  background: #FFFFFF;
+  border-color: rgba(32,59,83,.15);
+  box-shadow: 0 3px 12px rgba(32,59,83,.08);
+}
+.pmx-root .pmx-callout {
+  background: #FFFFFF;
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-firmness-law {
+  background: linear-gradient(145deg, rgba(168,220,232,.28), rgba(255,255,255,.86));
+  border-color: rgba(28,94,130,.28);
+}
+.pmx-root .pmx-size-group,
+.pmx-root .pmx-bridge,
+.pmx-root .pmx-proof-video,
+.pmx-root .pmx-zone-image {
+  background: #DDE8EF;
+}
+.pmx-root .pmx-size-group-head {
+  background: #EAF3F7;
+}
+.pmx-root .pmx-bridge-topper {
+  background: linear-gradient(180deg, #2A769A 0%, #164B6B 100%);
+  border-color: rgba(255,255,255,.34);
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.pmx-root .pmx-bridge-half,
+.pmx-root .pmx-structure-point,
+.pmx-root .pmx-finish-half,
+.pmx-root .pmx-finish-shared,
+.pmx-root .pmx-finish-full,
+.pmx-root .pmx-finish-full-half,
+.pmx-root .pmx-cover-fact {
+  background: #F8FBFD;
+  border-color: rgba(32,59,83,.15);
+}
+.pmx-root .pmx-airflow {
+  background: #EDF6F9;
+  border-color: rgba(28,94,130,.28);
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+}
+.pmx-root .pmx-airflow-dots span {
+  border-color: rgba(32,59,83,.28);
+}
+.pmx-root .pmx-airflow-dots span.on {
+  background: #1C5E82;
+  border-color: #2B7FA2;
+}
+.pmx-root .pmx-finish-badge {
+  background: #1C5E82;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+/* Details controls */
+.pmx-root details {
+  border-color: rgba(32,59,83,.15);
+}
+.pmx-root .pmx-arr {
+  border-color: rgba(28,94,130,.46);
+}
+.pmx-root .pmx-arr::before,
+.pmx-root .pmx-arr::after {
+  background: #1C5E82;
+}
+.pmx-root details[open] > summary .pmx-arr {
+  background: rgba(168,220,232,.30);
+}
+/* Keep the approved cover viewer dark for image contrast */
+.pmx-root .pmx-cover-viewer {
+  --pcv-bg: #173447;
+  --pcv-bg-soft: #20465D;
+  background:
+    radial-gradient(circle at top right, rgba(168,220,232,.18), transparent 42%),
+    linear-gradient(145deg, #173447, #102C3D);
+  color: #FFFFFF;
+  border-color: rgba(168,220,232,.34);
+  box-shadow: 0 16px 38px rgba(32,59,83,.22);
+}
+.pmx-root .pmx-cover-text strong,
+.pmx-root .pmx-cover-text span,
+.pmx-root .pmx-cover-tabs label,
+.pmx-root .pmx-cover-tabs label:hover,
+.pmx-root #pmx-cover-1:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-1"],
+.pmx-root #pmx-cover-2:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-2"],
+.pmx-root #pmx-cover-3:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-3"],
+.pmx-root #pmx-cover-4:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-4"] {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.pmx-root .pmx-cover-tabs label {
+  background: rgba(255,255,255,.05);
+  border-color: rgba(168,220,232,.46);
+}
+.pmx-root #pmx-cover-1:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-1"],
+.pmx-root #pmx-cover-2:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-2"],
+.pmx-root #pmx-cover-3:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-3"],
+.pmx-root #pmx-cover-4:checked ~ .pmx-cover-body .pmx-cover-tabs label[for="pmx-cover-4"] {
+  background: rgba(43,127,162,.30);
+  border-color: #A8DCE8;
+}
+/* Warranty and CTA */
+.pmx-root .pmx-warranty-card--accent {
+  background: linear-gradient(180deg, #2A769A 0%, #164B6B 100%);
+  border-color: rgba(255,255,255,.24);
+}
+.pmx-root .pmx-warranty-card--accent .pmx-warranty-value,
+.pmx-root .pmx-warranty-card--accent .pmx-warranty-label,
+.pmx-root .pmx-warranty-card--accent p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.pmx-root .pmx-cta {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(168,220,232,.20), transparent 36%),
+    linear-gradient(135deg, #1F668B 0%, #123F60 65%, #1A536F 100%);
+}
+.pmx-root .pmx-cta h3,
+.pmx-root .pmx-cta p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.pmx-root .pmx-btn--accent,
+.pmx-root .pmx-btn--accent:link,
+.pmx-root .pmx-btn--accent:visited {
+  background: #FFFFFF !important;
+  color: #203B53 !important;
+  -webkit-text-fill-color: #203B53 !important;
+  border-color: #FFFFFF;
+}
+.pmx-root .pmx-btn--outline,
+.pmx-root .pmx-btn--outline:link,
+.pmx-root .pmx-btn--outline:visited {
+  background: rgba(255,255,255,.07) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.56);
+}
+.pmx-root .pmx-back-top,
+.pmx-root .pmx-back-top:link,
+.pmx-root .pmx-back-top:visited {
+  background: linear-gradient(180deg, #1F668B 0%, #123F60 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.28);
+}
+/* ============================================================
+   PARTNERS SYSTEM IMAGE
+   Inserted after the hero specification cards and before
+   Partner Firmness Combinations.
+============================================================ */
+.pmx-root .pmx-partners-system-image {
+  width: 100%;
+  margin: 0 0 var(--pmx-s3);
+  padding: var(--pmx-s3);
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid rgba(32,59,83,.15);
+  box-shadow: 0 8px 24px rgba(32,59,83,.10);
+  overflow: hidden;
+}
+.pmx-root .pmx-partners-system-image img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 560px !important;
+  margin: 0 auto;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 14px;
+  background: #FFFFFF;
+}
+/* ============================================================
+   DUAL CONCEPT ADVANTAGES COLLAPSE
+   Inserted after Latex Comfort Behaviour and before section 05.
+============================================================ */
+.pmx-root .pmx-dual-concept-menu {
+  margin-top: var(--pmx-s3);
+  background: #FFFFFF;
+  border: 1px solid rgba(32,59,83,.15);
+  border-radius: var(--pmx-rl);
+  box-shadow: 0 3px 12px rgba(32,59,83,.08);
+  overflow: hidden;
+}
+.pmx-root .pmx-dual-concept-menu summary {
+  padding: var(--pmx-s3) var(--pmx-s4);
+}
+.pmx-root .pmx-dual-concept-menu .pmx-dbody {
+  padding: var(--pmx-s3) var(--pmx-s4) var(--pmx-s4);
+  border-top: 1px solid rgba(32,59,83,.15);
+}
+.pmx-root .pmx-dual-concept-menu .pmx-prose h4:first-child {
+  margin-top: 0;
+}
+@media (max-width: 540px) {
+  .pmx-root .pmx-partners-system-image {
+    padding: .8rem;
+    border-radius: 18px;
+  }
+  .pmx-root .pmx-partners-system-image img {
+    border-radius: 11px;
+  }
+  .pmx-root .pmx-dual-concept-menu summary,
+  .pmx-root .pmx-dual-concept-menu .pmx-dbody {
+    padding-left: var(--pmx-s3);
+    padding-right: var(--pmx-s3);
+  }
+}
+</style><div id="pmx-top" class="pmx-root">
+	<a href="#pmx-top" class="pmx-back-top">Back to Top</a>
+	<section class="pmx-hero">
+	<div class="pmx-hero-card">
+		<nav class="pmx-nav" aria-label="Partners Mattress section navigation">
+		<div class="pmx-nav-grid">
+			<a href="#pmx-firmness">Firmness</a>
+			<a href="#pmx-sizes">Sizes</a>
+			<a href="#pmx-covers">Covers</a>
+			<a href="#pmx-comfort">Comfort</a>
+			<a href="#pmx-structure">Structure</a>
+			<a href="#pmx-latex">Natural Latex</a>
+			<a href="#pmx-ventilation">Ventilation</a>
+			<a href="#pmx-zones">7 Zones</a>
+			<a href="#pmx-certs">Certifications</a>
+			<a href="#pmx-warranty">Warranty</a>
+		</div>
+		</nav>
+		<div class="pmx-hero-main">
+			<div class="pmx-eyebrow">
+				<span class="pmx-dot"></span>
+				<span class="pmx-hero-over">Individual Organic Latex Comfort System for Two Partners</span>
+			</div>
+			<div class="pmx-logo-text">Partners Mattress
+			</div>
+			<h2 class="pmx-h1">
+			Two Individually Regulated Latex Mattresses + One Shared Latex Topper
+			</h2>
+			<p class="pmx-intro">
+				Two separate <strong>100% natural Dunlop latex mattresses</strong>, each regulated
+          according to the body weight and proportions of one partner, paired under one shared
+          organic latex topper. Individual support below. One balanced comfort surface above.
+			</p>
+			<div class="pmx-system-visual" aria-label="Partners Mattress system structure">
+				<div class="pmx-system-label">Partners Mattress System Anatomy
+				</div>
+				<div class="pmx-system-topper">
+					Shared Organic Latex Topper
+					<small>Comfort balance + gap bridge</small>
+				</div>
+				<div class="pmx-system-pair">
+					<div class="pmx-system-side">
+						<strong>Partner A Mattress</strong>
+						Individually regulated Medium, Firm or Extra Firm support
+					</div>
+					<div class="pmx-system-side">
+						<strong>Partner B Mattress</strong>
+						Individually regulated Medium, Firm or Extra Firm support
+					</div>
+				</div>
+			</div>
+			<div class="pmx-hero-info">
+				<div class="pmx-hero-info-grid">
+					<div class="pmx-hero-info-item">
+						<div class="pmx-hero-info-label">System
+						</div>
+						<div class="pmx-hero-info-value">Two mattresses + one shared topper
+						</div>
+					</div>
+					<div class="pmx-hero-info-item">
+						<div class="pmx-hero-info-label">Depth
+						</div>
+						<div class="pmx-hero-info-value">
+							21 or 25 cm
+							<small>approx. 8.27 or 9.84 in</small>
+						</div>
+					</div>
+					<div class="pmx-hero-info-item">
+						<div class="pmx-hero-info-label">Firmness
+						</div>
+						<div class="pmx-hero-info-value">Regulated individually for each partner
+						</div>
+					</div>
+					<div class="pmx-hero-info-item">
+						<div class="pmx-hero-info-label">Size Range
+						</div>
+						<div class="pmx-hero-info-value">UK Double to Emperor + custom sizes
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pmx-partners-system-image">
+				<img src="https://media.divinedunlop.com/latex-mattresses/partners-mattress/partners-mattress-system-overview.webp" alt="Partners Mattress with two individually regulated natural latex mattresses and one shared natural latex topper" loading="lazy">
+			</div>
+			<div class="pmx-hero-panel">
+				<div class="pmx-hero-panel-title">Partner Firmness Combinations
+				</div>
+				<div class="pmx-hero-combos">
+					<div class="pmx-hero-combo">
+						<span class="pmx-hero-combo-line"></span>
+						<div class="pmx-hero-combo-content">
+							<div class="pmx-hero-combo-name">Medium + Firm
+							</div>
+							<div class="pmx-hero-combo-meta">49–83 kg + 84–114 kg individual partner regulation
+							</div>
+						</div>
+					</div>
+					<div class="pmx-hero-combo">
+						<span class="pmx-hero-combo-line"></span>
+						<div class="pmx-hero-combo-content">
+							<div class="pmx-hero-combo-name">Medium + Extra Firm
+							</div>
+							<div class="pmx-hero-combo-meta">49–83 kg + 115 kg and over individual partner regulation
+							</div>
+						</div>
+					</div>
+					<div class="pmx-hero-combo">
+						<span class="pmx-hero-combo-line"></span>
+						<div class="pmx-hero-combo-content">
+							<div class="pmx-hero-combo-name">Firm + Extra Firm
+							</div>
+							<div class="pmx-hero-combo-meta">84–114 kg + 115 kg and over individual partner regulation
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pmx-hero-panel">
+				<div class="pmx-hero-panel-title">Three Cover Finish Configurations
+				</div>
+				<div class="pmx-hero-cover-grid">
+					<div class="pmx-hero-cover-item">
+						<div class="pmx-hero-cover-name">Separate Mattresses + Separate Topper
+						</div>
+						<div class="pmx-hero-cover-desc">Maximum ventilation and easiest handling
+						</div>
+					</div>
+					<div class="pmx-hero-cover-item">
+						<div class="pmx-hero-cover-name">Mattresses in One Cover + Separate Topper
+						</div>
+						<div class="pmx-hero-cover-desc">Unified mattress finish with independent topper
+						</div>
+					</div>
+					<div class="pmx-hero-cover-item">
+						<div class="pmx-hero-cover-name">Complete System in One Cover
+						</div>
+						<div class="pmx-hero-cover-desc">One unified outer finish around all components
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pmx-hero-bottom">
+				<div class="pmx-hero-bottom-item">
+					<div class="pmx-hero-bottom-label">Support
+					</div>
+					<div class="pmx-hero-bottom-value">7-Zone Anatomical-Orthopaedic Regulation
+					</div>
+				</div>
+				<div class="pmx-hero-bottom-item">
+					<div class="pmx-hero-bottom-label">Production
+					</div>
+					<div class="pmx-hero-bottom-value">Custom Made to Order · Approx. 20 Days
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</section>
+	<div class="pmx-keybar">
+		<div class="pmx-keybar-inner">
+			<div class="pmx-keybar-title">Partners Mattress key features
+			</div>
+			<div class="pmx-keybar-grid">
+				<a href="#pmx-latex" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>100% Natural Dunlop Latex</a>
+				<a href="#pmx-firmness" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>Individual Firmness Per Partner</a>
+				<a href="#pmx-structure" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>Two Mattresses + Shared Topper</a>
+				<a href="#pmx-covers" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>Four Premium Cover Materials</a>
+				<a href="#pmx-warranty" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>15-Year Warranty</a>
+				<a href="#pmx-warranty" class="pmx-keybar-item"><span class="pmx-keybar-dot"></span>2 Latex Pillows Included</a>
+			</div>
+		</div>
+	</div>
+	<section id="pmx-firmness" class="pmx-section">
+	<div class="pmx-wrap">
+		<span class="pmx-over">01 - Firmness Logic</span>
+		<h3 class="pmx-title">Each Partner Is Regulated Separately</h3>
+		<p class="pmx-sub">
+			Partner firmness is never calculated from combined couple weight. Each person receives
+        their own support regulation according to individual body weight, body proportions and
+        the way that weight is distributed across the mattress.
+		</p>
+		<div class="pmx-combo-cards">
+			<div class="pmx-combo-card">
+				<div>
+					<h4>Medium + Firm</h4>
+					<div class="pmx-combo-tag">Combination 01
+					</div>
+				</div>
+				<div class="pmx-combo-copy">
+					Medium is suitable for the partner in the 49–83 kg range. Firm is suitable
+            for the partner in the 84–114 kg range.<br><strong>Medium: 75 kg/m³ · ILD 28<br>Firm: 85 kg/m³ · ILD 36</strong>
+				</div>
+			</div>
+			<div class="pmx-combo-card">
+				<div>
+					<h4>Medium + Extra Firm</h4>
+					<div class="pmx-combo-tag">Combination 02
+					</div>
+				</div>
+				<div class="pmx-combo-copy">
+					Medium is suitable for the partner in the 49–83 kg range. Extra Firm is
+            suitable for the partner of 115 kg and over.<br><strong>Medium: 75 kg/m³ · ILD 28<br>Extra Firm: 91 kg/m³ · ILD 43</strong>
+				</div>
+			</div>
+			<div class="pmx-combo-card">
+				<div>
+					<h4>Firm + Extra Firm</h4>
+					<div class="pmx-combo-tag">Combination 03
+					</div>
+				</div>
+				<div class="pmx-combo-copy">
+					Firm is suitable for the partner in the 84–114 kg range. Extra Firm is
+            suitable for the partner of 115 kg and over.<br><strong>Firm: 85 kg/m³ · ILD 36<br>Extra Firm: 91 kg/m³ · ILD 43</strong>
+				</div>
+			</div>
+		</div>
+		<div class="pmx-callout">
+			Weight ranges refer to the individual body weight of each person, not the combined
+        weight of both partners. Each body is assessed separately.
+		</div>
+		<details class="pmx-firmness-law">
+		<summary>
+		Firmness Is Not Hardness. It Is Body Regulation.
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody pmx-prose">
+			<p>
+				Firmness is not simply hard or soft. It is the way the mattress regulates
+            your body between anatomical adaptation and orthopaedic support.
+			</p>
+			<p>
+				Support gives the body a stable bearing base. Anatomical adaptation gives
+            pressure relief and body response. Real comfort needs both. If the surface
+            is too soft for your weight, the body starts to deform the structure. If it
+            is too firm, pressure builds on shoulders, hips and joints.
+			</p>
+			<p>
+				Body proportions matter as well. When weight is concentrated across a smaller
+            contact area, the objectively firmer option may be more correct. When weight is
+            distributed across a longer, more stretched body position, the mattress can remain
+            more adaptive without losing support.
+			</p>
+			<p>
+				Correct firmness is not about choosing a marketing label. It is about choosing
+            the right regulation for the body of each individual partner.
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section id="pmx-sizes" class="pmx-section pmx-section--lift">
+	<div class="pmx-wrap">
+		<span class="pmx-over">02 - Sizes And Depths</span>
+		<h3 class="pmx-title">Full Partner Size Range From UK Double Upwards</h3>
+		<p class="pmx-sub">
+			The Partners system begins from UK Double 135 × 190 cm. Every size is built as two
+        individual support mattresses under one full-width topper. Small Double is not part
+        of this model range.
+		</p>
+		<div class="pmx-size-cards">
+			<div class="pmx-size-card">
+				<h4>21 cm Total</h4>
+				<p>
+					Two 16 cm support mattresses below + one 5 cm shared latex topper above.
+            A lighter and more compact system depth.
+				</p>
+			</div>
+			<div class="pmx-size-card">
+				<h4>25 cm Total</h4>
+				<p>
+					Two 20 cm support mattresses below + one 5 cm shared latex topper above.
+            A deeper bearing platform with more latex volume.
+				</p>
+			</div>
+		</div>
+		<details class="pmx-size-menu">
+		<summary>
+		View All Partners Mattress Sizes
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody">
+			<div class="pmx-size-groups">
+				<div class="pmx-size-group">
+					<div class="pmx-size-group-head">
+						<span class="pmx-size-group-title">Double Range</span>
+						<span class="pmx-size-group-range">135–140 cm wide</span>
+					</div>
+					<div class="pmx-size-table">
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">UK Double
+							</div>
+							<div class="pmx-size-dim">135 × 190 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Compact Double
+							</div>
+							<div class="pmx-size-dim">140 × 190 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Euro Double
+							</div>
+							<div class="pmx-size-dim">140 × 200 cm
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="pmx-size-group">
+					<div class="pmx-size-group-head">
+						<span class="pmx-size-group-title">King Range</span>
+						<span class="pmx-size-group-range">150–160 cm wide</span>
+					</div>
+					<div class="pmx-size-table">
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">King
+							</div>
+							<div class="pmx-size-dim">150 × 200 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">King Long
+							</div>
+							<div class="pmx-size-dim">150 × 210 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Euro King
+							</div>
+							<div class="pmx-size-dim">160 × 200 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Euro King Long
+							</div>
+							<div class="pmx-size-dim">160 × 210 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Euro King XL
+							</div>
+							<div class="pmx-size-dim">160 × 220 cm
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="pmx-size-group">
+					<div class="pmx-size-group-head">
+						<span class="pmx-size-group-title">Super King Range</span>
+						<span class="pmx-size-group-range">180 cm wide</span>
+					</div>
+					<div class="pmx-size-table">
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Super King
+							</div>
+							<div class="pmx-size-dim">180 × 200 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Super King Long
+							</div>
+							<div class="pmx-size-dim">180 × 210 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Super King XL
+							</div>
+							<div class="pmx-size-dim">180 × 220 cm
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="pmx-size-group">
+					<div class="pmx-size-group-head">
+						<span class="pmx-size-group-title">Emperor Range</span>
+						<span class="pmx-size-group-range">200 cm wide</span>
+					</div>
+					<div class="pmx-size-table">
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Emperor
+							</div>
+							<div class="pmx-size-dim">200 × 200 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Emperor Long
+							</div>
+							<div class="pmx-size-dim">200 × 210 cm
+							</div>
+						</div>
+						<div class="pmx-size-item">
+							<div class="pmx-size-name">Emperor XL
+							</div>
+							<div class="pmx-size-dim">200 × 220 cm
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pmx-callout">
+				Custom sizes are available on request. The same individual production logic
+            applies to both mattresses and the shared topper.
+			</div>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section id="pmx-covers" class="pmx-section pmx-section--lift">
+	<div class="pmx-wrap">
+		<span class="pmx-over">03 - Premium Covers</span>
+		<h3 class="pmx-title">Choose The Textile Surface Around The Latex System</h3>
+		<p class="pmx-sub">
+			The cover changes the surface feel, microclimate and finish. The natural latex
+        support system underneath remains unchanged.
+		</p>
+		<div class="pmx-cover-module">
+			<div class="pmx-cover-viewer">
+				<input type="radio" name="pmx-cover" id="pmx-cover-1" checked="">
+				<input type="radio" name="pmx-cover" id="pmx-cover-2">
+				<input type="radio" name="pmx-cover" id="pmx-cover-3">
+				<input type="radio" name="pmx-cover" id="pmx-cover-4">
+				<div class="pmx-cover-body">
+					<div class="pmx-cover-main">
+						<div class="pmx-cover-frame">
+							<div class="pmx-cover-slide">
+								<img src="https://media.divinedunlop.com/covers/natural-cotton-cover-texture.webp" alt="Natural cotton cover texture" loading="lazy">
+							</div>
+							<div class="pmx-cover-slide">
+								<img src="https://media.divinedunlop.com/covers/cotton-wool-cover-texture.webp" alt="Cotton and wool cover texture" loading="lazy">
+							</div>
+							<div class="pmx-cover-slide">
+								<img src="https://media.divinedunlop.com/covers/aloe-vera-cotton-viscose-cover-texture.webp" alt="Aloe Vera cotton and viscose cover texture" loading="lazy">
+							</div>
+							<div class="pmx-cover-slide">
+								<img src="https://media.divinedunlop.com/covers/cashmere-silver-ions-cover-texture.webp" alt="Cashmere and silver ions cover texture" loading="lazy">
+							</div>
+						</div>
+					</div>
+					<div class="pmx-cover-side">
+						<div class="pmx-cover-copy">
+							<div class="pmx-cover-text">
+								<strong>Natural Cotton</strong>
+								Clean natural feel with the strongest direct breathability.
+							</div>
+							<div class="pmx-cover-text">
+								<strong>Cotton & Wool</strong>
+								Double-sided seasonal balance with cotton and natural wool.
+							</div>
+							<div class="pmx-cover-text">
+								<strong>Aloe Vera + Cotton + Viscose</strong>
+								Softer, more elastic textile response with a smoother first contact.
+							</div>
+							<div class="pmx-cover-text">
+								<strong>Cashmere + Silver Ions</strong>
+								Premium soft finish with anti-static and antibacterial textile properties.
+							</div>
+						</div>
+						<div class="pmx-cover-tabs">
+							<label for="pmx-cover-1">Natural Cotton</label>
+							<label for="pmx-cover-2">Cotton & Wool</label>
+							<label for="pmx-cover-3">Aloe Vera + Cotton</label>
+							<label for="pmx-cover-4">Cashmere + Silver</label>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="pmx-cover-menus">
+				<div class="pmx-cover-menu">
+					<details>
+					<summary>
+					<span class="pmx-cover-menu-title">
+					<strong>Natural Cotton</strong>
+					<span class="pmx-cover-menu-tag">Maximum Breathability</span>
+					</span>
+					<span class="pmx-arr"></span>
+					</summary><section>
+					<div class="pmx-cover-menu-body">
+						Natural Cotton is the cleanest and most breathable cover direction. It gives
+                a direct cotton feel and allows the latex structure to remain open and fresh.
+					</div>
+					</section></details>
+				</div>
+				<div class="pmx-cover-menu">
+					<details>
+					<summary>
+					<span class="pmx-cover-menu-title">
+					<strong>Double-Sided Cotton / Wool</strong>
+					<span class="pmx-cover-menu-tag">Seasonal Balance</span>
+					</span>
+					<span class="pmx-arr"></span>
+					</summary><section>
+					<div class="pmx-cover-menu-body">
+						One side uses cotton for a lighter and fresher feel. The wool side gives a
+                warmer natural comfort direction and stronger seasonal versatility.
+					</div>
+					</section></details>
+				</div>
+				<div class="pmx-cover-menu">
+					<details>
+					<summary>
+					<span class="pmx-cover-menu-title">
+					<strong>Aloe Vera + Cotton + Viscose</strong>
+					<span class="pmx-cover-menu-tag">Elastic Soft Textile Feel</span>
+					</span>
+					<span class="pmx-arr"></span>
+					</summary><section>
+					<div class="pmx-cover-menu-body">
+						The Aloe Vera blend creates a softer and more elastic textile response.
+                It is suitable when you want a smoother first contact above the latex system.
+					</div>
+					</section></details>
+				</div>
+				<div class="pmx-cover-menu">
+					<details>
+					<summary>
+					<span class="pmx-cover-menu-title">
+					<strong>Cashmere + Silver Ions</strong>
+					<span class="pmx-cover-menu-tag">Premium Finish</span>
+					</span>
+					<span class="pmx-arr"></span>
+					</summary><section>
+					<div class="pmx-cover-menu-body">
+						Cashmere with silver ions is the premium textile finish. It gives a softer
+                surface touch together with anti-static and antibacterial properties.
+					</div>
+					</section></details>
+				</div>
+				<div class="pmx-cover-menu">
+					<details>
+					<summary>
+					<span class="pmx-cover-menu-title">
+					<strong>The Role Of The Cover</strong>
+					<span class="pmx-cover-menu-tag">Height, Washing, Wadding And Fire Compliance</span>
+					</span>
+					<span class="pmx-arr"></span>
+					</summary><section>
+					<div class="pmx-cover-menu-body">
+						<div class="pmx-cover-facts">
+							<div class="pmx-cover-fact">
+								<strong>Finished Height</strong>
+								The cover adds approximately 2 cm to the finished mattress or topper height.
+							</div>
+							<div class="pmx-cover-fact">
+								<strong>Washing</strong>
+								Zipped removable covers can be washed at 40°C according to the care label.
+							</div>
+							<div class="pmx-cover-fact">
+								<strong>Internal Cotton Wadding</strong>
+								The quilted textile construction includes internal cotton wadding for a complete surface finish.
+							</div>
+							<div class="pmx-cover-fact">
+								<strong>Fire Compliance</strong>
+								The cover construction is prepared for the required UK fire-compliance direction through the approved textile barrier system.
+							</div>
+						</div>
+					</div>
+					</section></details>
+				</div>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="pmx-comfort" class="pmx-section">
+	<div class="pmx-wrap">
+		<span class="pmx-over">04 - Comfort</span>
+		<h3 class="pmx-title">Individual Support Below. One Balanced Surface Above.</h3>
+		<p class="pmx-sub">
+			Natural latex keeps the body supported on the surface without the wrapped,
+        heat-loaded sinking common in memory foam. The shared topper refines the
+        surface without cancelling the individual support underneath.
+		</p>
+		<div class="pmx-row-cards">
+			<div class="pmx-row-card">
+				<h4>High Density Support</h4>
+				<p>
+					Dunlop latex creates a stable bearing platform. The pelvis stays lifted,
+            the lower back remains supported, and the body does not collapse into the mattress.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>Instant Elastic Adaptation</h4>
+				<p>
+					Shoulders and pressure-sensitive areas receive immediate adaptation.
+            There is no slow memory effect and no waiting for the surface to respond.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>Shared Topper Function</h4>
+				<p>
+					The topper bridges the centre gap, balances the complete sleep surface and
+            adds controlled comfort while the individual mattresses retain support.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>No Partner Compromise</h4>
+				<p>
+					Each person receives their own support regulation. The shared top layer
+            brings the two sides together without forcing both partners into one firmness.
+				</p>
+			</div>
+		</div>
+		<details>
+		<summary>
+		Learn More About Latex Comfort Behaviour
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody pmx-prose">
+			<p>
+				Latex combines density and elasticity. Density gives the stable support base.
+            Elasticity gives immediate anatomical response. This is why the body can remain
+            supported above the surface while shoulders, hips and joints still receive adaptation.
+			</p>
+			<p>
+				The topper is intentionally thinner than the support mattresses. Its purpose is
+            surface balance and comfort refinement, not to replace the main support structure.
+			</p>
+		</div>
+		</section></details>
+		<details class="pmx-dual-concept-menu">
+		<summary>
+		Advantages Of This Dual Concept Over Three-Layer And Similar Systems
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody pmx-prose">
+			<h4>Two Functional Components, Not Three Random Firmnesses</h4>
+			<p>
+				This solution is built from two functional components. The individually regulated
+            mattresses provide the correct support below, while the shared topper balances and
+            completes the comfort surface above.
+			</p>
+			<p>
+				There is no unnecessary third layer with a third firmness added only to increase
+            the number of layers or make the construction sound more complicated.
+			</p>
+			<h4>Why Two Closely Related Firmnesses Work Better</h4>
+			<p>
+				The most effective mix uses firmness levels that stay close to the regulation your
+            body actually needs. Firmness is selected according to body weight, body proportions
+            and pressure distribution.
+			</p>
+			<p>
+				For example, when Firm is the correct main regulation for your body, the logical
+            comfort mix is Firm with Medium. Firm remains the stable support base, while Medium
+            adds controlled adaptation.
+			</p>
+			<p>
+				A Soft layer is too far from that support requirement. In this composition it does
+            not add a useful function. It introduces a firmness that is not closely connected
+            to the needs of the sleeper.
+			</p>
+			<h4>Why A Third Firmness Can Reduce Precision</h4>
+			<p>
+				In an equal three-layer construction using Firm, Medium and Soft, only one third of
+            the mattress uses the main Firm regulation. Another third uses the related Medium
+            regulation, while the Soft layer may not correspond to the body's support demand.
+			</p>
+			<p>
+				This means that part of the mattress is built from a firmness the sleeper may not
+            need. You pay for an additional layer, but that layer does not improve the regulation
+            matched to your body weight.
+			</p>
+			<p>
+				The extra Soft layer can also reduce the stability of the full composition. Firm
+            should remain the dominant support regulation, while Medium provides controlled
+            adaptation. Adding Soft only to create a three-firmness story makes the system
+            broader, but not more precise.
+			</p>
+			<h4>Firmness Is Determined By The Body</h4>
+			<p>
+				Our firmness system begins with body weight, body proportions and pressure
+            distribution. It is not based only on marketing labels such as soft, medium or hard.
+			</p>
+			<p>
+				The regulation must be engineered around the body. It should not follow a
+            buy-one-and-receive-three approach when one of those firmness levels may be
+            unnecessary or may weaken the concentration of the support system.
+			</p>
+			<h4>Precision Before Layer Count</h4>
+			<p>
+				More layers do not automatically create a better mattress. A larger number of
+            firmness levels may create more options on paper, but it does not necessarily create
+            a more stable, concentrated or effective sleep system.
+			</p>
+			<p>
+				The correct goal is not to combine as many firmness levels as possible. The goal is
+            to combine only the firmness levels that work properly together for the body.
+			</p>
+			<p>
+				In nature, design, engineering and music, a successful composition comes from
+            precision, not chaos. The concept and the relationship between the components matter
+            more than the number of layers.
+			</p>
+			<p>
+				<strong>Quality or quantity? For correct body regulation, precision is more important than layer count.</strong>
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section id="pmx-structure" class="pmx-section pmx-section--lift">
+	<div class="pmx-wrap">
+		<span class="pmx-over">05 - Structure And Cover Finish</span>
+		<h3 class="pmx-title">Two Mattresses Below. One Topper Above. Nothing Glued.</h3>
+		<p class="pmx-sub">
+			The support mattresses and topper remain separate internal components. You can
+        choose how the outer covers organise and finish the system.
+		</p>
+		<div class="pmx-structure-card">
+			<div class="pmx-bridge" aria-hidden="true">
+				<div class="pmx-bridge-topper">Shared Topper
+				</div>
+				<div class="pmx-bridge-pair">
+					<div class="pmx-bridge-half">Partner A Mattress
+					</div>
+					<div class="pmx-bridge-half">Partner B Mattress
+					</div>
+				</div>
+			</div>
+			<div class="pmx-structure-copy">
+				<h4>Two Main Elements. One Complete System.</h4>
+				<p>
+					Two independent support mattresses work underneath one full-width topper.
+            This keeps individual regulation clear and creates one balanced top surface.
+				</p>
+			</div>
+			<div class="pmx-structure-points">
+				<div class="pmx-structure-point">
+					<strong>Below</strong>
+					Two independent mattresses, each selected for one partner.
+				</div>
+				<div class="pmx-structure-point">
+					<strong>Above</strong>
+					One shared topper balances the surface and bridges the centre gap.
+				</div>
+				<div class="pmx-structure-point">
+					<strong>No Gluing</strong>
+					The components remain separate, serviceable and easier to manage.
+				</div>
+				<div class="pmx-structure-point">
+					<strong>One Surface</strong>
+					The topper creates one connected and complete comfort surface.
+				</div>
+			</div>
+		</div>
+		<div class="pmx-row-cards">
+			<div class="pmx-row-card">
+				<h4>Three Ways To Order The Cover Finish</h4>
+				<p>
+					These options change how the covers are organised around the two mattresses
+            and topper. They do not change the natural latex support system inside.
+				</p>
+			</div>
+		</div>
+		<div class="pmx-finish-grid">
+			<div class="pmx-finish-card pmx-finish-card--recommended">
+				<div class="pmx-finish-side">
+					<span class="pmx-finish-badge">Recommended</span>
+					<span class="pmx-finish-num">Option 01</span>
+					<div class="pmx-finish-title">Two Separate Mattress Covers + Separate Topper Cover
+					</div>
+					<div class="pmx-finish-diagram" aria-hidden="true">
+						<div class="pmx-finish-topper">
+						</div>
+						<div class="pmx-finish-pair">
+							<div class="pmx-finish-half">
+							</div>
+							<div class="pmx-finish-half">
+							</div>
+						</div>
+					</div>
+					<div class="pmx-airflow">
+						Airflow
+						<span class="pmx-airflow-dots">
+						<span class="on"></span>
+						<span class="on"></span>
+						<span class="on"></span>
+						</span>
+					</div>
+				</div>
+				<ul class="pmx-finish-list">
+					<li>Highest level of ventilation and airflow</li>
+					<li>Easiest system to manage, rotate and service</li>
+					<li>Full freedom for individual firmness regulation</li>
+					<li>No glued construction</li>
+					<li>No loss of comfort despite component separation</li>
+				</ul>
+			</div>
+			<div class="pmx-finish-card">
+				<div class="pmx-finish-side">
+					<span class="pmx-finish-num">Option 02</span>
+					<div class="pmx-finish-title">Two Mattresses Inside One Shared Cover + Separate Topper Cover
+					</div>
+					<div class="pmx-finish-diagram" aria-hidden="true">
+						<div class="pmx-finish-topper">
+						</div>
+						<div class="pmx-finish-shared">
+						</div>
+					</div>
+					<div class="pmx-airflow">
+						Airflow
+						<span class="pmx-airflow-dots">
+						<span class="on"></span>
+						<span class="on"></span>
+						<span></span>
+						</span>
+					</div>
+				</div>
+				<ul class="pmx-finish-list">
+					<li>Unified mattress presentation below</li>
+					<li>Separate topper remains easy to manage</li>
+					<li>The two mattresses remain unglued inside the shared cover</li>
+					<li>Same individual support logic as Option 01</li>
+				</ul>
+			</div>
+			<div class="pmx-finish-card">
+				<div class="pmx-finish-side">
+					<span class="pmx-finish-num">Option 03</span>
+					<div class="pmx-finish-title">Two Mattresses And Topper Inside One Complete Shared Cover
+					</div>
+					<div class="pmx-finish-diagram" aria-hidden="true">
+						<div class="pmx-finish-full">
+							<div class="pmx-finish-full-top">
+							</div>
+							<div class="pmx-finish-full-pair">
+								<div class="pmx-finish-full-half">
+								</div>
+								<div class="pmx-finish-full-half">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="pmx-airflow">
+						Airflow
+						<span class="pmx-airflow-dots">
+						<span class="on"></span>
+						<span></span>
+						<span></span>
+						</span>
+					</div>
+				</div>
+				<ul class="pmx-finish-list">
+					<li>One complete and unified outer finish</li>
+					<li>More enclosed presentation around the full system</li>
+					<li>All internal components remain separated and not glued</li>
+					<li>Designed for customers who prioritise one-piece appearance</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="pmx-latex" class="pmx-section">
+	<div class="pmx-wrap">
+		<span class="pmx-over">06 - Natural Latex</span>
+		<h3 class="pmx-title">The Whole System Is 100% Natural Dunlop Latex</h3>
+		<p class="pmx-sub">
+			Natural latex is not used as a token surface layer. Both support mattresses and
+        the shared topper are built from natural Dunlop latex foam.
+		</p>
+		<div class="pmx-proof-card">
+			<div>
+				<h4>Elasticity And Instant Response</h4>
+				<p>
+					Natural latex adapts immediately to body movement and returns immediately
+            after pressure changes. It supports without swallowing the body.
+				</p>
+			</div>
+			<div class="pmx-proof-video">
+				<video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="metadata" aria-label="Natural latex elasticity demonstration">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-elasticity-adjustable-bed.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="pmx-row-cards">
+			<div class="pmx-row-card">
+				<h4>High Density = Support</h4>
+				<p>
+					Density gives the material its bearing strength. The body remains held
+            on the surface instead of sinking into a weak foam base.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>High Elasticity = Adaptation</h4>
+				<p>
+					Elastic response allows shoulders, hips and joints to settle without
+            pressure build-up or delayed memory effect.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>Support And Adaptation Together</h4>
+				<p>
+					Natural latex provides both functions from the same material structure.
+            The result is stable support with immediate anatomical response.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>Long-Term Material Stability</h4>
+				<p>
+					Dunlop latex is dense, resilient and designed to retain structure for
+            substantially longer than ordinary polyurethane or memory foam.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="pmx-ventilation" class="pmx-section">
+	<div class="pmx-wrap">
+		<span class="pmx-over">07 - Ventilation</span>
+		<h3 class="pmx-title">No More Overheating</h3>
+		<p class="pmx-sub">
+			Natural latex has an open internal structure and built-in air channels.
+        The separate component architecture also helps air move more freely through the system.
+		</p>
+		<div class="pmx-proof-card">
+			<div>
+				<h4>Open Ventilation Channels</h4>
+				<p>
+					The latex structure is not a sealed block. Air moves through vertical and
+            horizontal channels, helping the sleep surface remain fresher, drier and
+            more temperature-balanced.
+				</p>
+			</div>
+			<div class="pmx-proof-video">
+				<video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="metadata" aria-label="Natural latex ventilation channels demonstration">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-airflow-ventilation-channels.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="pmx-row-cards">
+			<div class="pmx-row-card">
+				<h4>Separate Components Breathe Better</h4>
+				<p>
+					Two independent mattresses and one separate topper create more natural
+            air movement than one permanently enclosed glued construction.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>No Memory Foam Heat Trap</h4>
+				<p>
+					Latex responds instantly and does not create the slow, wrapped and
+            heat-loaded sensation associated with memory foam.
+				</p>
+			</div>
+			<div class="pmx-row-card">
+				<h4>Stable Sleep Microclimate</h4>
+				<p>
+					Airflow through the latex and covers supports a cleaner and more balanced
+            environment around both partners through the night.
+				</p>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="pmx-zones" class="pmx-section pmx-section--lift">
+	<div class="pmx-wrap">
+		<span class="pmx-over">08 - 7 Zones</span>
+		<h3 class="pmx-title">Seven Functional Zones For Anatomical-Orthopaedic Balance</h3>
+		<p class="pmx-sub">
+			Each zone has a defined function. The system helps shoulders, lumbar area,
+        pelvis and legs receive a more suitable balance between adaptation and support.
+		</p>
+		<div class="pmx-zone-image">
+			<img src="https://media.divinedunlop.com/botanic-dual-plush/7-zones.webp" alt="Seven-zone anatomical support system" loading="lazy">
+		</div>
+		<div class="pmx-zone-grid">
+			<div class="pmx-zone-card">
+				Zone 1
+				<h4>Head</h4>
+				<p>Stable upper support.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 2
+				<h4>Shoulders</h4>
+				<p>More adaptive pressure response.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 3
+				<h4>Upper Back</h4>
+				<p>Balanced thoracic support.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 4
+				<h4>Lumbar</h4>
+				<p>Stronger lower-back support.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 5
+				<h4>Pelvis</h4>
+				<p>Controlled load bearing.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 6
+				<h4>Thighs</h4>
+				<p>Stable transition support.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Zone 7
+				<h4>Lower Legs</h4>
+				<p>Lighter adaptive support.
+				</p>
+			</div>
+			<div class="pmx-zone-card">
+				Balance
+				<h4>Alignment</h4>
+				<p>Anatomical-orthopaedic balance.
+				</p>
+			</div>
+		</div>
+		<div class="pmx-proof-card">
+			<div>
+				<h4>7-Zone Spinal Alignment</h4>
+				<p>
+					Each zone has a functional role: shoulder adaptation, lumbar support,
+            pelvic stability and a more balanced position of the whole spine.
+				</p>
+			</div>
+			<div class="pmx-proof-video">
+				<video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="metadata" aria-label="Seven-zone spinal alignment demonstration">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-7-zone-spinal-alignment.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+	</div>
+	</section>
+	<section id="pmx-certs" class="pmx-section">
+	<div class="pmx-wrap">
+		<span class="pmx-over">09 - Certifications And Manufacturing</span>
+		<h3 class="pmx-title">Certified Materials And Controlled European Production</h3>
+		<p class="pmx-sub">
+			The latex foam and cover textiles are supported by recognised European
+        certification and controlled production standards aligned with EU and UK use.
+		</p>
+		<div class="pmx-proof-card">
+			<div>
+				<h4>Natural Latex Origin</h4>
+				<p>
+					The system begins with natural latex milk and is transformed into dense,
+            elastic and breathable Dunlop latex foam.
+				</p>
+			</div>
+			<div class="pmx-proof-video">
+				<video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="metadata" aria-label="Natural latex origin demonstration">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-milk-to-foam-origin.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<div class="pmx-cert-grid">
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>OEKO-TEX® Standard 100</h4>
+				<p>Tested for harmful substances and safe for direct skin contact.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>ECO-Institut</h4>
+				<p>German laboratory verification for purity and low emissions.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>Hohenstein</h4>
+				<p>Independent European textile testing and quality assurance.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>ISO 9001</h4>
+				<p>Quality management across production.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>ISO 14001</h4>
+				<p>Environmental management standards.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>OHSAS</h4>
+				<p>Occupational health and safety compliance.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>Global Recycled Standard</h4>
+				<p>Supply-chain sustainability and traceability.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>Siemens Monitoring</h4>
+				<p>Automated production monitoring and process consistency.
+				</p>
+			</div>
+			<div class="pmx-cert-card">
+				<span class="pmx-cert-mark"></span>
+				<h4>Certified Safe For Babies</h4>
+				<p>Latex foam and cover textiles certified for baby product use.
+				</p>
+			</div>
+		</div>
+		<details>
+		<summary>
+		Learn More About Certification And Production
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody pmx-prose">
+			<p>
+				The certificates support material purity, textile safety, production quality,
+            environmental responsibility and process control. They apply to the latex foam,
+            cover materials and the broader manufacturing process.
+			</p>
+			<p>
+				Production is European, with manufacturing capacity in Germany and quality
+            control aligned with the UK market and European regulations.
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section id="pmx-warranty" class="pmx-section pmx-section--lift">
+	<div class="pmx-wrap">
+		<span class="pmx-over">10 - Warranty, Lifespan And Gift</span>
+		<h3 class="pmx-title">Long-Term Natural Latex Value</h3>
+		<p class="pmx-sub">
+			Natural Dunlop latex is selected for support, elasticity, durability and
+        structural stability over time.
+		</p>
+		<div class="pmx-warranty-row">
+			<div class="pmx-warranty-card">
+				<div class="pmx-warranty-value">15
+				</div>
+				<div class="pmx-warranty-label">Year Warranty
+				</div>
+				<p>
+					Long-term protection for the natural latex support system.
+				</p>
+			</div>
+			<div class="pmx-warranty-card pmx-warranty-card--accent">
+				<div class="pmx-warranty-value">2
+				</div>
+				<div class="pmx-warranty-label">Classic Latex Pillows Included
+				</div>
+				<p>
+					Two 100% natural Dunlop latex pillows complete the sleep system.
+				</p>
+			</div>
+		</div>
+		<div class="pmx-proof-card">
+			<div>
+				<h4>Durability Under Pressure</h4>
+				<p>
+					Natural Dunlop latex is made for long-term elasticity and recovery.
+            It keeps structure, support and surface response substantially longer
+            than ordinary foam or spring systems.
+				</p>
+			</div>
+			<div class="pmx-proof-video">
+				<video autoplay="autoplay" muted="muted" loop="loop" playsinline="" webkit-playsinline="" preload="metadata" aria-label="Natural latex durability pressure test">
+				<source src="https://media.divinedunlop.com/videos/natural-latex-durability-pressure-test.mp4" type="video/mp4">
+				</video>
+			</div>
+		</div>
+		<details>
+		<summary>
+		Delivery, Production And Setup
+		<span class="pmx-arr"></span>
+		</summary><section>
+		<div class="pmx-dbody pmx-prose">
+			<p>
+				Every Partners Mattress system is custom made to order after the selected
+            size, depth, individual firmness combination, cover material and cover-finish
+            configuration are confirmed.
+			</p>
+			<p>
+				Normal production and delivery time is approximately 20 days. Larger systems
+            can be delivered with a two-person service when required.
+			</p>
+		</div>
+		</section></details>
+	</div>
+	</section>
+	<section class="pmx-cta">
+	<h3>Partners Mattress</h3>
+	<p>
+		Two individual natural latex support mattresses. One shared comfort surface.
+      A sleep system built around both partners, without forcing either person to compromise.
+	</p>
+	<div class="pmx-cta-btns">
+		<a href="#pmx-firmness" class="pmx-btn pmx-btn--accent">Choose Firmness</a>
+		<a href="#pmx-structure" class="pmx-btn pmx-btn--outline">Cover Finish Options</a>
+		<a href="#pmx-covers" class="pmx-btn pmx-btn--outline">Explore Covers</a>
+		<a href="#pmx-top" class="pmx-btn pmx-btn--outline">Back to Top</a>
+	</div>
+	</section>
+</div>

@@ -1,0 +1,38 @@
+{
+ "revision": "19.5",
+ "built": "2026-12-16T20:28:40.395Z",
+ "product": "775209252",
+ "tv": "botanic-dual-plush-tv-r19-b469a5fa01609ed0f887.js",
+ "tvBytes": 314777,
+ "tvSha256": "b469a5fa01609ed0f8874cb4d8923ff75366a27841d2bd38cf7b0709f7d2fb0e",
+ "replaces": "botanic-dual-plush-tv-r19-1bde06c82d14362fec1d.js",
+ "newPictures": [
+  {
+   "file": "v3-layers-86c99605ab4451d48555.webp",
+   "bytes": 71200,
+   "sha256": "86c99605ab4451d48555b9cf456da274d69b668e017c5efc51dc430b95504eae"
+  },
+  {
+   "file": "v3-layersth-901fb027d849f49bb7cd.webp",
+   "bytes": 7556,
+   "sha256": "901fb027d849f49bb7cdc1ea5292e4e53dcac0d9bcf0f2ffaa958c5846b678e3"
+  }
+ ],
+ "description": {
+  "live": {
+   "bytes": 163366,
+   "characters": 163043,
+   "sha256": "f67f50fcc5407976ffcab3300181f5d1227f2b78c764653fb3a7a0da0641101c"
+  },
+  "rollback": {
+   "bytes": 151886,
+   "characters": 151564,
+   "sha256": "6bbfa508fbbf893e595b811f25e016cffe9c83d9ed78ae8e28a04b8d8629786c"
+  }
+ },
+ "added": {
+  "block": 3205,
+  "css": 7683,
+  "slide": 558
+ }
+}

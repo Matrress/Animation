@@ -1,0 +1,5 @@
+.ddi-m{position:relative;container-type:inline-size;width:100%;aspect-ratio:1200/1080}
+.ddi-l{position:absolute;left:0;top:0;width:100%;transform:translateY(calc(var(--c)*100cqw/1200));transition:transform .6s cubic-bezier(.3,1.25,.5,1) calc(var(--n)*70ms - var(--i)*70ms),opacity .3s,filter .3s}
+.ddi-l img{display:block;width:100%;height:auto}
+.ddi-ap .ddi-l{transform:translateY(calc(var(--a)*100cqw/1200));transition-delay:calc(var(--i)*70ms),0s,0s}
+@media(prefers-reduced-motion:reduce){.ddi-l{transition:none!important}}

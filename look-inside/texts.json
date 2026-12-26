@@ -1,0 +1,430 @@
+{
+ "botanic": {
+  "sub": "One core and one cover. Take the mattress apart, and put it together again.",
+  "intro": [
+   "One core, one cover",
+   "Open the zip and the whole mattress is in view: **one block of 100% natural Dunlop latex** inside a quilted cover."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L21.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-40cb4dd10c72436ae0e9.webp",
+    "Quilted cotton cover with cotton flowers"
+   ],
+   [
+    "Core",
+    [
+     "K"
+    ],
+    "100% natural Dunlop latex",
+    "All three heights, 20, 24 and 26 cm, are made of the **same latex**. You choose the **firmness** by your own body weight. A higher mattress gives more depth of material.",
+    "botanic-hands-core-482a3635808f7d9b16c9.webp",
+    "A hand lifts the quilted cover from the latex core"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas in one block",
+    "The pattern of channels changes along the body, so each area is held a little differently. The **latex keeps one firmness** from head to foot.",
+    "botanic-g2-zones-475131071d45f156f00d.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the core",
+    "**Open cells** and **ventilation channels** let air move through the core, not only across its top.",
+    "botanic-g6-hypoallergenic-c9a038e5c42787594518.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "ambient": {
+  "sub": "One core and one cover. Take the mattress apart, and put it together again.",
+  "intro": [
+   "One core, one cover",
+   "Open the zip and the whole mattress is in view: a **seven-zone natural latex core** inside a quilted cover. The drawing shows the 20 cm mattress."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L17.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Core",
+    [
+     "K"
+    ],
+    "A lighter natural latex core",
+    "Ambient uses a **lower density** than Botanic Original at the same setting, so it gives a little more. **Extra Firm** also includes 2 cm of coconut coir inside the core.",
+    "ambient-be7bb2378b3a776be7fe.webp",
+    "Corner of the perforated latex core"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas in one core",
+    "The pattern of channels changes along the body, so each area is held a little differently.",
+    "ambient-84fb4fc6e99deb66b8d2.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the core",
+    "**Open cells** and **ventilation channels** let air move through the core, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "bio-comfort": {
+  "sub": "Two latex parts and one cover. Take the mattress apart, and put it together again.",
+  "intro": [
+   "Two parts that work together",
+   "A **seven-zone latex Synchroniser** lies on an **18 cm capsule core**. Both are 100% natural latex, inside one quilted cover. The drawing shows the 23 cm mattress."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L20.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-40cb4dd10c72436ae0e9.webp",
+    "Quilted cotton cover with cotton flowers"
+   ],
+   [
+    "Synchroniser",
+    [
+     "S"
+    ],
+    "It joins the capsules",
+    "One continuous sheet of natural latex with its own **seven zones**. It spans many capsule heads at once and blends their responses as you move.",
+    "bio-comfort-dual-plush-ecbcb64d1310cf8df527.webp",
+    "Sheet of natural latex with channels of different widths"
+   ],
+   [
+    "Capsule Core",
+    [
+     "K"
+    ],
+    "Heads that flex over one base",
+    "The **raised heads** and their **shared base** are one piece of natural latex, **18 cm** high. The heads flex on their own while the base carries the load.",
+    "bio-comfort-73ac9f427047d6dc1a2e.webp",
+    "Rows of latex capsules seen from above"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves top to bottom",
+    "A **channel** runs through every capsule, from the top surface to the underside. The **gaps** between the heads stay open too.",
+    "bio-comfort-2dc3c35ba48f10fa13ce.webp",
+    "One latex capsule with its open centre"
+   ]
+  ]
+ },
+ "bio-comfort-dual-plush": {
+  "sub": "A mattress and a topper, each in its own cover. Take them apart, and put them together again.",
+  "intro": [
+   "A mattress and a topper",
+   "An **8 cm latex topper** lies on a **20 cm capsule mattress**. Each part has its own job and its own firmness. The drawing shows separate covers."
+  ],
+  "parts": [
+   [
+    "Topper",
+    [
+     0,
+     1,
+     2
+    ],
+    "The softer seven-zone surface",
+    "The **8 cm Bio Support topper** follows the classic seven-zone Botanic pattern. It takes the place of the Synchroniser used in Bio Comfort.",
+    "bio-comfort-dual-plush-ecbcb64d1310cf8df527.webp",
+    "Sheet of natural latex with channels of different widths"
+   ],
+   [
+    "Mattress",
+    [
+     3,
+     4,
+     5
+    ],
+    "The steady part below",
+    "The **20 cm** natural latex mattress carries the load. Choose the pair of firmness levels, **Light Mix** or **Safe Mix**.",
+    "bio-comfort-dual-plush-914026ec10f501817bda.webp",
+    "Corner of the mattress and topper in their covers"
+   ],
+   [
+    "Capsule Core",
+    [
+     4
+    ],
+    "Heads that flex over one base",
+    "The **raised heads** and their **shared base** are one piece of natural latex, **18 cm** high. The heads flex on their own while the base carries the load.",
+    "bio-comfort-73ac9f427047d6dc1a2e.webp",
+    "Rows of latex capsules seen from above"
+   ],
+   [
+    "Channels",
+    [
+     4
+    ],
+    "Air moves top to bottom",
+    "A **channel** runs through every capsule, from the top surface to the underside. The **gaps** between the heads stay open too.",
+    "bio-comfort-2dc3c35ba48f10fa13ce.webp",
+    "One latex capsule with its open centre"
+   ]
+  ]
+ },
+ "orthopaedic": {
+  "sub": "Latex and coconut coir in one cover. Choose a height, then take it apart.",
+  "intro": [
+   "Latex, coir, latex",
+   "Sheets of **natural coconut coir** lie between layers of **Extra Firm natural latex**. Choose a height below the picture to see what changes."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L22.5",
+     "L17.5",
+     "L14.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover adds about **2 cm** to the core in total. It unzips for washing at **up to 40 °C**; follow the care label.",
+    "orthopaedic-0562e10078e8e8e0bf90.webp",
+    "White quilted cotton cover"
+   ],
+   [
+    "Deck Side",
+    [
+     "X4"
+    ],
+    "4 cm above the coir",
+    "At every height, **4 cm of Extra Firm latex** lies above the first **five coir sheets**. The surface stays elastic, then meets a flat, reinforced platform.",
+    "orthopaedic-69b896e22ff1a16b274f.webp",
+    "Close view of latex above coconut coir"
+   ],
+   [
+    "Coconut Coir",
+    [
+     "C5",
+     "C3"
+    ],
+    "Sheets of 1 cm each",
+    "Five sheets at every height, and **three more** in the 25 cm mattress. The coir keeps the mattress even and limits how far heavier parts of the body sink.",
+    "orthopaedic-18adbccfb4d8a90d53c9.webp",
+    "Coconut coir sheets beside an open coconut"
+   ],
+   [
+    "Safe Side",
+    [
+     "X6",
+     "X9",
+     "X8"
+    ],
+    "Turn it over for a little more give",
+    "The latex on the other side is **6 cm** thick in the 17 cm mattress, **9 cm** in the 20 cm and **8 cm** in the 25 cm. Both sides stay Extra Firm.",
+    "orthopaedic-e9d972325d322d38b48d.webp",
+    "Cut through the 20 cm mattress with its latex and coir layers"
+   ]
+  ]
+ },
+ "bio-support-topper": {
+  "sub": "One latex layer and one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "One layer, one cover",
+   "Open the zip and the whole topper is in view: **seven-zone natural latex** inside a quilted cover. The drawing shows the 10 cm topper: **8 cm of latex** and 2 cm of cover."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L7.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover is **included in the height**: **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Latex",
+    [
+     "K"
+    ],
+    "One layer of natural latex",
+    "**100% natural Dunlop latex** in one of four firmness levels, chosen by your **body weight**. Nothing is glued to it.",
+    "bio-support-6259208af4da1ad96316.webp",
+    "The bare seven-zone latex core of the topper"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "topper-8e828336abf8c12779e1.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "bio-support-dual-topper": {
+  "sub": "Support below, comfort above, one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "Support and comfort",
+   "Two layers of natural Dunlop latex: the lower one gives **support**, the upper one gives **comfort**. They are **not glued**, so you decide which one lies on top. The drawing shows the 12 cm topper."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L9.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover is **included in the height**: **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Comfort Layer",
+    [
+     "K"
+    ],
+    "The upper layer: you feel it first",
+    "The **softer** of the two. It adapts to your shoulder and hip and returns as you turn.",
+    "bio-support-dual-987a6e8a571a64067602.webp",
+    "The comfort layer lifting away from the support layer"
+   ],
+   [
+    "Support Layer",
+    [
+     "B"
+    ],
+    "The lower layer: it carries you",
+    "One step **firmer** and **equal in height**. It holds your weight. For a steadier surface, change the two layers over.",
+    "bio-support-dual-4f5fc30a698f02d01385.webp",
+    "The cut corner of one latex layer lying on another"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "topper-8e828336abf8c12779e1.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ },
+ "partners-topper": {
+  "sub": "Two sides, one shared layer and one cover. Take the topper apart, and put it together again.",
+  "intro": [
+   "Two sides, one cover",
+   "Open the zip and all the parts are in view: a **shared layer** across the whole width and **two sides** beneath it, **not glued**. The drawing shows the 12 cm topper."
+  ],
+  "parts": [
+   [
+    "Cover",
+    [
+     "U",
+     "L9.5"
+    ],
+    "It comes off for washing",
+    "The quilted cover is **included in the height**: **1 cm above** the latex and **1 cm below** it. It unzips for washing at **up to 40 °C**; follow the care label. Choose from four fabrics.",
+    "ambient-dac338490f106661bd9b.webp",
+    "The zip of the quilted cover, partly open"
+   ],
+   [
+    "Shared Layer",
+    [
+     "S"
+    ],
+    "One surface for both of you",
+    "**2 cm** of natural latex lies across both sides and softens the feel of the line between them.",
+    "partners-topper-96135d0dbe7ba0f2e007.webp",
+    "The shared latex layer rolled back over the two sides"
+   ],
+   [
+    "Two Sides",
+    [
+     "K"
+    ],
+    "Medium and Firm",
+    "**Medium** is for a body weight of 49–83 kg, **Firm** for 84–114 kg. Either side can lie on the left or on the right.",
+    "partners-topper-df02307164c1fbaa4969.webp",
+    "The two latex sides under the shared layer"
+   ],
+   [
+    "Seven Zones",
+    [
+     "K"
+    ],
+    "Seven areas from head to foot",
+    "The pattern of openings changes along the body, so each area is held a little differently.",
+    "partners-topper-42e859afb23bd7fc9ef7.webp",
+    "A person lying on their side above the seven support zones"
+   ],
+   [
+    "Channels",
+    [
+     "K"
+    ],
+    "Air moves through the latex",
+    "**Open cells** and **ventilation channels** let air move through the latex, not only across its top.",
+    "ambient-a61b131f0bac8bc3a376.webp",
+    "Cut latex block with its open ventilation channels"
+   ]
+  ]
+ }
+}

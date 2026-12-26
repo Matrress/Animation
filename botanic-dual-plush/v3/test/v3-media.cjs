@@ -3,11 +3,12 @@
    Per model (desktop 1560 x 1100 and tablet portrait 820 x 1180):
      M1  the Overview plays the model's own preview film, muted, decoded at its own size, in a box of its own proportions
      M2  Discover uses the same player and the same film
-     M3  every topic film: loaded only when asked for, the right film for the topic, shown whole (object-fit: contain), one player at a time
+     M3  every topic film (Revision 19.3, owner: the films play by themselves, no button, no loading): in its place playing from the first moment, the right film for the topic,
+         decoded at its own size, filling its box (cover; the adjustable-bed film whole), its first frame (poster) in the box, no Play Clip button anywhere
      M4  Pause -> Resume, a paused film never starts again by itself, Replay after the end starts from the beginning
      M5  out of view the playing preview pauses and carries on when back in view; after the customer paused it, it stays paused
      M6  Watch the Full Film: nothing plays under it, the YouTube film of this model, Close Film returns to the screen and state before
-     M7  a film that cannot load: the picture and text stay, Try Again, and Try Again plays it once it loads
+     M7  a film that cannot load: the picture and text stay, the play sign, and one touch plays it once it loads
      M8  reduced motion: nothing starts or loads by itself; Play Preview plays it
      M9  the other model's preview is never loaded; the selection is the same before and after all the films
    Each film shown is also captured at 1.0 s; tools/media-frames.py compares every capture with frames of all seven films. */
@@ -32,6 +33,7 @@ function filmFor(title) {
   return null;
 }
 const base = (u) => (u || '').split('/').pop().split('?')[0];
+let MAPPED = {};   /* Revision 19.2: the map of section | button -> film (src/video-map.mjs), the rule the build follows */
 const captures = [];
 /* the media host answers byte ranges (206), as media.divinedunlop.com does (checked with curl); the local copies are served the same way */
 function ranged(file, range) {
@@ -86,6 +88,7 @@ async function capture(p, sel, name) {
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  const VM = await import('../src/video-map.mjs'); Object.entries(VM.VIDEO_MAP).forEach(([id, list]) => list.forEach((l) => { MAPPED[l] = id; }));
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   for (const model of ['botanic-dual-plush', 'botanic']) {
     const C = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dist', model + '-c.json'), 'utf8'));
@@ -101,7 +104,7 @@ async function capture(p, sel, name) {
       const [ew, eh] = SIZE[OWN[model]];
       ok(tag + ' M1b decoded at its own size ' + ew + ' x ' + eh, o && o.vw === ew && o.vh === eh, o && o.vw + 'x' + o.vh);
       ok(tag + ' M1c the box has the film\'s proportions (nothing cut, nothing stretched)', o && Math.abs((o.w / o.h) / (ew / eh) - 1) < 0.015, o && (o.w / o.h).toFixed(3) + ' / ' + (ew / eh).toFixed(3));
-      ok(tag + ' M1d only the preview film is loaded at the start', mp4s(net).every((f) => f === OWN[model]), JSON.stringify(mp4s(net)));
+      ok(tag + ' M1d the preview film is asked for first (the topic films follow it in the background)', mp4s(net)[0] === OWN[model] && mp4s(net).every((f) => Object.keys(SIZE).includes(f)), JSON.stringify(mp4s(net)));
       if (vpName === 'desktop') captures.push({ file: await capture(p, '#pvv', model + '-overview'), want: OWN[model] });
       /* a size chosen before the films, to see that they leave it alone */
       await go(p, { k: 'step', role: 'size' });
@@ -112,6 +115,7 @@ async function capture(p, sel, name) {
       await p.waitForTimeout(800);
       const lab = () => ev(p, 'return r.querySelector("[data-pv]").textContent;');
       if ((await lab()) !== 'Pause Preview') { await ev(p, 'r.querySelector("[data-pv]").click();'); await p.waitForTimeout(800); }
+      await ev(p, 'const v = r.querySelector("#pvv"); if (v.duration - v.currentTime < 2.5) v.currentTime = 0.3;'); await p.waitForTimeout(200);   /* not so near the end of a 5 s film that Resume runs out */
       await ev(p, 'r.querySelector("[data-pv]").click();'); await p.waitForTimeout(300);
       const t1 = (await vinfo(p, '#pvv')).t; await p.waitForTimeout(1500); const v2 = await vinfo(p, '#pvv');
       ok(tag + ' M4 Pause: Resume Preview, and it does not start again by itself', (await lab()) === 'Resume Preview' && v2.paused && Math.abs(v2.t - t1) < 0.05);
@@ -157,18 +161,18 @@ async function capture(p, sel, name) {
         for (let qi = 0; qi < C.topics[ti].qs.length; qi++) {
           const f = C.topics[ti].qs[qi].fig; if (!f || !f.clip) continue;
           const file = base(C.clips[f.clip].file), title = C.topics[ti].title + ' / ' + C.topics[ti].qs[qi].label;
-          const want = filmFor(C.topics[ti].qs[qi].label) || filmFor(C.topics[ti].title);
+          const mid = MAPPED[C.topics[ti].title + '|' + C.topics[ti].qs[qi].label], mapped = mid && base(Object.values(C.clips).find((c) => c.id === mid).file);
+          const want = mapped || filmFor(C.topics[ti].qs[qi].label) || filmFor(C.topics[ti].title);
           ok(tag + ' M3 ' + title + ': the right film (' + file + ')', file === want, 'expected ' + want);
           if (seen.has(file) && vpName !== 'desktop') continue;
-          const before = mp4s(net).filter((x) => x === file).length;
-          await go(p, { k: 'q', t: ti, q: qi, tab: 'qa' });
-          const lazy = mp4s(net).filter((x) => x === file).length === before && !(await ev(p, 'return !!r.querySelector(".fig.clip video");'));
-          await ev(p, 'r.querySelector("[data-clipplay]").click();'); await p.waitForTimeout(1400);
+          await go(p, { k: 'q', t: ti, q: qi, tab: 'qa' }); await p.waitForTimeout(1400);
           const c = await vinfo(p, '.fig.clip video');
           if (!seen.has(file)) {
-            ok(tag + ' M3b ' + title + ': loaded only on Play Clip', lazy);
-            ok(tag + ' M3c ' + title + ': plays, decoded at ' + SIZE[file].join(' x ') + ', shown whole', c && !c.paused && c.t > 0 && c.vw === SIZE[file][0] && c.vh === SIZE[file][1] && c.fit === 'contain', JSON.stringify(c));
-            ok(tag + ' M3d ' + title + ': one player at a time', (await playing(p)) === 1);
+            const own = await ev(p, 'return { btn: !!r.querySelector("[data-clipplay]") || /Play Clip/i.test(r.textContent), poster: !!(r.querySelector(".fig.clip img.fp") && r.querySelector(".fig.clip img.fp").getAttribute("src")), sign: getComputedStyle(r.querySelector(".fig.clip .cpl i")).display };');
+            const want = /adjustable-bed/.test(file) ? 'contain' : 'cover';
+            ok(tag + ' M3b ' + title + ': plays by itself, no Play Clip button, no play sign over it', c && !c.paused && !own.btn && own.sign === 'none', JSON.stringify([c && c.paused, own]));
+            ok(tag + ' M3c ' + title + ': decoded at ' + SIZE[file].join(' x ') + ', filling its box (' + want + ')', c && c.t > 0 && c.vw === SIZE[file][0] && c.vh === SIZE[file][1] && c.fit === want, JSON.stringify(c));
+            ok(tag + ' M3d ' + title + ': its first frame is in the box until it plays', own.poster);
             if (vpName === 'desktop') captures.push({ file: await capture(p, '.fig.clip video', model + '-clip-' + file.replace('.mp4', '')), want: file });
           }
           seen.add(file);
@@ -196,13 +200,13 @@ async function capture(p, sel, name) {
       st.block = true;
       const ti = C.topics.findIndex((t) => t.qs.some((q) => q.fig && q.fig.clip)), qi = C.topics[ti].qs.findIndex((q) => q.fig && q.fig.clip);
       await go(p, { k: 'q', t: ti, q: qi, tab: 'qa' });
-      await ev(p, 'r.querySelector("[data-clipplay]").click();'); await p.waitForTimeout(1500);
-      const ce = await ev(p, 'const f = r.querySelector(".fig.clip"); return { err: f.classList.contains("err"), lab: f.querySelector(".cpl").textContent, img: !!f.querySelector("img") };');
-      ok(tag + ' M7c a topic film that cannot load: its picture stays, Try Again', ce.err && /Try Again/.test(ce.lab) && ce.img, JSON.stringify(ce));
+      await p.waitForTimeout(1800);
+      const ce = await ev(p, 'const f = r.querySelector(".fig.clip"); return { err: f.classList.contains("err"), sign: getComputedStyle(f.querySelector(".cpl i")).display, img: !!f.querySelector("img.fp") };');
+      ok(tag + ' M7c a topic film that cannot load: its first frame stays, with the play sign', ce.err && ce.sign !== 'none' && ce.img, JSON.stringify(ce));
       st.block = false;
-      await ev(p, 'r.querySelector("[data-clipplay]").click();'); await p.waitForTimeout(1500);
+      await ev(p, 'r.querySelector("[data-cliptoggle]").click();'); await p.waitForTimeout(1800);
       const cv = await vinfo(p, '.fig.clip video');
-      ok(tag + ' M7d Try Again on the topic film plays it', cv && !cv.paused && cv.t > 0, JSON.stringify(cv));
+      ok(tag + ' M7d one touch on the topic film plays it once it loads', cv && !cv.paused && cv.t > 0, JSON.stringify(cv));
       await ctx.close();
     }
     /* M8: reduced motion */
@@ -215,6 +219,13 @@ async function capture(p, sel, name) {
       await ev(p, 'r.querySelector("[data-pv]").click();'); await p.waitForTimeout(1500);
       const w = await vinfo(p, '#pvv');
       ok(tag + ' M8b Play Preview plays it', !w.paused && w.t > 0);
+      await go(p, { k: 'q', t: C.topics.findIndex((t) => t.qs.some((q) => q.fig && q.fig.clip)), q: C.topics[C.topics.findIndex((t) => t.qs.some((q) => q.fig && q.fig.clip))].qs.findIndex((q) => q.fig && q.fig.clip), tab: 'qa' });
+      await p.waitForTimeout(800);
+      const rv = await vinfo(p, '.fig.clip video');
+      ok(tag + ' M8c reduced motion: a topic film waits on its first frame, with the play sign', rv && rv.paused && (await ev(p, 'return getComputedStyle(r.querySelector(".fig.clip .cpl i")).display !== "none";')));
+      await ev(p, 'r.querySelector("[data-cliptoggle]").click();'); await p.waitForTimeout(1400);
+      const rw = await vinfo(p, '.fig.clip video');
+      ok(tag + ' M8d one touch plays it', rw && !rw.paused && rw.t > 0);
       await ctx.close();
     }
   }
