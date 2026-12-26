@@ -11,7 +11,7 @@ Media: `tools/publish-jobs.py <media-inbox> <prefix>` writes one bridge job for 
 | Product | Description sha256 | Television |
 |---|---|---|
 | 647618428 | `d2cb8c514cc5a2b0dcf63856c3054465e27bb29a6d61c994c4c718b195c415e7` | `bio-support-tv-1edf0df91d5e83f971cd.js` |
-| 644988233 | `62af823a3d1063a6292ad56b44094eb83863121051e86005f296732e14a7c489` | `bio-support-dual-tv-ac2cce778580da936ed5.js` |
+| 644988233 | `23e98fdf0c9099b1d7e6b2299697146ac768baa1efab8b6eb5fb9dcff7a86a2a` | `bio-support-dual-tv-840d0e72cecfbd77dfe1.js` |
 | 830537767 | `75a256886d36259a16bc6a4b14902dc3612003356ca7ae6c9ea86b9326e5a51c` | `partners-topper-tv-730171a14c9c69b3adf6.js` |
 
 The description field was written, and the main product picture was changed as below. Names, options, prices and SEO fields were not touched.
@@ -23,7 +23,11 @@ The description field was written, and the main product picture was changed as b
 - Ecwid cannot reorder the main picture. It was swapped with a Zapier code action: copy the old main into the gallery, upload the new main, put the copy second.
 - Do not press Save on a topper's description in the Ecwid HTML editor: it rewrites the markup and runs the certificate names into their descriptions (seen on Partners, 26 Dec 2026).
 
+## Bio Support Dual heights drawing (owner, 26 Dec 2026)
+`src/heights-drawing.mjs` holds the shapes and the words; `node toppers/tools/heights.mjs` writes `source/bio-support-dual/heights.webp` (no lettering, the words are laid over it as translatable text) and `shop/bio-support-dual-heights-<hash>.jpg` (with lettering, appended to the shop gallery as picture 14; nothing was removed). The Partners depth drawing he sent is the Partners construction and is already in that gallery, so it was not used here.
+
 ## Way back
+Before the Dual heights drawing: `product-644988233-967478076795420f2a983b4e.json`. To remove the drawing from the shop gallery, delete the 14th picture (gallery id 21) only.
 Before the front pictures and films: the backups `product-647618428-e50839a85ef04f3f74b6dda0.json`, `product-644988233-3c31b9e1c430c7ed36078cb4.json`, `product-830537767-4b94d0c2ebdf3a54faa6864e.json` hold what was there before the last write.
 
 The first release of the day (git `8aaeef8`): `product-647618428-70f45ab297792b3425f2139e.json`, `product-644988233-d6b68118e99064ddf32c9a39.json`, `product-830537767-704660a1bcef6063c4ee0f36.json`.
