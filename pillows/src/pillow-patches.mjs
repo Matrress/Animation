@@ -12,7 +12,7 @@ export function patchPillow(e, once) {
   /* the size is the pillow of this page; the choices are the shop's own */
   const i0 = e.indexOf("      D.sizes = H.options('size')"), i1 = e.indexOf("      D.depths = H.options('depth')"); if (i0 < 0 || i1 < i0) throw new Error('sizes');
   e = e.slice(0, i0) + "      D.sizes = [M.own];\n" + e.slice(i1);
-  e = once(e, "k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1;\n        if (k >= 0)", "k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /cotton/i.test(t) ? 1 : /no\\s+pillow|select/i.test(t) ? 0 : -1;\n        if (k >= 0)", 'cases');
+  e = once(e, "k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1;\n        if (k >= 0)", "k = /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /cotton/i.test(t) ? 1 : /without|no\\s+pillow|select/i.test(t) ? 0 : -1;\n        if (k >= 0)", 'cases');
   e = once(e, 'return D.sizes.length > 0;', 'return D.covers.length > 0;', 'options are there');
   e = once(e, "    ROLES.forEach(function (r) { S[r] = null; });", "    ROLES.forEach(function (r) { S[r] = null; }); S.size = M.own;   /* one page, one pillow */", 'own size');
   e = once(e, "      if (!D.sizes.length) readOptions();\n      var k = S.at.k;", "      if (!D.covers.length) readOptions();\n      var k = S.at.k;", 'late options');
@@ -30,18 +30,30 @@ export function patchPillow(e, once) {
   e = once(e, " <i>/</i> Custom Made to Order</p></div><div class=\"rv\">'", " <i>/</i> Your Choices</p></div><div class=\"rv\">'", 'review');
   e = once(e, "Your Choices</p></div><div class=\"rv\">'", "Your Choices</p></div><div class=\"rv\"><div class=\"rr done\"><b>Size</b><span>' + esc(M.sizeText) + '</span></div>'", 'size in the review');
   e = once(e, 'Made to order for you, to exactly this specification. Check the details above before adding to your bag.', 'Check the details above before adding the pillow to your bag.', 'review words');
+  e = once(e, "'</span><span class=\"tx\"><b>' + esc(s.title) + '</b>' + (light", "'</span><span class=\"tx\"><b>' + esc(s.short || s.title) + '</b>' + (light", 'short step name');
+  /* the case step in two clear parts: the pillow only, or the pillow with a case; the three fabrics stand beneath, each at the shop's own price */
+  { const a = e.indexOf("        D.covers.forEach(function (c) { if (!c) return; var on = S.cover && S.cover.i === c.i"), k = "        h += '</div>' + (P.text ?", z = e.indexOf(k, a); if (a < 0 || z < a) throw new Error('case step');
+    e = e.slice(0, a) + `        var hasCase = !!(S.cover && S.cover.i), noCase = !!(S.cover && !S.cover.i), first = D.covers.slice(1).filter(Boolean).sort(function (x, y) { return (x.mod || 0) - (y.mod || 0); })[0];
+        h += btn('sg' + (noCase ? ' on' : ''), 'data-pick="cover" data-v="0" aria-pressed="' + noCase + '"', '<b>Pillow Only</b><span>Without a case, for your own bed linen</span><em>No extra cost</em>' + (noCase ? IC.ok : '')) +
+          btn('sg' + (hasCase ? ' on' : ''), 'data-pick="cover" data-v="case" aria-pressed="' + hasCase + '"', '<b>Pillow + Case</b><span>One of three fabrics, with a zip</span><em>' + (hasCase ? delta(S.cover.mod) : first ? 'from ' + delta(first.mod) : '') + '</em>' + (hasCase ? IC.ok : '')) + '</div>';
+        h += '<h2 class="s2 cvh">' + (hasCase ? 'Choose the Fabric' : 'The Three Cases You Can Add') + '</h2><div class="cv cv3">';
+        D.covers.forEach(function (c) { if (!c || !c.i) return; var on = S.cover && S.cover.i === c.i, f18 = (D18.covers || [])[c.i] || {};
+          h += btn('cc fab' + (on ? ' on' : ''), 'data-pick="cover" data-v="' + c.i + '" aria-pressed="' + on + '"', '<i class="sw"' + (f18.img ? ' style="background-image:url(\\'' + esc(f18.img) + '\\')"' : '') + '></i><b>' + esc(c.name) + '</b><span>' + esc(C.fabricLines[c.i]) + '</span><span class="cpr">' + delta(c.mod) + '</span>'); });
+` + e.slice(z); }
+  e = once(e, "The pillow itself comes without a case.' + (s.also ? ' Then choose the finish below.' : '')) + '<div class=\"cv\">'", "You can buy the pillow on its own, without a case.' + (s.also ? ' Then choose the finish below.' : '')) + '<div class=\"cv cv2\">'", 'case words 2');
+  e = once(e, "      if (pk) { var v = valueOf(pk", "      if (pk === 'cover' && el.getAttribute('data-v') === 'case') { clearTimeout(choose.t); if (!(S.cover && S.cover.i)) choose('cover', valueOf('cover', D.covers[1] ? '1' : D.covers[2] ? '2' : '3'), { stay: true, toast: 'Pillow + Case. Now choose the fabric.' }); return; }\n      if (pk) { var v = valueOf(pk", 'with a case');
   e = e.split("'Is It for Me?')").join("esc(C.fit.title))"); if (e.includes("'Is It for Me?')")) throw new Error('fit words');
   return e;
 }
 export function patchPillowHost(h, once, M) {
   h = once(h, "cover: /cover/i };", "cover: /case|cover/i };", 'case option');
   h = once(h, "var ROLES = ['size', 'depth', 'firmness', 'cover'];", "var ROLES = " + (M.support ? "['firmness', 'cover']" : "['cover']") + ";   /* the size is the page itself */\n  var caseSeen = false;   /* the shop's \"SELECT Your Cover\" stands for no case; the television asks once before it takes that as the answer */", 'roles');
-  h = once(h, "return /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1; }", "return /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /cotton/i.test(t) ? 1 : /no\\s+pillow|select/i.test(t) ? 0 : -1; }", 'case keys');
+  h = once(h, "return /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /wool/i.test(t) ? 1 : /cotton/i.test(t) ? 0 : -1; }", "return /cashmere|silver/i.test(t) ? 3 : /aloe/i.test(t) ? 2 : /cotton/i.test(t) ? 1 : /without|no\\s+pillow|select/i.test(t) ? 0 : -1; }", 'case keys');
   h = once(h, "    var shop = readShop(), S = A.S, changed = false;\n    ROLES.forEach(function (r) {\n      if (tvKey(r, S) === shop[r]) return;",
-    "    if (!A.D.covers.length) { busy = true; try { A.draw(); } finally { busy = false; } }   /* the shop's options arrived after the television */\n    var shop = readShop(), S = A.S, changed = false;\n    ROLES.forEach(function (r) {\n      if (tvKey(r, S) === shop[r]) return;\n      if (r === 'cover' && shop[r] === '0' && S[r] == null && !caseSeen && /select/i.test(chosenText(selectFor(r)) || '')) return;", 'case stays open');
+    "    if (!A.D.covers.length) { busy = true; try { A.draw(); } finally { busy = false; } }   /* the shop's options arrived after the television */\n    var shop = readShop(), S = A.S, changed = false;\n    ROLES.forEach(function (r) {\n      if (tvKey(r, S) === shop[r]) return;\n      if (r === 'cover' && shop[r] === '0' && S[r] == null && !caseSeen && !global.__ddCaseSeen && /select|without/i.test(chosenText(selectFor(r)) || '')) return;", 'case stays open');
   h = once(h, "  function setNative(r, k) {\n    var sel = selectFor(r); if (!sel) return false;", "  function setNative(r, k) {\n    if (r === 'cover') caseSeen = true;\n    var sel = selectFor(r); if (!sel) return false;", 'case chosen by hand');
-  h = once(h, "var STD_ASK = { size: 'Choose your size', depth: 'Choose your depth', firmness: 'Choose your firmness', cover: 'Choose your cover' };", "var STD_ASK = { firmness: 'Choose Medium or Firm', cover: 'Choose your pillow case' };", 'asks');
-  h = once(h, "<p>All ' + (DDO_WORDS[n] || n) + ' choices are made. Press", "<p>' + (/select/i.test(chosenText(selectFor('cover')) || '') ? 'The pillow comes without a case. Add one above if you would like it.' : 'Your choices are made.') + ' Press", 'order words');
+  h = once(h, "var STD_ASK = { size: 'Choose your size', depth: 'Choose your depth', firmness: 'Choose your firmness', cover: 'Choose your cover' };", "var STD_ASK = { firmness: 'Choose Medium or Firm', cover: 'With or without a case?' };", 'asks');
+  h = once(h, "<p>All ' + (DDO_WORDS[n] || n) + ' choices are made. Press", "<p>' + (/select|without|no\s+pillow/i.test(chosenText(selectFor('cover')) || '') ? 'You chose the pillow only, without a case. You can still add one above.' : 'Your choices are made.') + ' Press", 'order words');
   h = once(h, "'Both show the same mattress and the same choices, so you only need one of them.'", "'Both show the same pillow and the same choices, so you only need one of them.'", 'both words');
   const n = h.split("'Two ways to view this mattress'").length - 1; if (n !== 2) throw new Error('two ways: ' + n);
   return h.split("'Two ways to view this mattress'").join("'Two ways to view this pillow'");

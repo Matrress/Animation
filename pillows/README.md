@@ -20,3 +20,6 @@ Pictures: every picture of a pillow is a photograph from the shop galleries; onl
 - `make.sh <preview folder>` builds everything into `release/` and a local preview. `test/`: combo (options and prices), routes (every screen), classic, contrast, inside, crawl.
 
 Live since 26 December 2026, with the bridge on top: the files, hashes and way back are in `bridge/README.md`.
+
+## With or without a case
+The owner's rule: it must be plain that the pillow can be bought on its own. `src/case.js` ("Pillow Only" or "Pillow + Case", then the three fabrics with the shop's own prices) stands in the place of the shop's case selector and in the Pillow Case section, on every screen; `tools/case.py` adds it last, beside the television (`data-ddtv-tv`) and alone on phones (`data-ddtv-phone`). The Interactive View has the same two parts in its case step. Test: `test/case.cjs`. The shop's stylesheet is stronger than a class, so look at the real page too, not only at the preview.

@@ -10,4 +10,5 @@ for ID in 831592302 775209252 644897086 775209253 644846882 644710849 830495507 
   N=$(grep -oE 'data-ddtv-tv="[^" ]+' "$D" | head -1 | cut -d'"' -f2 || true); O=$(mktemp -d)
   python3 bridge/apply.py $ID "$D" "$([ -n "$N" ] && echo "$DIR/$N" || echo -)" "$O"
   if [ -n "$N" ]; then python3 -I bridge/preview.py "$LIVE/$ID.json" "$O/$ID.desc.html" "$O"/*.js "$PREV/$ID" bridge/media pillows/release/media; else echo ';' > "$O/none.js"; python3 -I bridge/preview.py "$LIVE/$ID.json" "$O/$ID.desc.html" "$O/none.js" "$PREV/$ID" bridge/media; rm "$O/none.js"; fi
+  if [ $DIR = pillows/release ]; then python3 pillows/tools/case.py "$O" $ID; cat "$O"/pillow-tv-*.js "$O"/pillow-assist-*.js > "$O.js"; python3 -I bridge/preview.py "$LIVE/$ID.json" "$O/$ID.desc.html" "$O.js" "$PREV/$ID" bridge/media pillows/release/media >/dev/null; rm "$O.js"; fi   # with or without a case, last
   mv "$O"/* bridge/release/; rm -r "$O"; done

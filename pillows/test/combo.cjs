@@ -7,7 +7,7 @@ const kase = (t) => (/cashmere|silver/i.test(t) ? '3' : /aloe/i.test(t) ? '2' : 
   const start = await read(); let n = 0, bad = 0; const firm = F < 0 ? [null] : fx.options[F].choices, tvClick = (s) => p.evaluate((s) => document.getElementById('ddtv-experience').shadowRoot.querySelector(s).click(), s);
   for (const view of ['tv', 'classic']) { if (view === 'classic') { await tvClick('[data-classic]'); await p.waitForTimeout(1200); }
     for (const f of firm) for (const c of fx.options[C].choices) { const k = kase(c.text);
-      if (view === 'classic') { if (f) await p.click(`#bp-top [data-pk="firmness"][data-k="${f.text}"]`); await p.click(`#bp-top [data-pk="cover"][data-k="${k}"]`); }
+      if (view === 'classic') { if (f) await p.click(`#bp-top [data-pk="firmness"][data-k="${f.text}"]`); await p.click(`#bp-top [data-ddk="${k}"]`); }
       else { if (f) { await p.evaluate(() => window.__ddtvApp.go({ k: 'step', role: 'firmness' })); await tvClick(`[data-pick="firmness"][data-v="${f.text}"]`); } await p.evaluate(() => window.__ddtvApp.go({ k: 'step', role: 'cover' })); await tvClick(`[data-pick="cover"][data-v="${k}"]`); }
       const want = +(fx.price + (f ? f.priceModifier : 0) + c.priceModifier).toFixed(2); let r, ok = false; for (let t = 0; t < 50 && !ok; t++) { await p.waitForTimeout(40); r = await read(); ok = Math.abs(r.price - want) < 0.005 && kase(r.sel[C]) === k && (!f || r.sel[F].startsWith(f.text)) && r.tv[2] === k && (r.tv[1] || null) === (f ? f.text : null) && !!r.tv[0]; }
       n++; if (!ok) { bad++; console.log('BAD', view, f && f.text, c.text, JSON.stringify(r), want); } } }

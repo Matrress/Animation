@@ -2,9 +2,9 @@
  "model": "pillow",
  "key": "thin",
  "product": 670249293,
- "tv": "pillow-tv-d75235121f57663edaf6.js",
- "bytes": 289597,
- "sha256": "d75235121f57663edaf699b65f5bbd110016c9f68d0bea8c7187bb255a346d96",
+ "tv": "pillow-tv-92cd2c69193e981721ce.js",
+ "bytes": 292801,
+ "sha256": "92cd2c69193e981721cef7cbc48ec9acb83ff479bd47a83b959805d750095658",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"

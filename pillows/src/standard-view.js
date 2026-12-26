@@ -14,6 +14,7 @@
           '<p class="pk-now">' + (S.firmness ? 'Your choice: <b>' + esc(S.firmness) + '</b>.' : 'Tap one to choose it. If you are not sure, take Medium.') + ' The same choice as the shop\'s FIRMNESS selector.</p>';
       }
       if (r === 'cover') {
+        return '';   /* "Pillow Only" or "Pillow + Case" is drawn by case.js, the same on every screen */
         if (!D.covers.length) return '';
         var c = S.cover;
         return '<div class="pk-row pk-n4">' + D.covers.filter(Boolean).map(function (x) { var tx = (D18.covers[x.i] || {}).img;

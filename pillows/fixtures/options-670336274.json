@@ -35,17 +35,17 @@
     },
     {
      "text": "100 Natural Cotton",
-     "priceModifier": 14,
+     "priceModifier": 20,
      "priceModifierType": "ABSOLUTE"
     },
     {
      "text": "Combination between Aloe Vera + Cotton + Viscose",
-     "priceModifier": 14,
+     "priceModifier": 20,
      "priceModifierType": "ABSOLUTE"
     },
     {
      "text": "Cashmere with Silver Ions",
-     "priceModifier": 28,
+     "priceModifier": 38,
      "priceModifierType": "ABSOLUTE"
     }
    ]
