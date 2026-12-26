@@ -10,13 +10,22 @@ Media: `tools/publish-jobs.py <media-inbox> <prefix>` writes one bridge job for 
 ## What is live
 | Product | Description sha256 | Television |
 |---|---|---|
-| 647618428 | `1ab027dda683eebcf2c7a61a6ffa6a78f7d5af802f46d236e34c7267d8a85ace` | `bio-support-tv-4cf5ae0b2b5aaf33b106.js` |
-| 644988233 | `96757ed8e972c1b16311988557246c6ced826d248241ec5d60852f342edab727` | `bio-support-dual-tv-89bb69565e892a2bcba8.js` |
-| 830537767 | `3403881f0da435ffda6ec5ffbce9e3ab5b53fbe7192ea0c8d3645d08f2958824` | `partners-topper-tv-236517a9bc9bc7ddbec3.js` |
+| 647618428 | `d2cb8c514cc5a2b0dcf63856c3054465e27bb29a6d61c994c4c718b195c415e7` | `bio-support-tv-1edf0df91d5e83f971cd.js` |
+| 644988233 | `62af823a3d1063a6292ad56b44094eb83863121051e86005f296732e14a7c489` | `bio-support-dual-tv-ac2cce778580da936ed5.js` |
+| 830537767 | `75a256886d36259a16bc6a4b14902dc3612003356ca7ae6c9ea86b9326e5a51c` | `partners-topper-tv-730171a14c9c69b3adf6.js` |
 
-Only the description field was written. Names, options, prices and SEO fields were not touched.
+The description field was written, and the main product picture was changed as below. Names, options, prices and SEO fields were not touched.
+
+## Front pictures and films (owner, 26 Dec 2026)
+- Each topper has a new main picture without lettering (`shop/*-main-*.jpg`, `source/<key>/main.webp`). Every picture that was there before is still in the shop gallery; the earlier main picture is its second entry. Copies of the earlier main pictures: `shop/previous/`.
+- MEDIUM and FIRM on the Dual and Partners pictures are real text laid over the picture (`src/front-labels.mjs`), so that a translation can replace them. The shop's own gallery shows the picture without words. The shop's stylesheet moves SVG text, so position, angle and origin are set inline with `!important`; the preview does not reproduce this, only the live page does.
+- Bio Support has two films: "Natural Latex Topper" (`SGH9AfVWHOY`) leads, the earlier Bio Support film (`yCqgQQHnxoM`) stays. The film screen switches between them; the Classic View has a card for each.
+- Ecwid cannot reorder the main picture. It was swapped with a Zapier code action: copy the old main into the gallery, upload the new main, put the copy second.
+- Do not press Save on a topper's description in the Ecwid HTML editor: it rewrites the markup and runs the certificate names into their descriptions (seen on Partners, 26 Dec 2026).
 
 ## Way back
+Before the front pictures and films: the backups `product-647618428-e50839a85ef04f3f74b6dda0.json`, `product-644988233-3c31b9e1c430c7ed36078cb4.json`, `product-830537767-4b94d0c2ebdf3a54faa6864e.json` hold what was there before the last write.
+
 The first release of the day (git `8aaeef8`): `product-647618428-70f45ab297792b3425f2139e.json`, `product-644988233-d6b68118e99064ddf32c9a39.json`, `product-830537767-704660a1bcef6063c4ee0f36.json`.
 
 Before the Interactive View: `product-647618428-54afc4483206de6c7a5336ff.json`, `product-644988233-4c163d9a0290e7969408a54c.json`, `product-830537767-386c3b115f700299501afd3a.json`. The same descriptions are in git: `git show b39ff08:certificates/release/<id>.desc.html`.

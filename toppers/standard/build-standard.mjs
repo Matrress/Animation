@@ -3,6 +3,7 @@
    what a topper needs: its own heights, two mixes (Dual), no firmness step (Partners, where it is a topic), its own words, and each model's colours by role.
    Every text and picture comes from the television's content (standard/data/<key>.C.json) and the shop's own options (fixtures/).
    Usage: node toppers/standard/build-standard.mjs <key>   -> toppers/standard/dist/<key>-description.html */
+import { labelsSvg } from '../src/front-labels.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -64,7 +65,12 @@ function recolour(css) {
 function extraCss() {
   const T = `#${P}-top.dd-std`;
   const two = `${T} .pk-dpr,${T} .pk-n4{grid-template-columns:repeat(2,minmax(0,1fr))}` + (DS.length === 3 ? `${T} .pk-dpr.pk-n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}` : '');
-  return `${T} .pk-dpr,${T} .pk-n4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}` + (BD ? `${T} .pk-dpr.pk-n3{grid-template-columns:repeat(3,minmax(0,1fr))}${T} .pk-n2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}` : '') +
+  const frl = `${T} .dd-frw{display:block;position:relative;width:100%;height:100%}${T} .dd-frl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}` +
+    `.product-details__description ${T} .dd-lbx[open] .dd-frw{width:min(94vw,1500px);height:88vh}.product-details__description ${T} .dd-lbx[open]>summary .dd-frw img{width:100%;height:100%}` +
+    `${T} .${P}-films{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}${T} .${P}-yt{flex:1 1 260px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:#154963;color:#FFFFFF!important;text-decoration:none}${T} .${P}-yt:hover,${T} .${P}-yt:focus{background:#3F627A}` +
+    `${T} .${P}-yt__p{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#FFFFFF}${T} .${P}-yt__p:before{content:"";border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #154963;margin-left:4px}${T} .${P}-yt__t{display:flex;flex-direction:column;gap:2px;min-width:0;color:#FFFFFF}${T} .${P}-yt__t small,${T} .${P}-yt__t strong{color:#FFFFFF}` +
+    `${T} .${P}-films .${P}-ytp{flex:1 1 100%}${T} .${P}-ytp iframe{display:block;width:100%;aspect-ratio:16/9;border:0}${T} .${P}-ytp a{display:block;padding:8px 12px;color:#FFFFFF}`;
+  return frl + `${T} .pk-dpr,${T} .pk-n4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}` + (BD ? `${T} .pk-dpr.pk-n3{grid-template-columns:repeat(3,minmax(0,1fr))}${T} .pk-n2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}` : '') +
     `${T} [data-dd-pick="depth"],${T} [data-dd-pick="firmness"]{container:dpk/inline-size}` +
     `${T} .pk-dp.pk-dpp,${T} .pk-fm{padding:9px 9px 11px;gap:4px;align-items:stretch;text-align:left;display:flex;flex-direction:column}` +
     `${T} .pk-dpp .pk-art{display:block;padding:0;margin:0 0 4px;overflow:hidden;border-radius:8px;background:#DDEBED}${T} .pk-dpp .pk-art img{display:block;width:100%;height:auto}` +
@@ -138,7 +144,7 @@ const qBlock = (t, i, mode, noLead) => mode === 'open'
 /* ===== the stylesheet: Botanic Original's own, in the Ambient palette ===== */
 const ref = fs.readFileSync(REF, 'utf8');
 let css = [...ref.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-const heroImg = src(C.home.heroPhoto);
+const heroImg = src(C.home.classicPhoto);
 css = css.replace(/url\('https:\/\/media\.divinedunlop\.com\/ddtv\/botanic-film-poster-[0-9a-f]+\.webp'\)/g, `url('${heroImg}')`);
 const rc = recolour(css);
 css = (rc.css + extraCss()).replace(/;\s+/g, ';').replace(/\s*\{\s*/g, '{').replace(/\s*\}\s*/g, '}').replace(/:\s+/g, ':').replace(/;\}/g, '}').replace(/\n+/g, '');
@@ -146,7 +152,7 @@ if (/botanic/i.test(css)) throw new Error('a Botanic reference is left in the st
 
 /* ===== header ===== */
 const galHint = (/<span class="dd-gal__hint"[\s\S]*?<\/strong>\s*<\/span>/.exec(ref) || [''])[0];
-const slides = C.gallery.map((x, i) => `<div class="dd-gal__s${i === 0 ? ' dd-cover' : ''}"><details class="dd-lbx"><summary aria-label="Enlarge: ${esc(plain(x.alt || x.title))}"><img src="${esc(src(x.img))}" alt="${esc(plain(x.alt || x.title))}" loading="lazy" decoding="async" draggable="false">${i === 0 ? galHint : ''}<span class="dd-lbx__x" aria-hidden="true">Close ×</span></summary><section></section></details></div>`).join('');
+const slides = C.gallery.map((x, i) => `<div class="dd-gal__s${i === 0 ? ' dd-cover' : ''}"><details class="dd-lbx"><summary aria-label="Enlarge: ${esc(plain(x.alt || x.title))}">${x.img === (C.frontLabels || {}).pic ? '<span class="dd-frw">' : ''}<img src="${esc(src(x.img))}" alt="${esc(plain(x.alt || x.title))}" loading="lazy" decoding="async" draggable="false"${i === 0 ? ' style="object-fit:contain"' : ''}>${x.img === (C.frontLabels || {}).pic ? labelsSvg(C.frontLabels.words, 'meet', 'class="dd-frl" data-frl="st"') + '</span>' : ''}${i === 0 ? galHint : ''}<span class="dd-lbx__x" aria-hidden="true">Close ×</span></summary><section></section></details></div>`).join('');
 const gallery = `<figure class="dd-ph dd-gal" aria-roledescription="carousel" aria-label="Pictures of the ${esc(TM.name)} topper"><div class="dd-gal__v">${slides}</div><div class="dd-gal__d" aria-hidden="true">${C.gallery.map((x, i) => `<span class="dd-gal__dot${i ? '' : ' on'}"></span>`).join('')}</div></figure>`;
 const title = `<span class="dd-title__b"><span class="dd-bo">${esc(TM.name)}</span><span class="dd-title__cm">custom made</span></span> ${TITLE}`;
 const key6 = ['100% Natural Dunlop Latex', pick3('Firmness by Weight', 'Two Equal Layers', 'Medium and Firm Sides'), '7-Zone Support', `Heights ${DS.join(' / ')} cm`, 'Custom Made to Order', 'Two Latex Pillows Included'];
@@ -156,8 +162,10 @@ const glance = [['Material', `100% Natural Dunlop Latex<small>${pick3('One layer
   ['Firmness', pick3('Soft · Medium · Firm · Extra Firm<small>Up to 48, 49–83, 84–114, 115 kg and over</small>', 'Light Mix · Safe Mix<small>Medium + Soft under 60 kg, Firm + Medium for 60 to 95 kg</small>', 'Medium · Firm<small>49–83 kg on one side, 84–114 kg on the other</small>')], ['Cover Options', COV.map(esc).join(' · ')],
   ['Included', 'Two Classic latex pillows<small>60 × 40 × 14 cm each</small>'], ['Made For You', 'Custom Made to Order<small>Sizes outside the list on request</small>']];
 const hero = `<div class="${P}-hf"><figure class="dd-v dd-film ${P}-hv"><div class="dd-v__f"><img src="${esc(heroImg)}" alt="${esc(C.home.heroAlt)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:50% 40%"></div><figcaption>${LINE1}</figcaption></figure></div>`;
+/* the owner's films: a plain YouTube link which the host turns into the player only when it is pressed */
+const ytCards = ((C.model.film || {}).list || []).length ? `<div class="${P}-films">` + C.model.film.list.map((f) => `<a class="${P}-yt" href="https://www.youtube.com/watch?v=${f.youtube}" target="_blank" rel="noopener" data-dd-yt="${f.youtube}"><span class="${P}-yt__p" aria-hidden="true"></span><span class="${P}-yt__t"><small>The film · YouTube</small><strong>${esc(f.cta)}</strong></span></a>`).join('') + '</div>' : '';
 const header = `<header class="dd-hd" id="${P}-top-head"><div class="dd-hd__t dd-dk"><p class="dd-eyebrow">Natural Latex Topper</p><h2 class="dd-title">${title}</h2>` +
-  `<p class="dd-intro">${rich(C.home.text)}</p></div>${gallery}${hero}` +
+  `<p class="dd-intro">${rich(C.home.text)}</p></div>${gallery}${hero}${ytCards}` +
   `<ul class="dd-key dd-n6">${key6.map((k) => `<li>${esc(k)}</li>`).join('')}</ul>` +
   `<p class="dd-rule dd-rule--lo"><strong>${pick3('Which firmness?', 'Which mix?', 'Which side?')}</strong> ${pick3('Start with your body weight. The guide is the same one we use for our mattresses.', 'Under 60 kg: Light Mix, Medium + Soft. From 60 to 95 kg: Safe Mix, Firm + Medium.', 'Medium is for a body weight of 49–83 kg, Firm for 84–114 kg. Either side can lie on the left or on the right.')} <a href="#${P}-study-1" data-dd-jump="${P}-study-1">${pick3('Compare firmness', 'Compare the mixes', 'Compare the sides')}</a></p>` +
   `<p class="dd-how">Choose your size, height${pick3(', firmness', ', firmness mix', '')} and cover in the selector, then add the topper to your bag.</p>` +

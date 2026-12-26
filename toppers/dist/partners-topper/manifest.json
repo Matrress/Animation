@@ -1,9 +1,9 @@
 {
  "model": "partners-topper",
  "product": 830537767,
- "tv": "partners-topper-tv-b6233f0e546cdda8e6fa.js",
- "bytes": 295341,
- "sha256": "b6233f0e546cdda8e6faced1995ab7e3dac247cd9151fe03d55c60a47574dc10",
+ "tv": "partners-topper-tv-eee1d493e888015cd13d.js",
+ "bytes": 298886,
+ "sha256": "eee1d493e888015cd13d04629257b73b24bbcbe0829ea5d41211c6470cc5e035",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
@@ -16,6 +16,7 @@
   "band.webp": "partners-topper-c82f22aa09d5c02558de.webp",
   "pair.webp": "partners-topper-6d2c50e8de13e0e303e4.webp",
   "depths-row.webp": "partners-topper-446e5d7e455c7400a7ad.webp",
+  "main.webp": "partners-topper-00eba1d89d84cc6640e6.webp",
   "hero.webp": "partners-topper-f071e7358678ad305049.webp",
   "front.webp": "partners-topper-914d509a047cbaeca063.webp",
   "onbed.webp": "topper-52ae67f4fafc3c8f47c8.webp",
@@ -49,6 +50,6 @@
  },
  "topics": 12,
  "questions": 36,
- "gallery": 10,
+ "gallery": 11,
  "studies": 5
 }

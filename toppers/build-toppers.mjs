@@ -7,6 +7,7 @@
      4. COLOUR: Ambient's colours become each model's own, by role, in the finished file (painter() in src/models.mjs).
    Output per model: dist/<key>/<key>-tv-<20 hex>.js, media/, manifest.json, and standard/data/<key>.C.json for the Classic View.
    Usage: node toppers/build-toppers.mjs [key ...] */
+import { RUNTIME } from './src/front-labels.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -86,7 +87,7 @@ function compile() {
   forbidden(C); routes(C);
   const used = new Set();
   const pic = (k) => { const f = IMG[k]; if (!f) throw new Error('no picture for key ' + k); used.add(f); return '__BASE__' + f; };
-  const PK = new Set(['src', 'img', 'thumb', 'poster', 'bandPhoto', 'selPhoto', 'heroPhoto', 'pic']);
+  const PK = new Set(['src', 'img', 'thumb', 'poster', 'bandPhoto', 'selPhoto', 'heroPhoto', 'classicPhoto', 'pic']);
   const walk = (o) => { if (Array.isArray(o)) return o.forEach(walk); if (!o || typeof o !== 'object') return; for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') { if (PK.has(k)) o[k] = pic(v); } else walk(v); } };
   walk(C);
   C.coverTex = [0, 1, 2, 3].map((i) => pic('cv' + i));
@@ -105,6 +106,8 @@ function engine(C) {
   e = once(e, 'H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: art, pick: pick });',
     'H.attach({ S: S, go: go, draw: draw, drawPrice: drawPrice, D: D, art: stdArt, pick: stdPick, calc: stdCalc });', 'attach');
   e = patchTopper(patchEngine(e, once), once, KEY);
+  e = once(e, "var W = R.querySelector('#v3'), ST = R.querySelector('#st');", "var W = R.querySelector('#v3'), ST = R.querySelector('#st');\n    frontLabels(R); frontLabels(document);", 'front labels in the views');
+  e = once(e, "var C = JSON.parse(", RUNTIME.trimStart() + "    var C = JSON.parse(", 'front labels runtime');
   e = once(e, '  /* BOTANIC EXPERIENCE, VERSION 3', '  /* A TOPPER on the shared V3 engine: every change is a counted patch of ambient/src/engine-patches.mjs and toppers/src/topper-patches.mjs.\n     BOTANIC EXPERIENCE, VERSION 3', 'engine header');
   if (/__(CSS|DATA|D18|FIN|STANDARD_VIEW)__/.test(e)) throw new Error('a placeholder is left in the engine');
   return e;

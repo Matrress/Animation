@@ -1,9 +1,9 @@
 {
  "model": "bio-support",
  "product": 647618428,
- "tv": "bio-support-tv-19b9b6cf8cb7b8f7f831.js",
- "bytes": 296382,
- "sha256": "19b9b6cf8cb7b8f7f831ae3a586e151a9d6dddd65f54d734da529ae668cedcc3",
+ "tv": "bio-support-tv-4999ca37d10725ced523.js",
+ "bytes": 299973,
+ "sha256": "4999ca37d10725ced5239fe6c3b4ff68d97b85014cc147cce4c09b7ed2decbc8",
  "parent": {
   "src": "botanic-dual-plush/experience/dist/tv2/botanic-tv-98b1fc000afb7b52177f.js",
   "sha256": "98b1fc000afb7b52177f69162c4cf000bcc44ed8f344ce66e163c8627c799a22"
@@ -16,6 +16,7 @@
   "band.webp": "bio-support-4ab6f5d355a96a7ddd90.webp",
   "cutaway.webp": "bio-support-76d50046bda73d67b3fc.webp",
   "depths-row.webp": "bio-support-a275536994efa2e196a2.webp",
+  "main.webp": "bio-support-b5611133660c51ae3c9d.webp",
   "hero.webp": "bio-support-5ed91af27950902e61f4.webp",
   "onbed.webp": "topper-52ae67f4fafc3c8f47c8.webp",
   "fold.webp": "topper-cfb82d5f453e418a16eb.webp",
@@ -46,6 +47,6 @@
  },
  "topics": 12,
  "questions": 36,
- "gallery": 10,
+ "gallery": 11,
  "studies": 5
 }
