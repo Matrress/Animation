@@ -22,3 +22,5 @@
 .k-cover .cv .cc.fab b{grid-column:2;align-self:end;font-size:23u;line-height:1.2}.k-cover .cv .cc.fab span{grid-column:2;align-self:start;font-size:17.5u;line-height:1.35;margin-top:5u}.k-cover .cv .cc.fab svg{grid-column:3}
 .k-support .lv.lf{gap:7u!important}.hold.one{margin-top:14u;padding:12u 24u}.hold.one p{margin-top:3u}
 .v3 .pt .ygl,.v3.pt .ygl,.pt .ygl{background:rgba(255,255,255,.88);border-radius:10u}
+/* iPad upright: the gallery button sits under the photo, not across it, and the size under the button, so the price note has its place */
+.pt .ygl,.v3.pt .ygl{align-self:start;height:62u;box-sizing:border-box}.pt .ysz,.v3.pt .ysz{grid-area:gl;align-self:end;margin-bottom:6u}.pt .yph:not(.cut),.v3.pt .yph:not(.cut){height:112u;margin-bottom:-60u;min-height:0;overflow:hidden;align-self:start}.pt .rt .yph:not(.cut) img,.v3.pt .rt .yph:not(.cut) img{height:100%;object-fit:cover}

@@ -18,3 +18,5 @@ Pictures: every picture of a pillow is a photograph from the shop galleries; onl
 
 - `tools/render3d.py` (Blender), `tools/draw.cjs` (drawings to scale), `tools/media.py` (web pictures), `tools/inside.py` (Look Inside), `tools/finish.py` (name button, way home, published name).
 - `make.sh <preview folder>` builds everything into `release/` and a local preview. `test/`: combo (options and prices), routes (every screen), classic, contrast, inside, crawl.
+
+Live since 26 December 2026, with the bridge on top: the files, hashes and way back are in `bridge/README.md`.
