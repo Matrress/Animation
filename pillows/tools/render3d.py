@@ -57,8 +57,14 @@ def case(key, part):
 def nodes(m): m.use_nodes = True; return m.node_tree.nodes, m.node_tree.links
 def latex():
     m = bpy.data.materials.get('latex') or bpy.data.materials.new('latex'); n, l = nodes(m); b = n['Principled BSDF']
-    b.inputs['Base Color'].default_value = (.94, .895, .80, 1); b.inputs['Roughness'].default_value = .62; b.inputs['Subsurface Weight'].default_value = .35; b.inputs['Subsurface Radius'].default_value = (.06, .045, .03); b.inputs['Specular IOR Level'].default_value = .3
-    t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = 42; t.inputs['Detail'].default_value = 5; u = n.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .10; u.inputs['Distance'].default_value = .02; l.new(t.outputs['Fac'], u.inputs['Height']); l.new(u.outputs['Normal'], b.inputs['Normal']); return m
+    # real Dunlop latex, after the photographs of the galleries: warm cream that varies a little, a matt open-pored skin, and channels that go dark and brown inside
+    b.inputs['Roughness'].default_value = .92; b.inputs['Specular IOR Level'].default_value = .12; b.inputs['Subsurface Weight'].default_value = .12; b.inputs['Subsurface Radius'].default_value = (.05, .035, .02)
+    def noise(sc, det): t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = sc; t.inputs['Detail'].default_value = det; c = n.new('ShaderNodeTexCoord'); l.new(c.outputs['Object'], t.inputs['Vector']); return t
+    def mix(f, a, c2, col=None): x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; l.new(f, x.inputs[0]); (l.new(col, x.inputs[6]) if col else setattr(x.inputs[6], 'default_value', a)); x.inputs[7].default_value = c2; return x.outputs[2]
+    def ramp(f, lo, hi): r = n.new('ShaderNodeMapRange'); r.inputs[1].default_value = lo; r.inputs[2].default_value = hi; l.new(f, r.inputs[0]); return r.outputs[0]
+    big, pore = noise(.35, 4), noise(26, 6); col = mix(ramp(big.outputs['Fac'], .35, .7), (.87, .81, .70, 1), (.83, .76, .63, 1)); col = mix(ramp(pore.outputs['Fac'], .58, .9), None, (.70, .61, .47, 1), col)
+    ao = n.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .9; ao.samples = 8; col = mix(ramp(ao.outputs['AO'], .62, .18), None, (.42, .27, .13, 1), col); l.new(col, b.inputs['Base Color'])
+    u = n.new('ShaderNodeBump'); u.inputs['Strength'].default_value = .4; u.inputs['Distance'].default_value = .03; l.new(pore.outputs['Fac'], u.inputs['Height']); l.new(u.outputs['Normal'], b.inputs['Normal']); return m
 def cloth(one_side):
     m = bpy.data.materials.new('cloth'); n, l = nodes(m); b = n['Principled BSDF']; b.inputs['Base Color'].default_value = (.90, .905, .90, 1); b.inputs['Roughness'].default_value = .85; b.inputs['Specular IOR Level'].default_value = .15; b.inputs['Sheen Weight'].default_value = .25
     c = n.new('ShaderNodeTexCoord'); w = [n.new('ShaderNodeTexWave') for _ in 'ab']

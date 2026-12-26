@@ -13,7 +13,7 @@ SHAPE = {
 def parts(k):
     return [('Pillow Case', 'UL', 'Optional, with a zip', 'The pillow comes **without a case**. You can add one of **three fabrics**. It has **no padding**, so the height stays the same, and it unzips for washing.', 'weave'),
             ('Latex', 'K', 'One solid piece', '**100% natural Dunlop latex** from edge to edge. No layers, no loose filling and no glue.', 'block'),
-            ('Shape', 'K', *SHAPE[k], 'model3d' if k in ('king', 'super-king') else 'finished'),
+            ('Shape', 'K', *SHAPE[k], 'open' if k in ('king', 'super-king') else 'cased' if k == 'baby' else 'hero'),
             ('Channels', 'K', 'Openings from top to bottom', '**Vertical channels** run through the pillow. Air can pass from one side to the other as you move, and moisture has a way out.', 'cv0')]
 def build(key, skin, B):   # B: look-inside/build.py, for the shared pieces
     k = key[7:]; G = json.loads((R/'inside.json').read_text())[k]; man = json.loads((R/'dist'/k/'manifest.json').read_text())['media']; T = parts(k); esc, rich, BASE = B.esc, B.rich, B.BASE
