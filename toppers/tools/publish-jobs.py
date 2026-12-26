@@ -3,7 +3,7 @@ Usage: python3 toppers/tools/publish-jobs.py <.ddtv/media-inbox folder> <prefix>
 import sys, json, hashlib, base64, pathlib, re, urllib.request, concurrent.futures as cf
 R = pathlib.Path(__file__).resolve().parents[2]; IN, PRE = pathlib.Path(sys.argv[1]), sys.argv[2]; files = {}
 li = {v[0] for k in ('bio-support-topper', 'bio-support-dual-topper', 'partners-topper') for v in json.loads((R/'look-inside/pictures.json').read_text())[k].values()}
-for f in [*R.glob('toppers/dist/*/media/*'), *[R/'look-inside/dist/media'/n for n in sorted(li)], *R.glob('toppers/release/*-tv-*.js'), *R.glob('toppers/shop/*.jpg')]: files[f.name] = f
+for f in [*R.glob('toppers/dist/*/media/*'), *[R/'look-inside/dist/media'/n for n in sorted(li)], *R.glob('toppers/release/*-tv-*.js'), *R.glob('name-button/release/*-tv-*.js'), *R.glob('toppers/shop/*.jpg')]: files[f.name] = f
 def live(n):
     try:
         with urllib.request.urlopen(urllib.request.Request('https://media.divinedunlop.com/ddtv/' + n, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as r: return hashlib.sha256(r.read()).hexdigest()[:20] in n
