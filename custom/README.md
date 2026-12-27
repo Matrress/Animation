@@ -10,6 +10,7 @@ The owner's decision of 26 December 2026: every mattress and topper is Custom Ma
 | Shop column, every screen, phones included | "Custom Made for You" above the choices; one line above Add to Bag that changes when every choice is made (`src/assist.js`) |
 
 `apply.py` makes exact, counted replacements on a finished page, after the bridge; `bridge/make.sh` calls it. `test/custom.cjs` checks it on three screens, with the choices and the price.
+The shop's label "In stock" reads "Made to order" on these twelve pages (`src/assist.js`, on the page only: the shop's stock settings are as they were, and "Out of stock" would still show). `test/label.cjs` checks it, pillows included.
 Pillows are not Custom Made: they have `pillows/src/case.js`. Prices, bag and checkout are not touched. Addresses of the pages did not change (they are set apart from the names).
 The Ambient topper has no Interactive View: on a computer it carries the name and the statement on its page, on a phone the small layer too.
 
@@ -37,3 +38,21 @@ Way back: restore the backups below on the server (`ecwid_catalog_restore` for t
 | 670336950 | `f0aa6ab488b73932` | pillow-tv-4eaf36ff9e001510d9f3.js | `product-670336950-96d86a6a0818449525e7cdaa.json` | `18ab71497de00d690e6b91e55f16fab7` |
 | 670344884 | `7aa9268834c7501a` | pillow-tv-0eb7e208ffc9c787cd7a.js | `product-670344884-0d7bde1ff92e0e85f751168d.json` | `7f4a46dd334fb21eaa56318895f8850e` |
 | 670346291 | `1c304c28d676d0b8` | pillow-tv-8d2f8819c941c980b51b.js | `product-670346291-c8b64bb45fbd42e15018190f.json` | `not changed` |
+
+## "Made to order", 27 December 2026 (what is live now for the twelve)
+Media: divine-siteground-bridge pull request 195. Only the file `<model>-assist-custom-...js` changed in each page; the Ambient topper now loads it on computers too.
+
+| Product | Live description, sha256 | Page before |
+|---|---|---|
+| 831592302 | `e4ba90abc20a6827` | `product-831592302-8ce1738db0174518b9403ea5.json` |
+| 775209252 | `b520f885ad9f77ca` | `product-775209252-e2f17c0a5d44cdfadbab13e8.json` |
+| 644897086 | `5825ee6a0fda8765` | `product-644897086-212bcf31dab4a6591620681f.json` |
+| 775209253 | `eccd7055c4f55388` | `product-775209253-daf22e04e0ccf42449faac0e.json` |
+| 644846882 | `3d103e20ab70cbca` | `product-644846882-f32990d90ea140621f115991.json` |
+| 644710849 | `ba08da237f47197b` | `product-644710849-b86e1c587e2f2cb2a4d71df3.json` |
+| 830495507 | `1e25e7591c1ebca6` | `product-830495507-2d8f93c8ff2f0b2b3543f96a.json` |
+| 876311857 | `c97eb27d06e2c59a` | `product-876311857-7f642097195892088c6aac65.json` |
+| 647618428 | `2cf96593b9e285ab` | `product-647618428-3fe9c714083ca631d0765cf0.json` |
+| 644988233 | `8c62a67db0bf4164` | `product-644988233-3f02cefa450cba617d69c37e.json` |
+| 830537767 | `5c76a9cfb5eea44e` | `product-830537767-712e6685e59db06660364c5e.json` |
+| 645573429 | `98abaada4c3db0bf` | `product-645573429-ff6130fa306f1988d92dde4a.json` |

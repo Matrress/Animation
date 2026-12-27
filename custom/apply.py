@@ -32,8 +32,8 @@ def main():
         phone = re.search(r'data-ddtv-phone="([^"]*)"', d); d = once(d, 'data-ddtv-tv="%s%s"' % (m[1], m[2]), 'data-ddtv-tv="%s%s %s"' % (new, m[2], an)); assert old not in d
         if phone: d = once(d, phone[0], 'data-ddtv-phone="%s"' % (phone[1] + ' ' + an).strip())
         else: d = once(d, 'data-ddtv-tv="%s%s %s"' % (new, m[2], an), 'data-ddtv-tv="%s%s %s" data-ddtv-phone="%s"' % (new, m[2], an, an))
-    else:   # the Ambient topper has the Classic View only: the statement opens its page, the small layer runs on phones
-        d = '<div id="ddtv-pointer" hidden aria-label="ddtv-pointer-live" data-ddtv-v="1" data-ddtv-model="%s" data-ddtv-channel="live" data-ddtv-product="%s" data-ddtv-tv="" data-ddtv-phone="%s"></div>' % (w['model'], pid, an) + \
+    else:   # the Ambient topper has the Classic View only: the statement opens its page, the small layer runs on phones, and on a computer for the label "Made to order" only
+        d = '<div id="ddtv-pointer" hidden aria-label="ddtv-pointer-live" data-ddtv-v="1" data-ddtv-model="%s" data-ddtv-channel="live" data-ddtv-product="%s" data-ddtv-tv="%s" data-ddtv-phone="%s"></div>' % (w['model'], pid, an, an) + \
             '<h2 style="margin:0 0 6px">Custom Made for You</h2><p style="margin:0 0 18px">One topper, for one home: yours. We make it after you order, to the %s you choose.</p>' % w['made'] + d
     if 'custom made</span>' not in d.lower() and '<h2 class="dd-title"><span class="dd-title__b"><span class="dd-bo">' in d:   # Baby & Junior: the title had no such words yet
         d = re.sub(r'(<h2 class="dd-title"><span class="dd-title__b"><span class="dd-bo">[^<]*</span>)', r'\1 <span class="dd-title__cm" style="font-weight:300;font-size:.62em;letter-spacing:.06em">custom made</span>', d, count=1)

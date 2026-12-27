@@ -1,5 +1,5 @@
-/* Custom Made: the owner's statement beside the shop's own selectors and its Add to Bag, on every mattress and topper and every screen, phones included. It only reads: no option,
-   price or button is touched. The words of each product come from custom/words.py. Loaded as an "assist" file beside the television and on phones. ?ddtv=off: nothing. */
+/* Custom Made: the owner's statement beside the shop's own selectors and its Add to Bag, on every mattress and topper and every screen, phones included. The shop's label "In stock" reads "Made to order" there (any other
+   label, such as "Out of stock", stays; pillows keep theirs). No option, price or button is touched. The words of each product come from custom/words.py. Loaded as an "assist" file beside the television and on phones. ?ddtv=off: nothing. */
 (function (w, d) {
   if (/[?&]ddtv=off\b/.test(w.location.search) || w.__ddCustom) return; w.__ddCustom = 1;
   var W = {"831592302": ["mattress", "size, depth, firmness and cover", "#42423A", "#E5E3D4"], "775209252": ["mattress and topper", "size, depth, firmness mix and covers", "#382F2A", "#F1E7DC"], "644897086": ["mattress", "size, depth, firmness and cover", "#154963", "#D8E9F4"], "775209253": ["mattress and topper", "size, firmness mix and covers", "#26445B", "#E2F0FA"], "644846882": ["mattress", "size, depth and cover", "#3C2313", "#E7E3E2"], "644710849": ["mattress", "size, depth, firmness and cover", "#234C68", "#DDEBED"], "830495507": ["mattress", "size, depth, firmness and cover", "#134A70", "#DCECF7"], "876311857": ["mattress", "size and depth", "#1F5A8A", "#E1EFFA"], "647618428": ["topper", "size, height, firmness and cover", "#154963", "#D8E9F4"], "644988233": ["topper", "size, height, firmness mix and cover", "#154963", "#D8E9F4"], "830537767": ["topper", "size, height and cover", "#134A70", "#DCECF7"], "645573429": ["topper", "size and height", "#234C68", "#DDEBED"]};   /* product id: [what it is, what it is made to, ink, ground] */
@@ -18,9 +18,17 @@
     if (e.__h !== html) { e.__h = html; e.innerHTML = html; }
     if (col[0]) e.style.setProperty('--k', col[0]); if (col[1]) e.style.setProperty('--p', col[1]); if (f) e.style.setProperty('--f', f);
   }
+  var MADE = 'Made to order', was = null;
+  function label(n) {   /* the shop's own words are changed in place, so that it can still write its other labels; given back on every other product */
+    var e, t; if (!n) { if (was && was.data === MADE) was.data = was.__in; was = null; return; }
+    e = n.querySelector('.details-product-purchase__place span'); t = e && e.firstChild; while (t && !(t.nodeType === 3 && t.data.trim())) t = t.nextSibling;   /* empty pieces of text stand around it */
+    if (t && /^\s*in stock\s*$/i.test(t.data)) { t.__in = t.data; t.data = MADE; was = t; }
+  }
   function tick() {
     var n = d.querySelector('[class*="ecwid-productBrowser-ProductPage-"]'), m = n && /ProductPage-(\d+)/.exec(n.className), X = m && W[m[1]], old, o, a, t, f, col;
-    if (!X) { old = d.querySelectorAll('.ddcm'); [].forEach.call(old, function (e) { e.parentNode.removeChild(e); }); return; }
+    label(X && n); if (!X) { old = d.querySelectorAll('.ddcm'); [].forEach.call(old, function (e) { e.parentNode.removeChild(e); }); return; }
+    a = n.querySelector('#ddtv-pointer');   /* a page with no television (the Ambient topper): never held back, and on a computer its own text already says Custom Made */
+    if (a && !/-tv-/.test(a.getAttribute('data-ddtv-tv') || '')) { d.documentElement.classList.add('ddtv-go'); if (Math.min(w.screen.width, w.screen.height) >= 600) return; }
     if (!d.getElementById('ddcm-css')) { t = d.createElement('style'); t.id = 'ddcm-css'; t.textContent = CSS; d.head.appendChild(t); }
     o = n.querySelector('.details-product-option'); a = n.querySelector('.details-product-purchase__add-to-bag'); col = [X[2], X[3]];
     t = o && o.querySelector('.product-details-module__title'); f = t ? w.getComputedStyle(t).fontFamily : '';
