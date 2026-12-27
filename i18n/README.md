@@ -23,5 +23,5 @@ Ecwid shows option names and choices in the page's language, while the program t
 
 - Texts inside pictures and films are not translated by these tools.
 - The ribbon has no language field in the bridge; `report.json` gives its text to set by hand.
-- Tight places found with the test language: the top menu and the dark band (1440, 1112, 834 px), the small lines of Your Selection (834 px), the Extra Firm card (390 px). They are settled with each language's real words.
+- Long words need care: the hero title can push the film buttons under the dark band, and the top menu has little room. Check every language with `screens.cjs` (it also reports covered buttons) and shorten the words, not the layout. Swedish and Italian for Botanic Original are settled this way (27 December).
 - Verified so far on Botanic Original only, in Chromium, in the simulated shop.
