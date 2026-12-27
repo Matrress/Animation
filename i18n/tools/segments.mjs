@@ -16,9 +16,10 @@ export function segments(x, opt = {}) {
     for (;;) { const a = /^<\/?[a-z][^<>]*>\s*/i.exec(x.slice(s, e)); const b = /\s*<\/?[a-z][^<>]*>$/i.exec(x.slice(s, e));
       if (a && !balanced(x.slice(s, e))) { s += a[0].length; continue; } if (b && !balanced(x.slice(s, e))) { e -= b[0].length; continue; }
       if (a && b && balanced(x.slice(s + a[0].length, e - b[0].length)) && a[0].length + b[0].length <= e - s) { s += a[0].length; e -= b[0].length; continue; } break; }
-    if (e > s && readable(x.slice(s, e))) out.push({ s, e, t: x.slice(s, e) }); };
+    if (e > s && readable(x.slice(s, e))) out.push({ s, e, t: x.slice(s, e), drawn: /<text\b[^<>]*>\s*$/.test(x.slice(Math.max(0, s - 900), s)) }); };
   const attrs = (s, e) => { READ.lastIndex = 0; const tag = x.slice(s, e); let m; while ((m = READ.exec(tag))) { const a = s + m.index + m[0].length; let b = x.indexOf(m[2], a); if (b < 0 || b > e) b = e; push(a, b); } };
-  if (opt.fragment) { const g = x.indexOf('>'), l = x.indexOf('<'); if (g >= 0 && (l < 0 || g < l) && /["'=\s]$|^["'\s]|^[^ ]*"/.test(x.slice(0, g))) { attrs(0, g); from = i = g + 1; } else if (g < 0 && l < 0 && /=\\?["']/.test(x)) { attrs(0, x.length); return out; } else if (g < 0 && l < 0 && /^["']/.test(x)) return out; }
+  if (opt.fragment) { const g = x.indexOf('>'), l = x.indexOf('<'); if (g >= 0 && (l < 0 || g < l) && /["'=\s]$|^["'\s]|^[^ ]*"/.test(x.slice(0, g))) { attrs(0, g); const q = /^\s*[,:] [^<>="']+(?=")/.exec(x); if (q) push(0, q[0].length);   /* the end of a spoken label that began in the string before */
+    from = i = g + 1; } else if (g < 0 && l < 0 && /=\\?["']/.test(x)) { attrs(0, x.length); return out; } else if (g < 0 && l < 0 && /^["']/.test(x)) return out; }
   while (i < x.length) {
     if (x[i] !== '<' || !/[a-z\/!]/i.test(x[i + 1] || '')) { i++; continue; }
     if (x.startsWith('<!--', i)) { push(from, i); i = x.indexOf('-->', i); i = i < 0 ? x.length : i + 3; from = i; continue; }

@@ -16,10 +16,14 @@ const A = { a: 'å', e: 'é', i: 'ï', o: 'ö', u: 'ü', c: 'ç', n: 'ñ', y: '�
 const fake = (t) => t.replace(/(<[^>]*>|&[a-z0-9#]+;)|([A-Za-z]+)/gi, (m, tag, w) => tag || (/^(cm|kg|mm|st|ILD|OEKO|TEX|ISO)$/.test(w) ? w : w.replace(/[aeioucnyAEIOUC]/g, (c) => A[c]) + (w.length > 3 ? 'ëx'.slice(0, Math.round(w.length * 0.3)) : '')));
 const miss = new Map(), used = new Map(), seen = new Set(), bad = new Map();
 const norm = (t) => t.replace(/\s+/g, ' ').trim();
-function tr(t, where) { const v = norm(t); if (ignored(v, where)) return t; const k = id(v); seen.add(k); if (pseudo) { const r = fake(v); used.set(r, v); return r; }
+function tr(t, where, drawn) { const v = norm(t); if (ignored(v, where, drawn)) return t; const k = id(v); seen.add(k); if (pseudo) { const r = fake(v); used.set(r, v); return r; }
   if (T[k] == null) { if (!M.has(k)) throw new Error('not in the master: ' + v); miss.set(k, v); return t; }
   const f = fault(v, T[k]); if (f) bad.set(k, f + ' | ' + v.slice(0, 70)); used.set(T[k], v); return T[k]; }
-function put(x, where, opt) { const S = segments(x, opt); let r = '', at = 0; for (const g of S) { r += x.slice(at, g.s) + tr(g.t, where); at = g.e; } return r + x.slice(at); }
+function put(x, where, opt, drawn) { const S = segments(x, opt); let r = '', at = 0; for (const g of S) { r += x.slice(at, g.s) + tr(g.t, where, g.drawn || drawn); at = g.e; } return r + x.slice(at); }
+
+/* a longer word on a photograph keeps its letter spacing and ends where the English word ended, so it stays on the mattress */
+const wider = (a, b, d) => { if (b.length <= a.length) return {}; const n = Math.round(d.len * b.length / a.length * 0.9), g = d.mid ? 0 : n - d.len, r = (d.a || 0) * Math.PI / 180, k = d.end ? 0 : 1; return { len: n, x: Math.round(d.x - k * g * Math.cos(r)), y: Math.round(d.y - k * g * Math.sin(r)) }; };
+const photo = (h) => h.replace(/(<text style="transform:translate\()([\d.]+)px,([\d.]+)(px\) rotate\()([-\d.]+)(deg\)[^>]*?text-anchor=")(\w+)("[^>]*?textLength=")(\d+)("[^>]*>)([A-Z ]+)(<\/text>)/g, (m, p1, x, y, p2, a, p3, an, p4, len, p5, w, p6) => { const t = tr(w, 'classic', true), d = { x: +x, y: +y, a: +a, len: +len, mid: an === 'middle', end: an === 'end' }, q = { ...d, ...wider(w, t, d) }; return p1 + q.x + 'px,' + q.y + p2 + a + p3 + an + p4 + q.len + p5 + w + p6; });
 
 /* ---------- the shop's own fields ---------- */
 const options = P.options.map((o) => ({ ...o, nameTranslated: { ...o.nameTranslated, [lang]: tr(o.name, 'shop.option') }, choices: (o.choices || []).map((c) => ({ ...c, textTranslated: { ...c.textTranslated, [lang]: tr(c.text, 'shop.choice') } })) }));
@@ -43,7 +47,8 @@ function program(f) {
     if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && /^(test|exec)$/.test(n.callee.property.name || '') && n.arguments.length === 1) { const o = n.callee.object, re = o.regex && o.regex.pattern;
       if (re ? SHOPTEST.test(re) && !NOTSHOP.test(re) : true) { if (re) tests.push(new RegExp(re, o.regex.flags)); edits.push([n.arguments[0].start, n.arguments[0].start, '__ddEn('], [n.arguments[0].end, n.arguments[0].end, ')']); } } });
   for (const o of L) { if (KEYFN.test(fn.get(o.n.start) || '')) continue; let v;
-    if (o.json) { const J = JSON.parse(o.v); for (const x of jsonStrings(J)) { let c = J; for (const p of x.path.slice(0, -1)) c = c[p]; c[x.path.at(-1)] = put(x.v, where); } v = JSON.stringify(J); } else v = put(o.v, where, { fragment: true });
+    if (o.json) { const J = JSON.parse(o.v); for (const x of jsonStrings(J)) { let c = J; for (const p of x.path.slice(0, -1)) c = c[p]; const w = put(x.v, where, undefined, x.path.includes('words')); c[x.path.at(-1)] = w;
+      if (c.len && x.path.at(-1) === 't') Object.assign(c, wider(x.v, w, c)); } v = JSON.stringify(J); } else v = put(o.v, where, { fragment: true });
     if (v !== o.v) edits.push([o.n.start, o.n.end, JSON.stringify(v).replace(/\u2028|\u2029/g, '')]); }
   edits.sort((a, b) => b[0] - a[0] || b[1] - a[1]); for (const [s, e, t] of edits) src = src.slice(0, s) + t + src.slice(e);
   return { f, src: unmark(src), tests };
@@ -53,7 +58,7 @@ const files = pointerFiles(P.description).map(program), map = { ...back };
 const T_ = files.flatMap((x) => x.tests); for (const [l, e] of used) if (e.length < 60 && !map[key(l)] && T_.some((r) => { r.lastIndex = 0; return r.test(e); })) map[key(l)] = e;
 if (bad.size) { console.error(`${lang}: ${bad.size} pieces refused\n` + [...bad].map(([k, f]) => k + ' ' + f).join('\n')); process.exit(1); }
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-let desc = put(P.description, 'classic'); const names = {};
+let desc = put(photo(P.description), 'classic'); const names = {};
 for (const x of files) { const body = shim(map) + x.src; parse(body, { ecmaVersion: 2022 }); const stem = x.f.replace(/(-[0-9a-f]{20})+\.js$/, ''), n = `${stem}-${lang}-${sha(body).slice(0, 20)}.js`; fs.writeFileSync(path.join(out, n), body); names[x.f] = n; desc = desc.split(x.f).join(n); }
 const f = { name: tr(P.name, 'shop.name'), seoTitle: tr(P.seoTitle, 'shop.seoTitle'), seoDescription: tr(P.seoDescription, 'shop.seoDescription') };
 /* the ribbon has no language field in the bridge: it is translated for the preview and reported, and is set by hand in Ecwid */

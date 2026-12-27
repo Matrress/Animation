@@ -1,9 +1,10 @@
 /* What is never translated, and which of the program's own tests read a text of the shop. Shared by every model. */
 const CODES = /^(XF|FM|MS|EXTRA FIRM|FIRM|MEDIUM|SOFT|PRODUCT|ddtv|page|ms|px)$/;                       /* the firmness rule's own codes */
 const DEBUG = /^(\[ddtv3\].*|SHOWN|screen|page css:|rules|NO SHEET|MISSING|in force:|adopted:|inline:|early:|font link:|media=|loaded|loading|fonts:|top row:|title:|sidebar:|description:|host:|view:|hidden:|loop|whole|disabled)$/;   /* the support line */
-const WORDS = /^(of|of \d+( chosen)?|cm|kg|chosen|to them\.|you choose\.|same price|photos"?|sec <i>\/<\/i> Sound Off|mattress|topper|mattress and topper|size.*|opens? .*|choices are made.*|dimensions .*|, .*|% off.*|: .*|\/ .*|%\) .*)$/;
+const WORDS = /^(of|from|by|of \d+( chosen)?|cm|kg|chosen|to them\.|you choose\.|same price|photos"?|sec <i>\/<\/i> Sound Off|mattress|topper|mattress and topper|size.*|opens? .*|choices are made.*|dimensions .*|, .*|% off.*|: .*|\/ .*|%\) .*)$/;
 const BRAND = /^(Botanic|Botanic Original|Botanic Dual Plush|Bio Comfort|Bio Comfort Dual Plush|Ambient|Bio Support|Bio Support Dual|Divine DunlopDreams|OEKO-TEX STANDARD 100|ECO-Institut|Hohenstein|Intertek|Control Union|ISO 9001|ISO 14001|OHSAS \/ ISO 45001)$/;
-export function ignored(t, where) {
+export function ignored(t, where, drawn) {
+  if (drawn && /^(EXTRA FIRM|FIRM|MEDIUM|SOFT)$/.test(t)) return false;                      /* the same word written in a drawing is read, not a code */
   if (CODES.test(t) || BRAND.test(t)) return true;
   if (/^(shop|classic)/.test(where)) return !/[A-Za-z]{2}/.test(t);
   if (DEBUG.test(t)) return true;
