@@ -1,0 +1,8920 @@
+{
+ "model": "botanic",
+ "product": 831592302,
+ "description": "54cc3a3a3cab9c50ab788c548fced9aa263827985147132207287e2e10539a84",
+ "files": [
+  "botanic-tv-e7c0fb035d4dd683fd02.js",
+  "botanic-assist-3f5ab7988e7a3cab56fe.js",
+  "botanic-assist-custom-bbdb80e157cbd09230f0.js",
+  "botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js"
+ ],
+ "strings": {
+  "f1ddf6884572": {
+   "en": "Botanic Original Custom Made 100% Organic Latex Mattress",
+   "where": [
+    "shop.name"
+   ]
+  },
+  "a20944f178fb": {
+   "en": "Botanic Original | Custom Made Organic Latex Mattress",
+   "where": [
+    "shop.seoTitle"
+   ]
+  },
+  "a4e3afe255a0": {
+   "en": "Botanic Original made-to-order Dunlop latex mattress. Choose Soft, Medium, Firm or Extra Firm, 20/24/26 cm, UK/EU sizes and covers. Made in Europe.",
+   "where": [
+    "shop.seoDescription"
+   ]
+  },
+  "0afea7d744b8": {
+   "en": "PREMIUM",
+   "where": [
+    "shop.ribbon"
+   ]
+  },
+  "4512fe0408d7": {
+   "en": "SIZE",
+   "where": [
+    "shop.option"
+   ]
+  },
+  "78e3986e1cb1": {
+   "en": "Small Single 75x190 cm./ 29.5” x 74.8”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "d1eb7000ba28": {
+   "en": "Small Special Single 75x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "9d66493acd2a": {
+   "en": "Euro Special Single 80x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "f9463762ac44": {
+   "en": "Single 90x190 cm / 35.4” x 74.8”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "a71efdf6019f": {
+   "en": "Special Single 90x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "49241fab6302": {
+   "en": "Large Single 100x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "e0e8becb5848": {
+   "en": "Small Double 120x190 cm. / 47.2” x 74.8”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "3c7467a1cece": {
+   "en": "Special Small Double 120x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "417e5cb7257b": {
+   "en": "UK Double 135x190 cm. /53.1” x 74.8”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "10611b5c7022": {
+   "en": "Compact Double – 140×190 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "a54209725159": {
+   "en": "Euro Double 140x200 cm.",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "b5ae2523635c": {
+   "en": "UK King 150x200 cm. / 59.1” x 78.7”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "b8a6c0e8d97f": {
+   "en": "King Long – 150×210 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "282a5b3cbffe": {
+   "en": "Euro King 160x200 cm. / 63.0” x 78.7”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "7375e3db3349": {
+   "en": "Euro King Long – 160×210 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "ecaec47354e1": {
+   "en": "Euro King XL – 160×220 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "277c3b5e1603": {
+   "en": "Super King 180x200 cm. / 70.9” x 78.7”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "4a3208ebed16": {
+   "en": "Super King Long – 180×210 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "858ed95afd88": {
+   "en": "Super King XL – 180×220 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "08482927b6d7": {
+   "en": "Emperor 200x200 cm. / 78.7” x 78.7”",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "fd8cfa44fabb": {
+   "en": "Emperor Long – 200×210 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "ea6b7e003c81": {
+   "en": "Emperor XL – 200×220 cm",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "1f3461b15627": {
+   "en": "For More Options CONTACT US",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "1fca7667d76d": {
+   "en": "Select Mattress Depth",
+   "where": [
+    "shop.option"
+   ]
+  },
+  "1332bcf80667": {
+   "en": "H- 20 cm (8”) Balanced Comfort",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "959f534f07c1": {
+   "en": "H -24 cm (9.5”) Deep Comfort",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "36ebb4dc785d": {
+   "en": "H- 26 cm (10.25”) Premium Deep Comfort",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "4869a32c219b": {
+   "en": "FIRMNESS BY BODY WEIGHT",
+   "where": [
+    "shop.option"
+   ]
+  },
+  "2e3f5378a9c7": {
+   "en": "Up to 48 kg / up to 7.6 st body weight – SOFT",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "91dec323ba82": {
+   "en": "49–83 kg / 7.7–13.1 st body weight – MEDIUM",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "c1956d86857d": {
+   "en": "84–114 kg / 13.2–18.0 st body weight – FIRM",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "375a5f6437fd": {
+   "en": "115 kg and over / 18.1 st and over body weight – EXTRA FIRM",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "fba9d930598f": {
+   "en": "COVERS",
+   "where": [
+    "shop.option"
+   ]
+  },
+  "f2821f06aa84": {
+   "en": "100% Natural Cotton",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "1e1c546597c6": {
+   "en": "100% Natural Cotton Other Side 100% Natural Wool",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "6e2d347bdf96": {
+   "en": "Combination Aloe Vera &Cotton & Viscose",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "3687fa13f811": {
+   "en": "Cashmere with Silver Ions",
+   "where": [
+    "shop.choice"
+   ]
+  },
+  "bac85b00e06a": {
+   "en": "ddtv-pointer-live",
+   "where": [
+    "classic"
+   ]
+  },
+  "a31176b289d0": {
+   "en": "in total",
+   "where": [
+    "classic"
+   ]
+  },
+  "51768d25d202": {
+   "en": "100% Organic · Dunlop Technology · 20 Days Delivery",
+   "where": [
+    "classic"
+   ]
+  },
+  "0b2e30ed7284": {
+   "en": "custom made",
+   "where": [
+    "classic"
+   ]
+  },
+  "bd75fc7f3a88": {
+   "en": "<em>Organic Latex</em> Mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "317e9e0de262": {
+   "en": "<strong>100% Natural Original Dunlop latex mattress</strong> built for the precise balance between anatomical adaptation and orthopaedic support. Firmness is regulated by your individual body weight — one correct level, chosen by you alone. Every mattress is made to your confirmed specification — not supplied from stock.",
+   "where": [
+    "classic"
+   ]
+  },
+  "fff31629bdf2": {
+   "en": "Each person selects by their own body weight — not by combined weight. Not sure between two firmness levels?",
+   "where": [
+    "classic"
+   ]
+  },
+  "303045958b61": {
+   "en": "Dual Plush",
+   "where": [
+    "classic"
+   ]
+  },
+  "d97f071a9eee": {
+   "en": "may be the better direction.",
+   "where": [
+    "classic"
+   ]
+  },
+  "b9ebbf3eb8ea": {
+   "en": "Pictures of the mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "92a1ae3a50f7": {
+   "en": "Enlarge: Hands resting on a Botanic latex mattress that is cut open to show its natural latex core and the quilted cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "7f78399c3b5f": {
+   "en": "Hands resting on a Botanic latex mattress that is cut open to show its natural latex core and the quilted cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "8a7d5ff60218": {
+   "en": "See pictures",
+   "where": [
+    "classic"
+   ]
+  },
+  "ad8c41bed497": {
+   "en": "Close ×",
+   "where": [
+    "classic"
+   ]
+  },
+  "2fc81508d514": {
+   "en": "Enlarge: The Botanic mattress: the quilted cover and the Organic Latex core",
+   "where": [
+    "classic"
+   ]
+  },
+  "54dacc349221": {
+   "en": "The Botanic mattress: the quilted cover and the Organic Latex core, Botanic Original 100% organic Dunlop latex mattress with seven comfort zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "95e095efb76c": {
+   "en": "Enlarge: A Botanic mattress on a floating platform in a softly lit bedroom",
+   "where": [
+    "classic"
+   ]
+  },
+  "edde7c76b0c8": {
+   "en": "A Botanic mattress on a floating platform in a softly lit bedroom, finished Botanic Original 100% organic Dunlop latex mattress in its quilted cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "6f2f54fb534a": {
+   "en": "Enlarge: A sleeper resting on the Botanic mattress: the latex follows the body",
+   "where": [
+    "classic"
+   ]
+  },
+  "fc2782f7bf8c": {
+   "en": "A sleeper resting on the Botanic mattress: the latex follows the body, side sleeper on the Botanic Original 100% organic Dunlop latex mattress with seven support zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "cb1ad4579f5a": {
+   "en": "Enlarge: A Botanic mattress curved as on an adjustable base",
+   "where": [
+    "classic"
+   ]
+  },
+  "f6f69101f316": {
+   "en": "A Botanic mattress curved as on an adjustable base, flexible Botanic Original 100% organic Dunlop latex mattress for an adjustable bed",
+   "where": [
+    "classic"
+   ]
+  },
+  "20b459b68c9c": {
+   "en": "Enlarge: Comfort at any position: three sleepers on the latex core",
+   "where": [
+    "classic"
+   ]
+  },
+  "e6f5bd95c589": {
+   "en": "Comfort at any position: three sleepers on the latex core, side, back and front sleeping positions on the Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "ef89b2b0fd08": {
+   "en": "Enlarge: A woman lying on her back on a Botanic latex mattress with a contoured latex pillow, resting on the surface of the mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "984405539cd0": {
+   "en": "A woman lying on her back on a Botanic latex mattress with a contoured latex pillow, resting on the surface of the mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "98ceb1c2e656": {
+   "en": "Enlarge: Seven support zones from head to ankle, shown on a sleeper",
+   "where": [
+    "classic"
+   ]
+  },
+  "7fc0e5845df9": {
+   "en": "Seven support zones from head to ankle, shown on a sleeper, Botanic Original 100% organic Dunlop latex mattress with head, shoulder, back, pelvic, knee, leg and ankle zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "de3bf5442819": {
+   "en": "Enlarge: A side sleeper held level by the latex core, shoulders and hips sinking in evenly",
+   "where": [
+    "classic"
+   ]
+  },
+  "f4cdd21d5016": {
+   "en": "A side sleeper held level by the latex core, shoulders and hips sinking in evenly, Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "cec4057ffd06": {
+   "en": "Enlarge: A Botanic mattress opened at the corner: the perforated natural latex core inside the quilted, zipped cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "8a06144f82c3": {
+   "en": "A Botanic mattress opened at the corner: the perforated natural latex core inside the quilted, zipped cover, Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "5898002f52f0": {
+   "en": "Enlarge: Dunlop latex: 100% natural, breathable, seven zones, spinal health",
+   "where": [
+    "classic"
+   ]
+  },
+  "cc1ea2881054": {
+   "en": "Dunlop latex: 100% natural, breathable, seven zones, spinal health, Botanic Original 100% organic Dunlop latex mattress with its quilted cover folded back",
+   "where": [
+    "classic"
+   ]
+  },
+  "b4aea22af7db": {
+   "en": "Enlarge: A Botanic mattress in its clean, washable cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "b4e9a87f491b": {
+   "en": "A Botanic mattress in its clean, washable cover, Botanic Original 100% organic Dunlop latex mattress with a removable quilted cover",
+   "where": [
+    "classic"
+   ]
+  },
+  "69a0394f0b52": {
+   "en": "Enlarge: A Botanic mattress cut open: the quilted cover, the soft layer and the natural latex core with its open cells and its vertical breathing channels",
+   "where": [
+    "classic"
+   ]
+  },
+  "5ec6585ff93e": {
+   "en": "A Botanic mattress cut open: the quilted cover, the soft layer and the natural latex core with its open cells and its vertical breathing channels",
+   "where": [
+    "classic"
+   ]
+  },
+  "a2b1e180e253": {
+   "en": "100% Natural Dunlop Latex",
+   "where": [
+    "classic"
+   ]
+  },
+  "ebd273fa8b37": {
+   "en": "Custom Made to Order",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "ff51d0d56a51": {
+   "en": "Certified in Europe",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "cb8b86ff5e84": {
+   "en": "20 Days Delivery",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "4381d95b0241": {
+   "en": "15-Year Warranty",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "2575855bb8b3": {
+   "en": "2 Latex Pillows Included",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "6c290d2dedaa": {
+   "en": "Choose your size, height, firmness and cover in the selector, then add the mattress to your bag.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d73c3118edfc": {
+   "en": "Your Configuration at a Glance",
+   "where": [
+    "classic"
+   ]
+  },
+  "616cb218a65b": {
+   "en": "Material",
+   "where": [
+    "classic"
+   ]
+  },
+  "9e0b632003ee": {
+   "en": "Heights",
+   "where": [
+    "classic"
+   ]
+  },
+  "03d5c6e4c79b": {
+   "en": "20 / 24 / 26 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "18fde649bbf6": {
+   "en": "Firmness — by body weight",
+   "where": [
+    "classic"
+   ]
+  },
+  "429e1dfd584b": {
+   "en": "Soft · Medium · Firm · Extra Firm",
+   "where": [
+    "classic"
+   ]
+  },
+  "3b738a0cb50b": {
+   "en": "One firmness per person — use your individual weight only",
+   "where": [
+    "classic"
+   ]
+  },
+  "ceb1fee294d5": {
+   "en": "Cover Options",
+   "where": [
+    "classic"
+   ]
+  },
+  "d0128e5eec8e": {
+   "en": "Cotton · Cotton & Wool · Aloe Vera · Cashmere",
+   "where": [
+    "classic"
+   ]
+  },
+  "4230c776e31b": {
+   "en": "Support Zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "d51f08e6bce5": {
+   "en": "7-Zone Anatomical Map",
+   "where": [
+    "classic"
+   ]
+  },
+  "52bfe584a5fc": {
+   "en": "Delivery",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "b10a21d19ddd": {
+   "en": "20 Days · Custom Made to Order",
+   "where": [
+    "classic"
+   ]
+  },
+  "95de5eb7258c": {
+   "en": "Premium Main Video",
+   "where": [
+    "classic"
+   ]
+  },
+  "da867799f82a": {
+   "en": "The full film · YouTube",
+   "where": [
+    "classic"
+   ]
+  },
+  "697a43cb3c07": {
+   "en": "<strong>Watch the full Botanic film</strong><em>It opens only when you tap it. Nothing is loaded from YouTube before that.</em>",
+   "where": [
+    "classic"
+   ]
+  },
+  "e22820fcf5cd": {
+   "en": "Topics",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "3b73900b8d29": {
+   "en": "Explore",
+   "where": [
+    "classic"
+   ]
+  },
+  "d4a33d5b78bc": {
+   "en": "Discover",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "040d4645676f": {
+   "en": "Comfort",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "d5b67bc930cd": {
+   "en": "Benefits",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "be91940b79f4": {
+   "en": "Support",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "760fad859f80": {
+   "en": "Adaptation",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "e275c4a3fc47": {
+   "en": "7-Zone",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "3961803cc495": {
+   "en": "Ventilation",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "cf615cd11222": {
+   "en": "Hypoallergenic",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "471502f86c77": {
+   "en": "Certifications",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "4b721747570a": {
+   "en": "Warranty",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "846c421541d8": {
+   "en": "Healthy Sleep",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "2d8c8aad9e15": {
+   "en": "Our Models",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "4ed658718f1a": {
+   "en": "Look Inside",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "16f637921eba": {
+   "en": "Certificates",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "7316f6f58bb2": {
+   "en": "Select & Buy",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1af851907331": {
+   "en": "Size",
+   "where": [
+    "classic",
+    "tv",
+    "assist",
+    "phone"
+   ]
+  },
+  "a1aba8eae6eb": {
+   "en": "Firmness",
+   "where": [
+    "classic",
+    "tv",
+    "assist",
+    "phone"
+   ]
+  },
+  "f1dbc33978a9": {
+   "en": "Depth",
+   "where": [
+    "classic",
+    "tv",
+    "assist",
+    "phone"
+   ]
+  },
+  "3f8d88db585d": {
+   "en": "Covers",
+   "where": [
+    "classic",
+    "assist"
+   ]
+  },
+  "b5403444fbe2": {
+   "en": "Compact Module",
+   "where": [
+    "classic"
+   ]
+  },
+  "9a306336cc31": {
+   "en": "Back to Overview",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6f962f51b963": {
+   "en": "Choose your mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "46ac9fcc2222": {
+   "en": "Choose your size",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "7ebfad954422": {
+   "en": "Choose your size in the SIZE selector beside this text.",
+   "where": [
+    "classic"
+   ]
+  },
+  "63e50755ad02": {
+   "en": "Choose Your Latex Mattress Firmness By Body Weight",
+   "where": [
+    "classic"
+   ]
+  },
+  "95c7acf672d8": {
+   "en": "Choose your firmness in the FIRMNESS selector beside this text.",
+   "where": [
+    "classic"
+   ]
+  },
+  "e3ac30e54cdb": {
+   "en": "Learn more about firmness",
+   "where": [
+    "classic"
+   ]
+  },
+  "95c040f9be52": {
+   "en": "Firmness is regulated by your individual body weight — not by guesswork or personal preference. This creates the correct balance between anatomical adaptation and orthopaedic support for your specific body.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a1e3468a878b": {
+   "en": "Firmness is not a preference label. It is a body regulation system. The correct firmness for your body protects support, adaptation and long-term comfort. Choosing softer than your body requires is usually the bigger mistake — not the safer one.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9d08510e62f1": {
+   "en": "Why Correct Firmness Feels Better Than “Softer”",
+   "where": [
+    "classic"
+   ]
+  },
+  "7c2b54d8edda": {
+   "en": "Firmness in a natural Dunlop latex mattress is a regulation system based on your individual body weight and body proportions. When the correct density is matched to your weight, the mattress provides the precise balance between anatomical adaptation and orthopaedic support. This is engineering, not opinion.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2798ea8ca79f": {
+   "en": "Softer is not automatically more comfortable. A mattress that is too soft for your body weight allows the pelvis and lumbar region to sink, which breaks spinal alignment and creates tension across the back, shoulders and hips over time. The sensation of softness at first contact does not mean the body is being supported correctly during 7–8 hours of sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "f8c3e21f1394": {
+   "en": "Firmness works like clothing size. The right size feels natural because it fits you. A size that is too small or too large may still be wearable, but it will never support you correctly.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a0bc3ee71476": {
+   "en": "Medium, Firm or Extra Firm can still feel adaptive and comfortable when correctly selected. The latex adapts instantly to body contours regardless of firmness level. What changes is the structural density that holds the body above the surface — not the softness of the contact layer.",
+   "where": [
+    "classic"
+   ]
+  },
+  "7ac2df7f4e51": {
+   "en": "Use the firmness cards below. Find your body weight. That is your correct firmness.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5964d4672956": {
+   "en": "Soft",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "d6fccb729503": {
+   "en": "0 – 48 kg",
+   "where": [
+    "classic"
+   ]
+  },
+  "730c1cbf5588": {
+   "en": "up to 7.6 st",
+   "where": [
+    "classic"
+   ]
+  },
+  "2e54ef7783f5": {
+   "en": "65 kg/m³ · ILD 20",
+   "where": [
+    "classic"
+   ]
+  },
+  "ced6e3957556": {
+   "en": "Maximum adaptation for lighter bodies. The foam responds with greater surface contouring to distribute a lighter load correctly.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "8e588cd18774": {
+   "en": "Medium",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "8da106e61927": {
+   "en": "49 – 83 kg",
+   "where": [
+    "classic"
+   ]
+  },
+  "a492ba7750c7": {
+   "en": "75 kg/m³ · ILD 28",
+   "where": [
+    "classic"
+   ]
+  },
+  "9996b3b69fee": {
+   "en": "Balanced support and adaptation for the widest range of body types and sleep positions.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "cf26430116d7": {
+   "en": "Firm",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "1ef796ee8582": {
+   "en": "84 – 114 kg",
+   "where": [
+    "classic"
+   ]
+  },
+  "9e54f0c1c2d9": {
+   "en": "85 kg/m³ · ILD 36",
+   "where": [
+    "classic"
+   ]
+  },
+  "c5f7fb6781af": {
+   "en": "Stable support for higher body weight. Higher density keeps the body above the surface and the spine correctly aligned.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "1f15003dd27d": {
+   "en": "Extra Firm",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "57044491284d": {
+   "en": "115+ kg",
+   "where": [
+    "classic"
+   ]
+  },
+  "139388d312d2": {
+   "en": "18+ st",
+   "where": [
+    "classic"
+   ]
+  },
+  "985537e4b2f8": {
+   "en": "91 kg/m³ · ILD 43",
+   "where": [
+    "classic"
+   ]
+  },
+  "738ed0734e9d": {
+   "en": "Reinforced support for heavier body weight. Structural integrity maintained to preserve anatomical balance at higher load.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "c7da59fa127d": {
+   "en": "I know my weight and want one clear firmness",
+   "where": [
+    "classic"
+   ]
+  },
+  "cf8cb48d32c3": {
+   "en": "is the correct choice. Select your firmness above.",
+   "where": [
+    "classic"
+   ]
+  },
+  "05bb651be348": {
+   "en": "I am unsure between two firmness levels",
+   "where": [
+    "classic"
+   ]
+  },
+  "75db2abbd2a1": {
+   "en": "Consider",
+   "where": [
+    "classic"
+   ]
+  },
+  "b3a433da2dab": {
+   "en": "Dual Plush</strong> — designed for this situation.",
+   "where": [
+    "classic"
+   ]
+  },
+  "f53ce71c0457": {
+   "en": "How firmness regulation works — and why it removes the guesswork",
+   "where": [
+    "classic"
+   ]
+  },
+  "d8f5b60f7d5d": {
+   "en": "Firmness in a natural latex mattress is not a personal preference. It is a regulation. The Dunlop process allows us to produce latex foam at precisely calibrated density levels. The correct density for your body is determined by your body weight.",
+   "where": [
+    "classic"
+   ]
+  },
+  "184176260063": {
+   "en": "When you follow the weight guideline, you are not guessing. You are applying an engineering regulation that produces the correct balance between anatomical adaptation and orthopaedic support for your specific body load.",
+   "where": [
+    "classic"
+   ]
+  },
+  "6e534d0507bf": {
+   "en": "Use Your Individual Body Weight Only",
+   "where": [
+    "classic"
+   ]
+  },
+  "7ebea8f31c99": {
+   "en": "When we say Medium from 49 kg to 83 kg, we mean the body weight of the individual person — not the combined weight of two people. If your weight is 78 kg and your partner's weight is 65 kg, both of you are in the Medium range. You do not add both weights together. Each person is considered individually, because every body has its own need for adaptation and support.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5dadde443ced": {
+   "en": "Why Body Weight — Not Personal Preference?",
+   "where": [
+    "classic"
+   ]
+  },
+  "9cb7d38cc12c": {
+   "en": "Personal comfort preference is real — but it is a result of correct support, not a starting point. When the firmness is correctly calibrated for your body weight, you receive both support and adaptation simultaneously. That is what creates genuine comfort. When it is wrong, the mattress either sinks too much or feels unnecessarily firm — regardless of what you think you prefer.",
+   "where": [
+    "classic"
+   ]
+  },
+  "e977ebdf2591": {
+   "en": "Who Is This Mattress For?",
+   "where": [
+    "classic"
+   ]
+  },
+  "000e94e02916": {
+   "en": "is designed for customers with a solid and clear comfort requirement. It is the classic choice for people looking for a natural Dunlop latex mattress with Dunlop technology.",
+   "where": [
+    "classic"
+   ]
+  },
+  "72af7452f48e": {
+   "en": "This model is for customers who already know they want one exact firmness, without mixing two different comfort levels.",
+   "where": [
+    "classic"
+   ]
+  },
+  "75ccc48f0e71": {
+   "en": "is a beautiful choice for people looking for one specific and stable firmness: <strong>Soft, Medium, Firm</strong> or <strong>Extra Firm</strong>.",
+   "where": [
+    "classic"
+   ]
+  },
+  "c20cbce8a9af": {
+   "en": "Who Is It Not For?",
+   "where": [
+    "classic"
+   ]
+  },
+  "dcfa6500c46c": {
+   "en": "is not the best choice for customers who are unsure between two firmness levels. For example, if you are not sure whether Firm or Medium is the better choice, then this is not the right model for you.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a33cada4c50b": {
+   "en": "In that case, the better direction is",
+   "where": [
+    "classic"
+   ]
+  },
+  "cc11d58b714f": {
+   "en": "Dual Plush</strong> or <strong>Bio Comfort Dual Plush</strong>.",
+   "where": [
+    "classic"
+   ]
+  },
+  "563f4cec70ba": {
+   "en": "= one clear firmness. Dual Plush = a regulated mix of two firmness levels.",
+   "where": [
+    "classic"
+   ]
+  },
+  "f1dec1b3ece1": {
+   "en": "Choose Your Natural Latex Mattress Height",
+   "where": [
+    "classic"
+   ]
+  },
+  "6452608cb5fb": {
+   "en": "Choose your depth in the DEPTH selector beside this text.",
+   "where": [
+    "classic"
+   ]
+  },
+  "0467859aa5c3": {
+   "en": "Three heights are available. All three deliver the same core support and adaptation principles. The difference is comfort depth, material volume and adaptation depth. Choose based on your budget preference and desired comfort profile.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "55edb7918f5b": {
+   "en": "Learn more about the depths",
+   "where": [
+    "classic"
+   ]
+  },
+  "6031fb1eff57": {
+   "en": "cm · 8 inches",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "f79ee7ad6714": {
+   "en": "Balanced Comfort",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "11cc15f9098a": {
+   "en": "Full support and adaptation in a refined profile. The complete",
+   "where": [
+    "classic"
+   ]
+  },
+  "53ce1487cb31": {
+   "en": "system at a lower entry point.",
+   "where": [
+    "classic"
+   ]
+  },
+  "4b53f3a6039f": {
+   "en": "cm · 9.5 inches",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "81296754dab6": {
+   "en": "Deep Comfort",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "42576b1518f4": {
+   "en": "More latex material, deeper adaptation response. A more substantial feel with greater surface engagement.",
+   "where": [
+    "classic",
+    "phone"
+   ]
+  },
+  "711e9de66f45": {
+   "en": "cm · 10.25 inches",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "7c8fe8f02c46": {
+   "en": "Premium Depth",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "992c31ea3bb5": {
+   "en": "Maximum latex depth. The fullest expression of the material's adaptive and structural capacity.",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "48a67a3a4031": {
+   "en": "Why height affects the comfort experience",
+   "where": [
+    "classic"
+   ]
+  },
+  "3b1259e607b0": {
+   "en": "Height directly affects how much latex material is present. The more material there is, the more the foam can express its adaptive and structural capacity. A deeper mattress has more volume to distribute body load, more material to respond to body contours, and a more substantial presence.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a12cb495adec": {
+   "en": "All three heights use the same Dunlop latex core and the same firmness calibration. The height choice is about depth of material and budget range — not a fundamental difference in support quality.",
+   "where": [
+    "classic"
+   ]
+  },
+  "06a097720c1d": {
+   "en": "All standard sizes — for reference only",
+   "where": [
+    "classic"
+   ]
+  },
+  "bf7052de5cdf": {
+   "en": "Select your size from the dropdown menu above — this list is for reference only.",
+   "where": [
+    "classic"
+   ]
+  },
+  "03256d646136": {
+   "en": "Small Single",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "df827116ee65": {
+   "en": "75 × 190 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "5cd817f9fc42": {
+   "en": "Long Small Single",
+   "where": [
+    "classic"
+   ]
+  },
+  "f5d8ef1d4143": {
+   "en": "75 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "5bb0309c3563": {
+   "en": "EU Small Single",
+   "where": [
+    "classic"
+   ]
+  },
+  "13818b5fd1ed": {
+   "en": "80 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "8888a029aaf6": {
+   "en": "Single",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "d0ed1563052a": {
+   "en": "90 × 190 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "6f12616eef64": {
+   "en": "Euro Single",
+   "where": [
+    "classic"
+   ]
+  },
+  "0c25df2e557a": {
+   "en": "90 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "573074b58cc1": {
+   "en": "Large Single",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "d36098067a1d": {
+   "en": "100 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "1e05aec24c9f": {
+   "en": "Small Double",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "27d267d817ba": {
+   "en": "120 × 190 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "4a3b682c7557": {
+   "en": "Euro Small Double",
+   "where": [
+    "classic"
+   ]
+  },
+  "cff45ff72a5c": {
+   "en": "120 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "529441523bec": {
+   "en": "Double",
+   "where": [
+    "classic"
+   ]
+  },
+  "9ffbc9a0a8c1": {
+   "en": "135 × 190 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "67b5aeda5d36": {
+   "en": "Compact Double",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "3823f800945f": {
+   "en": "140 × 190 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "9581740ce28e": {
+   "en": "Euro Double",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "40ccbb16cb06": {
+   "en": "140 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "13166b63aaa7": {
+   "en": "King",
+   "where": [
+    "classic"
+   ]
+  },
+  "0f7a5e1b3e22": {
+   "en": "150 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "64a797c3f3a3": {
+   "en": "King Long",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "7ff3dae254dd": {
+   "en": "150 × 210 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "164e530b40c0": {
+   "en": "Euro King",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1282a330fa55": {
+   "en": "160 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "887f09991c15": {
+   "en": "Euro King Long",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a8d8313e8aad": {
+   "en": "160 × 210 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "6c18473e18b1": {
+   "en": "Euro King XL",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "cd40071578e2": {
+   "en": "160 × 220 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "3c5bf7d1dc66": {
+   "en": "Super King",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "34b15c72fdf8": {
+   "en": "180 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "0f5b5d2d5128": {
+   "en": "Super King Long",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "55dce79450a8": {
+   "en": "180 × 210 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "ec58ef18aaa7": {
+   "en": "Super King XL",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "9688a2f82ada": {
+   "en": "180 × 220 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "bd8349be6df7": {
+   "en": "Emperor",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "8809b459f7d2": {
+   "en": "200 × 200 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "99c61323e58a": {
+   "en": "Emperor Long",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "03602a65eceb": {
+   "en": "200 × 210 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "b4df59383421": {
+   "en": "Emperor XL",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "ac9ca5cc2af2": {
+   "en": "200 × 220 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "878c9e9eeb54": {
+   "en": "Premium Latex Mattress Cover Options",
+   "where": [
+    "classic"
+   ]
+  },
+  "1184cd1f4eb2": {
+   "en": "Choose your cover in the COVERS selector beside this text.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d79b2a7bd253": {
+   "en": "<strong>100% Organic Cotton</strong> Best natural ventilation.",
+   "where": [
+    "classic"
+   ]
+  },
+  "6f25436c2f21": {
+   "en": "<strong>Cotton & Wool</strong> Double-sided cover · Best insulation.",
+   "where": [
+    "classic"
+   ]
+  },
+  "467795dbcbd2": {
+   "en": "<strong>Aloe Vera + Cotton</strong> More elasticity.",
+   "where": [
+    "classic"
+   ]
+  },
+  "15220c3e273d": {
+   "en": "<strong>Cashmere + Silver Ions</strong> Elasticity + softness.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2e85329b2e3a": {
+   "en": "1 cm",
+   "where": [
+    "classic"
+   ]
+  },
+  "db9fc251277a": {
+   "en": "<strong>Every cover adds about 2 cm to the height.</strong><br>1 cm above the latex and 1 cm below it.",
+   "where": [
+    "classic"
+   ]
+  },
+  "8a0359ab512e": {
+   "en": "Every cover is zip-off, washable at 40°C and includes cotton wadding inside.",
+   "where": [
+    "classic"
+   ]
+  },
+  "845ba32354bf": {
+   "en": "Learn more about the covers",
+   "where": [
+    "classic"
+   ]
+  },
+  "64680369dc92": {
+   "en": "Organic Cotton Maximum Breathability",
+   "where": [
+    "classic"
+   ]
+  },
+  "56dc05e98749": {
+   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre — ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d6dac2672805": {
+   "en": "Double-Sided Cotton / Wool Summer and Winter Versatility",
+   "where": [
+    "classic"
+   ]
+  },
+  "ab81d8a433c3": {
+   "en": "Cotton side for summer — maximum airflow. Wool side for winter — the best natural thermal regulator available. Wool also functions as a natural fire barrier, meeting UK and EU hospitality standards without chemical flame retardants.",
+   "where": [
+    "classic"
+   ]
+  },
+  "1cd29f5b9088": {
+   "en": "Aloe Vera Blend Elastic, Antibacterial and Plush",
+   "where": [
+    "classic"
+   ]
+  },
+  "c8f046fa2f72": {
+   "en": "Elastic and plush to the touch. Naturally antibacterial. Particularly suited for hotel environments and asthma-sensitive sleepers. The Aloe Vera treatment is integrated into the fibre structure — not a surface coating.",
+   "where": [
+    "classic"
+   ]
+  },
+  "7218abc51e01": {
+   "en": "Cashmere + Silver Ions Nano-Silver, Anti-static and Refined",
+   "where": [
+    "classic"
+   ]
+  },
+  "f847280e4408": {
+   "en": "Nano-silver ions provide antibacterial and anti-static protection. Cashmere adds a refined, soft handfeel at the contact layer. The highest material quality option for those who prioritise surface feel and hygiene protection simultaneously.",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "c658489c6fdb": {
+   "en": "Why the cover is part of the sleep system, not an accessory",
+   "where": [
+    "classic"
+   ]
+  },
+  "a1ea35eb42c1": {
+   "en": "Fire Safety Without Chemicals",
+   "where": [
+    "classic"
+   ]
+  },
+  "5960a88c821b": {
+   "en": "Wool and graphite fibres woven into the cover materials serve as natural fire barriers, meeting UK and EU hospitality fire safety standards without aggressive chemical finishes. Fire safety is built into the material structure itself.",
+   "where": [
+    "classic"
+   ]
+  },
+  "ba0f8570495f": {
+   "en": "Zip-Off Design",
+   "where": [
+    "classic"
+   ]
+  },
+  "e7ee61bf668e": {
+   "en": "All covers are zip-off for easy removal and washing. This allows you to maintain hygiene consistently over the lifetime of the mattress. Choose your microclimate: maximum airflow with cotton, balanced thermal regulation with wool, antibacterial surface with Aloe Vera, or refined protection with Cashmere and Silver Ions.",
+   "where": [
+    "classic"
+   ]
+  },
+  "15449c087797": {
+   "en": "Cover Customisation",
+   "where": [
+    "classic"
+   ]
+  },
+  "5dc81d2abf8f": {
+   "en": "The cover is the final layer of your sleep configuration. We offer four material options so you can tailor the mattress to your health needs, climate and comfort preference.",
+   "where": [
+    "classic"
+   ]
+  },
+  "71f5a6a11337": {
+   "en": "Height added",
+   "where": [
+    "classic"
+   ]
+  },
+  "03a94cef7240": {
+   "en": "+2 cm total (1 cm top + 1 cm bottom)",
+   "where": [
+    "classic"
+   ]
+  },
+  "a363f5a5ce12": {
+   "en": "Washing",
+   "where": [
+    "classic"
+   ]
+  },
+  "2552d5d59867": {
+   "en": "40°C — zip-off on all covers",
+   "where": [
+    "classic"
+   ]
+  },
+  "4922f48ecf4a": {
+   "en": "Inner wadding",
+   "where": [
+    "classic"
+   ]
+  },
+  "51a7bb0c02a4": {
+   "en": "Cotton wadding, included in all covers",
+   "where": [
+    "classic"
+   ]
+  },
+  "f093360082c9": {
+   "en": "Fire compliance",
+   "where": [
+    "classic"
+   ]
+  },
+  "0937b0770813": {
+   "en": "UK and EU hospitality standards — natural fibre construction",
+   "where": [
+    "classic"
+   ]
+  },
+  "d3ae14a50bfe": {
+   "en": "Why",
+   "where": [
+    "classic"
+   ]
+  },
+  "13663e822c38": {
+   "en": "A child lying on a Botanic mattress with a latex pillow, smiling, 100% natural Dunlop latex mattress and natural latex pillow",
+   "where": [
+    "classic"
+   ]
+  },
+  "714772980e18": {
+   "en": "A Botanic mattress cut open to show its natural latex core and the quilted cover, Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "323fa226ac1a": {
+   "en": "What Comfort Should You Expect From This Latex Mattress?",
+   "where": [
+    "classic"
+   ]
+  },
+  "eb4e109be986": {
+   "en": "It is important to know this: this mattress and the latex foam will always keep you <strong>on the surface</strong> of the mattress. No matter which firmness you use, the overall behaviour of latex foam is focused on one thing — providing the exact balance between support and adaptation.",
+   "where": [
+    "classic"
+   ]
+  },
+  "87b037f28cc7": {
+   "en": "That is why we keep repeating these words: balance between adaptation and support. You receive the right dose of adaptation that makes you feel comfortable, while also receiving the anatomical and orthopaedic support needed to keep you above the surface without sinking.",
+   "where": [
+    "classic"
+   ]
+  },
+  "e724aeef7fe8": {
+   "en": "At the same time, you still feel lightness, comfort and softness. This is the quality of natural latex foam — a natural material used with engineering precision.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d1e3acc3ec52": {
+   "en": "Learn More About Support, Adaptation And Latex Behaviour",
+   "where": [
+    "classic"
+   ]
+  },
+  "c1958c0f5806": {
+   "en": "The Balance Between Support And Adaptation",
+   "where": [
+    "classic"
+   ]
+  },
+  "7497924c9b0d": {
+   "en": "Support is the reliable bearing force that holds the body and keeps it above the mattress surface. Adaptation is the fine tuning regulated according to your body weight and proportions. This is why the firmness regulation system is based on body weight — it ensures that both forces are correctly calibrated for your specific load.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9732faf5c990": {
+   "en": "Individual Weight — Always",
+   "where": [
+    "classic"
+   ]
+  },
+  "61bf5e777f71": {
+   "en": "When we say Medium from 49 kg to 83 kg, we mean the body weight of the individual person, not the combined weight of two people. If your weight is 78 kg and your partner's weight is 65 kg, both of you are in the Medium range. You do not add both weights together.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9753b2e5ad13": {
+   "en": "The Magic Of Density",
+   "where": [
+    "classic"
+   ]
+  },
+  "8df54abd371e": {
+   "en": "Latex foam has a density almost twice as high as standard polyurethane foam, conventional foam, visco foam or memory foam. Because of this, the body remains above the surface and receives the right dose of structural support for the skeletal system and spine.",
+   "where": [
+    "classic"
+   ]
+  },
+  "476620df2e92": {
+   "en": "The Magic Of Elasticity",
+   "where": [
+    "classic"
+   ]
+  },
+  "8ce8b10eb5c7": {
+   "en": "When you lie down, your weight becomes distributed across the surface. Your body does not sink as it would in memory foam and it does not wrap around you unnecessarily. You stay on the surface — but because of high elasticity you still receive full adaptation. Your shoulders settle only as much as needed. Your pelvis stays lifted. Your lower back receives the support it requires.",
+   "where": [
+    "classic"
+   ]
+  },
+  "e43c86a1a35e": {
+   "en": "Instant Adaptation",
+   "where": [
+    "classic"
+   ]
+  },
+  "1c63dbceba18": {
+   "en": "The adaptive response is instant. There is no waiting to sink down before some memory effect starts. Every position change, every micro-movement during sleep, is absorbed and responded to in real time.",
+   "where": [
+    "classic"
+   ]
+  },
+  "76deb2088a93": {
+   "en": "A Gift From Nature, Processed With Dunlop Technology",
+   "where": [
+    "classic"
+   ]
+  },
+  "a62bc6993d11": {
+   "en": "Nature gave us this exceptional material — the milk of the rubber tree. Dunlop technology turns it into foam and allows us to regulate it through clear anatomical and orthopaedic rules. The result is a material that is simultaneously supportive, adaptive, breathable and bio-based.",
+   "where": [
+    "classic"
+   ]
+  },
+  "484e99a879f2": {
+   "en": "Benefits · Film",
+   "where": [
+    "classic"
+   ]
+  },
+  "d3e1c5f8a6e2": {
+   "en": "Origin",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "ceb199f83c79": {
+   "en": "Natural Latex Origin",
+   "where": [
+    "classic"
+   ]
+  },
+  "68f9668c7c38": {
+   "en": "Small visual proof of the material journey from latex milk to foam.",
+   "where": [
+    "classic"
+   ]
+  },
+  "17d5b949324e": {
+   "en": "Open the “Benefits” section below",
+   "where": [
+    "classic"
+   ]
+  },
+  "07ecfa2c3423": {
+   "en": "Benefits of Organic Latex",
+   "where": [
+    "classic"
+   ]
+  },
+  "2fb4cf4d88aa": {
+   "en": "Why Organic Natural Latex Is Different",
+   "where": [
+    "classic"
+   ]
+  },
+  "9086e647045c": {
+   "en": "A natural latex mattress made with Dunlop technology is not comparable to memory foam, HR foam or standard PU foam. It is a different category of material — with distinct engineering, breathability, durability and health advantages that do not exist in petroleum-based foams.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a20957807786": {
+   "en": "Different From Memory Foam",
+   "where": [
+    "classic"
+   ]
+  },
+  "4d525b4fbc97": {
+   "en": "Does not trap heat, does not create a sinking sensation, responds instantly without warming up or slow recovery.",
+   "where": [
+    "classic"
+   ]
+  },
+  "1468da3e22ea": {
+   "en": "Different From Springs",
+   "where": [
+    "classic"
+   ]
+  },
+  "66c5620fd947": {
+   "en": "No noise, no vibration, no long-term coil fatigue. A continuous, silent and even support surface across the entire mattress.",
+   "where": [
+    "classic"
+   ]
+  },
+  "678c38ed86af": {
+   "en": "Certified Health Assurance",
+   "where": [
+    "classic"
+   ]
+  },
+  "af3c6969ba7c": {
+   "en": "OEKO-TEX Standard 100 covers both the latex foam core and the textile materials — confirming the absence of toxins and allergens.",
+   "where": [
+    "classic"
+   ]
+  },
+  "ee12fc177ffd": {
+   "en": "Bio-Based Natural Material",
+   "where": [
+    "classic"
+   ]
+  },
+  "25048c993ea0": {
+   "en": "Tapped from the Hevea brasiliensis tree. Renewable, biodegradable, and genuinely environmentally sound — not a marketing claim.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a5d27b6574dd": {
+   "en": "Long-Term Durability",
+   "where": [
+    "classic"
+   ]
+  },
+  "b0fbd76fd82c": {
+   "en": "Retains density and elasticity for decades. 15-year warranty. Real-world lifespan of 20–25 years without sagging or softening.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9325eacfc778": {
+   "en": "No delay. No warming-up period. The latex responds to every position change in real time throughout the night — no lag, no memory effect.",
+   "where": [
+    "classic"
+   ]
+  },
+  "f22fdd5aaffc": {
+   "en": "Why natural latex is structurally superior to petroleum foams",
+   "where": [
+    "classic"
+   ]
+  },
+  "36627bfb7292": {
+   "en": "Petroleum Foams Explained",
+   "where": [
+    "classic"
+   ]
+  },
+  "f82e50632318": {
+   "en": "Memory foam, HR foam and standard PU foam are derived from refined petroleum. They can off-gas volatile organic compounds and often require a trade-off: either a sinking softness with poor support, or a uniform firmness with poor adaptation. Neither outcome is anatomically ideal for healthy sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "302ed148ae6a": {
+   "en": "Latex Is Bio-Based",
+   "where": [
+    "classic"
+   ]
+  },
+  "73b7aecf24ee": {
+   "en": "Natural Dunlop latex is tapped from the rubber tree — a renewable botanical source. The material is biodegradable and carries real environmental value that is traceable from plantation to finished product.",
+   "where": [
+    "classic"
+   ]
+  },
+  "75c6b07750d3": {
+   "en": "Breathability Advantage",
+   "where": [
+    "classic"
+   ]
+  },
+  "a74ae63739e5": {
+   "en": "The open-cell matrix of latex foam, combined with engineered ventilation channels, allows far greater airflow than memory or PU foams. This keeps the sleep surface drier, fresher and less prone to heat build-up. This is a structural advantage, not a surface treatment.",
+   "where": [
+    "classic"
+   ]
+  },
+  "17bf04aec375": {
+   "en": "Why Latex Costs More",
+   "where": [
+    "classic"
+   ]
+  },
+  "52d281d6634b": {
+   "en": "Latex foam production is technically complex and more expensive than petroleum foam manufacturing. This cost is reflected in material quality, longevity and performance. A natural latex mattress is a long-term investment in sleep quality.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9e00cb90e94b": {
+   "en": "Orthopaedic Support From Natural Latex",
+   "where": [
+    "classic"
+   ]
+  },
+  "fc16c385d08f": {
+   "en": "Support means bearing force — the capacity of the mattress to hold the body above the surface and maintain the spine in its natural position. In natural latex, high density provides this support without creating a hard or rigid surface.",
+   "where": [
+    "classic"
+   ]
+  },
+  "af9f28c227d8": {
+   "en": "Body stays above the surface",
+   "where": [
+    "classic"
+   ]
+  },
+  "d9f726038711": {
+   "en": "High density prevents sinking. The body rests on the surface rather than into it, keeping the spine naturally aligned throughout the night.",
+   "where": [
+    "classic"
+   ]
+  },
+  "1f267257a916": {
+   "en": "Skeletal alignment",
+   "where": [
+    "classic"
+   ]
+  },
+  "7fc9cec3a5c3": {
+   "en": "Consistent, calibrated bearing force across the entire sleep surface ensures the skeletal system and spine receive stable structural support.",
+   "where": [
+    "classic"
+   ]
+  },
+  "db0d7e261430": {
+   "en": "No long-term deformation",
+   "where": [
+    "classic"
+   ]
+  },
+  "7870eaef7927": {
+   "en": "Latex density resists compression and structural breakdown for decades — unlike memory foam or spring systems that lose shape over time.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d9830ad7405e": {
+   "en": "Density without hardness",
+   "where": [
+    "classic"
+   ]
+  },
+  "6d55699af547": {
+   "en": "High density and surface comfort are not opposites in natural latex. High density keeps you supported while elasticity keeps the surface comfortable and adaptive.",
+   "where": [
+    "classic"
+   ]
+  },
+  "8be2393f5b2d": {
+   "en": "How support and adaptation create each other — not compete",
+   "where": [
+    "classic"
+   ]
+  },
+  "316cb2c40779": {
+   "en": "Most mattress materials force a compromise: either soft comfort at the expense of structural support, or firm support at the expense of surface comfort. Natural Dunlop latex refuses this compromise.",
+   "where": [
+    "classic"
+   ]
+  },
+  "8bf5b3ec14da": {
+   "en": "The high density provides the structural bearing capacity — the body stays on the surface, not in it. The high elasticity provides the adaptation — the material responds to the shape and weight of each body area in real time.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2356642ed917": {
+   "en": "These two properties amplify each other. Without density, elasticity would produce an unsupported sink. Without elasticity, density would produce a hard, uncomfortable surface. Together, they create the balance that defines anatomical and orthopaedic sleep performance.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2879fabb6cf7": {
+   "en": "Denser than memory or PU foams",
+   "where": [
+    "classic"
+   ]
+  },
+  "3191d4b5d42a": {
+   "en": "Real-world structural lifespan",
+   "where": [
+    "classic"
+   ]
+  },
+  "d04a6d6c55c6": {
+   "en": "Adaptation · Film",
+   "where": [
+    "classic"
+   ]
+  },
+  "8b5c0853ae83": {
+   "en": "Elasticity",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1cb1cad6ec8c": {
+   "en": "Elasticity / Adjustable Bed",
+   "where": [
+    "classic"
+   ]
+  },
+  "3d822945ee8a": {
+   "en": "Compact visual proof of latex movement and instant adaptive response.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d99561096ea1": {
+   "en": "Open the “Adaptation” section below",
+   "where": [
+    "classic"
+   ]
+  },
+  "37458b5d02a7": {
+   "en": "Anatomical Adaptation And Instant Latex Response",
+   "where": [
+    "classic"
+   ]
+  },
+  "a207edfa044a": {
+   "en": "Adaptation is the fine tuning of the mattress surface in response to your body weight and body proportions. In a natural latex mattress, this response is instant, precise and consistent throughout the night — with no delay and no recovery lag.",
+   "where": [
+    "classic"
+   ]
+  },
+  "4c68bfc4e92b": {
+   "en": "Instant response",
+   "where": [
+    "classic"
+   ]
+  },
+  "d94f4ecc96c7": {
+   "en": "No delay, no warming-up period. The latex responds the moment the body makes contact with the surface.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5193b311398f": {
+   "en": "Body load distribution",
+   "where": [
+    "classic"
+   ]
+  },
+  "85941e396dc2": {
+   "en": "Body weight is distributed across the entire sleep surface rather than concentrated in pressure points — reducing stress on joints and soft tissue.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d0db3c2ce2b1": {
+   "en": "Shoulder response",
+   "where": [
+    "classic"
+   ]
+  },
+  "966b59fbc86b": {
+   "en": "The shoulders settle only as much as needed to absorb their load correctly. Lateral pressure is released without losing spinal alignment.",
+   "where": [
+    "classic"
+   ]
+  },
+  "09bb0abb95f7": {
+   "en": "Pelvis and lumbar response",
+   "where": [
+    "classic"
+   ]
+  },
+  "b6380ff2c0eb": {
+   "en": "The pelvis stays lifted and the lumbar region receives calibrated support — maintaining spinal neutrality without muscular effort during sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "14b841da8b1e": {
+   "en": "What anatomical adaptation actually feels like",
+   "where": [
+    "classic"
+   ]
+  },
+  "0cc22f811c38": {
+   "en": "At first glance, a natural latex mattress may appear soft. But when you lie down, something different happens. Your weight becomes distributed across the surface in a way that is very unlike what happens with memory foam or springs.",
+   "where": [
+    "classic"
+   ]
+  },
+  "6199753d581d": {
+   "en": "Your body does not sink. It rests on the surface. Because of the high elasticity, every contour of your body receives a precise adaptive response — but you do not go into the material. You stay above it while the surface moulds to your shape.",
+   "where": [
+    "classic"
+   ]
+  },
+  "7d5cc534d584": {
+   "en": "The shoulders compress only as far as needed. The pelvis stays lifted. The lower back is supported without pressure. The result is a feeling of <strong>lightness above the surface</strong> — simultaneously supported, comfortable and free from localised pressure.",
+   "where": [
+    "classic"
+   ]
+  },
+  "68e00aab3ed8": {
+   "en": "Movement during sleep is absorbed in real time. There is no resistance, no slow recovery, no feeling of being held in place. The latex responds and resets — continuously, throughout the night.",
+   "where": [
+    "classic"
+   ]
+  },
+  "0a10b879f085": {
+   "en": "7-Zone · Film",
+   "where": [
+    "classic"
+   ]
+  },
+  "fa89ee596607": {
+   "en": "7 Zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "e707afcc658f": {
+   "en": "7-Zone Spinal Alignment",
+   "where": [
+    "classic"
+   ]
+  },
+  "6a026b7dda03": {
+   "en": "Small visual proof of anatomical zoning and spinal balance.",
+   "where": [
+    "classic"
+   ]
+  },
+  "3fa3b762edfb": {
+   "en": "Open the “7-Zone” section below",
+   "where": [
+    "classic"
+   ]
+  },
+  "51686688a52b": {
+   "en": "7-Zone Support",
+   "where": [
+    "classic"
+   ]
+  },
+  "21b852649281": {
+   "en": "Advanced 7-Zone Latex Mattress Support",
+   "where": [
+    "classic"
+   ]
+  },
+  "d1aacc9254b3": {
+   "en": "One core. Seven calibrated responses. The perforation pattern changes how each body area is supported — without breaking the uniform comfort of natural latex across the whole surface.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d03a2a84ec24": {
+   "en": "Head & Neck",
+   "where": [
+    "classic"
+   ]
+  },
+  "6016f720dfb7": {
+   "en": "5–6 kg calibration",
+   "where": [
+    "classic"
+   ]
+  },
+  "ce3ffddfdb01": {
+   "en": "Shoulders",
+   "where": [
+    "classic"
+   ]
+  },
+  "6dd834fbb0f1": {
+   "en": "Softer perforation",
+   "where": [
+    "classic"
+   ]
+  },
+  "60038e7949b9": {
+   "en": "Lumbar",
+   "where": [
+    "classic"
+   ]
+  },
+  "0ec71ecb1daa": {
+   "en": "Lower-back bridge",
+   "where": [
+    "classic"
+   ]
+  },
+  "d8fa661e323b": {
+   "en": "Pelvis",
+   "where": [
+    "classic"
+   ]
+  },
+  "6774ceaa9bb5": {
+   "en": "Reinforced zone",
+   "where": [
+    "classic"
+   ]
+  },
+  "cc3653998568": {
+   "en": "Thighs",
+   "where": [
+    "classic"
+   ]
+  },
+  "5ec409e37e80": {
+   "en": "Load transfer",
+   "where": [
+    "classic"
+   ]
+  },
+  "b94a4523f488": {
+   "en": "Calves",
+   "where": [
+    "classic"
+   ]
+  },
+  "6b45ad20b9da": {
+   "en": "Venous comfort",
+   "where": [
+    "classic"
+   ]
+  },
+  "5cda8918db34": {
+   "en": "Feet & Ankles",
+   "where": [
+    "classic"
+   ]
+  },
+  "38663471df6d": {
+   "en": "Soft landing",
+   "where": [
+    "classic"
+   ]
+  },
+  "a9257c01696b": {
+   "en": "How each zone works — and what it gives you",
+   "where": [
+    "classic"
+   ]
+  },
+  "a3004d7d4f5d": {
+   "en": "Perforation adjusts local density and airflow across the foam core. Each zone has a different perforation pattern — but the firmness of the latex itself remains consistent. The result is one material with seven distinct calibrated responses.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5635b4e1a6ac": {
+   "en": "Zone by Zone",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "788905c14bf1": {
+   "en": "<strong>Head & Neck (Z1)</strong> — Calibrated for a head load of approximately 5–6 kg. Works with the pillow to create a complete and aligned sleep position.",
+   "where": [
+    "classic"
+   ]
+  },
+  "8d483cf5fe18": {
+   "en": "<strong>Shoulders (Z2)</strong> — Softer perforation allows the shoulder to settle when side-sleeping. Lateral pressure is released and the spine stays level.",
+   "where": [
+    "classic"
+   ]
+  },
+  "371f0237474d": {
+   "en": "<strong>Lumbar (Z3)</strong> — Bridges the lower-back gap. Relaxes the paraspinal muscles and supports the natural lumbar curve without strain.",
+   "where": [
+    "classic"
+   ]
+  },
+  "1becd09b4901": {
+   "en": "<strong>Pelvis (Z4)</strong> — The pelvis is the heaviest part of the body. This zone is reinforced to prevent sinking and to hold spinal neutrality through the night.",
+   "where": [
+    "classic"
+   ]
+  },
+  "84b1cf78928e": {
+   "en": "<strong>Thighs (Z5)</strong> — Smooth load transfer between pelvis and knees. Stabilises posture and reduces pressure in this transition area.",
+   "where": [
+    "classic"
+   ]
+  },
+  "08615b511257": {
+   "en": "<strong>Calves (Z6)</strong> — Softer response to avoid venous compression where blood flow is highest. Contributes to lighter legs and easier sleep onset.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2a3645fd5b9f": {
+   "en": "<strong>Feet & Ankles (Z7)</strong> — Soft landing with fewer pressure spikes. Reduces micro-movements before and during sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "b70a24597c69": {
+   "en": "Additional Effects",
+   "where": [
+    "classic"
+   ]
+  },
+  "7db9f1932e5d": {
+   "en": "The vertical and horizontal channels within the foam core improve airflow across all seven zones simultaneously. The zone calibration also creates a gentle, passive spinal decompression effect over 7–8 hours — a structural consequence of maintaining correct anatomical alignment throughout sleep, and a gentle stretching effect on the spine.",
+   "where": [
+    "classic"
+   ]
+  },
+  "9f5161974de1": {
+   "en": "Ventilation · Film",
+   "where": [
+    "classic"
+   ]
+  },
+  "d58222c0b47f": {
+   "en": "Airflow",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "746347a92c57": {
+   "en": "Airflow / Ventilation Channels",
+   "where": [
+    "classic"
+   ]
+  },
+  "84ed70e285bf": {
+   "en": "Compact visual proof of breathable channels and airflow movement.",
+   "where": [
+    "classic"
+   ]
+  },
+  "557a4379fadf": {
+   "en": "Open the “Ventilation” section below",
+   "where": [
+    "classic"
+   ]
+  },
+  "b72e2813e000": {
+   "en": "Breathable Latex Mattress For Temperature Comfort",
+   "where": [
+    "classic"
+   ]
+  },
+  "aee0a47dfb98": {
+   "en": "The open-cell structure of natural latex foam, combined with vertical and horizontal ventilation channels, creates a breathable latex mattress that maintains a drier and fresher sleep microclimate. No trapped heat. No moisture build-up.",
+   "where": [
+    "classic"
+   ]
+  },
+  "72535c98ab87": {
+   "en": "Warm in winter — cool in summer",
+   "where": [
+    "classic"
+   ]
+  },
+  "b29f09431abc": {
+   "en": "Passive temperature regulation through continuous airflow in the open-cell foam structure throughout the night.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a7e7d6f6c63f": {
+   "en": "No heat retention",
+   "where": [
+    "classic"
+   ]
+  },
+  "843cc27ddd49": {
+   "en": "Unlike memory foam, natural latex does not trap body heat at the sleep surface. Heat dissipates naturally through the open-cell matrix.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2de0b3defc51": {
+   "en": "No moisture or mould",
+   "where": [
+    "classic"
+   ]
+  },
+  "f947c386cad6": {
+   "en": "Continuous airflow keeps the microclimate dry — removing the conditions that allow mould, bacteria and mites to develop over time.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d1092742d18b": {
+   "en": "4–5× better than memory foam",
+   "where": [
+    "classic"
+   ]
+  },
+  "821c1f6a0c4e": {
+   "en": "A structural difference in material design — not a surface treatment or a marketing claim. Measurable and consistent throughout the product lifespan.",
+   "where": [
+    "classic"
+   ]
+  },
+  "7e79843976e8": {
+   "en": "Why ventilation matters for sleep quality",
+   "where": [
+    "classic"
+   ]
+  },
+  "d6f780c3dd24": {
+   "en": "Before sleep begins, the brain initiates a reduction in core body temperature of approximately 1–1.5°C. If this cooling process is disrupted by a warm or moisture-retaining sleep surface, the onset of sleep is delayed and sleep quality is reduced.",
+   "where": [
+    "classic"
+   ]
+  },
+  "77a8f64683bb": {
+   "en": "The breathable structure of a natural latex mattress supports this natural cooling process by keeping the sleep surface drier and more thermally stable — not by generating cold, but by preventing heat build-up at the surface.",
+   "where": [
+    "classic"
+   ]
+  },
+  "bc8c073cc859": {
+   "en": "A Note On Claims",
+   "where": [
+    "classic"
+   ]
+  },
+  "4c0343c608ee": {
+   "en": "A mattress is not a climate control system. It reflects the temperature of the room it is in. What ventilation genuinely achieves is the prevention of trapped heat and moisture at the sleep surface — a real and measurable improvement in sleep microclimate quality.",
+   "where": [
+    "classic"
+   ]
+  },
+  "fa318b980ccb": {
+   "en": "Relative ventilation performance",
+   "where": [
+    "classic"
+   ]
+  },
+  "467af34ac264": {
+   "en": "Natural Latex 100%",
+   "where": [
+    "classic"
+   ]
+  },
+  "25da2f2df3e3": {
+   "en": "HR Foam ~65%",
+   "where": [
+    "classic"
+   ]
+  },
+  "e8a1a26dc9bb": {
+   "en": "Memory Foam ~22%",
+   "where": [
+    "classic"
+   ]
+  },
+  "0e89ed3e8ac1": {
+   "en": "Standard PU ~12%",
+   "where": [
+    "classic"
+   ]
+  },
+  "5534b30f9970": {
+   "en": "Hypoallergenic Latex Mattress For Cleaner Sleep",
+   "where": [
+    "classic"
+   ]
+  },
+  "a17003becdd2": {
+   "en": "A hypoallergenic natural latex mattress creates a cleaner sleep environment through airflow and dryness — not through chemical treatments. Naturally anti-mite, anti-mould and antibacterial by material structure.",
+   "where": [
+    "classic"
+   ]
+  },
+  "15fc09ea1ca8": {
+   "en": "Naturally antibacterial",
+   "where": [
+    "classic"
+   ]
+  },
+  "9726f67cc4a8": {
+   "en": "The open-cell structure and continuous airflow inhibit bacterial growth by keeping the sleep surface dry and well-ventilated.",
+   "where": [
+    "classic"
+   ]
+  },
+  "73def258df99": {
+   "en": "Significant mite reduction",
+   "where": [
+    "classic"
+   ]
+  },
+  "fbaf5ca2add7": {
+   "en": "A latex mattress harbours significantly fewer mites than spring or PU alternatives — driven by airflow and dryness, not chemical treatment.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5dd83287ea96": {
+   "en": "Anti-dust airflow",
+   "where": [
+    "classic"
+   ]
+  },
+  "3023ddb3ac03": {
+   "en": "Ventilation channels move dust out of the sleep surface rather than allowing it to settle — directly beneficial for asthma-sensitive environments.",
+   "where": [
+    "classic"
+   ]
+  },
+  "e4e20fc27b6c": {
+   "en": "Asthma-supportive environment",
+   "where": [
+    "classic"
+   ]
+  },
+  "bf172e3c7867": {
+   "en": "A drier, cleaner and better ventilated sleep surface — consistent with the environment that respiratory health professionals often recommend.",
+   "where": [
+    "classic"
+   ]
+  },
+  "00862b67991f": {
+   "en": "Understanding the health benefits of a natural latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "0160e3cc7b07": {
+   "en": "A Realistic Picture",
+   "where": [
+    "classic"
+   ]
+  },
+  "453407a47091": {
+   "en": "No mattress completely eliminates mites or bacteria. The meaningful comparison is relative: spring and PU mattresses can harbour approximately 1.5 million dust mites after three years of use. A natural latex mattress — maintained under normal conditions — typically harbours around 0.5 million. This is a significant reduction, driven by the structural advantage of airflow and a drier microclimate.",
+   "where": [
+    "classic"
+   ]
+  },
+  "27784c938365": {
+   "en": "The Logic",
+   "where": [
+    "classic"
+   ]
+  },
+  "28a3c1804f5c": {
+   "en": "Ventilation → drier microclimate → fewer mites and bacteria → less airborne dust → a cleaner sleep environment. This is not a health claim — it is the structural consequence of how natural latex foam is made and how it breathes.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a119040f69ad": {
+   "en": "Mites in spring/PU after 3 years",
+   "where": [
+    "classic"
+   ]
+  },
+  "9f22ceb826a6": {
+   "en": "Mites in natural latex after 3 years",
+   "where": [
+    "classic"
+   ]
+  },
+  "f710e96edad2": {
+   "en": "Made, certified and delivered",
+   "where": [
+    "classic"
+   ]
+  },
+  "ce0ad5164995": {
+   "en": "Certifications · Film",
+   "where": [
+    "classic"
+   ]
+  },
+  "f05a9541d508": {
+   "en": "Durability",
+   "where": [
+    "classic"
+   ]
+  },
+  "838fd6fae25c": {
+   "en": "Durability Pressure Test",
+   "where": [
+    "classic"
+   ]
+  },
+  "d3d2c00e7e4b": {
+   "en": "Small visual proof of resilience, pressure response and long-term material stability.",
+   "where": [
+    "classic"
+   ]
+  },
+  "eb8b20871b4b": {
+   "en": "Open the “Certifications” section below",
+   "where": [
+    "classic"
+   ]
+  },
+  "490bd7cece49": {
+   "en": "Certifications & Manufacturing",
+   "where": [
+    "classic"
+   ]
+  },
+  "c57ee09da96c": {
+   "en": "Certified Natural Latex Foam And European Production",
+   "where": [
+    "classic"
+   ]
+  },
+  "9b8617fdfbba": {
+   "en": "Every",
+   "where": [
+    "classic"
+   ]
+  },
+  "cdfde8aa17cc": {
+   "en": "mattress is produced in Europe under German oversight with Siemens process monitoring and full traceability — from raw latex sourcing through foam production to final packaging.",
+   "where": [
+    "classic"
+   ]
+  },
+  "8c83568be6ba": {
+   "en": "OEKO-TEX® Standard 100",
+   "where": [
+    "classic"
+   ]
+  },
+  "30b02c4f7dd0": {
+   "en": "Foam Core and Textile",
+   "where": [
+    "classic"
+   ]
+  },
+  "53cdc580c08d": {
+   "en": "Covers both the natural latex foam core and the textile cover materials. Confirms the absence of harmful substances across the complete product. Recognised European safety reference. Safe for all ages including babies.",
+   "where": [
+    "classic"
+   ]
+  },
+  "f4f4d9e03e3e": {
+   "en": "German Laboratory",
+   "where": [
+    "classic"
+   ]
+  },
+  "f4244bb89f56": {
+   "en": "Independent German testing laboratory. Validates low VOC emissions and material purity with objective, third-party measurement and reporting.",
+   "where": [
+    "classic"
+   ]
+  },
+  "ca743308053f": {
+   "en": "Independent Control",
+   "where": [
+    "classic"
+   ]
+  },
+  "da554e0b852a": {
+   "en": "Independent supply chain certifier and quality control partner. Provides third-party oversight of production standards and material quality across the production chain.",
+   "where": [
+    "classic"
+   ]
+  },
+  "fd1e3a526e79": {
+   "en": "Siemens Monitoring",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a72c39e73438": {
+   "en": "Process Control",
+   "where": [
+    "classic"
+   ]
+  },
+  "ed1abce7ce5f": {
+   "en": "Production stages monitored from foam processing to cutting, zone perforation, quality inspection and final packaging. End-to-end traceability is built into every stage of the manufacturing process.",
+   "where": [
+    "classic"
+   ]
+  },
+  "620d4444c056": {
+   "en": "ISO 9001 · 14001 · OHSAS",
+   "where": [
+    "classic"
+   ]
+  },
+  "53dbb82ed261": {
+   "en": "Quality · Environment · Safety",
+   "where": [
+    "classic"
+   ]
+  },
+  "e95e12bf7451": {
+   "en": "International management standards for quality control, environmental responsibility and occupational health and safety — maintained across the production facility and process.",
+   "where": [
+    "classic"
+   ]
+  },
+  "12c1bc5eb928": {
+   "en": "What these certifications mean — and where this mattress is actually made",
+   "where": [
+    "classic"
+   ]
+  },
+  "98f8313bbd8a": {
+   "en": "Why OEKO-TEX® Matters More Than Decorative Eco Claims",
+   "where": [
+    "classic"
+   ]
+  },
+  "27f2306c9bac": {
+   "en": "OEKO-TEX® Standard 100 is one of the most important European safety references for this product because it applies not only to fabrics and covers, but also to the latex foam itself. For a mattress, this matters more than decorative eco labels, because the foam core is the main material in direct long-term contact with the body.",
+   "where": [
+    "classic"
+   ]
+  },
+  "99ac4e07370f": {
+   "en": "OEKO-TEX® is a recognised and rigorous European testing and certification framework — established, independently verified and directly aligned with our European production context. It tests both the latex foam core and the textile cover materials, confirming the absence of harmful substances across the complete product.",
+   "where": [
+    "classic"
+   ]
+  },
+  "254e09c94353": {
+   "en": "German Standards and Process Oversight",
+   "where": [
+    "classic"
+   ]
+  },
+  "96ad2abe9337": {
+   "en": "A significant part of this production process is carried out in Germany, with European production control and strict monitoring from raw material processing to final inspection. This is not a simple assembly operation. It is controlled latex foam manufacturing and finishing within a certified European production framework — with Siemens monitoring, ECO-Institut testing and Hohenstein certification as part of a German-centred quality structure.",
+   "where": [
+    "classic"
+   ]
+  },
+  "d6120afa6460": {
+   "en": "Raw Material Origin",
+   "where": [
+    "classic"
+   ]
+  },
+  "0d08ec0fbb8f": {
+   "en": "Natural latex is sourced from Hevea brasiliensis plantations in Indonesia — the primary global growing region for natural rubber. All processing, foam production, zone calibration and quality control take place in Europe, under German oversight, with nothing outsourced.",
+   "where": [
+    "classic"
+   ]
+  },
+  "57e2c5c33e6a": {
+   "en": "A Factual Note on Latex Foam Production",
+   "where": [
+    "classic"
+   ]
+  },
+  "cc7222dec87f": {
+   "en": "It is important to distinguish between latex foam production and mattress assembly. Latex foam production is a specialised industrial process that requires dedicated foaming equipment and controlled manufacturing conditions. In the UK market, many products described as \"made in the UK\" are actually assembled, covered or combined with imported latex foam layers. This is not the same as producing natural latex foam.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a551a82723bf": {
+   "en": "is based on certified European latex foam production — not a thin latex layer added to a hybrid construction or an assembly of imported components.",
+   "where": [
+    "classic"
+   ]
+  },
+  "479d298a856d": {
+   "en": "Raw material origin",
+   "where": [
+    "classic"
+   ]
+  },
+  "a91e729284ee": {
+   "en": "Hevea brasiliensis — Indonesia",
+   "where": [
+    "classic"
+   ]
+  },
+  "48061e14d719": {
+   "en": "Processing location",
+   "where": [
+    "classic"
+   ]
+  },
+  "25fb82fe6568": {
+   "en": "Europe — under German oversight and standards",
+   "where": [
+    "classic"
+   ]
+  },
+  "0a6cbf4e9e9f": {
+   "en": "Process monitoring",
+   "where": [
+    "classic"
+   ]
+  },
+  "5952bbf1fee5": {
+   "en": "Siemens tracking — foam processing, cutting, zoning, inspection, packaging",
+   "where": [
+    "classic"
+   ]
+  },
+  "e7ab414e1496": {
+   "en": "Certifying bodies",
+   "where": [
+    "classic"
+   ]
+  },
+  "2f849253dbbf": {
+   "en": "OEKO-TEX · ECO-Institut · Hohenstein · ISO · GRS",
+   "where": [
+    "classic"
+   ]
+  },
+  "1b7a67c8f899": {
+   "en": "Warranty & Durability",
+   "where": [
+    "classic"
+   ]
+  },
+  "f8fbc115dd0e": {
+   "en": "Structural Warranty",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "4ab0ddbef4d2": {
+   "en": "Year Warranty",
+   "where": [
+    "classic"
+   ]
+  },
+  "9c8a5b9ca333": {
+   "en": "Real-world lifespan 20–25 years. Natural latex retains density and elasticity across decades — engineered durability, not a marketing claim.",
+   "where": [
+    "classic"
+   ]
+  },
+  "6bf7def66890": {
+   "en": "Warranty details",
+   "where": [
+    "classic"
+   ]
+  },
+  "d35cb9fabb4c": {
+   "en": "The warranty covers structural indentations deeper than 2 cm — equivalent to more than 12% of the total mattress height. Smaller surface impressions are normal signs of the material conforming to body load and are not covered as defects.",
+   "where": [
+    "classic"
+   ]
+  },
+  "2895dc99c9bc": {
+   "en": "Rotate the mattress three times in the first six months of use for even stabilisation of the latex foam. Natural latex does not sag or soften the way memory foam or spring systems do. Its structural integrity is maintained by the density and elasticity of the material itself.",
+   "where": [
+    "classic"
+   ]
+  },
+  "44a7ab0c125b": {
+   "en": "The Pillows Are on Us",
+   "where": [
+    "classic"
+   ]
+  },
+  "214dc4c5a24e": {
+   "en": "mattress comes with 2 classic natural latex pillows (60×40×14 cm) included as a gift. You buy the mattress — the pillows arrive with it.",
+   "where": [
+    "classic"
+   ]
+  },
+  "0a0b49163040": {
+   "en": "Made To Order Latex Mattress — Prepared to Your Specification",
+   "where": [
+    "classic"
+   ]
+  },
+  "003a58fd2485": {
+   "en": "mattress is prepared to order on the basis of your confirmed configuration. Size, height, firmness and cover selection are confirmed before production begins. This is not generic warehouse stock.",
+   "where": [
+    "classic"
+   ]
+  },
+  "5c3ceb3f1c3d": {
+   "en": "Production and delivery note",
+   "where": [
+    "classic"
+   ]
+  },
+  "74e2c68d3ffd": {
+   "en": "Because each mattress is built individually to your confirmed configuration — including size, height, firmness level and cover material — production timing and delivery coordination begin after your order is confirmed. This ensures that what you receive is built specifically for you, not taken from a generic inventory.",
+   "where": [
+    "classic"
+   ]
+  },
+  "92d3b116342a": {
+   "en": "We will confirm the expected production and delivery timeline directly following order placement. Delivery is coordinated in line with the completed build.",
+   "where": [
+    "classic"
+   ]
+  },
+  "b6e89b352e11": {
+   "en": "How Botanic Original Helps Your Body",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "e5a4d7f829b5": {
+   "en": "One goal: deep, restorative sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "230d10307c9d": {
+   "en": "A person asleep on their side on the Botanic Original 100% natural latex mattress: the spine in a level line, even orthopaedic support under the whole body and air rising through the core",
+   "where": [
+    "classic"
+   ]
+  },
+  "f643665cc490": {
+   "en": "The 20 cm mattress, drawn to scale",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "bf48cce090f4": {
+   "en": "Orthopaedic",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "246b32d1f538": {
+   "en": "One Firmness, Set by Your Weight",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "383932e302f4": {
+   "en": "Your skeleton rests when something steady carries it. Dense Dunlop latex holds you <b>above the surface</b> instead of letting you sink, in the one firmness that belongs to your body weight.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "2668e9761833": {
+   "en": "Soft up to 48 kg · Medium 49–83 kg · Firm 84–114 kg · Extra Firm 115 kg and over",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6480e92ef3be": {
+   "en": "Anatomical",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "3b75e728aef5": {
+   "en": "Seven Zones Follow Your Shape",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "913511272c9b": {
+   "en": "Shoulders are broad, the waist curves in, the pelvis is heavy. The <b>seven-zone core</b> gives more under the shoulder and holds more under the pelvis, so each part finds its place.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1afdd26d0f03": {
+   "en": "Seven zones moulded into one solid core",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a8c553fa9300": {
+   "en": "Spinal",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1b7ceff73a97": {
+   "en": "The Spine Keeps Its Natural Line",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "9cae6e8f2481": {
+   "en": "When the pelvis sinks, the lower back bends with it. The right density keeps pelvis and shoulders level, so your <b>spine can rest in its own line</b> and the muscles beside it can let go.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "e7dd5d7c1053": {
+   "en": "65 / 75 / 85 / 91 kg per m³, from Soft to Extra Firm",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "611719304015": {
+   "en": "Circulation",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "bddbecfbd701": {
+   "en": "Your Weight Is Shared Out",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a5164e513e98": {
+   "en": "Natural latex spreads your weight along the whole body. With less pressure on any one point, muscles relax and <b>your circulation is free to do its work</b> while you sleep.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "99895e84dd75": {
+   "en": "Quick elastic recovery each time you turn",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "21fea6b8c122": {
+   "en": "Climate Comfort",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "3dafe1fc204b": {
+   "en": "Air Moves Through the Core",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "54bd92842e6c": {
+   "en": "Open cells and vertical channels let <b>warmth and moisture leave</b> as you move. The core does not heat or cool by itself: it helps your body stay near its own comfortable temperature.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "38c39a1e20a2": {
+   "en": "Channels through the whole core, covers in four natural blends",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "05dff37683f8": {
+   "en": "Deep, Restorative Sleep",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "51f37638dc81": {
+   "en": "Support lets muscles rest. Even pressure leaves the blood free to flow. Moving air keeps you comfortable. Together they give your body the calm it needs for <b>deep, restorative sleep</b>.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "721494f28663": {
+   "en": "A Healthy Product, Not a Medical Device",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6b6dad16d506": {
+   "en": "It does not treat a condition. It really helps: a natural environment in which your body’s own systems can do their work. If you have a medical condition, ask your doctor what suits you.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "182564d41f96": {
+   "en": "All Custom Made Latex Mattresses",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "5dab502bfba3": {
+   "en": "Partners",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "b8248870a114": {
+   "en": "Baby & Junior",
+   "where": [
+    "classic"
+   ]
+  },
+  "5b5808f17daf": {
+   "en": "Custom Made Latex Toppers",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "bb6673e6c712": {
+   "en": "Partners Topper",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "53665b7dd1f0": {
+   "en": "Latex Pillows",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "ae25d6481fc1": {
+   "en": "Classic",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "c40fe7878bbb": {
+   "en": "BIO Anatomic",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "bc97c6e84a14": {
+   "en": "Classic Thin",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "f42ba530b525": {
+   "en": "Classic 90 cm",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "1cb65ff5e79f": {
+   "en": "Classic 150 cm",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "8400cebcc5a9": {
+   "en": "Baby",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "24de85d9da9e": {
+   "en": "Open the zip and the whole mattress is in view: one block of 100% natural Dunlop latex inside a quilted cover.",
+   "where": [
+    "classic"
+   ]
+  },
+  "fbc80643284a": {
+   "en": "The mattress taken apart into its layers",
+   "where": [
+    "classic"
+   ]
+  },
+  "c2faee7d4c11": {
+   "en": "Base and sides of the quilted cover of the Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "dff1f3f891d5": {
+   "en": "Seven-zone natural latex core with ventilation holes of the Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "62bfbd90c197": {
+   "en": "Quilted side of the removable cover of the Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "771f40235256": {
+   "en": "Quilted top of the removable cover of the Botanic Original 100% organic Dunlop latex mattress",
+   "where": [
+    "classic"
+   ]
+  },
+  "f9630929f2da": {
+   "en": "Take It Apart",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6d1d5a08c0ca": {
+   "en": "Put It Together",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "fa8d84566676": {
+   "en": "Cover",
+   "where": [
+    "classic",
+    "tv",
+    "phone"
+   ]
+  },
+  "ed2c9594bce6": {
+   "en": "The quilted cover adds about <b>1 cm above</b> the latex and <b>1 cm below</b> it. It unzips for washing at <b>up to 40 °C</b>; follow the care label. Choose from four fabrics.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "70ea1983c983": {
+   "en": "Core",
+   "where": [
+    "classic"
+   ]
+  },
+  "2b73b3b18911": {
+   "en": "All three heights, 20, 24 and 26 cm, are made of the <b>same latex</b>. You choose the <b>firmness</b> by your own body weight. A higher mattress gives more depth of material.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "480865ed8e13": {
+   "en": "Seven Zones",
+   "where": [
+    "classic"
+   ]
+  },
+  "e764cdc40889": {
+   "en": "The pattern of channels changes along the body, so each area is held a little differently. The <b>latex keeps one firmness</b> from head to foot.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "4c8906cf76f5": {
+   "en": "Channels",
+   "where": [
+    "classic"
+   ]
+  },
+  "de9882172aed": {
+   "en": "<b>Open cells</b> and <b>ventilation channels</b> let air move through the core, not only across its top.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a0519763be98": {
+   "en": "Quality & Certificates",
+   "where": [
+    "classic"
+   ]
+  },
+  "cfadb36da01a": {
+   "en": "One quality standard. Individual product identity.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "0a62004b86d4": {
+   "en": "Made in Europe, for Europe",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "2d6d6108cb88": {
+   "en": "A <b>chain of European manufacturers</b>, certified for the European market, with European laboratories, European standards and European customers.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a485de85a3af": {
+   "en": "Every process serves one thing: a <b>100% Natural Latex Mattress</b>.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "51751a07fcee": {
+   "en": "The latex milk comes from Indonesia.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a7d61430fa98": {
+   "en": "Natural latex milk running from the bark of a rubber tree into a collecting bowl, the raw material of every 100% natural Dunlop latex mattress and topper",
+   "where": [
+    "classic"
+   ]
+  },
+  "4608093a0b79": {
+   "en": "Explore Quality",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "84dd4296e7a0": {
+   "en": "<b>Baby-Safe Certified Materials</b><br>Tested to the strictest OEKO-TEX STANDARD 100 Product Class I requirements for materials intended for babies and young children.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "8058afbe9ddb": {
+   "en": "Part of OEKO-TEX Product Class I, not a separate certificate.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "9562766fa422": {
+   "en": "Material Purity & Safety",
+   "where": [
+    "classic"
+   ]
+  },
+  "63bde85c2019": {
+   "en": "Tested for harmful substances.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "78e2bf4a3ddd": {
+   "en": "OEKO-TEX Product Class I",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "8ef7a3cb1556": {
+   "en": "The strictest requirements for materials intended for babies and young children.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "e557a9eeca78": {
+   "en": "German laboratory verification for purity and low emissions.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "80cd0f67a647": {
+   "en": "Independent Laboratory Verification",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "4266f35278e9": {
+   "en": "Independent European textile testing and quality assurance.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "a43812e76ae2": {
+   "en": "Independent material testing and quality verification.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "ae885960a9c8": {
+   "en": "Latex foam composition verification and analytical documentation.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "d73a65e102ad": {
+   "en": "Tun Foam Quality Research Centre, UK",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6927cf6d27a9": {
+   "en": "Specialist foam material testing and research documentation.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "820aa0ec2f09": {
+   "en": "Manufacturing & Environmental Standards",
+   "where": [
+    "classic"
+   ]
+  },
+  "69200531c5cb": {
+   "en": "Quality management across production.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "b33285b7bc04": {
+   "en": "Environmental management standards.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "6a5032d4634c": {
+   "en": "Occupational health and safety management.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "86eded07497e": {
+   "en": "Global Recycled Standard",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "e0143855ea41": {
+   "en": "Recycled material verification, supply-chain sustainability and traceability.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "75395c0f5fe5": {
+   "en": "Production Technology & Monitoring",
+   "where": [
+    "classic"
+   ]
+  },
+  "c148f128809e": {
+   "en": "Automated production monitoring and process consistency.",
+   "where": [
+    "classic",
+    "tv"
+   ]
+  },
+  "7086616ef1c7": {
+   "en": "A woman sleeping on her side on a Botanic mattress in a softly lit bedroom, seven-zone Botanic Original 100% organic Dunlop latex mattress for side sleepers",
+   "where": [
+    "classic"
+   ]
+  },
+  "5f0d0b684b3b": {
+   "en": "Engineered For Deep, Natural Sleep.",
+   "where": [
+    "classic"
+   ]
+  },
+  "b55a2cae9c29": {
+   "en": "A custom-made natural latex mattress built around your body, your firmness regulation and your natural sleep comfort.",
+   "where": [
+    "classic"
+   ]
+  },
+  "a3380bd9f300": {
+   "en": "One goal: deep, restorative sleep. Tap an aspect to see it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "014213e1e955": {
+   "en": "One natural latex, made for different people. Each page opens in a new tab, so your choices stay here.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7d9eb7acb13e": {
+   "en": "Close",
+   "where": [
+    "tv"
+   ]
+  },
+  "e06ac5f6af2f": {
+   "en": "Your shape",
+   "where": [
+    "tv"
+   ]
+  },
+  "8f6edde0905c": {
+   "en": "A level line",
+   "where": [
+    "tv"
+   ]
+  },
+  "3510482f6dc3": {
+   "en": "Even pressure",
+   "where": [
+    "tv"
+   ]
+  },
+  "b13651a0c999": {
+   "en": "Air and warmth",
+   "where": [
+    "tv"
+   ]
+  },
+  "b0b52ce074f3": {
+   "en": "You are here",
+   "where": [
+    "tv"
+   ]
+  },
+  "7848583c4e6b": {
+   "en": "Support below, a softer topper above",
+   "where": [
+    "tv"
+   ]
+  },
+  "ce6d7c9f3ddf": {
+   "en": "The capsule core, our airiest",
+   "where": [
+    "tv"
+   ]
+  },
+  "959befb04c62": {
+   "en": "Capsule core with a latex topper",
+   "where": [
+    "tv"
+   ]
+  },
+  "69331b69e397": {
+   "en": "Extra Firm, with coconut coir",
+   "where": [
+    "tv"
+   ]
+  },
+  "c28a675c5ff0": {
+   "en": "Natural latex, more accessible",
+   "where": [
+    "tv"
+   ]
+  },
+  "60e79b2fffc8": {
+   "en": "A firmness for each of you",
+   "where": [
+    "tv"
+   ]
+  },
+  "acb10526b8b7": {
+   "en": "Baby &amp; Junior",
+   "where": [
+    "tv"
+   ]
+  },
+  "c794ba830cc1": {
+   "en": "From the cot to the first bed",
+   "where": [
+    "tv"
+   ]
+  },
+  "7652b82fbaa2": {
+   "en": "A new feel for your own bed",
+   "where": [
+    "tv"
+   ]
+  },
+  "7fc02841ae63": {
+   "en": "Two layers you can swap",
+   "where": [
+    "tv"
+   ]
+  },
+  "13b8a45a5f16": {
+   "en": "Medium for one, Firm for the other",
+   "where": [
+    "tv"
+   ]
+  },
+  "feb9bf3e491c": {
+   "en": "60 × 40 × 14 cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "9bfb2054e201": {
+   "en": "60 × 40 × 12–10 cm, with the wave",
+   "where": [
+    "tv"
+   ]
+  },
+  "8e3b7959658e": {
+   "en": "60 × 40 × 7 cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "7f1ab06537f0": {
+   "en": "90 × 40 × 14 cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "20734da07900": {
+   "en": "150 × 40 × 14 cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "16db9fd3e87c": {
+   "en": "30 × 50 × 6 cm, from 12 months",
+   "where": [
+    "tv"
+   ]
+  },
+  "56736651d4ae": {
+   "en": "Healthy sleep and our models",
+   "where": [
+    "tv"
+   ]
+  },
+  "814717d0614b": {
+   "en": ": back to the Overview",
+   "where": [
+    "tv"
+   ]
+  },
+  "9b553ce7b816": {
+   "en": "Quality &amp; Certificates",
+   "where": [
+    "tv"
+   ]
+  },
+  "58366c044efb": {
+   "en": "Quick View",
+   "where": [
+    "tv"
+   ]
+  },
+  "83740bcdf31d": {
+   "en": "Close certificates",
+   "where": [
+    "tv"
+   ]
+  },
+  "5b3c426c9db4": {
+   "en": "Natural latex milk running from the bark of a rubber tree into a collecting bowl",
+   "where": [
+    "tv"
+   ]
+  },
+  "c28b883f93d7": {
+   "en": "Material Purity &amp; Safety",
+   "where": [
+    "tv"
+   ]
+  },
+  "17b66968f1d6": {
+   "en": "Manufacturing &amp; Environmental Standards",
+   "where": [
+    "tv"
+   ]
+  },
+  "ca16eb8061c7": {
+   "en": "Production Technology &amp; Monitoring",
+   "where": [
+    "tv"
+   ]
+  },
+  "5d7cabe98b48": {
+   "en": "Quality and certificates",
+   "where": [
+    "tv"
+   ]
+  },
+  "e697fc6a122a": {
+   "en": "One core and one cover. Take the mattress apart, and put it together again.",
+   "where": [
+    "tv"
+   ]
+  },
+  "efbcd674b4f4": {
+   "en": "Parts",
+   "where": [
+    "tv"
+   ]
+  },
+  "6872e81efb0f": {
+   "en": "<i>1</i>Cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "d3c4f4f8c334": {
+   "en": "<i>2</i>Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "88c3caceec2a": {
+   "en": "<i>3</i>Seven Zones",
+   "where": [
+    "tv"
+   ]
+  },
+  "5f779038d7c2": {
+   "en": "<i>4</i>Channels",
+   "where": [
+    "tv"
+   ]
+  },
+  "2ef84f55b74a": {
+   "en": "One core, one cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "be3afb10ca59": {
+   "en": "Open the zip and the whole mattress is in view: <b>one block of 100% natural Dunlop latex</b> inside a quilted cover.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6fe56b6a540e": {
+   "en": "It comes off for washing",
+   "where": [
+    "tv"
+   ]
+  },
+  "46a701f5ed05": {
+   "en": "Quilted cotton cover with cotton flowers",
+   "where": [
+    "tv"
+   ]
+  },
+  "ec9e31c890fc": {
+   "en": "100% natural Dunlop latex",
+   "where": [
+    "tv"
+   ]
+  },
+  "bc9325349ee2": {
+   "en": "A hand lifts the quilted cover from the latex core",
+   "where": [
+    "tv"
+   ]
+  },
+  "e3641b057c6c": {
+   "en": "Seven areas in one block",
+   "where": [
+    "tv"
+   ]
+  },
+  "4185a95a7313": {
+   "en": "A person lying on their side above the seven support zones",
+   "where": [
+    "tv"
+   ]
+  },
+  "04a1715ef13a": {
+   "en": "Air moves through the core",
+   "where": [
+    "tv"
+   ]
+  },
+  "1036c8c05b70": {
+   "en": "Cut latex block with its open ventilation channels",
+   "where": [
+    "tv"
+   ]
+  },
+  "7159ba3e7205": {
+   "en": "Look inside",
+   "where": [
+    "tv"
+   ]
+  },
+  "26b954e5f392": {
+   "en": "Add to Bag",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "e60a1863287c": {
+   "en": "Still to choose:",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "a2a2ccf826e9": {
+   "en": "Go to Checkout",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "a783fd6e9410": {
+   "en": "Added to your bag",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "8f4a6472a939": {
+   "en": "Your new choice is not in the bag yet: Add to Bag again",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "8d30609a0153": {
+   "en": "Ready to order: all four choices are made",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "8c6a0024dad9": {
+   "en": "Promotion",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "1509f561f241": {
+   "en": "Save",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "88d759ea02ce": {
+   "en": "Original",
+   "where": [
+    "tv"
+   ]
+  },
+  "996ff46a745a": {
+   "en": "Custom Made 100% Organic Latex Mattress",
+   "where": [
+    "tv"
+   ]
+  },
+  "7de6fe84b1e7": {
+   "en": "Choose Size",
+   "where": [
+    "tv"
+   ]
+  },
+  "c114b0c92901": {
+   "en": "Width and length",
+   "where": [
+    "tv"
+   ]
+  },
+  "a3070746c2e9": {
+   "en": "Choose Depth",
+   "where": [
+    "tv"
+   ]
+  },
+  "f23cbdcdaa35": {
+   "en": "20, 24 or 26 cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "0723dd8e53bc": {
+   "en": "Choose Firmness",
+   "where": [
+    "tv"
+   ]
+  },
+  "4e64d26458e4": {
+   "en": "Personal guidance",
+   "where": [
+    "tv"
+   ]
+  },
+  "b9399ddc9e48": {
+   "en": "Choose Cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "b3dfe2fa35cd": {
+   "en": "Compare fabrics",
+   "where": [
+    "tv"
+   ]
+  },
+  "63b7650a050a": {
+   "en": "Zoned core",
+   "where": [
+    "tv"
+   ]
+  },
+  "ba9aceb16170": {
+   "en": "Zoned core without Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "d40b88c31b0e": {
+   "en": "With Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "b9aa0dd942e4": {
+   "en": "Includes the integrated Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "1ba9fb2a19b3": {
+   "en": "Up to 48 kg",
+   "where": [
+    "tv"
+   ]
+  },
+  "2c85b19a9c2c": {
+   "en": "49–83 kg",
+   "where": [
+    "tv"
+   ]
+  },
+  "f6bde5665d2f": {
+   "en": "84–114 kg",
+   "where": [
+    "tv"
+   ]
+  },
+  "3cc0c6ca4e79": {
+   "en": "115 kg and over",
+   "where": [
+    "tv"
+   ]
+  },
+  "b605350bc002": {
+   "en": "Introduction",
+   "where": [
+    "tv"
+   ]
+  },
+  "78a8ef7d6bdb": {
+   "en": "How Does Original Feel?",
+   "where": [
+    "tv"
+   ]
+  },
+  "69a449e2b9b8": {
+   "en": "Botanic Original gives you the springy, supported feel of 100% natural Dunlop latex. Your shoulders and hips can settle while you stay close to the surface.",
+   "where": [
+    "tv"
+   ]
+  },
+  "aede120a7744": {
+   "en": "Watch the Full Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "cca7f82dcb70": {
+   "en": "Take a Closer Look",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1390f81d568": {
+   "en": "The Original Dunlop Design",
+   "where": [
+    "tv"
+   ]
+  },
+  "2f7baeba9c09": {
+   "en": "We have worked with this classic construction for years. A pattern of openings lets the **latex** give more beneath your shoulders and offer more resistance beneath your pelvis.",
+   "where": [
+    "tv"
+   ]
+  },
+  "16d5daba81a2": {
+   "en": "In the Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "15b4b5bf7150": {
+   "en": "Watch the Botanic Original film for an overall view. The cutaway in the gallery shows the channels inside the latex in closer detail.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7b8aa17858f0": {
+   "en": "Custom Made",
+   "where": [
+    "tv"
+   ]
+  },
+  "24fa6f5fb204": {
+   "en": "Made to Your Measurements",
+   "where": [
+    "tv"
+   ]
+  },
+  "3aeeced72757": {
+   "en": "Choose the depth, firmness and cover of your natural **latex mattress**. We make it to fit your bed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "98dbc574e227": {
+   "en": "View Gallery",
+   "where": [
+    "tv"
+   ]
+  },
+  "21b048d2c69b": {
+   "en": "Made for You",
+   "where": [
+    "tv"
+   ]
+  },
+  "2eab7911d0f8": {
+   "en": "Start with the dimensions of your bed base. Check the finished height you want alongside your bed frame. Use your weight and height to find a suitable **firmness**, then choose the fabric you prefer against your bedding.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4007536f1ab8": {
+   "en": "At a Glance",
+   "where": [
+    "tv"
+   ]
+  },
+  "8bf3d467246b": {
+   "en": "Botanic at a Glance",
+   "where": [
+    "tv"
+   ]
+  },
+  "cf2ac4e785a9": {
+   "en": "One overall firmness, seven support zones and a choice of four removable covers. The finished depths are 20, 24 and 26 cm.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b6060c6102a3": {
+   "en": "Inside Each Depth",
+   "where": [
+    "tv"
+   ]
+  },
+  "64eaa63073f1": {
+   "en": "The stated depth includes the **cover**. The 24 cm and 26 cm versions also have an internal seven-zone latex Synchroniser. It works with the core to support you across the surface. The 20 cm version has no Synchroniser.",
+   "where": [
+    "tv"
+   ]
+  },
+  "806417ad9888": {
+   "en": "Who It Is For",
+   "where": [
+    "tv"
+   ]
+  },
+  "6cea0dcc5af6": {
+   "en": "Is Botanic Right for Me?",
+   "where": [
+    "tv"
+   ]
+  },
+  "aaf463ec5e79": {
+   "en": "If you already know and like the feel of a natural latex mattress, Botanic Original brings you that familiar resilience. It also suits anyone who values the quality and origin of natural latex.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4b6681f016c7": {
+   "en": "A Familiar Feel",
+   "where": [
+    "tv"
+   ]
+  },
+  "63d060fd3171": {
+   "en": "You can settle into the surface, then turn without waiting for the impression of your last position to fade. That quick return gives Dunlop latex its familiar spring.",
+   "where": [
+    "tv"
+   ]
+  },
+  "383454d254bc": {
+   "en": "A Classic Construction",
+   "where": [
+    "tv"
+   ]
+  },
+  "8d03cf10d5f5": {
+   "en": "The core carries your weight across the bed. The pattern of perforations gives your shoulders room to settle and helps keep your pelvis supported within the same overall **firmness**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c7d061f1b4e": {
+   "en": "Ventilation Through the Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "67d896e75cf3": {
+   "en": "The channels you can see in the latex work alongside tiny connected cells within it. Together they give air a path through the material you sleep on.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d601c93f8268": {
+   "en": "Honest Promise",
+   "where": [
+    "tv"
+   ]
+  },
+  "38f3548dcc73": {
+   "en": "What You Can Expect",
+   "where": [
+    "tv"
+   ]
+  },
+  "07288ac6b5bb": {
+   "en": "Expect steady support and a surface that adapts as soon as you move. The right firmness for your proportions brings those two qualities into balance.",
+   "where": [
+    "tv"
+   ]
+  },
+  "773f6c80781e": {
+   "en": "What to Look for",
+   "where": [
+    "tv"
+   ]
+  },
+  "8870bb1d9ddb": {
+   "en": "Lie in your usual position. Your shoulders should have room to settle, your waist should feel supported and you should be able to turn comfortably. These are more useful signs of a good fit than how the edge feels when you sit down.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f9ce6b74f6e0": {
+   "en": "What to Expect",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c9a5bf4a387": {
+   "en": "How Will It Feel?",
+   "where": [
+    "tv"
+   ]
+  },
+  "21652de72499": {
+   "en": "Comfort is the balance between support and adaptation. Your natural **latex** mattress carries your **weight** while the surface follows the shape of your body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "046952400cfc": {
+   "en": "Sitting and Lying Down",
+   "where": [
+    "tv"
+   ]
+  },
+  "487ad37bd93e": {
+   "en": "Sitting concentrates your **weight** in a small area. Lie down and the same weight spreads across your **shoulders**, back, pelvis and legs. The latex can feel quite different once you stretch out.",
+   "where": [
+    "tv"
+   ]
+  },
+  "5ed9ca02ac20": {
+   "en": "Support and Adaptation",
+   "where": [
+    "tv"
+   ]
+  },
+  "c0da98b2a55d": {
+   "en": "On your side, your **shoulder** needs room while your waist needs contact. With a firmness suited to your weight and height, the latex can meet both needs at once.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f032bc4a2421": {
+   "en": "One Consistent Feel",
+   "where": [
+    "tv"
+   ]
+  },
+  "1b11e3aa252d": {
+   "en": "If you like to feel supported close to the surface and change position freely, this is the kind of comfort to look for.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8c747d36f0d3": {
+   "en": "Your Sleeping Position",
+   "where": [
+    "tv"
+   ]
+  },
+  "f804eff43a4f": {
+   "en": "If you sleep on your side, notice how your shoulder settles. On your back, pay attention to the support beneath your pelvis. If you often turn between the two, the quick recovery of latex is particularly noticeable.",
+   "where": [
+    "tv"
+   ]
+  },
+  "65e8c5572e30": {
+   "en": "Your First Ten Days",
+   "where": [
+    "tv"
+   ]
+  },
+  "822b7b61623c": {
+   "en": "Allow yourself at least ten nights to get used to the feel of **natural latex**, especially if you have slept on a different material for years.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c36a6efc67ed": {
+   "en": "Settling In",
+   "where": [
+    "tv"
+   ]
+  },
+  "0702acfc800a": {
+   "en": "Use your usual pillow and bedding. Over the first few mornings, notice where you felt comfortable, where you felt pressure and how easily you changed position during the night.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2a4d5e82ae60": {
+   "en": "Keeps You on the Surface",
+   "where": [
+    "tv"
+   ]
+  },
+  "0eed5c5f0b4a": {
+   "en": "Supported at the Surface",
+   "where": [
+    "tv"
+   ]
+  },
+  "a19cbd91214a": {
+   "en": "Your **shoulders** and **hips** settle into the **latex** while the rest of your body stays supported near the surface.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4d81cd66cc19": {
+   "en": "How You Settle",
+   "where": [
+    "tv"
+   ]
+  },
+  "bd981cc0be0d": {
+   "en": "The surface gives most where your body presses into it. As your waist comes into contact with the **latex**, a wider area shares your **weight**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "5d741a1cb3c5": {
+   "en": "How You Move",
+   "where": [
+    "tv"
+   ]
+  },
+  "d5b743bba3da": {
+   "en": "Roll from your back onto one side. The area you leave regains its shape while the latex under your shoulder and hip begins to give.",
+   "where": [
+    "tv"
+   ]
+  },
+  "9ce93ada7d1e": {
+   "en": "Latex Behaviour",
+   "where": [
+    "tv"
+   ]
+  },
+  "801ab6dc204b": {
+   "en": "How Latex Responds",
+   "where": [
+    "tv"
+   ]
+  },
+  "2f62e787be64": {
+   "en": "Press the latex and it gives under your hand. Lift your hand and it springs back. You feel that same immediate response each time you turn.",
+   "where": [
+    "tv"
+   ]
+  },
+  "025292dc73b2": {
+   "en": "Press with one hand, then rest your whole forearm on the bed. Spreading the load changes how far the surface gives.",
+   "where": [
+    "tv"
+   ]
+  },
+  "31f26fed6532": {
+   "en": "Weight and Density",
+   "where": [
+    "tv"
+   ]
+  },
+  "9b27b778d0f5": {
+   "en": "Your **weight** tells us how much load the core needs to carry. Density tells us how much latex foam there is in a given volume.",
+   "where": [
+    "tv"
+   ]
+  },
+  "3e3d5695d6c3": {
+   "en": "When you roll over, the **latex** recovers where you lift away. It is ready to support you again as soon as you move back.",
+   "where": [
+    "tv"
+   ]
+  },
+  "26745ff6b652": {
+   "en": "The Dunlop Process",
+   "where": [
+    "tv"
+   ]
+  },
+  "1288deb26bc8": {
+   "en": "Liquid **latex** from rubber trees becomes resilient foam in a mould. The mould also forms the channels visible in the core.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b061d26ce4e4": {
+   "en": "How Density Works",
+   "where": [
+    "tv"
+   ]
+  },
+  "670fc15269cb": {
+   "en": "Dense Dunlop latex can feel yielding at the surface and still give substantial support. Density alone cannot tell you how firm it will feel.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d1de20216f68": {
+   "en": "Density, Firmness and Recovery",
+   "where": [
+    "tv"
+   ]
+  },
+  "17356a1060b7": {
+   "en": "Take two equal-sized pieces of foam. The heavier one is denser. How much force it takes to compress each piece tells you about **firmness**. How it springs back tells you about **elasticity**. You feel all three qualities when you lie down.",
+   "where": [
+    "tv"
+   ]
+  },
+  "31e22d8e0d64": {
+   "en": "From Tree to Latex Mattress",
+   "where": [
+    "tv"
+   ]
+  },
+  "1b600248241f": {
+   "en": "**Natural latex** starts as a milky liquid tapped from the rubber tree, Hevea brasiliensis.",
+   "where": [
+    "tv"
+   ]
+  },
+  "26dfeb704d84": {
+   "en": "Watch This Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "fac86386f415": {
+   "en": "Natural Bio Origin",
+   "where": [
+    "tv"
+   ]
+  },
+  "10af57a58d0a": {
+   "en": "Look at the cup beneath the cut in the bark. The white liquid collected there is the raw material for the **latex** in Botanic Original.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0368c0c5ec23": {
+   "en": "From Liquid to Latex Foam",
+   "where": [
+    "tv"
+   ]
+  },
+  "034923b9b12d": {
+   "en": "The Dunlop process turns this liquid into a resilient, porous material. Its structure allows it to flex under your weight and recover when you move.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7a76847b283f": {
+   "en": "Proven Benefits",
+   "where": [
+    "tv"
+   ]
+  },
+  "442d9c24568d": {
+   "en": "What Latex Brings to Bed",
+   "where": [
+    "tv"
+   ]
+  },
+  "fc99c2ad8398": {
+   "en": "Your shoulder can settle into the surface while your waist stays supported. That local response is one of the most useful qualities of natural latex.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7bebf83a0fce": {
+   "en": "Close Contact",
+   "where": [
+    "tv"
+   ]
+  },
+  "fbc3db4d51e4": {
+   "en": "Lie on your side and draw one arm forwards. As the shape of your shoulder changes, the **latex** adjusts around it. The rest of the core continues to carry your **weight**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "79333d13b1f1": {
+   "en": "Everyday Use",
+   "where": [
+    "tv"
+   ]
+  },
+  "7eb82bac7428": {
+   "en": "The latex flexes and recovers each time you turn. An even, supportive base and the care routine supplied with your natural latex mattress help it perform as intended.",
+   "where": [
+    "tv"
+   ]
+  },
+  "861aefa01d68": {
+   "en": "Why Latex?",
+   "where": [
+    "tv"
+   ]
+  },
+  "ecf9b6f33d8d": {
+   "en": "Why Choose Natural Latex?",
+   "where": [
+    "tv"
+   ]
+  },
+  "858df59a2531": {
+   "en": "We use **latex** from rubber trees for the way it supports you, springs back as you turn and lets air move through the bed while you sleep.",
+   "where": [
+    "tv"
+   ]
+  },
+  "9061383b8e22": {
+   "en": "Response",
+   "where": [
+    "tv"
+   ]
+  },
+  "9d004e0a5fe0": {
+   "en": "Some memory foams hold an impression for a while. With Dunlop **latex**, the spot you have just moved away from springs back promptly.",
+   "where": [
+    "tv"
+   ]
+  },
+  "cf1714a2ea4c": {
+   "en": "Natural Latex",
+   "where": [
+    "tv"
+   ]
+  },
+  "046916ee140e": {
+   "en": "The rubber tree supplies the **latex**. Once moulded, the same material can support your hips and flex around the curve of your waist.",
+   "where": [
+    "tv"
+   ]
+  },
+  "44196c24ad7f": {
+   "en": "Look at one of the larger openings. The channel runs into the core, where much finer connected cells also let air pass.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8243c21a7e18": {
+   "en": "Comparing Value",
+   "where": [
+    "tv"
+   ]
+  },
+  "1928340c1b26": {
+   "en": "Compare natural latex mattresses of the same size and **depth**. Check what supports you inside each one, which **cover** is included and how the surface responds when you move.",
+   "where": [
+    "tv"
+   ]
+  },
+  "081dc7f367c9": {
+   "en": "Two people with the same size bed can need quite different support. We match the firmness to your build, independently of the size of your bed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1b3104170f7": {
+   "en": "What Each Choice Changes",
+   "where": [
+    "tv"
+   ]
+  },
+  "930528164683": {
+   "en": "Depth sets the finished height. Firmness affects how the core carries your weight. The cover determines which fabric surrounds the latex. Each choice answers a different need.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4be6de51b170": {
+   "en": "Off-Gassing",
+   "where": [
+    "tv"
+   ]
+  },
+  "830cdd7ce0f8": {
+   "en": "What Am I Breathing in at Night?",
+   "where": [
+    "tv"
+   ]
+  },
+  "ef294acf77f9": {
+   "en": "Off-gassing is the release of volatile compounds into the air. Some can irritate your eyes, nose or throat. The substance, concentration and time you spend breathing it in all matter.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2bd53b452430": {
+   "en": "**8 designs**",
+   "where": [
+    "tv"
+   ]
+  },
+  "1c8b2e58702b": {
+   "en": "**2 products**",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c43c32b198a": {
+   "en": "Polyurethane",
+   "where": [
+    "tv"
+   ]
+  },
+  "75c62a733e98": {
+   "en": "Memory foam",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1de61ae4771": {
+   "en": "Read the Studies",
+   "where": [
+    "tv"
+   ]
+  },
+  "17282ba2638b": {
+   "en": "Heat and Airflow",
+   "where": [
+    "tv"
+   ]
+  },
+  "4e203edb63f2": {
+   "en": "In 2019, researchers tested eight polyurethane designs and measured 18 volatile organic compounds (VOCs). Emissions increased under simulated sleeping conditions, mainly with heat. Air exchange affected estimated exposure.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6b259e740f0e": {
+   "en": "What the Levels Mean",
+   "where": [
+    "tv"
+   ]
+  },
+  "3727c1ff56cd": {
+   "en": "A 32-day study of two memory foam products found the highest concentrations on day one. They declined afterwards. For those two products the measured and modelled levels were below the available health benchmarks.",
+   "where": [
+    "tv"
+   ]
+  },
+  "48f48845ee8b": {
+   "en": "Memory Foam and Gel",
+   "where": [
+    "tv"
+   ]
+  },
+  "04deebd58cdc": {
+   "en": "Memory foam is a viscoelastic foam, usually made from polyurethane. A gel label alone tells you little about emissions. Ask which foam is used and whether the finished product has been tested.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ee6a95b42c38": {
+   "en": "What to Ask Us",
+   "where": [
+    "tv"
+   ]
+  },
+  "0399dad17a11": {
+   "en": "**Natural** origin does not mean zero emissions. Ask us for the current test report for the **latex** and check whether it **covers** the fabric and the complete product too. Neither study tested Botanic.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ab65033ba3d3": {
+   "en": "Time and Value",
+   "where": [
+    "tv"
+   ]
+  },
+  "f289be0cdfac": {
+   "en": "How Much Time Do You Spend in Bed?",
+   "where": [
+    "tv"
+   ]
+  },
+  "1077e6f1c333": {
+   "en": "Think about the time you spend comparing cars. What would you want to check if you gave your sleep the same attention?",
+   "where": [
+    "tv"
+   ]
+  },
+  "fed66bcade20": {
+   "en": "**Driving**",
+   "where": [
+    "tv"
+   ]
+  },
+  "b0bbd39cc6fc": {
+   "en": "**2 hours**",
+   "where": [
+    "tv"
+   ]
+  },
+  "0591f1468842": {
+   "en": "**In Bed**",
+   "where": [
+    "tv"
+   ]
+  },
+  "98e68c8f1605": {
+   "en": "**7 to 8 hours**",
+   "where": [
+    "tv"
+   ]
+  },
+  "6b08302c185e": {
+   "en": "An example day. Your routine may differ.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f0d96d08f6d2": {
+   "en": "Is It for Me?",
+   "where": [
+    "tv"
+   ]
+  },
+  "ba8679062d55": {
+   "en": "Your Time",
+   "where": [
+    "tv"
+   ]
+  },
+  "825dacfdb5e3": {
+   "en": "Imagine driving for two hours a day and spending seven to eight hours in bed. That adds up to 730 hours on the road and 2,555 to 2,920 hours in bed each year. How do your own hours compare?",
+   "where": [
+    "tv"
+   ]
+  },
+  "fb66eb17cfea": {
+   "en": "Your Priorities",
+   "where": [
+    "tv"
+   ]
+  },
+  "1aa57376f7ff": {
+   "en": "What matters more when you wake up? How easily you turned, how your **shoulder** settled or how supported you felt? Start with your answer and compare the designs within your budget.",
+   "where": [
+    "tv"
+   ]
+  },
+  "528a0f396872": {
+   "en": "Bearing Force",
+   "where": [
+    "tv"
+   ]
+  },
+  "23791121bf2e": {
+   "en": "What Holds You Up?",
+   "where": [
+    "tv"
+   ]
+  },
+  "f1a1ff1b0c0d": {
+   "en": "**Support** is the way the dense latex **core** carries your **weight**. You feel it beneath your pelvis and in the gentle contact along your waist.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0d6a11686385": {
+   "en": "Carrying Your Weight",
+   "where": [
+    "tv"
+   ]
+  },
+  "38b69bb37f31": {
+   "en": "On your back, your pelvis loads a wider area than the curve above it. The core resists deeper compression beneath your pelvis while the surface follows your lower back.",
+   "where": [
+    "tv"
+   ]
+  },
+  "197c84c70b98": {
+   "en": "Support for Your Build",
+   "where": [
+    "tv"
+   ]
+  },
+  "51a7db73aa5f": {
+   "en": "Two people of the same weight can load the surface differently. Height and body proportions help explain why the same **firmness** can feel different to each person.",
+   "where": [
+    "tv"
+   ]
+  },
+  "85bf4067cfea": {
+   "en": "How Support Feels",
+   "where": [
+    "tv"
+   ]
+  },
+  "5e86567f027e": {
+   "en": "Good support can feel gentle. Your hip should have room to settle while your waist still feels held.",
+   "where": [
+    "tv"
+   ]
+  },
+  "06219e7052c0": {
+   "en": "In Your Usual Position",
+   "where": [
+    "tv"
+   ]
+  },
+  "a9027391193b": {
+   "en": "Lie with your usual pillow. Let your shoulders relax, then notice whether you can rest comfortably without bracing yourself or shifting to find support.",
+   "where": [
+    "tv"
+   ]
+  },
+  "3c04ed7e9743": {
+   "en": "You can feel the **latex** give beneath you without feeling sunk into the bed. The **core** supports you as soon as your weight settles.",
+   "where": [
+    "tv"
+   ]
+  },
+  "949b6ed441dd": {
+   "en": "Where You Settle",
+   "where": [
+    "tv"
+   ]
+  },
+  "b35e83350e69": {
+   "en": "The **latex** compresses beneath your hips. As it resists further compression, you feel the support that keeps you close to the surface.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f411fa2bcb60": {
+   "en": "When You Turn",
+   "where": [
+    "tv"
+   ]
+  },
+  "cb8228320033": {
+   "en": "Your shoulder starts to take more weight as you roll onto your side. The latex responds straight away, so the support moves with you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8e30dd5d23fb": {
+   "en": "Support + Adaptation",
+   "where": [
+    "tv"
+   ]
+  },
+  "95ee8c95fbc3": {
+   "en": "Support carries your **weight**. Adaptation follows your contours. Your choice of firmness affects how the two feel together.",
+   "where": [
+    "tv"
+   ]
+  },
+  "fd38add2e7dd": {
+   "en": "Density and Elasticity",
+   "where": [
+    "tv"
+   ]
+  },
+  "ebe22867e941": {
+   "en": "Dense latex forms the supporting structure. Its **elasticity** lets individual areas give and recover as the load changes.",
+   "where": [
+    "tv"
+   ]
+  },
+  "826aae1e33e6": {
+   "en": "Finding the Balance",
+   "where": [
+    "tv"
+   ]
+  },
+  "21f4c0def8f0": {
+   "en": "Notice your **shoulder** and pelvis together. You want room for the shoulder to settle and enough resistance under the pelvis to keep your body comfortably aligned.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e73b277dea1c": {
+   "en": "Density describes the mass of latex foam in a given volume. Your body also feels how strongly the core resists compression.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2cbcfcb6bc9c": {
+   "en": "What Supports You",
+   "where": [
+    "tv"
+   ]
+  },
+  "96cb934f0835": {
+   "en": "A dense piece of **latex** can still flex easily. Its **firmness** and the way the channels are arranged determine how far each area gives under load. That is why the support at the pelvis can differ from the feel at the shoulder.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e72c2c98b361": {
+   "en": "Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "f1bff0ebe0c1": {
+   "en": "What Changes at 24 and 26 cm?",
+   "where": [
+    "tv"
+   ]
+  },
+  "85416ae563b6": {
+   "en": "Both depths include a built-in seven-zone **natural latex** Synchroniser. It works with the **core** to smooth the transition in **support** as you turn. The 20 cm version has no Synchroniser.",
+   "where": [
+    "tv"
+   ]
+  },
+  "af1d9b95802c": {
+   "en": "**20 cm**",
+   "where": [
+    "tv"
+   ]
+  },
+  "996821f77928": {
+   "en": "**24 cm / 26 cm**",
+   "where": [
+    "tv"
+   ]
+  },
+  "c5ed1defc926": {
+   "en": "Without Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "fabe21eae0a0": {
+   "en": "**Integrated Synchroniser**",
+   "where": [
+    "tv"
+   ]
+  },
+  "3af505f0d28a": {
+   "en": "**Latex Mattress**",
+   "where": [
+    "tv"
+   ]
+  },
+  "c1879525c75c": {
+   "en": "How It Works",
+   "where": [
+    "tv"
+   ]
+  },
+  "341b60109ded": {
+   "en": "As you roll from your side onto your back, **pressure** moves across the surface. The continuous **latex** sheet works across neighbouring areas of the zoned **core** so the **support** feels connected.",
+   "where": [
+    "tv"
+   ]
+  },
+  "43b496d980d8": {
+   "en": "One Firmness Choice",
+   "where": [
+    "tv"
+   ]
+  },
+  "c99aba557461": {
+   "en": "The Synchroniser is part of the 24 cm and 26 cm **latex mattress.** Choose one overall **firmness.** There is no separate **latex topper** to select, move or turn.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d3d82e89789a": {
+   "en": "How Dual Plush Differs",
+   "where": [
+    "tv"
+   ]
+  },
+  "5683a00487a9": {
+   "en": "Dual Plush pairs a supporting natural **latex mattress** with a separate adaptive natural **latex topper.** You choose two related firmnesses and can change which piece you lie on.",
+   "where": [
+    "tv"
+   ]
+  },
+  "600c81ff0599": {
+   "en": "Zone Map",
+   "where": [
+    "tv"
+   ]
+  },
+  "72bd7b49f4da": {
+   "en": "Seven Zones in One Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "367974dbfce6": {
+   "en": "Follow the seven zones from head to foot. Compare the openings beneath your shoulders with those beneath your pelvis.",
+   "where": [
+    "tv"
+   ]
+  },
+  "05e4ddcf411a": {
+   "en": "Reading the Map",
+   "where": [
+    "tv"
+   ]
+  },
+  "81933fdfefd0": {
+   "en": "The **shoulder** area has more room to compress. The pelvic area leaves more latex to carry the load. This difference is designed to help your spine rest in a natural line.",
+   "where": [
+    "tv"
+   ]
+  },
+  "cd0ff0365142": {
+   "en": "How 7 Zones Work",
+   "where": [
+    "tv"
+   ]
+  },
+  "7e607c55391a": {
+   "en": "One Material, Different Support",
+   "where": [
+    "tv"
+   ]
+  },
+  "322dc02cdcd3": {
+   "en": "You choose one overall **firmness**. The size and spacing of the perforations allow seven areas of the same **latex** core to respond differently.",
+   "where": [
+    "tv"
+   ]
+  },
+  "35a3ffa424e0": {
+   "en": "One Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "8134f50f0e31": {
+   "en": "The zones are moulded into the latex. The material continues from one zone to the next.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7e61ce536a7c": {
+   "en": "The Perforations",
+   "where": [
+    "tv"
+   ]
+  },
+  "bf436f97be3d": {
+   "en": "A more open pattern gives the shoulder room to settle. Where more **latex** remains between openings, the core offers greater resistance beneath the pelvis.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a7b65332445f": {
+   "en": "Your Alignment",
+   "where": [
+    "tv"
+   ]
+  },
+  "1eb2ce57360d": {
+   "en": "On your side, this difference helps your shoulders and pelvis settle in proportion. The aim is a natural spinal alignment. Your height and position affect where you meet each zone.",
+   "where": [
+    "tv"
+   ]
+  },
+  "403b03fd5ab4": {
+   "en": "The seven zones follow the shape of your body from your head to your ankles. Each area shares the load with the next.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0bbeb61d7a93": {
+   "en": "Head to Pelvis",
+   "where": [
+    "tv"
+   ]
+  },
+  "45b161b08531": {
+   "en": "Trace the support from the head and neck to the **shoulders**, lower back and pelvis. The shoulder area gives more, the waist stays in contact and the pelvis receives steadier support.",
+   "where": [
+    "tv"
+   ]
+  },
+  "104ef36de7b4": {
+   "en": "Thighs to Ankles",
+   "where": [
+    "tv"
+   ]
+  },
+  "d7288874d53c": {
+   "en": "The remaining areas follow your thighs, calves and ankles. The shape and **weight** of your legs change along that length.",
+   "where": [
+    "tv"
+   ]
+  },
+  "fccbff21d3e5": {
+   "en": "Air Channels",
+   "where": [
+    "tv"
+   ]
+  },
+  "00d78497afd1": {
+   "en": "The same openings that shape the local response also provide routes for air within the core.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c66d2e1079c5": {
+   "en": "As You Move, It Responds",
+   "where": [
+    "tv"
+   ]
+  },
+  "7d5c4ed092b8": {
+   "en": "Elasticity is the immediate give and return of the **latex**. The surface changes shape with you as you roll from your back onto your side.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d636e6dcf8e5": {
+   "en": "Instant Response",
+   "where": [
+    "tv"
+   ]
+  },
+  "e6942fb5c60c": {
+   "en": "As your back lifts away, the **latex** beneath it regains its shape. At the same time the area under your shoulder starts to compress.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f71150524600": {
+   "en": "Shoulders and Pelvis",
+   "where": [
+    "tv"
+   ]
+  },
+  "84bc158af0ec": {
+   "en": "Your **shoulder** and hip now press into a smaller area. The **latex** yields at those points while maintaining contact beneath your waist.",
+   "where": [
+    "tv"
+   ]
+  },
+  "3670bf9cda15": {
+   "en": "Adjustable Bases",
+   "where": [
+    "tv"
+   ]
+  },
+  "ebfb78c2f759": {
+   "en": "Flexible **latex** can follow the movement of a compatible base. Check the suitability of your particular construction before using an adjustable bed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "907cb233cae6": {
+   "en": "Why It Matters",
+   "where": [
+    "tv"
+   ]
+  },
+  "2a66a3f1e7fe": {
+   "en": "Why Contours Matter",
+   "where": [
+    "tv"
+   ]
+  },
+  "4d808a72f898": {
+   "en": "A shoulder, a waist and a hip make three very different shapes. Local adaptation lets more of your body rest against the surface.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c89f82f2fd0a": {
+   "en": "How Contact Changes",
+   "where": [
+    "tv"
+   ]
+  },
+  "e44e8d878aa6": {
+   "en": "Imagine lying on your side with a gap beneath your waist. As the **shoulder** and hip settle and the latex meets the waist, more of the surface shares the load.",
+   "where": [
+    "tv"
+   ]
+  },
+  "db68ab5cf98e": {
+   "en": "Your body changes shape against the bed each time you turn. The **latex** adjusts at the points of contact while the core continues to support you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "1f3186884423": {
+   "en": "The Shape You Leave",
+   "where": [
+    "tv"
+   ]
+  },
+  "547d5ef9afa4": {
+   "en": "As you turn away from one shoulder, the latex beneath it recovers. You can move back onto a level surface.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e4ff29eb6dbd": {
+   "en": "The Shape You Make",
+   "where": [
+    "tv"
+   ]
+  },
+  "76ea39f7cfec": {
+   "en": "The other **shoulder** now needs room. The latex gives there while continuing to support your waist and pelvis.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4183fcc497fc": {
+   "en": "How It Feels",
+   "where": [
+    "tv"
+   ]
+  },
+  "0071e05d7290": {
+   "en": "The Feel of Adaptation",
+   "where": [
+    "tv"
+   ]
+  },
+  "ebd039bce9fc": {
+   "en": "The first thing you may notice is the give beneath your shoulder. The next is how closely the latex follows the curve of your side.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0ab0d62fc776": {
+   "en": "First Impression",
+   "where": [
+    "tv"
+   ]
+  },
+  "c9b05cd5f55f": {
+   "en": "Press with your palm to feel the local response. Lie down to feel how it works along the full length of your body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "052a498f8f16": {
+   "en": "Shoulders and Hips",
+   "where": [
+    "tv"
+   ]
+  },
+  "e56db145b321": {
+   "en": "Give yourself time to settle on your side. Notice the difference between the wider points at your **shoulder** and hip and the narrower area at your waist.",
+   "where": [
+    "tv"
+   ]
+  },
+  "49ba63e89af6": {
+   "en": "Movement",
+   "where": [
+    "tv"
+   ]
+  },
+  "ca5a0577d8b7": {
+   "en": "Bring a knee forwards or roll onto your back. The pressure shifts and the surface changes shape with you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8b07f409cd24": {
+   "en": "Adjustable Beds",
+   "where": [
+    "tv"
+   ]
+  },
+  "53028204e233": {
+   "en": "An Adjustable Base",
+   "where": [
+    "tv"
+   ]
+  },
+  "17912ee9fa53": {
+   "en": "The flexible **latex core** can follow the head and leg sections of a compatible adjustable bed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "defb44dbde48": {
+   "en": "Sleeping Positions",
+   "where": [
+    "tv"
+   ]
+  },
+  "9fab89d7d2f8": {
+   "en": "Compare the position you use for sleep with the raised position you use for reading. The latex needs to follow the base through its range of movement.",
+   "where": [
+    "tv"
+   ]
+  },
+  "86e772874964": {
+   "en": "As the Base Moves",
+   "where": [
+    "tv"
+   ]
+  },
+  "4c94e4670c68": {
+   "en": "Check the compatibility of the base and your chosen construction together. Please ask us about Extra Firm before ordering for an adjustable bed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "fb78dea9d1dd": {
+   "en": "Air Through the Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "62c31c553047": {
+   "en": "Natural latex is porous. The larger channels you can see and the tiny connected cells within the latex both allow air to move.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f9bab88715f8": {
+   "en": "Warmth",
+   "where": [
+    "tv"
+   ]
+  },
+  "e96a00a7384e": {
+   "en": "Air moving through the **latex** helps disperse warmth near your body. Your duvet and the temperature of your room also affect how warm you feel.",
+   "where": [
+    "tv"
+   ]
+  },
+  "3ec8c68f596f": {
+   "en": "Moisture",
+   "where": [
+    "tv"
+   ]
+  },
+  "f7c4a7f2e84e": {
+   "en": "Moisture can collect in the fabric closest to you overnight. Air passing around the cover and through the core helps it disperse.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7a8bc14aeee7": {
+   "en": "Two Scales of Airflow",
+   "where": [
+    "tv"
+   ]
+  },
+  "779e95dcd262": {
+   "en": "The texture of **latex** may remind you of the fine pores in skin. Inside the foam, tiny connected cells form paths for air between the larger moulded channels.",
+   "where": [
+    "tv"
+   ]
+  },
+  "1675e67116ee": {
+   "en": "Why Airflow Matters",
+   "where": [
+    "tv"
+   ]
+  },
+  "32f3ca191921": {
+   "en": "You spend hours in contact with the same surface. Airflow gives warmth and moisture a way to disperse while you rest.",
+   "where": [
+    "tv"
+   ]
+  },
+  "975d61a03284": {
+   "en": "Before Bed",
+   "where": [
+    "tv"
+   ]
+  },
+  "63bb184ffad2": {
+   "en": "Let the room air and check that your bedding is dry. A heavy duvet can hold warmth close to you even when air moves freely through the **latex**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "082bf993932d": {
+   "en": "In the Morning",
+   "where": [
+    "tv"
+   ]
+  },
+  "142b492cbd0a": {
+   "en": "Fold the duvet back so the surface can air. Leave space for air to circulate beneath your natural latex mattress as well.",
+   "where": [
+    "tv"
+   ]
+  },
+  "9586bab79167": {
+   "en": "What We Claim",
+   "where": [
+    "tv"
+   ]
+  },
+  "0865d61182a8": {
+   "en": "A Cleaner Sleep Surface",
+   "where": [
+    "tv"
+   ]
+  },
+  "bdfb42659b82": {
+   "en": "Botanic Original has a breathable **natural latex core** and a washable **cover**. These features help you care for the surface you sleep on.",
+   "where": [
+    "tv"
+   ]
+  },
+  "45513553dcd1": {
+   "en": "What This Means",
+   "where": [
+    "tv"
+   ]
+  },
+  "faa8cb38e122": {
+   "en": "The core contains **natural** rubber **latex**. A washable **cover** can help you keep the surface clean, but no cover can guarantee a reaction-free night.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d48839fe7e51": {
+   "en": "In Daily Use",
+   "where": [
+    "tv"
+   ]
+  },
+  "fd33a64175f2": {
+   "en": "Let the bedding air before making the bed. The zip lets you remove the fabric closest to your sheets for washing.",
+   "where": [
+    "tv"
+   ]
+  },
+  "52715e519721": {
+   "en": "Why It Works",
+   "where": [
+    "tv"
+   ]
+  },
+  "dd7ddeef80df": {
+   "en": "How the Materials Help",
+   "where": [
+    "tv"
+   ]
+  },
+  "dcd802feba05": {
+   "en": "Air can circulate inside the **latex**. The removable fabric around it lets you clean the outside separately.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2fec1a08d48c": {
+   "en": "Materials and Airflow",
+   "where": [
+    "tv"
+   ]
+  },
+  "e35a60f5dd1d": {
+   "en": "Connected cells let air move within the core. Keeping the space under the bed clear helps air circulate around it too.",
+   "where": [
+    "tv"
+   ]
+  },
+  "13895a7e66e9": {
+   "en": "Dust and Mites",
+   "where": [
+    "tv"
+   ]
+  },
+  "df020b54345d": {
+   "en": "Dust can settle on bedding and the outer **cover**. Include both in your cleaning routine, even when the latex beneath is well ventilated.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0b80fe1192f8": {
+   "en": "Hygiene and Allergies",
+   "where": [
+    "tv"
+   ]
+  },
+  "c4c9ce656ecf": {
+   "en": "Check the **natural** rubber **latex** in the core and the fibres in your chosen cover separately, especially if you know you react to a particular material.",
+   "where": [
+    "tv"
+   ]
+  },
+  "542cc9c50872": {
+   "en": "Hygiene",
+   "where": [
+    "tv"
+   ]
+  },
+  "4e962ec736fd": {
+   "en": "Unzip the **cover** and take it off the **latex** before washing. Let it dry completely before putting it back.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b11a31a575ac": {
+   "en": "Allergies and Asthma",
+   "where": [
+    "tv"
+   ]
+  },
+  "13f02e64ab33": {
+   "en": "The fabric is the outer surface. The natural rubber latex remains inside with every **cover** option. Check the full material specification against your sensitivities.",
+   "where": [
+    "tv"
+   ]
+  },
+  "db4591419e69": {
+   "en": "Cleaner Sleep",
+   "where": [
+    "tv"
+   ]
+  },
+  "fce8b5f91baa": {
+   "en": "Keeping the Surface Fresh",
+   "where": [
+    "tv"
+   ]
+  },
+  "f2a7ff9bb584": {
+   "en": "Airing and washing do different jobs. Air helps moisture disperse, while washing removes dust from the fabric closest to you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a5282467e3a6": {
+   "en": "Moisture and Mites",
+   "where": [
+    "tv"
+   ]
+  },
+  "b9f385ad6be6": {
+   "en": "Fold back the bedding in the morning. Let the surface dry before making the bed, particularly after a warm night.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8f9b4a4c4155": {
+   "en": "Dust and Ventilation",
+   "where": [
+    "tv"
+   ]
+  },
+  "1c41af627cb1": {
+   "en": "Include both the bedding and the outer **cover** in your cleaning routine. Leave room for air to move beneath your natural **latex mattress**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "029013e12a35": {
+   "en": "Zip and Washing",
+   "where": [
+    "tv"
+   ]
+  },
+  "0fab0aae9278": {
+   "en": "A Removable Cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "2aeccb3e22b7": {
+   "en": "All four Botanic cover fabrics unzip for washing. The latex core stays out of the washing machine.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6b2004409cc2": {
+   "en": "Care Label",
+   "where": [
+    "tv"
+   ]
+  },
+  "bf172e14473b": {
+   "en": "Remove the fabric and follow the sewn-in instructions. The maximum wash temperature is 40°C. Allow the cover to dry completely before refitting it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "14e0f0958e01": {
+   "en": "Realistic Picture",
+   "where": [
+    "tv"
+   ]
+  },
+  "f6ada81f0adf": {
+   "en": "What Is Realistic?",
+   "where": [
+    "tv"
+   ]
+  },
+  "d1611cba4e93": {
+   "en": "Your pillow, bedding and room all affect the surface you sleep on. A washable cover is one part of that wider routine.",
+   "where": [
+    "tv"
+   ]
+  },
+  "1508ed6e17c9": {
+   "en": "What You Can Control",
+   "where": [
+    "tv"
+   ]
+  },
+  "72c9ca49f75a": {
+   "en": "Choose a fabric you can care for regularly. Air the bedding, wash the removable fabric according to its label and keep the space around the bed ventilated.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b5df06d983c8": {
+   "en": "What Each Standard Covers",
+   "where": [
+    "tv"
+   ]
+  },
+  "4b2449a24140": {
+   "en": "Each certificate has a specific scope. Look for the material tested, the test performed or the production process covered.",
+   "where": [
+    "tv"
+   ]
+  },
+  "fd10a146e962": {
+   "en": "Materials",
+   "where": [
+    "tv"
+   ]
+  },
+  "173cf3bdb260": {
+   "en": "A document can apply to the **latex** foam or to the **cover** textile. Check the name of the material against the part you want to know about.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e806a291cfc3": {
+   "en": "Testing",
+   "where": [
+    "tv"
+   ]
+  },
+  "ce0319f2a614": {
+   "en": "For an emissions result, look for the tested sample, the standard and the result in the relevant report. A material test may answer a different question.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c4b97afe643d": {
+   "en": "Factory",
+   "where": [
+    "tv"
+   ]
+  },
+  "dee40b345603": {
+   "en": "Production controls follow materials through processing and packing. Factory management standards describe how the plant manages these processes.",
+   "where": [
+    "tv"
+   ]
+  },
+  "47f56bd193b3": {
+   "en": "Eurogarant",
+   "where": [
+    "tv"
+   ]
+  },
+  "783bc3e3117b": {
+   "en": "The Eurogarant information brings together European origin, production and guarantees. The structural warranty sets out the terms for the latex core.",
+   "where": [
+    "tv"
+   ]
+  },
+  "741e0c1534d9": {
+   "en": "Three Plants in Europe",
+   "where": [
+    "tv"
+   ]
+  },
+  "88e433dd9092": {
+   "en": "Three European Locations",
+   "where": [
+    "tv"
+   ]
+  },
+  "9a63d3f1fb5c": {
+   "en": "The Botanic production network includes **latex** manufacturing facilities in Germany, Belgium and Italy.",
+   "where": [
+    "tv"
+   ]
+  },
+  "019a638a75f5": {
+   "en": "European Factories",
+   "where": [
+    "tv"
+   ]
+  },
+  "7cad1e9535f2": {
+   "en": "The network overview shows where production takes place across Europe. For the origin of your own natural latex mattress, refer to the manufacturing information supplied with your order.",
+   "where": [
+    "tv"
+   ]
+  },
+  "57bad73f9b3b": {
+   "en": "Where It Is Made",
+   "where": [
+    "tv"
+   ]
+  },
+  "720878d75f97": {
+   "en": "Where Botanic Is Made",
+   "where": [
+    "tv"
+   ]
+  },
+  "645d00f6646d": {
+   "en": "Botanic Original lists Germany as its manufacturing location. You can trace the specification of your own natural latex mattress through the product label and order details.",
+   "where": [
+    "tv"
+   ]
+  },
+  "bdc2b6ef3878": {
+   "en": "OEKO-TEX®",
+   "where": [
+    "tv"
+   ]
+  },
+  "589317c7f4f8": {
+   "en": "Look for the product class and named material on the relevant certificate. These tell you which part of the product the test covers.",
+   "where": [
+    "tv"
+   ]
+  },
+  "141fe8858d27": {
+   "en": "Oversight",
+   "where": [
+    "tv"
+   ]
+  },
+  "bb56b90f1cc6": {
+   "en": "Production checks follow the material from processing through to packing. The factory standards describe how that work is managed.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6bb4b065183d": {
+   "en": "The rubber tree gives us the raw material. The manufacturing location tells you where the liquid latex becomes the resilient core you sleep on.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a14559df36aa": {
+   "en": "Traceability",
+   "where": [
+    "tv"
+   ]
+  },
+  "f721849311a6": {
+   "en": "Keep your order confirmation and the product label together. They help us identify the exact specification if you contact us later.",
+   "where": [
+    "tv"
+   ]
+  },
+  "92f26191aa15": {
+   "en": "Warranty + Gift",
+   "where": [
+    "tv"
+   ]
+  },
+  "1b7df3e347a1": {
+   "en": "The Warranty and Your Pillows",
+   "where": [
+    "tv"
+   ]
+  },
+  "5ff2f39cac91": {
+   "en": "The **latex core** carries a 15-year structural warranty. The Botanic Original offer includes two Classic natural **latex** pillows.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f11c410b8898": {
+   "en": "Keep your order details. The warranty conditions explain the requirements for the supporting base, care of the **latex** and the assessment process.",
+   "where": [
+    "tv"
+   ]
+  },
+  "5575b4ec3455": {
+   "en": "Included Pillows",
+   "where": [
+    "tv"
+   ]
+  },
+  "4493d612faf9": {
+   "en": "Your order summary lists the items supplied with your natural **latex mattress**. Check it for the two Classic **natural latex** pillows included in the offer.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b2373647c423": {
+   "en": "Covers and Warranty",
+   "where": [
+    "tv"
+   ]
+  },
+  "626b3ad756d4": {
+   "en": "Core and Cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "41a255c830c3": {
+   "en": "The 15-year structural warranty covers the **latex core**. Separate terms apply to the removable textile **cover**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c46f32433203": {
+   "en": "Cover and Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "c035205e2211": {
+   "en": "For fabric wear or zip damage, refer to the terms for the **cover**. Follow the sewn-in care instructions when you wash or refit it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "97d4be896069": {
+   "en": "Conditions",
+   "where": [
+    "tv"
+   ]
+  },
+  "6d241c8cc202": {
+   "en": "Understanding Indentations",
+   "where": [
+    "tv"
+   ]
+  },
+  "7fbdacde0446": {
+   "en": "The structural indentation threshold is 12% of the total depth of your natural **latex mattress**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2a2f36ad196e": {
+   "en": "How to Measure",
+   "where": [
+    "tv"
+   ]
+  },
+  "9b203531f4ff": {
+   "en": "Remove the bedding and follow the measurement method in the warranty conditions. Use the stated overall **depth** of your model when checking the threshold.",
+   "where": [
+    "tv"
+   ]
+  },
+  "dd863095b674": {
+   "en": "Made to Order",
+   "where": [
+    "tv"
+   ]
+  },
+  "754ac4a19480": {
+   "en": "Made to Your Order",
+   "where": [
+    "tv"
+   ]
+  },
+  "d635a6a4c449": {
+   "en": "We make your natural latex mattress to order using the size, **depth, firmness** and fabric you confirm.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f44d9fee4fea": {
+   "en": "Your Order",
+   "where": [
+    "tv"
+   ]
+  },
+  "5822dbbbd04a": {
+   "en": "Check the finished dimensions against your bed base. The order summary records the **firmness** and cover fabric that will go into production.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8f1f17218cb1": {
+   "en": "Manufacture",
+   "where": [
+    "tv"
+   ]
+  },
+  "297d15bec421": {
+   "en": "Once your specification is confirmed, we make your natural latex mattress to those details. Your order confirmation gives the delivery estimate.",
+   "where": [
+    "tv"
+   ]
+  },
+  "724bb7e41fa5": {
+   "en": "Before Your Latex Mattress Arrives",
+   "where": [
+    "tv"
+   ]
+  },
+  "8707bb861878": {
+   "en": "Your natural **latex mattress** arrives in protective wrapping and a zipped transport bag. Leave enough room to carry it through to your bedroom.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0d62bb01df4e": {
+   "en": "Packaging",
+   "where": [
+    "tv"
+   ]
+  },
+  "a3d18a255b28": {
+   "en": "Keep the wrapping and transport bag in place until you reach the room where you will use it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ec5ba0abb717": {
+   "en": "Access",
+   "where": [
+    "tv"
+   ]
+  },
+  "9e1408d845de": {
+   "en": "Measure the narrowest doorway, turns on the stairs and the lift entrance. Compare these with the full dimensions of your natural **latex mattress**.",
+   "where": [
+    "tv"
+   ]
+  },
+  "34ce3555a07b": {
+   "en": "Delivery Team",
+   "where": [
+    "tv"
+   ]
+  },
+  "24ac5ce311f7": {
+   "en": "Confirm your floor level, access and any special handling with the delivery team in advance. Check which services your booking includes.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0e253533edbc": {
+   "en": "Delivery Journey",
+   "where": [
+    "tv"
+   ]
+  },
+  "e54fdfdf85c7": {
+   "en": "Your Delivery, Step by Step",
+   "where": [
+    "tv"
+   ]
+  },
+  "e104b71e8222": {
+   "en": "You receive updates as your order moves from confirmation through production and dispatch to your door.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a5eff4315f46": {
+   "en": "Order Progress",
+   "where": [
+    "tv"
+   ]
+  },
+  "a983b3b9260c": {
+   "en": "We confirm your specification, make and pack your natural latex mattress, then dispatch it. Keep your order number handy when arranging delivery.",
+   "where": [
+    "tv"
+   ]
+  },
+  "3fe4da127c09": {
+   "en": "Updates and Cost",
+   "where": [
+    "tv"
+   ]
+  },
+  "0c86b3c98064": {
+   "en": "Use the latest update to plan for arrival. Your confirmation shows the delivery arrangements and any separately booked services.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c3fc54aa5390": {
+   "en": "Installation",
+   "where": [
+    "tv"
+   ]
+  },
+  "e1e9245c6e7b": {
+   "en": "Getting the Room Ready",
+   "where": [
+    "tv"
+   ]
+  },
+  "2b71ae8a0767": {
+   "en": "Prepare the bed base and clear a route to the bedroom. Leave your natural **latex mattress** in its transport bag until it reaches the room.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ee820467e916": {
+   "en": "Prepare",
+   "where": [
+    "tv"
+   ]
+  },
+  "ac860f81cd75": {
+   "en": "Check that the base is clean, even and supportive. Leave enough space to position the **latex mattress** without forcing it around tight corners.",
+   "where": [
+    "tv"
+   ]
+  },
+  "900689db8e06": {
+   "en": "Unpack",
+   "where": [
+    "tv"
+   ]
+  },
+  "d8b1365f79e5": {
+   "en": "Open the transport bag carefully. Keep sharp tools away from the **cover** and check the product label against your order.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6d031af10da7": {
+   "en": "Position",
+   "where": [
+    "tv"
+   ]
+  },
+  "5d6459ca3169": {
+   "en": "Centre the **latex mattress** on the base, check the orientation on the label and make sure the edges are supported before adding bedding.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4262074d6c60": {
+   "en": "Care",
+   "where": [
+    "tv"
+   ]
+  },
+  "77557729e114": {
+   "en": "Keep the supplied care instructions. Follow the turning schedule for your particular construction and check the base regularly.",
+   "where": [
+    "tv"
+   ]
+  },
+  "bb40e43482a2": {
+   "en": "In the Room",
+   "where": [
+    "tv"
+   ]
+  },
+  "817522335c8a": {
+   "en": "On the Surface",
+   "where": [
+    "tv"
+   ]
+  },
+  "4b411da3c79f": {
+   "en": "Inside the Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "ccd7e3adc3ec": {
+   "en": "A CLOSER LOOK / 01",
+   "where": [
+    "tv"
+   ]
+  },
+  "8ef5a0f3ebf9": {
+   "en": "What Is Inside My Latex Mattress?",
+   "where": [
+    "tv"
+   ]
+  },
+  "eb5f44ff0a97": {
+   "en": "**Inside the Cover**",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1b212c97360": {
+   "en": "**One Latex Core**",
+   "where": [
+    "tv"
+   ]
+  },
+  "304142366391": {
+   "en": "Variable channel pattern",
+   "where": [
+    "tv"
+   ]
+  },
+  "3d1ce8409c53": {
+   "en": "First Contact",
+   "where": [
+    "tv"
+   ]
+  },
+  "d514569d5b6f": {
+   "en": "The **cover** sits over a continuous **latex core.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "05155ab5b95a": {
+   "en": "The same **core** gives under **pressure** and supports the rest of your body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e1ba15807cf1": {
+   "en": "My Choice",
+   "where": [
+    "tv"
+   ]
+  },
+  "11b1ad367115": {
+   "en": "At 24 and 26 cm a built-in Synchroniser works with the **core.** Choose one **firmness** across the whole design.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8b1064142405": {
+   "en": "Explore the Synchroniser",
+   "where": [
+    "tv"
+   ]
+  },
+  "33d64fa312df": {
+   "en": "A CLOSER LOOK / 02",
+   "where": [
+    "tv"
+   ]
+  },
+  "3963f64fe552": {
+   "en": "What Happens When I Roll Over?",
+   "where": [
+    "tv"
+   ]
+  },
+  "811153a56512": {
+   "en": "**Changes in Pressure**",
+   "where": [
+    "tv"
+   ]
+  },
+  "a0c79a8531e1": {
+   "en": "Settle",
+   "where": [
+    "tv"
+   ]
+  },
+  "49fed2b7d522": {
+   "en": "Your **shoulder** and hip put more **pressure** on a smaller area when you lie on your side.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b823d5f9d1ce": {
+   "en": "Turn",
+   "where": [
+    "tv"
+   ]
+  },
+  "a036431e523e": {
+   "en": "Roll onto your back and your **weight** spreads over a wider area.",
+   "where": [
+    "tv"
+   ]
+  },
+  "0c5327fd45c7": {
+   "en": "Recover",
+   "where": [
+    "tv"
+   ]
+  },
+  "04f3c9c7c7c5": {
+   "en": "The **latex** springs back where you have moved away. Notice how easily you can turn again.",
+   "where": [
+    "tv"
+   ]
+  },
+  "805864e6dbbe": {
+   "en": "Explore Support",
+   "where": [
+    "tv"
+   ]
+  },
+  "5c326f6cf67e": {
+   "en": "A CLOSER LOOK / 03",
+   "where": [
+    "tv"
+   ]
+  },
+  "f2fdccaba7ab": {
+   "en": "How High Will My Bed Be?",
+   "where": [
+    "tv"
+   ]
+  },
+  "70e1eca2ce47": {
+   "en": "**Finished Depths**",
+   "where": [
+    "tv"
+   ]
+  },
+  "3d48a2673135": {
+   "en": "**24 cm**",
+   "where": [
+    "tv"
+   ]
+  },
+  "c49e512db879": {
+   "en": "**26 cm**",
+   "where": [
+    "tv"
+   ]
+  },
+  "a38c91b43353": {
+   "en": "Measure the Base",
+   "where": [
+    "tv"
+   ]
+  },
+  "69781476028e": {
+   "en": "Measure from the floor to the top of your bed base.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2fbaeeca2dfb": {
+   "en": "Add the Depth",
+   "where": [
+    "tv"
+   ]
+  },
+  "0184703a81ab": {
+   "en": "Add 20, 24 or 26 cm to the height of your base. Each quoted **depth** includes the **cover.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "185d4cfe5ad5": {
+   "en": "Check the Edge",
+   "where": [
+    "tv"
+   ]
+  },
+  "3c54845d05cd": {
+   "en": "Compare that height with a bed you find comfortable to get out of.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a245a8c45f2c": {
+   "en": "A CLOSER LOOK / 04",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c828d411f78": {
+   "en": "Where Do the Seven Zones Work?",
+   "where": [
+    "tv"
+   ]
+  },
+  "0f18393dd49f": {
+   "en": "**Follow the Body from Head to Foot**",
+   "where": [
+    "tv"
+   ]
+  },
+  "517e6037efd2": {
+   "en": "**Head Shoulder Back Pelvis Knees Legs Ankles**",
+   "where": [
+    "tv"
+   ]
+  },
+  "50b7e744316c": {
+   "en": "Shoulder",
+   "where": [
+    "tv"
+   ]
+  },
+  "328af57f8dbc": {
+   "en": "Notice where the **shoulder** settles into the surface when you lie on your side.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ddc68d842a31": {
+   "en": "Waist and Pelvis",
+   "where": [
+    "tv"
+   ]
+  },
+  "f8e26d8be0ff": {
+   "en": "The surface follows your waist while your pelvis places a different load on the **latex mattress.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "f657e68950ef": {
+   "en": "One Choice",
+   "where": [
+    "tv"
+   ]
+  },
+  "5736ba9db7ce": {
+   "en": "The **zones** sit within the **core.** You choose the **firmness** of the **latex mattress** as a whole.",
+   "where": [
+    "tv"
+   ]
+  },
+  "495774a15939": {
+   "en": "Watch the Zone Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "1baea340973f": {
+   "en": "A CLOSER LOOK / 05",
+   "where": [
+    "tv"
+   ]
+  },
+  "204660028842": {
+   "en": "How Does Air Move Through Latex?",
+   "where": [
+    "tv"
+   ]
+  },
+  "74c14894e632": {
+   "en": "**A Closer Look at the Channels**",
+   "where": [
+    "tv"
+   ]
+  },
+  "a85ada83976f": {
+   "en": "**Air Channels**",
+   "where": [
+    "tv"
+   ]
+  },
+  "4390f846c61b": {
+   "en": "Possible airflow",
+   "where": [
+    "tv"
+   ]
+  },
+  "2f1964b59b72": {
+   "en": "Look for the Openings",
+   "where": [
+    "tv"
+   ]
+  },
+  "d787c1ecdb26": {
+   "en": "The rounded holes in the **latex** are part of the design.",
+   "where": [
+    "tv"
+   ]
+  },
+  "26a4e82d951d": {
+   "en": "Follow the Air",
+   "where": [
+    "tv"
+   ]
+  },
+  "6714573e56ca": {
+   "en": "As the **latex** compresses and recovers, air can move through the open passages.",
+   "where": [
+    "tv"
+   ]
+  },
+  "83b2771dbec6": {
+   "en": "What You Feel",
+   "where": [
+    "tv"
+   ]
+  },
+  "20be295246aa": {
+   "en": "Bedding, the bed base and your room temperature also affect how warm you feel.",
+   "where": [
+    "tv"
+   ]
+  },
+  "6cfcd240f695": {
+   "en": "Watch the Airflow Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "684fb32d6183": {
+   "en": "A CLOSER LOOK / 06",
+   "where": [
+    "tv"
+   ]
+  },
+  "271082db32cc": {
+   "en": "Where Does Natural Latex Come from?",
+   "where": [
+    "tv"
+   ]
+  },
+  "4d77f1b71ac4": {
+   "en": "**Collecting Latex**",
+   "where": [
+    "tv"
+   ]
+  },
+  "99f36d0e07e9": {
+   "en": "**From the Rubber Tree**",
+   "where": [
+    "tv"
+   ]
+  },
+  "12c53c487529": {
+   "en": "The Tree",
+   "where": [
+    "tv"
+   ]
+  },
+  "976856d2ce22": {
+   "en": "The milky liquid collected from the rubber tree is **natural latex.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "ceee59b5dd27": {
+   "en": "The Process",
+   "where": [
+    "tv"
+   ]
+  },
+  "81fe1d7a33f0": {
+   "en": "The **Dunlop** process turns this liquid into elastic foam that can **support** your **weight.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "062dd4b4b6a2": {
+   "en": "The Bed",
+   "where": [
+    "tv"
+   ]
+  },
+  "882bb79c1430": {
+   "en": "The pattern moulded into the **latex** helps one **core** respond differently along your body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "31d8b4f48b57": {
+   "en": "Watch the Origin Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "317d941db6b9": {
+   "en": "A CLOSER LOOK / 07",
+   "where": [
+    "tv"
+   ]
+  },
+  "1cceeec20b71": {
+   "en": "How Do I Look After the Cover?",
+   "where": [
+    "tv"
+   ]
+  },
+  "4276809bd069": {
+   "en": "**The Cover and the Latex**",
+   "where": [
+    "tv"
+   ]
+  },
+  "ef6387666970": {
+   "en": "**Unzip**",
+   "where": [
+    "tv"
+   ]
+  },
+  "dd932bbe876b": {
+   "en": "**Check the Label**",
+   "where": [
+    "tv"
+   ]
+  },
+  "fbc2e18d7c61": {
+   "en": "**Care for the Cover**",
+   "where": [
+    "tv"
+   ]
+  },
+  "6626cc7becbf": {
+   "en": "Start with the Zip",
+   "where": [
+    "tv"
+   ]
+  },
+  "d429e529840a": {
+   "en": "Open the zip carefully and ease the **cover** away from the **latex.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "b509e44421eb": {
+   "en": "Read the Label",
+   "where": [
+    "tv"
+   ]
+  },
+  "783cd8a89f10": {
+   "en": "Check the care instructions for your chosen fabric before washing.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d77237216d6e": {
+   "en": "Keep the Latex Dry",
+   "where": [
+    "tv"
+   ]
+  },
+  "1392175400e2": {
+   "en": "The care label applies to the fabric **cover.** Keep the **latex** out of the washing machine.",
+   "where": [
+    "tv"
+   ]
+  },
+  "98a80d1aefb4": {
+   "en": "Compare Covers",
+   "where": [
+    "tv"
+   ]
+  },
+  "72683b474fdb": {
+   "en": "Is This the Right Feel for Me?",
+   "where": [
+    "tv"
+   ]
+  },
+  "c749864b4200": {
+   "en": "I Change Position Often",
+   "where": [
+    "tv"
+   ]
+  },
+  "4b851721be19": {
+   "en": "If you like a springy surface that follows you as you roll over, try a zoned **latex core.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "0c38951fc0e3": {
+   "en": "I Prefer a Consistent Feel",
+   "where": [
+    "tv"
+   ]
+  },
+  "c08dcc994e98": {
+   "en": "Choose one overall **firmness.** The **zones** still allow the surface to give differently beneath your **shoulder** and waist.",
+   "where": [
+    "tv"
+   ]
+  },
+  "ec335c892bb1": {
+   "en": "When Would I Choose Dual Plush?",
+   "where": [
+    "tv"
+   ]
+  },
+  "d493b1c80ede": {
+   "en": "Do you want more cushioning at first contact? Dual Plush pairs a more adaptive **natural latex topper** with a supportive **natural latex mattress.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "7bf7f24c48ad": {
+   "en": "See How It Works",
+   "where": [
+    "tv"
+   ]
+  },
+  "c9be67ec8887": {
+   "en": "100% NATURAL DUNLOP LATEX",
+   "where": [
+    "tv"
+   ]
+  },
+  "b667d246e394": {
+   "en": "Original Dunlop Solution",
+   "where": [
+    "tv"
+   ]
+  },
+  "cdcd8de22de6": {
+   "en": "for Healthy Sleep",
+   "where": [
+    "tv"
+   ]
+  },
+  "08948d3d8c6b": {
+   "en": "100% Natural Latex Mattresses for the Best **Support**, **Adaptation** and **Ventilation.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "2936a6432c24": {
+   "en": "Is Original for Me?",
+   "where": [
+    "tv"
+   ]
+  },
+  "652ff8ed41a2": {
+   "en": "From the Rubber Tree",
+   "where": [
+    "tv"
+   ]
+  },
+  "65fa103b7dcb": {
+   "en": "Buy Direct from the Manufacturer",
+   "where": [
+    "tv"
+   ]
+  },
+  "9923d1683627": {
+   "en": "Comfort Is a Balance",
+   "where": [
+    "tv"
+   ]
+  },
+  "c46e71ccd248": {
+   "en": "Comfort is the balance between **Support**, **Adaptation** and **Ventilation.** These are the three essential factors that make a **100% Natural Latex Mattress** a comfortable environment for **healthy**, **quality sleep.**",
+   "where": [
+    "tv"
+   ]
+  },
+  "800d15bc2880": {
+   "en": "Look Inside the Core",
+   "where": [
+    "tv"
+   ]
+  },
+  "4323dd17d86d": {
+   "en": "Explore Comfort",
+   "where": [
+    "tv"
+   ]
+  },
+  "1e8a95453a58": {
+   "en": "Instant Reflex Adaptation",
+   "where": [
+    "tv"
+   ]
+  },
+  "6cc0adceea4e": {
+   "en": "Adaptation is also a form of support. The elasticity of **100% natural latex** allows it to **respond immediately** to your body across all **seven zones**, without waiting for your body heat to activate its response. The latex adapts to your contours, allowing your **muscles to relax**, while its localised response helps **reduce the transfer of movement** to your sleeping partner.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d39812e6dd3b": {
+   "en": "See the Contact Points",
+   "where": [
+    "tv"
+   ]
+  },
+  "4766aafa029f": {
+   "en": "Explore Adaptation",
+   "where": [
+    "tv"
+   ]
+  },
+  "0ca7908077d6": {
+   "en": "The Foundation of Healthy Sleep",
+   "where": [
+    "tv"
+   ]
+  },
+  "1ec7ef57d876": {
+   "en": "**Support** carries your body and helps maintain the **natural alignment** of your skeletal system. The **high density** and **elasticity** of natural latex bring together two essential qualities. The ability to support your body and the ability to **adapt to it immediately.** You remain **supported close to the surface**, without excessive sinking.",
+   "where": [
+    "tv"
+   ]
+  },
+  "bc3f101fa9ed": {
+   "en": "See the Support Pattern",
+   "where": [
+    "tv"
+   ]
+  },
+  "45976725f5a8": {
+   "en": "Natural Origin",
+   "where": [
+    "tv"
+   ]
+  },
+  "d186e2f9344b": {
+   "en": "Short film, no sound: latex collected from the rubber tree and made into natural Dunlop latex foam",
+   "where": [
+    "tv"
+   ]
+  },
+  "eab53625d3a8": {
+   "en": "On an Adjustable Base",
+   "where": [
+    "tv"
+   ]
+  },
+  "9665740a2cc8": {
+   "en": "Short film, no sound: a natural latex mattress bending with an adjustable bed base",
+   "where": [
+    "tv"
+   ]
+  },
+  "6f7845660e1e": {
+   "en": "The Seven Zones",
+   "where": [
+    "tv"
+   ]
+  },
+  "0658333a10cc": {
+   "en": "Short film, no sound: seven support zones from head to ankle beneath a sleeper",
+   "where": [
+    "tv"
+   ]
+  },
+  "41149f058440": {
+   "en": "Air Through Latex",
+   "where": [
+    "tv"
+   ]
+  },
+  "b2775f6b80b1": {
+   "en": "Short film, no sound: a fine cloth lifts above open-cell natural latex to show how air moves",
+   "where": [
+    "tv"
+   ]
+  },
+  "78413fccf162": {
+   "en": "Under Load",
+   "where": [
+    "tv"
+   ]
+  },
+  "15506a530880": {
+   "en": "Short film, no sound: natural latex compressed under load and recovering",
+   "where": [
+    "tv"
+   ]
+  },
+  "f50e404a30af": {
+   "en": "Natural Cotton",
+   "where": [
+    "tv"
+   ]
+  },
+  "fcc13674a1a4": {
+   "en": "Double-Sided Cotton / Wool",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "a5dbad47e592": {
+   "en": "Aloe Vera Blend",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "bbabc0bb50e4": {
+   "en": "Cashmere + Silver Ions",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "afd84ba373eb": {
+   "en": "The finished depth, cover included",
+   "where": [
+    "tv"
+   ]
+  },
+  "f93bc8ed9e2a": {
+   "en": "The Finished Depth Includes the Cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "79594ad9f890": {
+   "en": "Choose the total height of your bed with the base in mind. Check how high the edge will sit when you get in and out.",
+   "where": [
+    "tv"
+   ]
+  },
+  "67749ad54e7e": {
+   "en": "Compare Depths",
+   "where": [
+    "tv"
+   ]
+  },
+  "0bfd43690208": {
+   "en": "Off-Gassing / Read the Evidence",
+   "where": [
+    "tv"
+   ]
+  },
+  "939b557d2da6": {
+   "en": "2019 / Polyurethane",
+   "where": [
+    "tv"
+   ]
+  },
+  "ca413a76bfc4": {
+   "en": "Eight designs tested under different environmental conditions. Heat increased emissions.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a5bcfa3b2ae8": {
+   "en": "2022 / Memory Foam",
+   "where": [
+    "tv"
+   ]
+  },
+  "13a15b15744c": {
+   "en": "Two products monitored for 32 days. Results below the available health benchmarks for those products.",
+   "where": [
+    "tv"
+   ]
+  },
+  "fab63d5bea15": {
+   "en": "US EPA / Indoor Air",
+   "where": [
+    "tv"
+   ]
+  },
+  "89066558a801": {
+   "en": "What VOCs are, how they can affect you and how **ventilation** can help.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1425a179200": {
+   "en": "Neither study tested Botanic or established a result for all gel products.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c664c74db82": {
+   "en": "Back to Off-Gassing",
+   "where": [
+    "tv"
+   ]
+  },
+  "65ee231a58d3": {
+   "en": "Explore Ventilation",
+   "where": [
+    "tv"
+   ]
+  },
+  "6520bf05e09b": {
+   "en": "Small Single 75x190 cm./ 29.5” x 74.8” (+£788)",
+   "where": [
+    "tv"
+   ]
+  },
+  "1affb08fcbf5": {
+   "en": "Small Special Single 75x200 cm. (+£793)",
+   "where": [
+    "tv"
+   ]
+  },
+  "b41f16c605a1": {
+   "en": "Small Special Single",
+   "where": [
+    "tv"
+   ]
+  },
+  "081d7b7d4cee": {
+   "en": "Euro Special Single 80x200 cm. (+£794)",
+   "where": [
+    "tv"
+   ]
+  },
+  "73aaa0a298b2": {
+   "en": "Euro Special Single",
+   "where": [
+    "tv"
+   ]
+  },
+  "ccecbab3de46": {
+   "en": "Single 90x190 cm / 35.4” x 74.8” (+£797)",
+   "where": [
+    "tv"
+   ]
+  },
+  "e84275ac8404": {
+   "en": "Special Single 90x200 cm. (+£800)",
+   "where": [
+    "tv"
+   ]
+  },
+  "97434e15dfea": {
+   "en": "Special Single",
+   "where": [
+    "tv"
+   ]
+  },
+  "3e9d1dfa5360": {
+   "en": "Large Single 100x200 cm. (+£988)",
+   "where": [
+    "tv"
+   ]
+  },
+  "d2a940dc75eb": {
+   "en": "Small Double 120x190 cm. / 47.2” x 74.8” (+£1 000)",
+   "where": [
+    "tv"
+   ]
+  },
+  "70c3db31795e": {
+   "en": "Special Small Double 120x200 cm. (+£1 100)",
+   "where": [
+    "tv"
+   ]
+  },
+  "534fbeab9fc9": {
+   "en": "Special Small Double",
+   "where": [
+    "tv"
+   ]
+  },
+  "5f62370e8501": {
+   "en": "UK Double 135x190 cm. /53.1” x 74.8” (+£1 111)",
+   "where": [
+    "tv"
+   ]
+  },
+  "6c603d687b51": {
+   "en": "UK Double",
+   "where": [
+    "tv"
+   ]
+  },
+  "6d2f8e54b074": {
+   "en": "Compact Double – 140×190 cm (+£1 230)",
+   "where": [
+    "tv"
+   ]
+  },
+  "224622a1e415": {
+   "en": "Euro Double 140x200 cm. (+£1 237)",
+   "where": [
+    "tv"
+   ]
+  },
+  "3b9fa981668a": {
+   "en": "UK King 150x200 cm. / 59.1” x 78.7” (+£1 333)",
+   "where": [
+    "tv"
+   ]
+  },
+  "3674e6dbea09": {
+   "en": "UK King",
+   "where": [
+    "tv"
+   ]
+  },
+  "a7d514b02d32": {
+   "en": "King Long – 150×210 cm (+£1 340)",
+   "where": [
+    "tv"
+   ]
+  },
+  "41426f7c37a9": {
+   "en": "Euro King 160x200 cm. / 63.0” x 78.7” (+£1 444)",
+   "where": [
+    "tv"
+   ]
+  },
+  "f3765ccf80f1": {
+   "en": "Euro King Long – 160×210 cm (+£1 488)",
+   "where": [
+    "tv"
+   ]
+  },
+  "cfdadcbd8969": {
+   "en": "Euro King XL – 160×220 cm (+£1 544)",
+   "where": [
+    "tv"
+   ]
+  },
+  "094e2dfddef3": {
+   "en": "Super King 180x200 cm. / 70.9” x 78.7” (+£1 555)",
+   "where": [
+    "tv"
+   ]
+  },
+  "501e3d6af330": {
+   "en": "Super King Long – 180×210 cm (+£1 639)",
+   "where": [
+    "tv"
+   ]
+  },
+  "cd77a241af4c": {
+   "en": "Super King XL – 180×220 cm (+£1 699)",
+   "where": [
+    "tv"
+   ]
+  },
+  "9bf62cf821d5": {
+   "en": "Emperor 200x200 cm. / 78.7” x 78.7” (+£1 777)",
+   "where": [
+    "tv"
+   ]
+  },
+  "4e2951346e09": {
+   "en": "Emperor Long – 200×210 cm (+£1 818)",
+   "where": [
+    "tv"
+   ]
+  },
+  "37910820f7bc": {
+   "en": "Emperor XL – 200×220 cm (+£1 888)",
+   "where": [
+    "tv"
+   ]
+  },
+  "274580ec964d": {
+   "en": "Full Support and Adaptation in a refined profile. The complete Botanic system at a lower entry point.",
+   "where": [
+    "tv"
+   ]
+  },
+  "5957adaddbed": {
+   "en": "More latex material, deeper Adaptation response. A more substantial feel with greater surface engagement.",
+   "where": [
+    "tv"
+   ]
+  },
+  "20f2338bae34": {
+   "en": "Organic Cotton",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "6d5cc901e839": {
+   "en": "Maximum Breathability",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "93399c81e590": {
+   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "9c03400f6569": {
+   "en": "100% Organic Cotton",
+   "where": [
+    "tv"
+   ]
+  },
+  "9b77d4a922e4": {
+   "en": "Best natural ventilation.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8afb3778987b": {
+   "en": "Summer and Winter Versatility",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "d9419c89098e": {
+   "en": "Cotton side for summer – maximum airflow. Wool side for winter – the best natural thermal regulator available. Wool also functions as a natural fire barrier, meeting UK and EU hospitality standards without chemical flame retardants.",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "371f85f2da8d": {
+   "en": "Cotton & Wool",
+   "where": [
+    "tv"
+   ]
+  },
+  "a571a9904d70": {
+   "en": "Double-sided cover · Best insulation.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a8360e618ed7": {
+   "en": "Elastic, Antibacterial and Plush",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "abd8a7dd0211": {
+   "en": "Elastic and plush to the touch. Naturally antibacterial. Particularly suited for hotel environments and asthma-sensitive sleepers. The Aloe Vera treatment is integrated into the fibre structure – not a surface coating.",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "2aee1bc1ebb7": {
+   "en": "Aloe Vera + Cotton",
+   "where": [
+    "tv"
+   ]
+  },
+  "3c2de425bcf8": {
+   "en": "More elasticity.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c5fabe781032": {
+   "en": "Nano-Silver, Anti-static and Refined",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "668d8522aa6d": {
+   "en": "Elasticity + softness.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2c21fb054c59": {
+   "en": "Firmness is not a preference label. It is a body regulation system. The correct firmness for your body protects Support, Adaptation and long-term comfort. Choosing softer than your body requires is usually the bigger mistake – not the safer one.",
+   "where": [
+    "tv"
+   ]
+  },
+  "cc271a109e63": {
+   "en": "Firmness is regulated by your individual body weight – not by guesswork or personal preference. This creates the correct balance between anatomical Adaptation and orthopaedic Support for your specific body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c86d4f9b26d9": {
+   "en": "Unsure between two levels? Consider Botanic Dual Plush – designed for this situation.",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "c198245219c8": {
+   "en": "Maximum Adaptation for lighter bodies. The foam responds with greater surface contouring to distribute a lighter load correctly.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d3cb9b943215": {
+   "en": "Balanced Support and Adaptation for the widest range of body types and sleep positions.",
+   "where": [
+    "tv"
+   ]
+  },
+  "02c66c89078b": {
+   "en": "Stable Support for higher body weight. Higher density keeps the body above the surface and the spine correctly aligned.",
+   "where": [
+    "tv"
+   ]
+  },
+  "d879ec2df730": {
+   "en": "Reinforced Support for heavier body weight. Structural integrity maintained to preserve anatomical balance at higher load.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a711fe2b9079": {
+   "en": "Botanic Original 100% Organic Latex Mattress",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "b3e8c7e02281": {
+   "en": "100% Natural Original Dunlop latex mattress built for the precise balance between anatomical adaptation and orthopaedic support. Firmness is regulated by your individual body weight — one correct level, chosen by you alone. Every mattress is made to your confirmed specification — not supplied from stock.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c4efdaa99b1": {
+   "en": "Specialist Model: Orthopaedic Coconut Core",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "52fbc6c53a3f": {
+   "en": "Extra Firm is a specialist route, not a standard BOTANIC configuration",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "de191da709ca": {
+   "en": "Your Selection",
+   "where": [
+    "tv"
+   ]
+  },
+  "b5039c325d71": {
+   "en": "cm",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "2b4d15c3a5ac": {
+   "en": "/ choose the finish",
+   "where": [
+    "tv"
+   ]
+  },
+  "1e820c921f77": {
+   "en": "Choose the fabric /",
+   "where": [
+    "tv"
+   ]
+  },
+  "a1358d391f42": {
+   "en": "/ Your selection is complete",
+   "where": [
+    "tv"
+   ]
+  },
+  "ba829a98b799": {
+   "en": "Included",
+   "where": [
+    "tv"
+   ]
+  },
+  "037d1231bef5": {
+   "en": "% off included",
+   "where": [
+    "tv"
+   ]
+  },
+  "d4b1ea5708dd": {
+   "en": "Overview",
+   "where": [
+    "tv"
+   ]
+  },
+  "352cfc749e55": {
+   "en": "Gallery",
+   "where": [
+    "tv"
+   ]
+  },
+  "0f02bd309e7e": {
+   "en": "All Topics",
+   "where": [
+    "tv"
+   ]
+  },
+  "7e104db5aee0": {
+   "en": ": back to the Overview\"",
+   "where": [
+    "tv"
+   ]
+  },
+  "8eab0f09df01": {
+   "en": "Experience",
+   "where": [
+    "tv"
+   ]
+  },
+  "dcc839a4015c": {
+   "en": "View",
+   "where": [
+    "tv"
+   ]
+  },
+  "dc154580e1a1": {
+   "en": "Interactive View",
+   "where": [
+    "tv"
+   ]
+  },
+  "d35584a3b3ef": {
+   "en": "Classic View",
+   "where": [
+    "tv"
+   ]
+  },
+  "2fc0c524431a": {
+   "en": "Point",
+   "where": [
+    "tv"
+   ]
+  },
+  "ed077f3d8125": {
+   "en": "Open",
+   "where": [
+    "tv"
+   ]
+  },
+  "90fd40fd1850": {
+   "en": "Open this picture in the Gallery",
+   "where": [
+    "tv"
+   ]
+  },
+  "5d64412e9d14": {
+   "en": "Pause or play the short film:",
+   "where": [
+    "tv"
+   ]
+  },
+  "f8a359140995": {
+   "en": "Pause Preview",
+   "where": [
+    "tv"
+   ]
+  },
+  "bb0c5256b834": {
+   "en": "Resume Preview",
+   "where": [
+    "tv"
+   ]
+  },
+  "60960bb2ec00": {
+   "en": "Replay Preview",
+   "where": [
+    "tv"
+   ]
+  },
+  "df0fe9e00d35": {
+   "en": "Try Again",
+   "where": [
+    "tv"
+   ]
+  },
+  "a79cfcd221db": {
+   "en": "Play Preview",
+   "where": [
+    "tv"
+   ]
+  },
+  "4c9e121ccdb3": {
+   "en": "The preview could not load. The picture and the text stay here.",
+   "where": [
+    "tv"
+   ]
+  },
+  "25aa346b2f8d": {
+   "en": "sec <i>/</i> Sound Off",
+   "where": [
+    "tv"
+   ]
+  },
+  "328e6c6a6556": {
+   "en": "Custom Made <i>/</i>",
+   "where": [
+    "tv"
+   ]
+  },
+  "28391d3bc64e": {
+   "en": "of",
+   "where": [
+    "tv",
+    "assist"
+   ]
+  },
+  "7cce87f0bdff": {
+   "en": "Custom Made for You",
+   "where": [
+    "tv",
+    "assist-custom"
+   ]
+  },
+  "319f22609555": {
+   "en": "View the gallery,",
+   "where": [
+    "tv"
+   ]
+  },
+  "bf2119cb3408": {
+   "en": "photos\"",
+   "where": [
+    "tv"
+   ]
+  },
+  "8195dbbb65e6": {
+   "en": "View Gallery <i>/</i>",
+   "where": [
+    "tv"
+   ]
+  },
+  "5e3147ab51e0": {
+   "en": "Photos",
+   "where": [
+    "tv"
+   ]
+  },
+  "464c4ffd019e": {
+   "en": "Edit",
+   "where": [
+    "tv"
+   ]
+  },
+  "6fabb753d0e7": {
+   "en": "Review Selection",
+   "where": [
+    "tv"
+   ]
+  },
+  "e45c8f4110a2": {
+   "en": "Your Price",
+   "where": [
+    "tv"
+   ]
+  },
+  "913c17bf2346": {
+   "en": "Choose a size to see the price.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4790ca00e003": {
+   "en": "Price So Far",
+   "where": [
+    "tv"
+   ]
+  },
+  "cd5d2c14249a": {
+   "en": "The shop is updating the price…",
+   "where": [
+    "tv"
+   ]
+  },
+  "0eb95c598f2d": {
+   "en": "% off, applied by the shop",
+   "where": [
+    "tv"
+   ]
+  },
+  "575afbabba0e": {
+   "en": "Offer applied by the shop",
+   "where": [
+    "tv"
+   ]
+  },
+  "7629520e28fa": {
+   "en": "Incl. taxes. The bag shows the final price.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a20e1db8c01d": {
+   "en": "Incl. taxes. Complete every step for your price.",
+   "where": [
+    "tv"
+   ]
+  },
+  "1c61436a0b91": {
+   "en": "Explore Deeper",
+   "where": [
+    "tv"
+   ]
+  },
+  "4efca0d10c5f": {
+   "en": "About",
+   "where": [
+    "tv"
+   ]
+  },
+  "a62e358f0178": {
+   "en": "Comfort, Adaptation and Support",
+   "where": [
+    "tv"
+   ]
+  },
+  "dbd4651268ff": {
+   "en": "Quick Answer",
+   "where": [
+    "tv"
+   ]
+  },
+  "3f7c762be496": {
+   "en": "In Depth",
+   "where": [
+    "tv"
+   ]
+  },
+  "b2a3aa602762": {
+   "en": "Answer",
+   "where": [
+    "tv"
+   ]
+  },
+  "b4d80cda29af": {
+   "en": "Deep Dive",
+   "where": [
+    "tv"
+   ]
+  },
+  "ce7978ba5b9b": {
+   "en": "Read the Full Answer",
+   "where": [
+    "tv"
+   ]
+  },
+  "a57b08a480b8": {
+   "en": "Previous",
+   "where": [
+    "tv"
+   ]
+  },
+  "96fd002ae437": {
+   "en": "Next <i>/</i>",
+   "where": [
+    "tv"
+   ]
+  },
+  "cd9182ceab27": {
+   "en": "Back to",
+   "where": [
+    "tv"
+   ]
+  },
+  "5f28102657ed": {
+   "en": "All Topics <i>/</i>",
+   "where": [
+    "tv"
+   ]
+  },
+  "3261e901c060": {
+   "en": "A Closer Look",
+   "where": [
+    "tv"
+   ]
+  },
+  "c41a7bd68074": {
+   "en": "Previous Topics",
+   "where": [
+    "tv"
+   ]
+  },
+  "1ebb3924ac1e": {
+   "en": "More Topics",
+   "where": [
+    "tv"
+   ]
+  },
+  "cacd09cbb89e": {
+   "en": "Back to My Topic",
+   "where": [
+    "tv"
+   ]
+  },
+  "1a7bca5793f3": {
+   "en": "All Photos",
+   "where": [
+    "tv"
+   ]
+  },
+  "6523195fda78": {
+   "en": "Previous photo:",
+   "where": [
+    "tv"
+   ]
+  },
+  "73912999faf4": {
+   "en": "Prev",
+   "where": [
+    "tv"
+   ]
+  },
+  "583b2046387f": {
+   "en": "Enlarge Photo:",
+   "where": [
+    "tv"
+   ]
+  },
+  "f9fda70496bb": {
+   "en": "Next photo:",
+   "where": [
+    "tv"
+   ]
+  },
+  "1ff57a29d7c9": {
+   "en": "Next",
+   "where": [
+    "tv"
+   ]
+  },
+  "1adeff9cd3b1": {
+   "en": "All photos",
+   "where": [
+    "tv"
+   ]
+  },
+  "3df02d91b3ec": {
+   "en": "Enlarge Photo",
+   "where": [
+    "tv"
+   ]
+  },
+  "3c5cb04ab2dd": {
+   "en": "Read About It",
+   "where": [
+    "tv"
+   ]
+  },
+  "0abfa45ffd57": {
+   "en": "Continue Your Selection",
+   "where": [
+    "tv"
+   ]
+  },
+  "ceb9d4e34d99": {
+   "en": "Close the enlarged photo",
+   "where": [
+    "tv"
+   ]
+  },
+  "99133c0830ac": {
+   "en": "Research &amp; Sources",
+   "where": [
+    "tv"
+   ]
+  },
+  "68e3ce66d240": {
+   "en": "Read Source:",
+   "where": [
+    "tv"
+   ]
+  },
+  "e4a4ec43675e": {
+   "en": "Read Source",
+   "where": [
+    "tv"
+   ]
+  },
+  "42b55977c309": {
+   "en": "Close Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "417abdd95717": {
+   "en": ": the full film\" allow=\"autoplay; encrypted-media; picture-in-picture; fullscreen\" allowfullscreen>",
+   "where": [
+    "tv"
+   ]
+  },
+  "370d91cf9222": {
+   "en": "Play the full film",
+   "where": [
+    "tv"
+   ]
+  },
+  "a9268b74ac92": {
+   "en": "Play the Full Film",
+   "where": [
+    "tv"
+   ]
+  },
+  "2b8b0fb9a389": {
+   "en": "The film opens from YouTube with sound and captions.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8573076cfe4e": {
+   "en": "Read the Answer",
+   "where": [
+    "tv"
+   ]
+  },
+  "5d25a5f233eb": {
+   "en": "Custom Made to Order <i>/</i> Step",
+   "where": [
+    "tv"
+   ]
+  },
+  "b4b02a35ca90": {
+   "en": "Width × Length in cm",
+   "where": [
+    "tv"
+   ]
+  },
+  "74a3978d1004": {
+   "en": "Sizes",
+   "where": [
+    "tv"
+   ]
+  },
+  "12a13dbec92f": {
+   "en": "<b>Tap a size to select it.</b> Your size is ticked, added to Your Selection, and the shop's price appears.",
+   "where": [
+    "tv"
+   ]
+  },
+  "98b67063cf8e": {
+   "en": "Contact Us",
+   "where": [
+    "tv"
+   ]
+  },
+  "6830d6f4c281": {
+   "en": "More Sizes",
+   "where": [
+    "tv"
+   ]
+  },
+  "2614043d5d3e": {
+   "en": "The sizes appear as soon as the shop has loaded its options.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8bb79aae072c": {
+   "en": "Tap a depth to select it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "76545656269d": {
+   "en": "Find Your Mix",
+   "where": [
+    "tv"
+   ]
+  },
+  "aa546a94195b": {
+   "en": "Find Your Firmness",
+   "where": [
+    "tv"
+   ]
+  },
+  "d21fdb486aff": {
+   "en": "Body Weight (kg)",
+   "where": [
+    "tv"
+   ]
+  },
+  "19ce4b01c53f": {
+   "en": "Height (cm)",
+   "where": [
+    "tv"
+   ]
+  },
+  "fb8561cd2d04": {
+   "en": "Latex Mattress First <i>/</i> Latex Topper Second",
+   "where": [
+    "tv"
+   ]
+  },
+  "3b96774e7129": {
+   "en": "Compare Firmness Options",
+   "where": [
+    "tv"
+   ]
+  },
+  "02eb371621e6": {
+   "en": "Tap a mix to select it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "74b510b06788": {
+   "en": "Tap a firmness to select it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "2c9dab7c8fe4": {
+   "en": "Or type your details above: the recommended one is selected for you, and you can still choose any other.",
+   "where": [
+    "tv"
+   ]
+  },
+  "00093fbd92bf": {
+   "en": "Recommended for You",
+   "where": [
+    "tv"
+   ]
+  },
+  "8302f971b58f": {
+   "en": "Specialist",
+   "where": [
+    "tv"
+   ]
+  },
+  "43e81e72ebb7": {
+   "en": "same price",
+   "where": [
+    "tv"
+   ]
+  },
+  "592fba460322": {
+   "en": "Your Own Choice",
+   "where": [
+    "tv"
+   ]
+  },
+  "57fd7a0cf33f": {
+   "en": "Selected",
+   "where": [
+    "tv"
+   ]
+  },
+  "17ed6fbb4f40": {
+   "en": "Outside the Guide? Ask Us",
+   "where": [
+    "tv"
+   ]
+  },
+  "4ecadeee6d58": {
+   "en": "Choose Your Fabric",
+   "where": [
+    "tv"
+   ]
+  },
+  "c28820ad5e5b": {
+   "en": "Tap a fabric to select it.",
+   "where": [
+    "tv"
+   ]
+  },
+  "1aeb69c7cc62": {
+   "en": "Then choose the finish below.",
+   "where": [
+    "tv"
+   ]
+  },
+  "59153681d22e": {
+   "en": "Choose Your Finish",
+   "where": [
+    "tv"
+   ]
+  },
+  "f8a42b1deea6": {
+   "en": "One cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "cab553c2c063": {
+   "en": "Two covers",
+   "where": [
+    "tv"
+   ]
+  },
+  "b11beea52981": {
+   "en": "Type your weight: the recommended mix is selected for you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "08508783d734": {
+   "en": "Type your weight and height: the recommended firmness is selected for you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "bbd6a2830f67": {
+   "en": "Your details are outside the guide. Choose by hand, or ask us for personal guidance.",
+   "where": [
+    "tv"
+   ]
+  },
+  "131ed734290d": {
+   "en": "kg",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "65ff5a332441": {
+   "en": "Recommended by the Dunlop regulation for",
+   "where": [
+    "tv"
+   ]
+  },
+  "b7587efd524f": {
+   "en": ": Extra Firm.</b> Extra Firm is our specialist model; open it from its card, or choose another firmness outside the regulation.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8416735e575f": {
+   "en": "It is selected for you.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b37c0160a5b9": {
+   "en": "It is being selected for you now.",
+   "where": [
+    "tv"
+   ]
+  },
+  "f1b15686ba37": {
+   "en": "You chose",
+   "where": [
+    "tv"
+   ]
+  },
+  "260711898b92": {
+   "en": ", outside the regulation for your body.",
+   "where": [
+    "tv"
+   ]
+  },
+  "4fdc6e89de69": {
+   "en": "You can choose any other mix.",
+   "where": [
+    "tv"
+   ]
+  },
+  "7c380476dbae": {
+   "en": "You can choose any other firmness.",
+   "where": [
+    "tv"
+   ]
+  },
+  "8ca22d3e21ba": {
+   "en": "Firmness Mix",
+   "where": [
+    "tv"
+   ]
+  },
+  "5ee61763461a": {
+   "en": ", recommended by the Dunlop regulation. The shop's option is set.",
+   "where": [
+    "tv"
+   ]
+  },
+  "eba26327fe3f": {
+   "en": "<i>/</i> Custom Made to Order",
+   "where": [
+    "tv"
+   ]
+  },
+  "1386707d194f": {
+   "en": "Choose both fabric and finish",
+   "where": [
+    "tv"
+   ]
+  },
+  "aef4076f194a": {
+   "en": "Choose an option",
+   "where": [
+    "tv"
+   ]
+  },
+  "c7f937836f5d": {
+   "en": "Choose",
+   "where": [
+    "tv",
+    "assist",
+    "phone"
+   ]
+  },
+  "cc9a3e1fbf8f": {
+   "en": "Complete Your Selection to See Your Price",
+   "where": [
+    "tv"
+   ]
+  },
+  "dd3ce36454f2": {
+   "en": "Your Custom Made Mattress",
+   "where": [
+    "tv"
+   ]
+  },
+  "ca66453580bb": {
+   "en": "Your selection is complete. Made to order for you, to exactly this specification. Check the details above before adding to your bag.",
+   "where": [
+    "tv"
+   ]
+  },
+  "648435d140c3": {
+   "en": "Back to Selection",
+   "where": [
+    "tv"
+   ]
+  },
+  "992eab349347": {
+   "en": "Edit Selection",
+   "where": [
+    "tv"
+   ]
+  },
+  "eb0e90c4b849": {
+   "en": "Enlarged photo",
+   "where": [
+    "tv"
+   ]
+  },
+  "e15c300f56fc": {
+   "en": "Adding to your bag…",
+   "where": [
+    "tv"
+   ]
+  },
+  "f75d484d8b74": {
+   "en": "The shop is not ready yet. Please try again in a moment.",
+   "where": [
+    "tv"
+   ]
+  },
+  "e504d93f4558": {
+   "en": "Both show the same mattress and the same choices, so you only need one of them.",
+   "where": [
+    "tv"
+   ]
+  },
+  "619888e3c527": {
+   "en": "You are in the Classic View",
+   "where": [
+    "tv"
+   ]
+  },
+  "35aa10dcf020": {
+   "en": "The full page: every detail, every question in a menu and the drop-down selectors beside the text. Prefer a guided screen? The Interactive View shows the same mattress and the same choices.",
+   "where": [
+    "tv"
+   ]
+  },
+  "98e97d3933fd": {
+   "en": "<b>Interactive View</b>The guided way: explore the answers and make your choices in one screen.",
+   "where": [
+    "tv"
+   ]
+  },
+  "b15ec9de0cec": {
+   "en": "<b>Classic View</b>The full page: drop-down selectors beside the text and all the information in menus.",
+   "where": [
+    "tv"
+   ]
+  },
+  "c159919a7b1d": {
+   "en": "You are in the Interactive View",
+   "where": [
+    "tv"
+   ]
+  },
+  "f87eb80a4ff5": {
+   "en": "Two ways to view this mattress",
+   "where": [
+    "tv"
+   ]
+  },
+  "5c97381ba11c": {
+   "en": "Open the Classic View",
+   "where": [
+    "tv"
+   ]
+  },
+  "c7503d1485ff": {
+   "en": "Fold the description",
+   "where": [
+    "tv"
+   ]
+  },
+  "bf747b9ba701": {
+   "en": "Read the full description",
+   "where": [
+    "tv"
+   ]
+  },
+  "a3d6fb325c47": {
+   "en": "Open the Interactive View",
+   "where": [
+    "tv"
+   ]
+  },
+  "9a1c54f55e7c": {
+   "en": "Picture",
+   "where": [
+    "tv"
+   ]
+  },
+  "b1dd731f1b80": {
+   "en": "Close the picture",
+   "where": [
+    "tv"
+   ]
+  },
+  "e97fa98b4bcc": {
+   "en": "Previous picture",
+   "where": [
+    "tv"
+   ]
+  },
+  "f63910e23254": {
+   "en": "Next picture",
+   "where": [
+    "tv"
+   ]
+  },
+  "e5eb381e4165": {
+   "en": "Choose your depth",
+   "where": [
+    "tv"
+   ]
+  },
+  "7ee15ad9d9b5": {
+   "en": "Choose your firmness",
+   "where": [
+    "tv"
+   ]
+  },
+  "dc950fbffd35": {
+   "en": "Choose your cover",
+   "where": [
+    "tv"
+   ]
+  },
+  "5693e770dd67": {
+   "en": "Next:",
+   "where": [
+    "tv"
+   ]
+  },
+  "7be403e3cc82": {
+   "en": "chosen",
+   "where": [
+    "tv",
+    "assist"
+   ]
+  },
+  "d998dc0f3443": {
+   "en": "Your price",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "5ecc9f79a6f1": {
+   "en": "You save",
+   "where": [
+    "tv",
+    "phone"
+   ]
+  },
+  "aae0a8217ed8": {
+   "en": "Promotion applied",
+   "where": [
+    "tv"
+   ]
+  },
+  "78ccd24609e3": {
+   "en": ". The discount is already in this price.",
+   "where": [
+    "tv"
+   ]
+  },
+  "a52ace420f21": {
+   "en": "All",
+   "where": [
+    "tv"
+   ]
+  },
+  "4d9246b82420": {
+   "en": "choices are made, and we make it to them. Press <strong>Add to Bag</strong>, then go on to Checkout and Place Your Order.",
+   "where": [
+    "tv"
+   ]
+  },
+  "02c2227d04f2": {
+   "en": "Your order, step by step",
+   "where": [
+    "tv"
+   ]
+  },
+  "2f75b64ac916": {
+   "en": "Choices",
+   "where": [
+    "tv"
+   ]
+  },
+  "99e71f48c48f": {
+   "en": "Checkout",
+   "where": [
+    "tv"
+   ]
+  },
+  "17eb518d8561": {
+   "en": "Place order",
+   "where": [
+    "tv"
+   ]
+  },
+  "a3c3af2a53fc": {
+   "en": "The full film",
+   "where": [
+    "tv"
+   ]
+  },
+  "81615b24f15a": {
+   "en": "Open the film on YouTube",
+   "where": [
+    "tv"
+   ]
+  },
+  "e723d0d52c07": {
+   "en": "Cover finish",
+   "where": [
+    "assist"
+   ]
+  },
+  "7c6640bda039": {
+   "en": "Your selection",
+   "where": [
+    "assist",
+    "phone"
+   ]
+  },
+  "a2dce5e4e41c": {
+   "en": "<b>Turn your phone sideways</b>The selector then stays beside the text, so you can choose as you read.",
+   "where": [
+    "assist"
+   ]
+  },
+  "5ad3dbd1242a": {
+   "en": "Got it",
+   "where": [
+    "assist"
+   ]
+  },
+  "b12209aaf615": {
+   "en": "Close the selector",
+   "where": [
+    "assist"
+   ]
+  },
+  "699ac04b77da": {
+   "en": "Done ✕",
+   "where": [
+    "assist"
+   ]
+  },
+  "1ee9910e4cbe": {
+   "en": "Choose to see your price",
+   "where": [
+    "assist"
+   ]
+  },
+  "05e50181fb87": {
+   "en": "Review and add to bag",
+   "where": [
+    "assist"
+   ]
+  },
+  "763ee9d1bb72": {
+   "en": "Review your selection and add to bag",
+   "where": [
+    "assist"
+   ]
+  },
+  "098223b63ef7": {
+   "en": "mattress",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "4ca10fb65c7d": {
+   "en": "size, depth, firmness and cover",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "16b4f019435d": {
+   "en": "mattress and topper",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "77f66cf47be0": {
+   "en": "size, depth, firmness mix and covers",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "94e5ebaade31": {
+   "en": "size, firmness mix and covers",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "07c20937b5fc": {
+   "en": "size, depth and cover",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "fda5c8de25c8": {
+   "en": "size and depth",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "72ea19b17924": {
+   "en": "topper",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "3eeaffad2e25": {
+   "en": "size, height, firmness and cover",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "1a95d03721a7": {
+   "en": "size, height, firmness mix and cover",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "3e78cfa8aa0e": {
+   "en": "size, height and cover",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "6c582e3a61d9": {
+   "en": "size and height",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "af143a73fcd5": {
+   "en": "Made to order",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "8b12507783d5": {
+   "en": "One",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "9b2af7826974": {
+   "en": ", for one home: yours. We make it after you order, to the",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "f02be7f14ff6": {
+   "en": "you choose.",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "fe0b579e208e": {
+   "en": "<b>Custom Made.</b> Complete your choices and we make your",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "4858b3d37ce3": {
+   "en": "to them.",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "50b4ab79752a": {
+   "en": "<b>Custom Made to your choices.</b> Please check them once more: this is how we make your",
+   "where": [
+    "assist-custom"
+   ]
+  },
+  "fe467417ff7a": {
+   "en": "100% Organic Original Dunlop latex mattress built for the precise balance between anatomical adaptation and orthopaedic support. Firmness is regulated by your individual body weight – one correct level, chosen by you alone. Every mattress is made to your confirmed specification – not supplied from stock.",
+   "where": [
+    "phone"
+   ]
+  },
+  "59eb5527c15d": {
+   "en": "100% Organic Dunlop Latex",
+   "where": [
+    "phone"
+   ]
+  },
+  "e627205d7d34": {
+   "en": "Firmness is not a preference label. It is a body regulation system. The correct firmness for your body protects support, adaptation and long-term comfort. Choosing softer than your body requires is usually the bigger mistake – not the safer one.",
+   "where": [
+    "phone"
+   ]
+  },
+  "6c96307d7a9e": {
+   "en": "Firmness is regulated by your individual body weight – not by guesswork or personal preference. This creates the correct balance between anatomical adaptation and orthopaedic support for your specific body.",
+   "where": [
+    "phone"
+   ]
+  },
+  "00c84577e0ee": {
+   "en": "Full support and adaptation in a refined profile. The complete Botanic system at a lower entry point.",
+   "where": [
+    "phone"
+   ]
+  },
+  "96c8f9a65ed2": {
+   "en": "Mattress",
+   "where": [
+    "phone"
+   ]
+  },
+  "8edec07ea694": {
+   "en": "All covers add approximately 2 cm to the total mattress height (1 cm top + 1 cm bottom). Every cover is zip-off, washable at 40°C and includes cotton wadding inside.",
+   "where": [
+    "phone"
+   ]
+  },
+  "60a216c82f0e": {
+   "en": "Height added: +2 cm total (1 cm top + 1 cm bottom)",
+   "where": [
+    "phone"
+   ]
+  },
+  "130b66bf41b9": {
+   "en": "Every mattress is made to your confirmed specification – not supplied from stock.",
+   "where": [
+    "phone"
+   ]
+  },
+  "0b93ae1cf082": {
+   "en": "Every Botanic mattress is prepared to order on the basis of your confirmed configuration. Size, height, firmness and cover selection are confirmed before production begins. This is not generic warehouse stock.",
+   "where": [
+    "phone"
+   ]
+  },
+  "8316f8178707": {
+   "en": "SINGLE",
+   "where": [
+    "phone"
+   ]
+  },
+  "663a783acd9e": {
+   "en": "DOUBLE",
+   "where": [
+    "phone"
+   ]
+  },
+  "5abbe57460d3": {
+   "en": "KING",
+   "where": [
+    "phone"
+   ]
+  },
+  "e551c0720563": {
+   "en": "SUPERKING · EMPEROR",
+   "where": [
+    "phone"
+   ]
+  },
+  "452d53c0e114": {
+   "en": "Another size",
+   "where": [
+    "phone"
+   ]
+  },
+  "3ab28cb06e2f": {
+   "en": "All dimensions in cm",
+   "where": [
+    "phone"
+   ]
+  },
+  "22d22dde17ff": {
+   "en": "Custom sizes",
+   "where": [
+    "phone"
+   ]
+  },
+  "de2e32e52a3e": {
+   "en": "Firmness scale",
+   "where": [
+    "phone"
+   ]
+  },
+  "2027e39800d7": {
+   "en": "Set your weight and height for guidance, or choose directly.",
+   "where": [
+    "phone"
+   ]
+  },
+  "1b055da7ad5d": {
+   "en": "Guidance for your body:",
+   "where": [
+    "phone"
+   ]
+  },
+  "001638cc03ad": {
+   "en": "Choosing Extra Firm opens the specialist model, Orthopaedic Coconut Core.",
+   "where": [
+    "phone"
+   ]
+  },
+  "4efc7b7b54a0": {
+   "en": ", specialist model Orthopaedic Coconut Core, opens its product page",
+   "where": [
+    "phone"
+   ]
+  },
+  "143134f93925": {
+   "en": "For you",
+   "where": [
+    "phone"
+   ]
+  },
+  "366d33c9ae75": {
+   "en": ", your guided firmness",
+   "where": [
+    "phone"
+   ]
+  },
+  "b245a923c4bc": {
+   "en": ", other option",
+   "where": [
+    "phone"
+   ]
+  },
+  "c0870d737c00": {
+   "en": "Full Firmness Navigator",
+   "where": [
+    "phone"
+   ]
+  },
+  "1530e87d83ec": {
+   "en": "Body Weight",
+   "where": [
+    "phone"
+   ]
+  },
+  "a68213113de5": {
+   "en": "Body weight in kilograms",
+   "where": [
+    "phone"
+   ]
+  },
+  "bfe2eca40179": {
+   "en": "Height",
+   "where": [
+    "phone"
+   ]
+  },
+  "fb7f493e00ba": {
+   "en": "Height in centimetres",
+   "where": [
+    "phone"
+   ]
+  },
+  "1204a8d91a5a": {
+   "en": "Not chosen yet",
+   "where": [
+    "phone"
+   ]
+  },
+  "c0bf75bd78bf": {
+   "en": "Change",
+   "where": [
+    "phone"
+   ]
+  },
+  "84a5f22d0cf4": {
+   "en": "Choose Your Size",
+   "where": [
+    "phone"
+   ]
+  },
+  "59c7fede7d90": {
+   "en": "Choose <b>Your Firmness</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "15fbe76dcbeb": {
+   "en": "Choose Your Depth",
+   "where": [
+    "phone"
+   ]
+  },
+  "bdb5403e6234": {
+   "en": "Choose Your Cover",
+   "where": [
+    "phone"
+   ]
+  },
+  "89ac22a60c0b": {
+   "en": "Review Your <b>Order</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "904686fa6fc6": {
+   "en": "dimensions · Custom made to order",
+   "where": [
+    "phone"
+   ]
+  },
+  "1de3df70ddf4": {
+   "en": "Steps",
+   "where": [
+    "phone"
+   ]
+  },
+  "124b021b1d4c": {
+   "en": ", chosen",
+   "where": [
+    "phone"
+   ]
+  },
+  "337236c12d5b": {
+   "en": "of 4 chosen",
+   "where": [
+    "phone"
+   ]
+  },
+  "47aaf31b83d6": {
+   "en": "Contact us",
+   "where": [
+    "phone"
+   ]
+  },
+  "c276ff6d66cb": {
+   "en": "Starting price",
+   "where": [
+    "phone"
+   ]
+  },
+  "9dd4aac8f27b": {
+   "en": "%) · Discount included",
+   "where": [
+    "phone"
+   ]
+  },
+  "2a06edc2365f": {
+   "en": "20 cm base depth · Discount included",
+   "where": [
+    "phone"
+   ]
+  },
+  "1b53a10938df": {
+   "en": "Discount included · Price from the shop",
+   "where": [
+    "phone"
+   ]
+  },
+  "91d6e0e7ce05": {
+   "en": "20 cm base depth · Price from the shop",
+   "where": [
+    "phone"
+   ]
+  },
+  "139029458135": {
+   "en": "Price from the shop",
+   "where": [
+    "phone"
+   ]
+  },
+  "cf173e666e4f": {
+   "en": "Continue to <b>Firmness</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "2a4055ff642b": {
+   "en": "Continue to <b>Depth</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "cb7da26f7bdc": {
+   "en": "Continue to <b>Cover</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "36b8e899beca": {
+   "en": "Go to <b>Checkout</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "9b27fbf9a84e": {
+   "en": "Add to <b>Bag</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "0722575c5c74": {
+   "en": "See <b>the standard options</b>",
+   "where": [
+    "phone"
+   ]
+  },
+  "235fa4283ba8": {
+   "en": "Your configuration",
+   "where": [
+    "phone"
+   ]
+  },
+  "e8b626358c6e": {
+   "en": "Use the standard menus instead",
+   "where": [
+    "phone"
+   ]
+  },
+  "d707851e9b91": {
+   "en": "Continue configuring ·",
+   "where": [
+    "phone"
+   ]
+  },
+  "0c405ca13ef4": {
+   "en": "of 4",
+   "where": [
+    "phone"
+   ]
+  },
+  "d0651f386d0b": {
+   "en": "Configure Your Mattress",
+   "where": [
+    "phone"
+   ]
+  },
+  "e2a11e379356": {
+   "en": "Configure your mattress",
+   "where": [
+    "phone"
+   ]
+  },
+  "c522e238b75c": {
+   "en": "Dunlop <strong>Firmness Regulations</strong>",
+   "where": [
+    "phone"
+   ]
+  },
+  "aff0766a5290": {
+   "en": "Review",
+   "where": [
+    "phone"
+   ]
+  },
+  "18678979ec4a": {
+   "en": "Close configuration",
+   "where": [
+    "phone"
+   ]
+  },
+  "450511cde3af": {
+   "en": "That choice could not be applied (",
+   "where": [
+    "phone"
+   ]
+  },
+  "0e73fa0ef333": {
+   "en": "). Use the standard option below instead.",
+   "where": [
+    "phone"
+   ]
+  },
+  "0abe6c25a379": {
+   "en": "Guided configuration is unavailable; use the standard options below.",
+   "where": [
+    "phone"
+   ]
+  }
+ }
+}
