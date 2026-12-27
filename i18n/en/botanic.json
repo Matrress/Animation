@@ -1,12 +1,12 @@
 {
  "model": "botanic",
  "product": 831592302,
- "description": "54cc3a3a3cab9c50ab788c548fced9aa263827985147132207287e2e10539a84",
+ "description": "ad074169937f76672e03c707afa3a1c7fd9b419006c1842619e498707fd19a7e",
  "files": [
-  "botanic-tv-e7c0fb035d4dd683fd02.js",
+  "botanic-tv-86484b0448e945ffb836.js",
   "botanic-assist-3f5ab7988e7a3cab56fe.js",
   "botanic-assist-custom-bbdb80e157cbd09230f0.js",
-  "botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js"
+  "botanic-phone-85d920a4129746bd4c5b.js"
  ],
  "strings": {
   "f1ddf6884572": {
@@ -240,7 +240,8 @@
   "f2821f06aa84": {
    "en": "100% Natural Cotton",
    "where": [
-    "shop.choice"
+    "shop.choice",
+    "tv"
    ]
   },
   "1e1c546597c6": {
@@ -273,8 +274,8 @@
     "classic"
    ]
   },
-  "51768d25d202": {
-   "en": "100% Organic · Dunlop Technology · 20 Days Delivery",
+  "d43c07150dfc": {
+   "en": "100% Natural · Dunlop Technology · 20 Days Delivery",
    "where": [
     "classic"
    ]
@@ -345,14 +346,14 @@
     "classic"
    ]
   },
-  "2fc81508d514": {
-   "en": "Enlarge: The Botanic mattress: the quilted cover and the Organic Latex core",
+  "565043c32520": {
+   "en": "Enlarge: The Botanic mattress: the quilted cover and the Natural Latex core",
    "where": [
     "classic"
    ]
   },
-  "54dacc349221": {
-   "en": "The Botanic mattress: the quilted cover and the Organic Latex core, Botanic Original 100% organic Dunlop latex mattress with seven comfort zones",
+  "e5d34fe9d05e": {
+   "en": "The Botanic mattress: the quilted cover and the Natural Latex core, Botanic Original 100% natural Dunlop latex mattress with seven comfort zones",
    "where": [
     "classic"
    ]
@@ -363,8 +364,8 @@
     "classic"
    ]
   },
-  "edde7c76b0c8": {
-   "en": "A Botanic mattress on a floating platform in a softly lit bedroom, finished Botanic Original 100% organic Dunlop latex mattress in its quilted cover",
+  "905c3ecb894f": {
+   "en": "A Botanic mattress on a floating platform in a softly lit bedroom, finished Botanic Original 100% natural Dunlop latex mattress in its quilted cover",
    "where": [
     "classic"
    ]
@@ -375,8 +376,8 @@
     "classic"
    ]
   },
-  "fc2782f7bf8c": {
-   "en": "A sleeper resting on the Botanic mattress: the latex follows the body, side sleeper on the Botanic Original 100% organic Dunlop latex mattress with seven support zones",
+  "6e957d722f2f": {
+   "en": "A sleeper resting on the Botanic mattress: the latex follows the body, side sleeper on the Botanic Original 100% natural Dunlop latex mattress with seven support zones",
    "where": [
     "classic"
    ]
@@ -387,8 +388,8 @@
     "classic"
    ]
   },
-  "f6f69101f316": {
-   "en": "A Botanic mattress curved as on an adjustable base, flexible Botanic Original 100% organic Dunlop latex mattress for an adjustable bed",
+  "5b682cedef23": {
+   "en": "A Botanic mattress curved as on an adjustable base, flexible Botanic Original 100% natural Dunlop latex mattress for an adjustable bed",
    "where": [
     "classic"
    ]
@@ -399,8 +400,8 @@
     "classic"
    ]
   },
-  "e6f5bd95c589": {
-   "en": "Comfort at any position: three sleepers on the latex core, side, back and front sleeping positions on the Botanic Original 100% organic Dunlop latex mattress",
+  "e111ef6649ae": {
+   "en": "Comfort at any position: three sleepers on the latex core, side, back and front sleeping positions on the Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
@@ -423,8 +424,8 @@
     "classic"
    ]
   },
-  "7fc0e5845df9": {
-   "en": "Seven support zones from head to ankle, shown on a sleeper, Botanic Original 100% organic Dunlop latex mattress with head, shoulder, back, pelvic, knee, leg and ankle zones",
+  "5430b28cbf6c": {
+   "en": "Seven support zones from head to ankle, shown on a sleeper, Botanic Original 100% natural Dunlop latex mattress with head, shoulder, back, pelvic, knee, leg and ankle zones",
    "where": [
     "classic"
    ]
@@ -435,8 +436,8 @@
     "classic"
    ]
   },
-  "f4cdd21d5016": {
-   "en": "A side sleeper held level by the latex core, shoulders and hips sinking in evenly, Botanic Original 100% organic Dunlop latex mattress",
+  "e8afa916be0f": {
+   "en": "A side sleeper held level by the latex core, shoulders and hips sinking in evenly, Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
@@ -447,8 +448,8 @@
     "classic"
    ]
   },
-  "8a06144f82c3": {
-   "en": "A Botanic mattress opened at the corner: the perforated natural latex core inside the quilted, zipped cover, Botanic Original 100% organic Dunlop latex mattress",
+  "de3cba5a2c1c": {
+   "en": "A Botanic mattress opened at the corner: the perforated natural latex core inside the quilted, zipped cover, Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
@@ -459,8 +460,8 @@
     "classic"
    ]
   },
-  "cc1ea2881054": {
-   "en": "Dunlop latex: 100% natural, breathable, seven zones, spinal health, Botanic Original 100% organic Dunlop latex mattress with its quilted cover folded back",
+  "64f1a136a348": {
+   "en": "Dunlop latex: 100% natural, breathable, seven zones, spinal health, Botanic Original 100% natural Dunlop latex mattress with its quilted cover folded back",
    "where": [
     "classic"
    ]
@@ -471,8 +472,8 @@
     "classic"
    ]
   },
-  "b4e9a87f491b": {
-   "en": "A Botanic mattress in its clean, washable cover, Botanic Original 100% organic Dunlop latex mattress with a removable quilted cover",
+  "ff413aaa1685": {
+   "en": "A Botanic mattress in its clean, washable cover, Botanic Original 100% natural Dunlop latex mattress with a removable quilted cover",
    "where": [
     "classic"
    ]
@@ -492,7 +493,8 @@
   "a2b1e180e253": {
    "en": "100% Natural Dunlop Latex",
    "where": [
-    "classic"
+    "classic",
+    "phone"
    ]
   },
   "ebd273fa8b37": {
@@ -1552,8 +1554,8 @@
     "classic"
    ]
   },
-  "d79b2a7bd253": {
-   "en": "<strong>100% Organic Cotton</strong> Best natural ventilation.",
+  "351d5e3512fd": {
+   "en": "<strong>100% Natural Cotton</strong> Best natural ventilation.",
    "where": [
     "classic"
    ]
@@ -1600,14 +1602,14 @@
     "classic"
    ]
   },
-  "64680369dc92": {
-   "en": "Organic Cotton Maximum Breathability",
+  "3d0fca094d6c": {
+   "en": "Natural Cotton Maximum Breathability",
    "where": [
     "classic"
    ]
   },
-  "56dc05e98749": {
-   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre — ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+  "91656628ff60": {
+   "en": "The purest airflow option. Natural cotton is the most breathable natural fibre — ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
    "where": [
     "classic"
    ]
@@ -1752,8 +1754,8 @@
     "classic"
    ]
   },
-  "714772980e18": {
-   "en": "A Botanic mattress cut open to show its natural latex core and the quilted cover, Botanic Original 100% organic Dunlop latex mattress",
+  "34f4ac986f86": {
+   "en": "A Botanic mattress cut open to show its natural latex core and the quilted cover, Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
@@ -1891,14 +1893,14 @@
     "classic"
    ]
   },
-  "07ecfa2c3423": {
-   "en": "Benefits of Organic Latex",
+  "7a8cbef40deb": {
+   "en": "Benefits of Natural Latex",
    "where": [
     "classic"
    ]
   },
-  "2fb4cf4d88aa": {
-   "en": "Why Organic Natural Latex Is Different",
+  "a3b55bc3ae55": {
+   "en": "Why Natural Latex Is Different",
    "where": [
     "classic"
    ]
@@ -3331,26 +3333,26 @@
     "classic"
    ]
   },
-  "c2faee7d4c11": {
-   "en": "Base and sides of the quilted cover of the Botanic Original 100% organic Dunlop latex mattress",
+  "918bfd7a4756": {
+   "en": "Base and sides of the quilted cover of the Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
   },
-  "dff1f3f891d5": {
-   "en": "Seven-zone natural latex core with ventilation holes of the Botanic Original 100% organic Dunlop latex mattress",
+  "7fa1d5a47247": {
+   "en": "Seven-zone natural latex core with ventilation holes of the Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
   },
-  "62bfbd90c197": {
-   "en": "Quilted side of the removable cover of the Botanic Original 100% organic Dunlop latex mattress",
+  "2cc43b4b5c36": {
+   "en": "Quilted side of the removable cover of the Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
   },
-  "771f40235256": {
-   "en": "Quilted top of the removable cover of the Botanic Original 100% organic Dunlop latex mattress",
+  "7378b5132362": {
+   "en": "Quilted top of the removable cover of the Botanic Original 100% natural Dunlop latex mattress",
    "where": [
     "classic"
    ]
@@ -3621,8 +3623,8 @@
     "tv"
    ]
   },
-  "7086616ef1c7": {
-   "en": "A woman sleeping on her side on a Botanic mattress in a softly lit bedroom, seven-zone Botanic Original 100% organic Dunlop latex mattress for side sleepers",
+  "2796eed2c246": {
+   "en": "A woman sleeping on her side on a Botanic mattress in a softly lit bedroom, seven-zone Botanic Original 100% natural Dunlop latex mattress for side sleepers",
    "where": [
     "classic"
    ]
@@ -6890,7 +6892,8 @@
   "f50e404a30af": {
    "en": "Natural Cotton",
    "where": [
-    "tv"
+    "tv",
+    "phone"
    ]
   },
   "fcc13674a1a4": {
@@ -7178,13 +7181,6 @@
     "tv"
    ]
   },
-  "20f2338bae34": {
-   "en": "Organic Cotton",
-   "where": [
-    "tv",
-    "phone"
-   ]
-  },
   "6d5cc901e839": {
    "en": "Maximum Breathability",
    "where": [
@@ -7192,17 +7188,11 @@
     "phone"
    ]
   },
-  "93399c81e590": {
-   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+  "9a6a6ac29cd9": {
+   "en": "The purest airflow option. Natural cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
    "where": [
     "tv",
     "phone"
-   ]
-  },
-  "9c03400f6569": {
-   "en": "100% Organic Cotton",
-   "where": [
-    "tv"
    ]
   },
   "9b77d4a922e4": {
@@ -8520,14 +8510,8 @@
     "assist-custom"
    ]
   },
-  "fe467417ff7a": {
-   "en": "100% Organic Original Dunlop latex mattress built for the precise balance between anatomical adaptation and orthopaedic support. Firmness is regulated by your individual body weight – one correct level, chosen by you alone. Every mattress is made to your confirmed specification – not supplied from stock.",
-   "where": [
-    "phone"
-   ]
-  },
-  "59eb5527c15d": {
-   "en": "100% Organic Dunlop Latex",
+  "f2c4ef2baddf": {
+   "en": "100% Natural Original Dunlop latex mattress built for the precise balance between anatomical adaptation and orthopaedic support. Firmness is regulated by your individual body weight – one correct level, chosen by you alone. Every mattress is made to your confirmed specification – not supplied from stock.",
    "where": [
     "phone"
    ]
