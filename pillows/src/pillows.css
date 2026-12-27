@@ -1,0 +1,30 @@
+/* What a pillow adds to the shared rules: the size as a fact, two simple cards, and drawings that fill their frame */
+.v3 .ysz{margin:8u 0 2u;text-align:center;font-size:18u;line-height:1.3;color:#234C68}.v3 .ysz b{font-weight:600}
+.fc.n2.spg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18u;margin-top:16u}
+.k-support .lv.lf{min-height:0;padding:20u 24u 20u;gap:12u;justify-content:flex-start}
+.k-support .lv.lf b{font-size:32u}.k-support .lv.lf .sh2{font-size:20u;color:#2D5E7D}.k-support .lv.lf .rg{font-size:19u;font-weight:400;line-height:1.35}
+.k-support .lv.lf.on .sh2{color:#FFFFFF}
+.v3 .k-support .lv.lf.on .tag.on,.v3 .k-support .lv.lf.on .tag.on *{background:#FFFFFF;color:#234C68!important}
+.hold.one{grid-template-columns:minmax(0,1fr)}.hold.one p b{font-weight:600}
+.cv .cc .cpr{font-style:normal;font-weight:600}
+.k-cover .cv{margin-top:14u}
+.k-cover .cv .cc.fab span{display:flex;flex-direction:column;gap:2u}
+.k-cover .dn{margin-top:8u}
+.v3 .oim img[alt^="Drawing"]{object-fit:contain;object-position:50% 50%}
+.v3 .rt .yph img{object-fit:cover;object-position:50% 50%}
+.v3 .oim img[alt^="Close view of the pillow"]{object-position:50% 45%}
+
+.k-support .spa{display:block;width:100%;border-radius:12u;overflow:hidden}.k-support .spa img{display:block;width:100%;height:168u;object-fit:contain;background:#F7FAFB}
+.k-support .lv.lf{position:relative}
+.k-cover .cv{grid-auto-rows:206u;gap:16u 18u}
+.k-cover .cv .cc.fab{height:206u;grid-template-columns:206u minmax(0,1fr) 26u;grid-template-rows:1fr 1fr;padding:0 20u 0 0;column-gap:22u;overflow:hidden}
+.k-cover .cv .cc.fab .sw{grid-column:1;grid-row:1/3;width:206u;height:206u;border-radius:0;align-self:stretch;margin:0}
+.k-cover .cv .cc.fab b{grid-column:2;align-self:end;font-size:23u;line-height:1.2}.k-cover .cv .cc.fab span{grid-column:2;align-self:start;font-size:17.5u;line-height:1.35;margin-top:5u}.k-cover .cv .cc.fab svg{grid-column:3}
+.k-support .lv.lf{gap:7u!important}.hold.one{margin-top:14u;padding:12u 24u}.hold.one p{margin-top:3u}
+.v3 .pt .ygl,.v3.pt .ygl,.pt .ygl{background:rgba(255,255,255,.88);border-radius:10u}
+/* iPad upright: the gallery button sits under the photo, not across it, and the size under the button, so the price note has its place */
+.pt .ygl,.v3.pt .ygl{align-self:start;height:62u;box-sizing:border-box}.pt .ysz,.v3.pt .ysz{grid-area:gl;align-self:end;margin-bottom:6u}.pt .yph:not(.cut),.v3.pt .yph:not(.cut){height:112u;margin-bottom:-60u;min-height:0;overflow:hidden;align-self:start}.pt .rt .yph:not(.cut) img,.v3.pt .rt .yph:not(.cut) img{height:100%;object-fit:cover}
+/* with or without a case: two clear parts, then the three fabrics */
+.k-cover .cv.cv2{grid-auto-rows:132u;grid-template-columns:1fr 1fr;gap:18u}.cv .sg{position:relative;display:flex;flex-direction:column;justify-content:center;gap:3u;padding:0 26u;border:2u solid var(--dark);border-radius:14u;background:var(--w);color:var(--text)}.cv .sg b{font-size:26u;font-weight:600;line-height:1.15}.cv .sg span{font-size:17.5u}.cv .sg em{font-style:normal;font-size:19u;font-weight:600}.cv .sg em span{font-size:19u}.cv .sg svg{position:absolute;right:22u;top:22u;width:26u;height:26u}.v3 .cv .sg:hover{background:var(--sel)}.v3 .cv .sg.on{background:var(--dark);color:#FFFFFF!important}.v3 .cv .sg.on :is(b,span,em,small,svg){color:#FFFFFF!important}
+.k-cover .s2.cvh{margin:18u 0 0;font-size:21u}.k-cover .cv.cv3{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:206u;gap:16u;margin-top:10u}.k-cover .cv.cv3 .cc.fab{height:206u;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 10u;overflow:hidden}.k-cover .cv.cv3 .cc.fab .sw{width:100%;height:92u;flex:none;border-radius:0}.k-cover .cv.cv3 .cc.fab :is(b,span){margin:0;padding:0 14u;align-self:stretch;display:block}.k-cover .cv.cv3 .cc.fab b{font-size:19u;margin-top:9u}.k-cover .cv.cv3 .cc.fab span{font-size:15.5u}.k-cover .cv.cv3 .cc.fab .cpr{margin-top:auto;font-size:18u}
+.k-cover .cv.cv3 .cc.fab .cpr span{padding:0;margin:0;font-size:18u}.v3 .cv .sg.on svg :is(path,polyline){stroke:var(--dark)}

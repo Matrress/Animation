@@ -1,0 +1,16 @@
+"""Custom Made, on every mattress and topper (owner's decision, 26 Dec 2026): the words for each product.
+   what: how the page speaks of the product; card: its name on the order card; made: the choices it is made to; name / seo: the product name and the page title in the shop."""
+M = {
+ '831592302': dict(model='botanic', what='mattress', made='size, depth, firmness and cover', name='Botanic Original Custom Made 100% Organic Latex Mattress', seo='Botanic Original | Custom Made Organic Latex Mattress'),
+ '775209252': dict(model='botanic-dual-plush', what='mattress and topper', made='size, depth, firmness mix and covers', name='BOTANIC DUAL PLUSH Custom Made 100% Organic Latex Mattress + Organic Latex Topper', seo='Botanic Dual Plush | Custom Made Latex Mattress & Topper'),
+ '644897086': dict(model='bio-comfort', what='mattress', made='size, depth, firmness and cover', name='BIO COMFORT Custom Made 100% Organic Latex Mattress Innovation Cloud Comfort', seo='Bio Comfort | Custom Made Organic Latex Mattress'),
+ '775209253': dict(model='bio-comfort-dual-plush', what='mattress and topper', made='size, firmness mix and covers', name='BIO COMFORT DUAL PLUSH Custom Made 100% Organic Latex Mattress + Organic Latex Topper- Cloud Comfort', seo='Bio Comfort Dual Plush | Custom Made Latex Mattress & Topper'),
+ '644846882': dict(model='orthopaedic', what='mattress', made='size, depth and cover', name='ORTHOPAEDIC Custom Made Mattress, Coconut Coirs + 100% Organic Latex Dunlop Technology', seo='Custom Made Extra Firm Coconut Coir & Latex Mattress | UK'),
+ '644710849': dict(model='ambient', what='mattress', made='size, depth, firmness and cover', name='AMBIENT Custom Made- Optimised Value 100% Natural Dunlop  latex mattress', seo='Ambient | Custom Made Natural Dunlop Latex Mattress'),
+ '830495507': dict(model='partners', what='mattress', made='size, depth, firmness and cover', name='Custom Made Dunlop Natural Latex Mattress for PARTNERS -Zone for Her & Zone for Him with Individual Comfort', seo='Custom Made Natural Latex Mattress for Couples | Partner'),
+ '876311857': dict(model='baby', what='mattress', made='size and depth', name='Custom Made Dunlop 100% Natural Baby & Junior Mattress', seo='Custom Made Natural Latex Baby & Junior Mattress | Dunlop'),
+ '647618428': dict(model='bio-support', what='topper', made='size, height, firmness and cover', name='BIO SUPPORT Custom Made 100% Organic Latex Topper Dunlop Technology', seo='Bio Support | Custom Made Organic Latex Topper | 7 Zones'),
+ '644988233': dict(model='bio-support-dual', what='topper', made='size, height, firmness mix and cover', name='BIO SUPPORT DUAL Custom Made 100% Organic Latex Topper', seo='Bio Support Dual | Custom Made Latex Topper | 2 Firmnesses'),
+ '830537767': dict(model='partners-topper', what='topper', made='size, height and cover', name='Custom Made Latex Topper for Partners -  FIRM & MEDIUM  100% Natural Rubber Foam', seo='Partner Custom Made Latex Topper | Firm & Medium Sides'),
+ '645573429': dict(model='ambient-topper', what='topper', made='size and height', name='Custom Made Latex Topper AMBIENT 100% Natural Latex  Best Value', seo='Ambient | Custom Made Natural Dunlop Latex Topper'),
+}
