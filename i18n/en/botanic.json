@@ -1,12 +1,12 @@
 {
  "model": "botanic",
  "product": 831592302,
- "description": "ad074169937f76672e03c707afa3a1c7fd9b419006c1842619e498707fd19a7e",
+ "description": "66723da7f8079a1a1aae1a3776ed2b9d628fe87c2cb0b91d2682a1f70dfd2260",
  "files": [
-  "botanic-tv-86484b0448e945ffb836.js",
+  "botanic-tv-7d29b155774f5aad0fdb.js",
   "botanic-assist-3f5ab7988e7a3cab56fe.js",
   "botanic-assist-custom-bbdb80e157cbd09230f0.js",
-  "botanic-phone-85d920a4129746bd4c5b.js"
+  "botanic-phone-0d3ab0b17be4c524c78f.js"
  ],
  "strings": {
   "f1ddf6884572": {
@@ -237,15 +237,15 @@
     "shop.option"
    ]
   },
-  "f2821f06aa84": {
-   "en": "100% Natural Cotton",
+  "9c03400f6569": {
+   "en": "100% Organic Cotton",
    "where": [
     "shop.choice",
     "tv"
    ]
   },
-  "1e1c546597c6": {
-   "en": "100% Natural Cotton Other Side 100% Natural Wool",
+  "0af8ce0a365c": {
+   "en": "100% Organic Cotton Other Side 100% Natural Wool",
    "where": [
     "shop.choice"
    ]
@@ -1554,8 +1554,8 @@
     "classic"
    ]
   },
-  "351d5e3512fd": {
-   "en": "<strong>100% Natural Cotton</strong> Best natural ventilation.",
+  "d79b2a7bd253": {
+   "en": "<strong>100% Organic Cotton</strong> Best natural ventilation.",
    "where": [
     "classic"
    ]
@@ -1602,14 +1602,14 @@
     "classic"
    ]
   },
-  "3d0fca094d6c": {
-   "en": "Natural Cotton Maximum Breathability",
+  "64680369dc92": {
+   "en": "Organic Cotton Maximum Breathability",
    "where": [
     "classic"
    ]
   },
-  "91656628ff60": {
-   "en": "The purest airflow option. Natural cotton is the most breathable natural fibre — ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+  "56dc05e98749": {
+   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre — ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
    "where": [
     "classic"
    ]
@@ -6889,8 +6889,8 @@
     "tv"
    ]
   },
-  "f50e404a30af": {
-   "en": "Natural Cotton",
+  "20f2338bae34": {
+   "en": "Organic Cotton",
    "where": [
     "tv",
     "phone"
@@ -7188,8 +7188,8 @@
     "phone"
    ]
   },
-  "9a6a6ac29cd9": {
-   "en": "The purest airflow option. Natural cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
+  "93399c81e590": {
+   "en": "The purest airflow option. Organic cotton is the most breathable natural fibre – ideal for warmer sleepers or warmer climates. Natural, washable, clean. Maximum air circulation at the sleep surface at all times.",
    "where": [
     "tv",
     "phone"

@@ -20,9 +20,7 @@ The private translations of these sentences are now stale.
 
 **Stricter since 27 Dec 2026** (owner): "Organic" stays only in the product title and for the cotton of covers and pillow cases ("Organic Cotton", also beside wool). Section headings, body text, alt texts and collection pages say "Natural", wool included.
 The shop's cover options read "100% Organic Cotton" and "100% Organic Cotton Other Side 100% Natural Wool". Live on all models and collection pages since 27 Dec 2026; the collection texts in `divine-collection/src/data.mjs` (branch claude/divine-collection) still carry the older words, so change them there before the next build. `titles-only.py` applies the rule and `--check` lists anything left; run the check before building a language.
-Published for Botanic Original 831592302 on 27 Dec 2026, checked on the live shop at 1440, 834 and 390 px (wording, price, bag). Other models: not checked yet.
-Now: `botanic-tv-86484b0448e945ffb836.js`, `botanic-phone-85d920a4129746bd4c5b.js` (bridge PR 197), description sha256 `ad074169…`. Before: `botanic-tv-e7c0fb035d4dd683fd02.js`, `botanic-phone-cd8c94a488659b020a61-cd8c94a488659b020a61.js` (still on the media host).
-Rollback: publish `rollback-titles/831592302.desc.html`; server backup `product-831592302-163e3c9031286d16d1e98584.json`; main picture alt backup `0fdb20260ffb714e439cc7b2fc3d9b60`.
+Release record with backups and script names: `RELEASE-2026-12-27.md`.
 
 ## Body weights in the texts, 24 Dec 2026
 
