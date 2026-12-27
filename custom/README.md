@@ -11,7 +11,7 @@ The owner's decision of 26 December 2026: every mattress and topper is Custom Ma
 
 `apply.py` makes exact, counted replacements on a finished page, after the bridge; `bridge/make.sh` calls it. `test/custom.cjs` checks it on three screens, with the choices and the price.
 The shop's label "In stock" reads "Made to order" on these twelve pages (`src/assist.js`, on the page only: the shop's stock settings are as they were, and "Out of stock" would still show). `test/label.cjs` checks it, pillows included.
-Pillows are not Custom Made: they have `pillows/src/case.js`. Prices, bag and checkout are not touched. Addresses of the pages did not change (they are set apart from the names).
+Pillows are not Custom Made: they have `pillows/src/case.js`. Prices, bag and checkout are not touched. Seven addresses followed the new names (644846882, 644897086, 644988233, 645573429, 647618428, 775209252, 876311857: the shop makes them from the name); the old ones answer with a permanent redirect (301) and the new ones are canonical. The other five have their own fixed address.
 The Ambient topper has no Interactive View: on a computer it carries the name and the statement on its page, on a phone the small layer too.
 
 ## Live since 26 December 2026
