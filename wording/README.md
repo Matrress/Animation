@@ -18,6 +18,10 @@ Published 24 Dec 2026 (media: divine-siteground-bridge PR 155). Each file equals
 Rollback: publish the matching file from `rollback/`; the earlier television files are still on the media host.
 The private translations of these sentences are now stale.
 
+**Stricter since 27 Dec 2026** (owner): "Organic" stays only in the product title. Section headings, body text, alt texts and cover cards say "Natural", cotton included
+(the shop's cover options already read "Natural Cotton"). `titles-only.py` applies it to the live files and `--check` lists anything left; run the check before building a language.
+Prepared for Botanic Original, **not published yet**.
+
 ## Body weights in the texts, 24 Dec 2026
 
 `weights.py`: the older figures in the Bio Comfort text (47 / 47 to 88 / 85 to 120 / 88 to 110 / over 120 kg) and the Firm card of Botanic Original (83 to 114, Soft 7.5 st) now follow the table 48 / 49 to 83 / 84 to 114 / 115 kg and over. **Run it after `natural-latex.py` on later builds of these two pages.**
