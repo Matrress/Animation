@@ -8,6 +8,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { parse } from 'acorn'; import { fullAncestor } from 'acorn-walk';
 import { segments, literals, jsonStrings } from './segments.mjs'; import { ignored, KEYFN, SHOPTEST, NOTSHOP } from './rules.mjs'; import { extract, id, pointerFiles, part } from './extract.mjs'; import { fault } from './check.mjs'; import { patched, unmark } from './patches.mjs';
+import { localLinks } from './links.mjs';
 
 const [, , dir, from, lang, out] = process.argv, sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 if (!/^(sv|it|de|da|no|fi|fr|es|nl|pl|el|pt|cs|xx)$/.test(lang || '')) throw new Error('language?');
@@ -59,13 +60,13 @@ const T_ = files.flatMap((x) => x.tests); for (const [l, e] of used) if (e.lengt
 if (bad.size) { console.error(`${lang}: ${bad.size} pieces refused\n` + [...bad].map(([k, f]) => k + ' ' + f).join('\n')); process.exit(1); }
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 let desc = put(photo(P.description), 'classic'); const names = {};
-for (const x of files) { const body = shim(map) + x.src; parse(body, { ecmaVersion: 2022 }); const stem = x.f.replace(/(-[0-9a-f]{20})+\.js$/, ''), n = `${stem}-${lang}-${sha(body).slice(0, 20)}.js`; fs.writeFileSync(path.join(out, n), body); names[x.f] = n; desc = desc.split(x.f).join(n); }
+for (const x of files) { const body = localLinks(shim(map) + x.src, lang); parse(body, { ecmaVersion: 2022 }); const stem = x.f.replace(/(-[0-9a-f]{20})+\.js$/, ''), n = `${stem}-${lang}-${sha(body).slice(0, 20)}.js`; fs.writeFileSync(path.join(out, n), body); names[x.f] = n; desc = desc.split(x.f).join(n); }
 const f = { name: tr(P.name, 'shop.name'), seoTitle: tr(P.seoTitle, 'shop.seoTitle'), seoDescription: tr(P.seoDescription, 'shop.seoDescription') };
 /* the ribbon has no language field in the bridge: it is translated for the preview and reported, and is set by hand in Ecwid */
 const ribbon = P.ribbon && P.ribbon.text ? { ribbon: { ...P.ribbon, text: tr(P.ribbon.text, 'shop.ribbon') } } : {};
 const merge = (n, v) => ({ [n + 'Translated']: { ...(P[n + 'Translated'] || { en: P[n] }), [lang]: v } });
 fs.writeFileSync(path.join(out, 'fields.json'), JSON.stringify({ ...merge('name', f.name), ...merge('seoTitle', f.seoTitle), ...merge('seoDescription', f.seoDescription), options }, null, 1));
-fs.writeFileSync(path.join(out, 'description.html'), desc);
+fs.writeFileSync(path.join(out, 'description.html'), localLinks(desc, lang));
 fs.writeFileSync(path.join(out, 'product.json'), JSON.stringify({ ...P, ...f, ...ribbon, description: desc, options: options.map((o) => ({ ...o, name: o.nameTranslated[lang], choices: o.choices.map((c) => ({ ...c, text: c.textTranslated[lang] })) })) }));
 const idle = [...M.keys()].filter((k) => !seen.has(k)); if (idle.length) console.log('never shown: ' + idle.map((k) => k + ' ' + M.get(k).en.slice(0, 60)).join(' | '));
 const report = { product: P.id, lang, from: sha(P.description), pieces: M.size, english: miss.size, ribbonByHand: ribbon.ribbon ? ribbon.ribbon.text : null, files: names, description: { sha256: sha(desc), characters: desc.length }, dictionary: Object.keys(map).length };
