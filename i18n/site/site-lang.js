@@ -12,7 +12,9 @@
   /* the shop's own area is left alone, except the collection guides: our code, shown inside it */
   var GUIDE = '.ddc,.ddc-ov,[class^="ddc__"],[class*=" ddc__"]';
   function off(e) { var s = e.closest(SKIP); return s && !(s.matches('.ec-store,.ecwid') && e.closest(GUIDE)); }
-  var done = new WeakMap(), HOST = /^https?:\/\/(www\.)?divinedunlop\.com(?=\/|$|\?|#)/i, PRE = new RegExp('^/(' + L + '|report-abuse)(/|$|\\?)');
+  /* the language switcher keeps its own addresses; the shop puts a "lang-" class on <body> too, which is not a switcher */
+  var SWITCH = '[class*="language"]:not(html):not(body),[class*="lang-"]:not(html):not(body),[id*="borika" i],[class*="borika" i]';
+  var done = new WeakMap(), HOST = /^https?:\/\/(www\.)?divinedunlop\.com(?=\/|$|\?|#)/i, PRE = /^\/([a-z]{2}|report-abuse)(?=\/|$|\?|#)/;
   var NUM = /^[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*((kg|cm|mm|st|lb|ft|in|m)\b[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*)*$/;
   /* legal pages keep one language, the original, until their reviewed translation is in the editor; only their links are followed */
   var LEGAL = /terms|privacy|shipping|return|refund|legal/i.test(w.location.pathname);
@@ -35,7 +37,7 @@
     var v = find(n.nodeValue); if (v != null) put(n, v); }
   var AT = ['alt', 'aria-label', 'placeholder', 'title', 'data-label', 'data-title'];
   function attrs(e) { var i, v, t; var x = e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]'); if (x && !(x.matches('.ec-store') && e.closest(GUIDE))) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
-    if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest('[class*="language"],[class*="lang-"]')) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
+    if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest(SWITCH)) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
   function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
   function title() { var v = LEGAL ? null : find(d.title); if (v) d.title = v; }
   var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
