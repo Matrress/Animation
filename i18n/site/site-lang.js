@@ -1,0 +1,44 @@
+/* Divine DunlopDreams site language layer 1.0
+   The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
+   each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
+   English pages never load it. A text without a translation stays as it is. Logos, icons, the shop, products and the hero's own dictionary are left alone.
+   Built per language by i18n/tools/site.py, which fills __LANG__, __DICT__ (fingerprint: text), __BLOCKS__ (whole sentence: its pieces) __RULES__ (texts with numbers)
+   and __CSS__ (room for longer words). */
+(function (w, d) {
+  if (w.__ddSiteLang) return; w.__ddSiteLang = 1;
+  var L = '__LANG__', T = __DICT__, B = __BLOCKS__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
+  if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() !== L) return;
+  var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-ddh-t],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"],[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
+  var done = new WeakMap(), HOST = /^https?:\/\/(www\.)?divinedunlop\.com(?=\/|$|\?|#)/i, PRE = new RegExp('^/(' + L + '|report-abuse)(/|$|\\?)');
+  var NUM = /^[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*((kg|cm|mm|st|lb|ft|in|m)\b[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*)*$/;
+  /* legal pages keep one language, the original, until their reviewed translation is in the editor; only their links are followed */
+  var LEGAL = /terms|privacy|shipping|return|refund|legal/i.test(w.location.pathname);
+  function norm(t) { return t.replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+  function id(t) { for (var a = 0xdeadbeef, b = 0x41c6ce57, i = 0, c; i < t.length; i++) { c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); }
+  function find(t) { var v = norm(t), k, i, m; if (!/[A-Za-z]{2}/.test(v)) return null; k = id(v); if (T.hasOwnProperty(k)) return T[k]; if ((k = sentences(v)) != null) return k;
+    for (i = 0; i < R.length; i++) if ((m = R[i][0].exec(v))) return R[i][1].replace(/\$(\d)(!?)/g, function (x, n, tr) { var g = m[+n] || ''; return tr ? (find(g) || g) : g; }); return list(v); }
+  /* joined texts: sentences and lists are translated part by part, and only when every part is known */
+  function sentences(v) { var s = v.match(/[^.!?]+[.!?]+(?=\s|$)/g), o = [], i, x; if (!s || s.length < 2 || norm(s.join('')) !== v) return null; for (i = 0; i < s.length; i++) { if ((x = find(s[i])) == null) return null; o.push(x); } return o.join(' '); }
+  function list(v) { var s = /^(.+?)( [\u00b7+] )(.+)$/.exec(v), o; if (!s) return null; o = [s[1], s[3]].map(function (t) { var y = find(t); return y != null ? y : NUM.test(t) ? t : null; }); return o[0] != null && o[1] != null ? o[0] + s[2] + o[1] : null; }
+  function put(n, v) { var s = n.nodeValue, a = /^\s*/.exec(s)[0], z = /\s*$/.exec(s)[0], r = a + v + z; if (r !== s) n.nodeValue = r; done.set(n, r); }
+  function pieces(e) { var o = [], k = d.createTreeWalker(e, 4), n; while ((n = k.nextNode())) if (norm(n.nodeValue) && !n.parentElement.closest(e.closest('svg') ? 'script,style' : 'script,style,svg')) o.push(n); return o; }
+  /* in a drawing only its written labels are translated, never a logo or an icon */
+  function label(p) { return !p.closest('svg') || !!p.closest('text'); }
+  function text(n) { if (LEGAL || done.get(n) === n.nodeValue || !/[A-Za-z]{2}/.test(n.nodeValue)) return; var p = n.parentElement, e, i, P, b; if (!p || p.closest(SKIP) || !label(p)) return;
+    /* a sentence that is cut by bold words is translated as a whole where the dictionary has it so */
+    for (e = p, i = 0; e && i < 3 && e.childNodes.length < 14; e = e.parentElement, i++) { if (e.textContent.length > 700) break; b = B[id(norm(e.textContent))]; if (b) { P = pieces(e); if (P.length === b.length) { P.forEach(function (x, j) { put(x, b[j]); }); return; } } }
+    var v = find(n.nodeValue); if (v != null) put(n, v); }
+  var AT = ['alt', 'aria-label', 'placeholder', 'title', 'data-label', 'data-title'];
+  function attrs(e) { var i, v, t; if (e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]')) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
+    if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest('[class*="language"],[class*="lang-"]')) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
+  function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
+  function title() { var v = LEGAL ? null : find(d.title); if (v) d.title = v; }
+  var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
+  function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; d.head.appendChild(e); } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
+    new MutationObserver(function (M) { M.forEach(function (m) { if (m.type === 'childList') [].forEach.call(m.addedNodes, function (n) { q.push(n); }); else q.push(m.target); }); if (!busy && q.length) { busy = 1; Promise.resolve().then(flush); } }).observe(d.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'href'] });
+    /* sections that fit their lines to the width measure once more */
+    [60, 900, 2500].forEach(function (t) { setTimeout(function () { try { w.dispatchEvent(new Event('resize')); } catch (e) {} }, t); }); }
+  if (d.body && d.readyState !== 'loading') start(); else d.addEventListener('DOMContentLoaded', start);
+})(window, document);

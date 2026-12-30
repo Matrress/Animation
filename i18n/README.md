@@ -33,3 +33,11 @@ Unchanged products are skipped. For a changed one it lists in `pending.json` onl
 the same command builds the files, keeps each description within the shop's limit (`slim.py`) and lists them in `publish.json`.
 The command writes nothing to the shop: publishing stays a separate, checked step (media files first, then the descriptions and fields with their fingerprints),
 followed by `--record <ids>`. A new language is one more `<language>.json` in the private dictionary folder; the language also has to be enabled in the shop.
+
+## The Instant Site pages (home, quality, firmness and the rest)
+
+`site/site-lang.js` is one small layer for a whole language: it runs only on that language's pages, replaces every known English text of the code sections, follows what the calculators and pop-ups add later, keeps links inside the language, and leaves logos, the shop, the products, the hero's own dictionary and the legal pages alone. A text it does not know stays as it is.
+
+    python3 -I i18n/tools/site.py it <page texts.json ...> --out site-it.js
+
+The wording lives outside this repository (`translations/site/` in the private store): `site.<lang>.tsv` (text, wins over the shared dictionary), `site.<lang>.blocks.tsv` (sentences cut by bold words, pieces divided by `|`), `site.<lang>.rules.json` (firmness combinations, texts with numbers, wording repairs, room for longer words). The builder lists every text without a translation in `<out>.missing.json`. The finished file goes to the media server, and the site-wide code field of the Instant Site loads it with one line per language.
