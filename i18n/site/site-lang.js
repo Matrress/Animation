@@ -9,6 +9,9 @@
   var L = '__LANG__', T = __DICT__, B = __BLOCKS__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
   if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() !== L) return;
   var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-ddh-t],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"],[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
+  /* the shop's own area is left alone, except the collection guides: our code, shown inside it */
+  var GUIDE = '.ddc,.ddc-ov,[class^="ddc__"],[class*=" ddc__"]';
+  function off(e) { var s = e.closest(SKIP); return s && !(s.matches('.ec-store,.ecwid') && e.closest(GUIDE)); }
   var done = new WeakMap(), HOST = /^https?:\/\/(www\.)?divinedunlop\.com(?=\/|$|\?|#)/i, PRE = new RegExp('^/(' + L + '|report-abuse)(/|$|\\?)');
   var NUM = /^[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*((kg|cm|mm|st|lb|ft|in|m)\b[\d\s.,\u00d7\u2013+\u2032\u2033/\u00b3-]*)*$/;
   /* legal pages keep one language, the original, until their reviewed translation is in the editor; only their links are followed */
@@ -26,12 +29,12 @@
   function pieces(e) { var o = [], k = d.createTreeWalker(e, 4), n; while ((n = k.nextNode())) if (norm(n.nodeValue) && !n.parentElement.closest(e.closest('svg') ? 'script,style' : 'script,style,svg')) o.push(n); return o; }
   /* in a drawing only its written labels are translated, never a logo or an icon */
   function label(p) { return !p.closest('svg') || !!p.closest('text'); }
-  function text(n) { if (LEGAL || done.get(n) === n.nodeValue || !/[A-Za-z]{2}/.test(n.nodeValue)) return; var p = n.parentElement, e, i, P, b; if (!p || p.closest(SKIP) || !label(p)) return;
+  function text(n) { if (LEGAL || done.get(n) === n.nodeValue || !/[A-Za-z]{2}/.test(n.nodeValue)) return; var p = n.parentElement, e, i, P, b; if (!p || off(p) || !label(p)) return;
     /* a sentence that is cut by bold words is translated as a whole where the dictionary has it so */
     for (e = p, i = 0; e && i < 3 && e.childNodes.length < 14; e = e.parentElement, i++) { if (e.textContent.length > 700) break; b = B[id(norm(e.textContent))]; if (b) { P = pieces(e); if (P.length === b.length) { P.forEach(function (x, j) { put(x, b[j]); }); return; } } }
     var v = find(n.nodeValue); if (v != null) put(n, v); }
   var AT = ['alt', 'aria-label', 'placeholder', 'title', 'data-label', 'data-title'];
-  function attrs(e) { var i, v, t; if (e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]')) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
+  function attrs(e) { var i, v, t; var x = e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]'); if (x && !(x.matches('.ec-store') && e.closest(GUIDE))) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
     if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest('[class*="language"],[class*="lang-"]')) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
   function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
   function title() { var v = LEGAL ? null : find(d.title); if (v) d.title = v; }

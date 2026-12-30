@@ -19,6 +19,17 @@ Owner's decision of 30 December 2026: once a day around noon, and at once whenev
 
 **An Instant Site page:** fetch the public page, render it with `i18n/test/site.cjs`, add the missing wording to `site/site.it.tsv`, build with `i18n/tools/site.py`, publish the new file the same way, and give the owner the new loader line. The page stays as it was until he pastes it and presses Publish.
 
+### Collection pages (the two buying guides)
+
+Same dictionary, same route, every language. The guide is the category's description:
+
+    node i18n/tools/category.mjs <english.html> <store>/translations/<lang>.json <lang> <out.html> <store>/translations/category.<lang>.json
+
+`category.<lang>.json` holds the few words that mean something else there (the buttons). Exit code 2 means lines are
+missing (listed in `<out>.missing.json`): translate them first. Write `<out.html>` with a staged upload,
+`entity=category`, field `descriptionTranslated` (`product_id` = category ID, confirmation `APPLY_CATEGORY_<id>_<LANG>`).
+The guide's popups are drawn by its script; their lines are translated by the Instant Site layer (`site.<lang>.tsv`).
+
 ## 3. Finish
 Run `changed.py ... --record`, commit the private store and push. Tell the owner in Bulgarian, in a few lines: what changed, what was written, what he has to do.
 
