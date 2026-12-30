@@ -23,6 +23,7 @@ Owner's decision of 30 December 2026: once a day around noon, and at once whenev
 Run `changed.py ... --record`, commit the private store and push. Tell the owner in Bulgarian, in a few lines: what changed, what was written, what he has to do.
 
 ## Rules
+- **Law of 30 December 2026 (the owner's words):** when he says there is a change, it is made in every active language at once, without asking him. Only switched-on languages are written (Italian now). Instant Site editor items (announcement bar, page texts) cannot be written by the tools: prepare the text in every active language and tell him where to paste it.
 - Write translated fields only. Never the English text, prices, stock, shipping, tax, payment or BORICA.
 - Bulgarian and Croatian are not switched on; Polish and Czech are left out.
 - "Organic" only in product titles; cover cotton is "Organic Cotton" (cotone biologico), wool "Natural Wool" (lana naturale), everything else "Natural".
