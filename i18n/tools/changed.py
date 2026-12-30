@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The cheap first step of the bridge: did any English text change since the last synchronisation?
+Product cards in "related products" are left out: the shop shuffles them, and every product has its own page here.
 Reads only the public pages (no shop access, no sign-in). Prices, stock and reviews do not count.
 
   python3 -I i18n/tools/changed.py <state.json> [--record]
@@ -14,15 +15,15 @@ VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'met
 MONEY = re.compile(r'\(?\s*[+\u2212-]?\s*(£|€|\$)\s?[\d\s.,]+\)?')
 
 PARTS = re.compile(r'(^| )(product-details__description|product-details-module__title|product-details__product-title|details-product-option__title|'
-                   r'form-control__inline-label|form-control__select|product-details__subtitle|ec-page-title|grid__description|grid-product__title)( |$)')
+                   r'form-control__inline-label|form-control__select|product-details__subtitle|ec-page-title|grid__description)( |$)')
 
 class Page(HTMLParser):
     """Collects the words, pictures and program files of the parts that are translated."""
     def __init__(self):
         super().__init__(convert_charrefs=True); self.out = []; self.stack = []; self.on = 0; self.title = 0
     def wanted(self, a):
-        """A code section of a page, a product's own texts, or a collection's heading and description."""
-        return (a.get('id') or '').startswith('tile-custom') or bool(PARTS.search(a.get('class') or ''))
+        """A code section of a page, the announcement bar, a product's own texts, or a collection's heading and description."""
+        return (a.get('id') or '').startswith(('tile-custom', 'tile-announcement')) or bool(PARTS.search(a.get('class') or ''))
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == 'title': self.title = 1
