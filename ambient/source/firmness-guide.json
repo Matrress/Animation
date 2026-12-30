@@ -1,0 +1,11 @@
+{
+ "verified": true,
+ "confirmed": "24 Dec 2026, owner: use the kilograms set in Botanic",
+ "ranges_kg": {
+  "Soft": "up to 48",
+  "Medium": "49-83",
+  "Firm": "84-114",
+  "Extra Firm": "115 and over"
+ },
+ "note": "The recommendation is by this table alone (src/content.mjs, firmness.max). Botanic's older height-and-weight calculator is not used: at 100 to 114 kg it answers Extra Firm while its own card says Firm. Ambient's shop options carry the same table since 24 Dec 2026."
+}

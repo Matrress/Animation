@@ -1,0 +1,258 @@
+{
+ "botanic": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "K": [
+   "inside-2de5650b47c4095088e5.webp",
+   1200,
+   592
+  ],
+  "L21.5": [
+   "inside-4e3fb553ea735e84bd95.webp",
+   1200,
+   589
+  ],
+  "F21.5": [
+   "inside-902dbb0d086a5c47fb71.webp",
+   1200,
+   589
+  ]
+ },
+ "ambient": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "K": [
+   "inside-4674682f73c560aa2ecf.webp",
+   1200,
+   568
+  ],
+  "L17.5": [
+   "inside-68b8ef855b2b263c434a.webp",
+   1200,
+   565
+  ],
+  "F17.5": [
+   "inside-9753e86014258836adc4.webp",
+   1200,
+   565
+  ]
+ },
+ "bio-comfort": {
+  "U": [
+   "inside-2fe653dedaa7050616f6.webp",
+   1200,
+   478
+  ],
+  "S": [
+   "inside-8ffd0aed78be3fa85a72.webp",
+   1200,
+   478
+  ],
+  "K": [
+   "inside-2e84193e3b3d22949ac8.webp",
+   1200,
+   568
+  ],
+  "L20.5": [
+   "inside-53bd2ba73561106cdff5.webp",
+   1200,
+   583
+  ],
+  "F20.5": [
+   "inside-736e25b61a18619730b4.webp",
+   1200,
+   583
+  ]
+ },
+ "bio-comfort-dual-plush": {
+  "U": [
+   "inside-2fe653dedaa7050616f6.webp",
+   1200,
+   478
+  ],
+  "T": [
+   "inside-ed6e788bd041a8d270ef.webp",
+   1200,
+   496
+  ],
+  "K": [
+   "inside-2e84193e3b3d22949ac8.webp",
+   1200,
+   568
+  ],
+  "L5.5": [
+   "inside-a6fd5ec6dce743b0b71f.webp",
+   1200,
+   493
+  ],
+  "F5.5": [
+   "inside-e62ee558ad3e12577eea.webp",
+   1200,
+   493
+  ],
+  "L17.5": [
+   "inside-2df3b84d5fcbea7f2234.webp",
+   1200,
+   565
+  ],
+  "F17.5": [
+   "inside-71c75a55ced357e827d5.webp",
+   1200,
+   565
+  ]
+ },
+ "orthopaedic": {
+  "U": [
+   "inside-335913ceacd3e72a06ce.webp",
+   1200,
+   478
+  ],
+  "X4": [
+   "inside-7f13bf3d2432b8dde64b.webp",
+   1200,
+   484
+  ],
+  "X3": [
+   "inside-8ffd0aed78be3fa85a72.webp",
+   1200,
+   478
+  ],
+  "X6": [
+   "inside-ed6e788bd041a8d270ef.webp",
+   1200,
+   496
+  ],
+  "X9": [
+   "inside-948fdffd37e797a9442f.webp",
+   1200,
+   514
+  ],
+  "X8": [
+   "inside-8b1a7579d8af8b5168cf.webp",
+   1200,
+   508
+  ],
+  "C5": [
+   "inside-815f01d4ac88cad4e86b.webp",
+   1200,
+   490
+  ],
+  "C3": [
+   "inside-6d9ae78152aef94633a9.webp",
+   1200,
+   478
+  ],
+  "L14.5": [
+   "inside-9bcaba163199342ffb88.webp",
+   1200,
+   547
+  ],
+  "F14.5": [
+   "inside-3be9dedabbc378cdd0bb.webp",
+   1200,
+   547
+  ],
+  "L17.5": [
+   "inside-d5e2da0c16d3d1e1fa3d.webp",
+   1200,
+   565
+  ],
+  "F17.5": [
+   "inside-ce760de2e6e0c9750038.webp",
+   1200,
+   565
+  ],
+  "L22.5": [
+   "inside-275b5b8f1e1691550cc2.webp",
+   1200,
+   595
+  ],
+  "F22.5": [
+   "inside-c1b901fb113aa92f489a.webp",
+   1200,
+   595
+  ]
+ },
+ "bio-support-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L7.5": [
+   "inside-c9d4979dfd05d0ceb23b.webp",
+   1200,
+   505
+  ],
+  "F7.5": [
+   "inside-665ea561c943850d1c9d.webp",
+   1200,
+   505
+  ],
+  "K": [
+   "inside-6ca0a94ff8f8daa92ca1.webp",
+   1200,
+   508
+  ]
+ },
+ "bio-support-dual-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L9.5": [
+   "inside-2435a0f7c14cd1f521a4.webp",
+   1200,
+   517
+  ],
+  "F9.5": [
+   "inside-50988e33cbaf18d98662.webp",
+   1200,
+   517
+  ],
+  "K": [
+   "inside-c103ca33898e2be489b4.webp",
+   1200,
+   490
+  ],
+  "B": [
+   "inside-c103ca33898e2be489b4.webp",
+   1200,
+   490
+  ]
+ },
+ "partners-topper": {
+  "U": [
+   "inside-fa674ad86b14fb0d81fe.webp",
+   1200,
+   478
+  ],
+  "L9.5": [
+   "inside-2435a0f7c14cd1f521a4.webp",
+   1200,
+   517
+  ],
+  "F9.5": [
+   "inside-50988e33cbaf18d98662.webp",
+   1200,
+   517
+  ],
+  "S": [
+   "inside-38610e2f70fdd3d7641a.webp",
+   1200,
+   472
+  ],
+  "K": [
+   "inside-53865235559f773314e4.webp",
+   1200,
+   508
+  ]
+ }
+}

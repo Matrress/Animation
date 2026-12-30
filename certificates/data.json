@@ -1,0 +1,24 @@
+{
+ "title": "Quality & Certificates",
+ "sub": "One quality standard. Individual product identity.",
+ "statement": { "title": "Made in Europe, for Europe", "text": "A **chain of European manufacturers**, certified for the European market, with European laboratories, European standards and European customers.", "goal": "Every process serves one thing: a **100% Natural Latex {thing}**.", "note": "The latex milk comes from Indonesia." },
+ "highlight": { "title": "Baby-Safe Certified Materials", "text": "Tested to the strictest OEKO-TEX STANDARD 100 Product Class I requirements for materials intended for babies and young children.", "note": "Part of OEKO-TEX Product Class I, not a separate certificate." },
+ "categories": [
+  { "name": "Material Purity & Safety", "records": [
+   ["OEKO-TEX STANDARD 100", "Tested for harmful substances."],
+   ["OEKO-TEX Product Class I", "The strictest requirements for materials intended for babies and young children."],
+   ["ECO-Institut", "German laboratory verification for purity and low emissions."]] },
+  { "name": "Independent Laboratory Verification", "records": [
+   ["Hohenstein", "Independent European textile testing and quality assurance."],
+   ["Intertek", "Independent material testing and quality verification."],
+   ["Control Union", "Latex foam composition verification and analytical documentation."],
+   ["Tun Foam Quality Research Centre, UK", "Specialist foam material testing and research documentation."]] },
+  { "name": "Manufacturing & Environmental Standards", "records": [
+   ["ISO 9001", "Quality management across production."],
+   ["ISO 14001", "Environmental management standards."],
+   ["OHSAS / ISO 45001", "Occupational health and safety management."],
+   ["Global Recycled Standard", "Recycled material verification, supply-chain sustainability and traceability."]] },
+  { "name": "Production Technology & Monitoring", "records": [
+   ["Siemens Monitoring", "Automated production monitoring and process consistency."]] }
+ ]
+}

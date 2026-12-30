@@ -1,0 +1,7 @@
+/* With no translations the language build must be the live English again, letter for letter, apart from the option dictionary and the listed patches: node i18n/test/identity.mjs <input folder> <build with an empty dictionary> */
+import fs from 'node:fs'; import path from 'node:path'; import { patched, unmark } from '../tools/patches.mjs'; import { part } from '../tools/extract.mjs';
+const [, , A, B] = process.argv, r = JSON.parse(fs.readFileSync(path.join(B, 'report.json'), 'utf8')); let bad = 0;
+for (const [a, b] of Object.entries(r.files)) { const x = unmark(patched(fs.readFileSync(path.join(A, a), 'utf8'), part(a), r.lang)); let y = fs.readFileSync(path.join(B, b), 'utf8'); y = y.slice(y.indexOf('})(window,document);\n') + 21);
+  for (let i; (i = y.indexOf('__ddEn(')) >= 0;) { let d = 1, j = i + 7, q = null; for (; d; j++) { const c = y[j]; if (q) { if (c === '\\') j++; else if (c === q) q = null; } else if (c === '"' || c === "'") q = c; else if (c === '(') d++; else if (c === ')') d--; } y = y.slice(0, i) + y.slice(i + 7, j - 1) + y.slice(j); }
+  if (x !== y) bad++; console.log(part(a), x === y ? 'identical' : 'DIFFERS'); }
+let d = fs.readFileSync(path.join(B, 'description.html'), 'utf8'); for (const [a, b] of Object.entries(r.files)) d = d.split(b).join(a); const same = d === JSON.parse(fs.readFileSync(path.join(A, 'product.json'), 'utf8')).description; if (!same) bad++; console.log('description', same ? 'identical' : 'DIFFERS'); process.exit(bad ? 1 : 0);

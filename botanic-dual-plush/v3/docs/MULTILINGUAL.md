@@ -1,5 +1,8 @@
 # Multilingual readiness (Ecwid, 14 languages)
 
+> 27 December 2026: the working tools and the current English master are in [`/i18n`](../../../i18n/README.md) and serve every model.
+> `v3/i18n` and `v3/tools/i18n-extract.mjs` are the first draft of 17 December, kept as a record. The rules below still stand.
+
 Status 16 December 2026. English is the master and the only public language.
 No Ecwid storefront language has been enabled, no translated listing has been
 published, and no unreleased language resource is public.

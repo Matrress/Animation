@@ -1,0 +1,27 @@
+# One catalogue, 14 languages: the shared tools
+
+One English program, one small dictionary per language. No model is ever programmed again for a language.
+This repository is public: **translations are never committed here**. They live in a private folder, one `<language>.json` per model (`{ "<fingerprint>": "translation" }`).
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `node i18n/tools/extract.mjs <model> <input> [private folder]` | Reads the finished live files, writes `i18n/en/<model>.json`: every readable piece once, with a fingerprint. A changed English sentence gets a new fingerprint, so only that sentence is asked for again, in every language. |
+| 2 | `node i18n/tools/build.mjs <input> <translations.json> <lang> <out>` | The program files, the description with its pointer, the shop's fields and a preview record. Refuses a translation with a changed number, unit, mark or protected name. A missing piece stays English and is counted; a release needs zero. |
+| 3 | `bash i18n/tools/preview.sh <out> <preview>` | The simulated shop, computer and phone. |
+| 4 | `node i18n/test/parity.cjs <preview en> <preview xx>` | The same clicks must give the same choices, prices and bag. |
+| 5 | `node i18n/test/screens.cjs <preview en> <preview xx> <pictures>` | 1440, 1112, 834 and 390 px: cut-off or overlapping text that the English does not have. |
+
+`<input>` holds `product.json` (the shop's record with its description) and the files the description's pointer names.
+`node i18n/tools/build.mjs <input> --pseudo xx <out>` makes a test language about 30% longer than English. `i18n/test/identity.mjs` proves that a build without translations is the live English again.
+Setup: `npm install` in `i18n/`.
+
+## How the options stay recognised
+
+Ecwid shows option names and choices in the page's language, while the program tested them in English. Every such test now reads the text through one dictionary made from the very texts that go to the shop. Ecwid's own words ("Please choose", "Add to Bag") are known by their place, not by their wording. The canonical English names and choices in the shop do not change.
+
+## Known limits
+
+- Texts inside pictures and films are not translated by these tools.
+- The ribbon has no language field in the bridge; `report.json` gives its text to set by hand.
+- Long words need care: the hero title can push the film buttons under the dark band, and the top menu has little room. Check every language with `screens.cjs` (it also reports covered buttons) and shorten the words, not the layout. Swedish and Italian for Botanic Original are settled this way (27 December).
+- Verified so far on Botanic Original only, in Chromium, in the simulated shop.

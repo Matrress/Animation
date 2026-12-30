@@ -1,0 +1,196 @@
+{
+ "note": "The live options of the shop, read on 26 Dec 2026 (read only).",
+ "id": 644988233,
+ "name": "BIO SUPPORT DUAL 100% Organic Latex Topper",
+ "price": 0,
+ "options": [
+  {
+   "name": "SIZE",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "Small Single 75x190 cm. / 29.5” x 74.8”",
+     "priceModifier": 355,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Special Single 75x200 cm.",
+     "priceModifier": 363,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Special Single 80x200 cm.",
+     "priceModifier": 370,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Single 90x190 cm / 35.4” x 74.8”",
+     "priceModifier": 377,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Single 90x200 cm.",
+     "priceModifier": 387,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Large Single 100x200 cm.",
+     "priceModifier": 427,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Small Double 120x190 cm. / 47.2” x 74.8”",
+     "priceModifier": 499,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Special Small Double 120x200 cm.",
+     "priceModifier": 507,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK Double 135x190 cm. / 53.1” x 74.8”",
+     "priceModifier": 508,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Compact Double – 140×190 cm",
+     "priceModifier": 555,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro Double 140x200 cm.",
+     "priceModifier": 563,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "UK King 150x200 cm. /  59.1” x 78.7”",
+     "priceModifier": 567,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "King Long – 150×210 cm",
+     "priceModifier": 577,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King 160x200 cm. / 63.0” x 78.7”",
+     "priceModifier": 588,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King Long – 160×210 cm",
+     "priceModifier": 593,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Euro King XL – 160×220 cm",
+     "priceModifier": 597,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King 180x200 cm./70.9” x 78.7”",
+     "priceModifier": 598,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King Long – 180×210 cm",
+     "priceModifier": 639,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Super King XL – 180×220 cm",
+     "priceModifier": 698,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor 200x200 cm. / 78.7” x 78.7”",
+     "priceModifier": 728,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor Long – 200×210 cm",
+     "priceModifier": 738,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Emperor XL – 200×220 cm",
+     "priceModifier": 750,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "For Custom Size CONTACT US",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "DEPTH",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "H-10 cm. 3.94 in.",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H- 12 cm. 4.72 in.",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "H- 14 cm. 5.51 in.",
+     "priceModifier": 156,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "FIRMNESS",
+   "type": "SIZE",
+   "required": true,
+   "choices": [
+    {
+     "text": "Base Layer MEDIUM -Top Layer SOFT",
+     "priceModifier": 0,
+     "priceModifierType": "PERCENT"
+    },
+    {
+     "text": "Base Layer FIRM - Top Layer MEDIUM",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  },
+  {
+   "name": "COVERS",
+   "type": "SELECT",
+   "required": true,
+   "choices": [
+    {
+     "text": "100% Natural Cotton",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "100% Natural Cotton Other Side 100% Natural Wool",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Combination Aloe Vera &Cotton & Viscose",
+     "priceModifier": 0,
+     "priceModifierType": "ABSOLUTE"
+    },
+    {
+     "text": "Cashmere with Silver Ions",
+     "priceModifier": 77,
+     "priceModifierType": "ABSOLUTE"
+    }
+   ]
+  }
+ ]
+}
