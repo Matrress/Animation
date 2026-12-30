@@ -25,3 +25,11 @@ Ecwid shows option names and choices in the page's language, while the program t
 - The ribbon has no language field in the bridge; `report.json` gives its text to set by hand.
 - Long words need care: the hero title can push the film buttons under the dark band, and the top menu has little room. Check every language with `screens.cjs` (it also reports covered buttons) and shorten the words, not the layout. Swedish and Italian for Botanic Original are settled this way (27 December).
 - Verified so far on Botanic Original only, in Chromium, in the simulated shop.
+
+## The bridge: keeping every language up to date
+
+`python3 -I i18n/tools/sync.py <reads> <dictionaries> <work>` compares the newest read of every product with what each language was last published from.
+Unchanged products are skipped. For a changed one it lists in `pending.json` only the sentences a language lacks. Once they are in the dictionary,
+the same command builds the files, keeps each description within the shop's limit (`slim.py`) and lists them in `publish.json`.
+The command writes nothing to the shop: publishing stays a separate, checked step (media files first, then the descriptions and fields with their fingerprints),
+followed by `--record <ids>`. A new language is one more `<language>.json` in the private dictionary folder; the language also has to be enabled in the shop.
