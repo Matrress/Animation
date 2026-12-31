@@ -1,4 +1,4 @@
-/* Divine DunlopDreams site language layer 1.2
+/* Divine DunlopDreams site language layer 1.3
    The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
    each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
    English pages never load it. A text without a translation stays as it is. Logos, icons, the shop and products are left alone.
@@ -8,7 +8,7 @@
   if (w.__ddSiteLang) return; w.__ddSiteLang = 1;
   var L = '__LANG__', T = __DICT__, B = __BLOCKS__, S = __SEO__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
   if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() !== L) return;
-  var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"],[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
+  var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"]:not(p.ddb-line),[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
   /* the shop's own area is left alone, except the collection guides: our code, shown inside it */
   var GUIDE = '.ddc,.ddc-ov,[class^="ddc__"],[class*=" ddc__"]';
   function off(e) { var s = e.closest(SKIP); return s && !(s.matches('.ec-store,.ecwid') && e.closest(GUIDE)); }

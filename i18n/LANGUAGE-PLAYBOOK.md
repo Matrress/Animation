@@ -22,18 +22,27 @@ Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field hol
 | legal | five legal pages | the owner, from the prepared pages |
 
 ## The route
+Customers see a language only when it is whole: everything is prepared and tested while the language is still switched off.
 
-1. **Is it allowed and switched on?** Check the live address `/L/`. If it does not answer, the owner switches the language on in Ecwid. Nothing is written for a language that is off.
+**Prepare (nothing touches the shop)**
+1. **`state L preparing`** in `languages.json`. The daily synchronisation leaves such a language alone.
 2. **Profile.** Copy `i18n/languages/profile.template.json` to `S/profiles/L.json` and fill it: address, firmness words, terms, words people really search. Everything after it follows these words.
-3. **`status`** says what is missing, part by part. **`pack L work.tsv`** writes one file with every missing text once: place, greatest length, English, Italian, empty column. `--module` and `--limit` cut it into pieces.
-4. **Translate** by meaning: the English says what is meant, the Italian shows how it was solved in that place, the profile gives the words. A file from the owner may come as it is: TSV, CSV or JSON, by our `id` or by the English text.
+3. **`status`** says what is missing, part by part. **`pack L work.tsv`** writes one file with every missing text once: place, greatest length, English, Italian, empty column. The most used texts come first. `--module`, `--product <id>`, `--limit` and `--split <words>` cut it into pieces.
+4. **Translate** by meaning: the English says what is meant, the Italian shows how it was solved in that place, the profile gives the words. The column `max` matters: it also holds the 103 places where the rehearsal showed that a longer word does not fit. A file from the owner may come as it is: TSV, CSV or JSON, by our `id` or by the English text.
 5. **`take L file --dry`**, then without `--dry`. Each text is checked and filed where it belongs, repeated texts everywhere at once. Refused ones are in `file.report.json` with the reason: correct them there and take them again until `status` is complete.
-6. **`audit L`**: zero faults. Read the "look" list once.
-7. **Build**: products with `sync.py`, guides with `category.mjs`, pages with `site.py ... --store S` (see `BRIDGE.md`). Every model passes the gate `models.py ... --lang L` (see `COMPATIBILITY.md`). Then `test/screens.cjs` and `test/site.cjs` at 1440, 1112, 834 and 390 px. A word that does not fit is shortened; the design is not changed.
-8. **Publish** in this order: media files, products, collections (each with a fresh fingerprint and its backup), then the pages: `release L <layer.js> <bridge repo>` once for the layer, once more for the pointer. The loader in the shop is the same for every language and is pasted only once.
-9. **The owner's part, in one message:** `editor L sheet.html` (every text with a copy button) and the legal pages. He pastes and presses Publish.
-10. **`verify L`** reads every address of the live site map: language, canonical, hreflang, titles, descriptions, English leftovers, links out of the language. Only then is it reported as live. Finish with one bag and checkout look up to the order summary; BORICA is never touched.
-11. **Record** (`sync.py --record`, `changed.py --record`), commit the store, correct `BRIDGE.md` and the memory notes. From then on the daily synchronisation keeps the language up to date with the others.
+6. **`python3 -I i18n/tools/prepare.py S L <reads> <work>`**, the one command that decides: texts, guides, all 17 models with the same clicks, the pages at 1440 and 390 px, the layout on four screens. It ends with `READY` or with a list of what to correct (`--quick` leaves the layout out). A word that does not fit is shortened; the design is not changed. Nothing goes on before `READY`.
+7. **Program files and the page layer** go to the media server now (`sync.py ... --lang L`, `jobs.py`, `release L`). No page names them yet, so nobody sees them. Prepare `editor L sheet.html` and the legal pages for the owner.
+
+**Open (within one sitting)**
+
+8. The owner switches the language on in Ecwid. Ecwid keeps translated values only from then on, and until they are written the pages show English.
+9. Write at once: products, collections, search texts, each with its backup. One read of each product is enough: `snapshot_sha256` of `ecwid_get_product` covers the English only and does not move when a translation is written. The value that a write returns (`snapshot_after_sha256`) is another fingerprint and is refused here.
+10. The owner pastes the prepared sheet and the legal pages and presses Publish.
+11. **`verify L`** reads every address of the live site map: language, canonical, hreflang, titles, descriptions, English leftovers, links out of the language. Finish with one bag and checkout look up to the order summary; BORICA is never touched.
+12. **`state L live`** (refused while anything is missing or the shop does not answer), `sync.py --record`, `changed.py --record`, commit the store, correct `BRIDGE.md` and the memory notes. From then on the daily synchronisation keeps the language up to date with the others.
+
+## The rehearsal: finding faults before a language exists
+`python3 -I i18n/tools/rehearse.py S <reads> <work> long|letters` invents a language and sends it through the whole route. `letters` writes Greek letters and lists every text that no dictionary reaches; `long` makes the words a third longer and writes `tight.json`, the greatest length for each narrow place. Run both after a new model, a new page or a change of the tools; copy `tight.json` into the store. They need no translation and never touch the shop.
 
 ## Questions already answered: do not ask again
 
@@ -67,6 +76,12 @@ Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field hol
 | Small words ("sizes", "photos") stayed English in all models | The builder knows a visible word by its place; `models.py` proves it with a made-up language |
 | A page looked changed though nothing was | The detector believes only repeated reads |
 | Search titles too long | 60 characters are refused above, 155 for descriptions are shown |
+| Sizes stopped matching when `x` or `cm` was written in another alphabet | `check.mjs` refuses it |
+| Baby showed the wrong heights: the program looks for "Junior" in the size | The beginning of a known choice is recognised too |
+| Pieces of code were offered for translation | `rules.mjs` leaves them out |
+| Long words were met one language at a time | `rehearse.py long`: known in advance as greatest lengths |
+| One line of the first page stayed English: its class resembles the chat's | The layer knows it by its place; `rehearse.py letters` lists such lines |
+| A language would have been open and empty while it was translated | Prepared whole first, switched on last |
 | Every correction needed a new paste in the editor | One loader with a pointer: paste once |
 | The first section spoke formally, the rest informally | `hero` in `site.L.rules.json` repairs it. That section knows de, sv, fr, es, pt, el, fi, it by itself; for another language add its English texts to `hero` |
 

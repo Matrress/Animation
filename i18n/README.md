@@ -1,6 +1,6 @@
 # One catalogue, 14 languages: the shared tools
 
-**A new language starts in [LANGUAGE-PLAYBOOK.md](LANGUAGE-PLAYBOOK.md)**: one route and one command, `tools/lang.py`. [COMPATIBILITY.md](COMPATIBILITY.md) holds the rules that keep models, pages and languages one system. This page describes the single tools it uses.
+**A new language starts in [LANGUAGE-PLAYBOOK.md](LANGUAGE-PLAYBOOK.md)**: one route and one command, `tools/lang.py`; `tools/prepare.py` says whether a language is ready and `tools/rehearse.py` tests the whole route with an invented one. [COMPATIBILITY.md](COMPATIBILITY.md) holds the rules that keep models, pages and languages one system. This page describes the single tools it uses.
 
 One English program, one small dictionary per language. No model is ever programmed again for a language.
 This repository is public: **translations are never committed here**. They live in a private folder, one `<language>.json` per model (`{ "<fingerprint>": "translation" }`).
@@ -26,7 +26,7 @@ Ecwid shows option names and choices in the page's language, while the program t
 - Texts inside pictures and films are not translated by these tools.
 - The ribbon has no language field in the bridge; `report.json` gives its text to set by hand.
 - Long words need care: the hero title can push the film buttons under the dark band, and the top menu has little room. Check every language with `screens.cjs` (it also reports covered buttons) and shorten the words, not the layout. Swedish and Italian for Botanic Original are settled this way (27 December).
-- Verified so far on Botanic Original only, in Chromium, in the simulated shop.
+- Verified on all 17 models in Chromium, in the simulated shop, and in Italian on the live pages (31 December 2026).
 
 ## The bridge: keeping every language up to date
 

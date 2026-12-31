@@ -3,6 +3,8 @@
 
   python3 -I i18n/tools/lang.py <store> status  <lang>                     what the language has and lacks, module by module
   python3 -I i18n/tools/lang.py <store> pack    <lang> <out.tsv> [--module m] [--limit n]   the work file: every text still to translate
+                                                                           --product id,id = only what these models show; --split n = files of about n words
+  python3 -I i18n/tools/lang.py <store> state   <lang> <preparing|live>    a language counts as live only when it is complete, without faults and open in the shop
   python3 -I i18n/tools/lang.py <store> take    <lang> <file> [--dry]     checks a returned file (TSV, CSV or JSON) and files each text where it belongs
   python3 -I i18n/tools/lang.py <store> audit   <lang>                     checks everything already stored
   python3 -I i18n/tools/lang.py <store> editor  <lang> <out.html>          the sheet for the few places only the shop's editor can fill
@@ -38,6 +40,14 @@ class Store:
         E, Tb, Tl = load(s.r / 'en.json'), load(s.f('products', BASE)), load(s.f('products', lang)); shop = load(s.r / 'shop.json')
         for k, en in E.items():
             kind = shop.get(k, ''); add('shop' if kind else 'products', k, en, Tb.get(k), Tl.get(k), kind or 'text', TITLE if kind == 'seo title' else DESC if kind == 'seo description' else None)
+        uses = load(s.r / 'uses.json')                                        # a text no model, page or guide shows any more is not translated again
+        if uses:
+            on = {k for v in uses.values() for k in v}
+            for k in [k for k, v in out.items() if v['module'] == 'products' and k.split(':', 1)[1] not in on]: del out[k]
+        tight = load(s.r / 'tight.json')                                      # places of the design where a longer word does not fit (found by rehearse.py)
+        for k, n in tight.items():
+            for m in ('products', 'shop'):
+                if f'{m}:{k}' in out and not out[f'{m}:{k}']['max']: out[f'{m}:{k}'].update(max=n, tight=True)
         cats = load(s.r / 'categories.json')
         for i, c in cats.items():
             for fld, en in c['en'].items(): add('shop', f'category.{i}.{fld}', en, c.get(BASE, {}).get(fld), c.get(lang, {}).get(fld), 'collection ' + fld, {'seoTitle': TITLE, 'seoDescription': DESC}.get(fld))
@@ -113,14 +123,17 @@ def judge(st, lang, texts, items):
         if f and m != 'seo' and not k.startswith('shop:category.'):
             (bad if strict else warn)[k] = f
         if '\t' in t or '\n' in t: bad[k] = 'a tab or a line break inside'
-        if i['max'] and len(t) > i['max']: (bad if 'itle' in i['kind'] else warn)[k] = f"{len(t)} characters, at most {i['max']}"
+        if i.get('tight') and len(t) > i['max']: warn[k] = f"{len(t)} characters in a tight place, {i['max']} fit for certain: look at the pictures"
+        elif i['max'] and len(t) > i['max']: (bad if 'itle' in i['kind'] else warn)[k] = f"{len(t)} characters, at most {i['max']}"
         elif i['base'] and len(en) <= 28 and m in ('site', 'products', 'category') and len(t) > max(len(en), len(i['base'])) * 1.25 + 3: warn[k] = f"long for its place: {len(t)}, Italian {len(i['base'])}"
+        for x, y in {**P.get('terms', {}), **P.get('firmness', {})}.items():
+            if norm(en).lower() == x.lower() and y and norm(t).lower() != y.lower() and lang != BASE: warn[k] = f'the profile says "{y}"'
         for w, why in P.get('avoid', {}).items():
             if re.search(w, t, re.I): warn[k] = f'"{w}": {why}'
         o = P.get('organic')
         if o and m != 'legal':
             if re.search(o, t, re.I) and not re.search(r'organic|bio\b|certif', en, re.I): bad[k] = 'says "organic" where the English does not'
-        if m != 'legal' and norm(t) == norm(en) and i['base'] and norm(i['base']) != norm(en): warn[k] = 'still the English'
+        if m != 'legal' and norm(t) == norm(en) and i['base'] and norm(i['base']) != norm(en) and not re.search(r'\d ?[x×] ?\d', en): warn[k] = 'still the English'
     # the shop shows the English search title again when the translated one equals the name
     for i in load(st.r / 'categories.json'):
         n, t = (texts.get(f'shop:category.{i}.{x}') or (items[f'shop:category.{i}.{x}']['have'] if f'shop:category.{i}.{x}' in items else None) for x in ('name', 'seoTitle'))
@@ -145,18 +158,38 @@ def status(st, lang):
         print(f'  {m:9} {have:6} of {len(x):6}' + (f'   missing {len(x) - have} texts, {w} words' if have < len(x) else '   complete'))
     print(f'  together {total - todo} of {total}'); return todo
 
-def pack(st, lang, out, module=None, limit=None):
-    it = st.items(lang); seen, rows = {}, []
+def languages(st): return load(st.r / 'languages.json')
+def state(st, lang, new):
+    A = languages(st); assert new in ('preparing', 'live'), 'preparing or live'
+    if new == 'live':
+        if status(st, lang) or not audit(st, lang): print('not live: texts are missing or faulty'); return False
+        u = urllib.request.urlopen(urllib.request.Request(f'{SITE}/{lang}/quality', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).geturl()
+        if f'/{lang}/' not in u: print('not live: the shop does not open', lang, 'yet'); return False
+    A[lang] = {**A.get(lang, {}), 'state': new}; save(st.r / 'languages.json', A); print(lang, new); return True
+
+def pack(st, lang, out, module=None, limit=None, product=None, split=None):
+    it = st.items(lang); seen, rows = {}, []; uses = load(st.r / 'uses.json'); often = {}
+    for v in uses.values():
+        for k in v: often[k] = often.get(k, 0) + 1
+    only = {k for i in product.split(',') for k in uses[i]} if product else None
+    it = dict(sorted(it.items(), key=lambda x: -often.get(x[0].split(':', 1)[1], 0)))      # what most models share comes first
     for m in ORDER:
         if module and m != module: continue
         for k, v in it.items():
-            if v['module'] != m or v['have'] is not None: continue
+            if v['module'] != m or v['have'] is not None or (only is not None and k.split(':', 1)[1] not in only): continue
             t = (norm(v['en']), v['base'])
             if t in seen: continue                                            # the same words with the same Italian are asked for once
             seen[t] = k; rows.append([k, v['kind'], v['max'] or '', v['en'].replace('\t', ' ').replace('\n', ' '), (v['base'] or '').replace('\t', ' ').replace('\n', ' '), ''])
     rows = rows[:limit]
-    with open(out, 'w', encoding='utf-8', newline='') as f: f.write('\t'.join(['id', 'place', 'max', 'english', 'italian', lang]) + '\n' + ''.join('\t'.join(map(str, r)) + '\n' for r in rows))
-    print(f'{len(rows)} texts, {sum(len(r[3].split()) for r in rows)} words -> {out}')
+    parts, n = [[]], 0
+    for r in rows:
+        w = len(r[3].split())
+        if split and n and n + w > split: parts.append([]); n = 0
+        parts[-1].append(r); n += w
+    for i, x in enumerate(parts, 1):
+        p = out if len(parts) == 1 else re.sub(r'(\.\w+)?$', lambda m: f'.{i:02d}' + (m[1] or ''), out, count=1)
+        with open(p, 'w', encoding='utf-8', newline='') as f: f.write('\t'.join(['id', 'place', 'max', 'english', 'italian', lang]) + '\n' + ''.join('\t'.join(map(str, r)) + '\n' for r in x))
+        print(f'{len(x)} texts, {sum(len(r[3].split()) for r in x)} words -> {p}')
 
 def read(path, lang):
     """A returned file: our own TSV/CSV, {id or English: wording}, or two columns English and wording."""
@@ -174,7 +207,7 @@ def take(st, lang, path, dry=False):
     for a, t in read(path, lang):
         if not a or t is None or not t.strip(): continue
         t = norm(t) if '|' not in t else t.strip(); a = a.strip()
-        ks = [a] if a in it else by_en.get(norm(a), [])
+        ks = [a] if a in it else [m + a for m in ('products:', 'shop:') if m + a in it] or by_en.get(norm(a), [])
         if not ks: lost.append(a); continue
         for k in ks:                                                          # one answer fills every place where English and Italian are the same
             for z in by_en[norm(it[k]['en'])]:
@@ -271,7 +304,7 @@ def main():
     st, cmd, lang, rest = Store(a[0]), a[1], a[2], a[3:]
     opt = lambda n: rest[rest.index(n) + 1] if n in rest else None
     if not re.fullmatch('[a-z]{2}', lang) or lang == 'en': raise SystemExit('language?')
-    ok = {'status': lambda: status(st, lang) == 0, 'pack': lambda: pack(st, lang, rest[0], opt('--module'), int(opt('--limit') or 0) or None) or True, 'take': lambda: take(st, lang, rest[0], '--dry' in rest),
+    ok = {'status': lambda: status(st, lang) == 0, 'pack': lambda: pack(st, lang, rest[0], opt('--module'), int(opt('--limit') or 0) or None, opt('--product'), int(opt('--split') or 0) or None) or True, 'state': lambda: state(st, lang, rest[0]), 'take': lambda: take(st, lang, rest[0], '--dry' in rest),
           'audit': lambda: audit(st, lang), 'editor': lambda: editor(st, lang, rest[0]) or True, 'verify': lambda: verify(st, lang), 'release': lambda: release(st, lang, rest[0], rest[1])}[cmd]()
     sys.exit(0 if ok else 2)
 if __name__ == '__main__': main()

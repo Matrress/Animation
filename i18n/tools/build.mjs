@@ -38,6 +38,8 @@ function up(t){return n(t).toUpperCase()}
 /* the English word comes back in the case it was asked in: some tests lower or raise the text first */
 function c(t,e){return t===String(t).toLowerCase()?e.toLowerCase():t===String(t).toUpperCase()?e.toUpperCase():e}
 w.__ddEn=function(t){if(t==null||t==='')return t;var k=up(t),e=M[k]||M[k.replace(/\\s*\\(\\s*[+\\-\\u2212][^()]*\\)$/,'')],i,q,b;if(e)return c(t,e);
+/* a program may cut a choice short ("Junior Size: 70 x 160" to "Junior"): the choice that begins with these very words answers for it */
+if(k.length>3)for(i in M)if(i.length>k.length&&i.indexOf(k)===0&&/[\\s:,.(-]/.test(i.charAt(k.length))&&/\\d/.test(i))return c(t,M[i]);
 q=d.querySelectorAll('.details-product-option select');for(i=0;i<q.length;i++)if((b=q[i].options[0])&&!M[up(b.textContent).replace(/\\s*\\(\\s*[+\\-\\u2212][^()]*\\)$/,'')]&&up(b.textContent)===k)return c(t,'Please choose');
 q=d.querySelectorAll('.details-product-purchase__add-to-bag button,button.details-product-purchase__add-to-bag');for(i=0;i<q.length;i++)if(up(q[i].textContent)===k)return c(t,'Add to Bag');return t}})(window,document);\n`;
 function program(f) {
@@ -56,7 +58,7 @@ function program(f) {
 }
 const files = pointerFiles(P.description).map(program), map = { ...back };
 /* our own short words that the program looks for on its own buttons */
-const T_ = files.flatMap((x) => x.tests); for (const [l, e] of used) if (e.length < 60 && !map[key(l)] && T_.some((r) => { r.lastIndex = 0; return r.test(e); })) map[key(l)] = e;
+const T_ = files.flatMap((x) => x.tests); for (const [l, e] of used) if (!map[key(l)] && T_.some((r) => { r.lastIndex = 0; return (e.length < 60 || r.source === 'Synchroniser') && r.test(e); })) map[key(l)] = e;
 if (bad.size) { console.error(`${lang}: ${bad.size} pieces refused\n` + [...bad].map(([k, f]) => k + ' ' + f).join('\n')); process.exit(1); }
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
 let desc = put(photo(P.description), 'classic'); const names = {};
@@ -70,5 +72,6 @@ fs.writeFileSync(path.join(out, 'description.html'), localLinks(desc, lang));
 fs.writeFileSync(path.join(out, 'product.json'), JSON.stringify({ ...P, ...f, ...ribbon, description: desc, options: options.map((o) => ({ ...o, name: o.nameTranslated[lang], choices: o.choices.map((c) => ({ ...c, text: c.textTranslated[lang] })) })) }));
 const idle = [...M.keys()].filter((k) => !seen.has(k)); if (idle.length) console.log('never shown: ' + idle.map((k) => k + ' ' + M.get(k).en.slice(0, 60)).join(' | '));
 const report = { product: P.id, lang, from: sha(P.description), pieces: M.size, english: miss.size, ribbonByHand: ribbon.ribbon ? ribbon.ribbon.text : null, files: names, description: { sha256: sha(desc), characters: desc.length }, dictionary: Object.keys(map).length };
+fs.writeFileSync(path.join(out, 'pieces.json'), JSON.stringify(Object.fromEntries([...seen].map((k) => [k, (M.get(k) || {}).en ?? miss.get(k) ?? ''])), null, 1));   // every piece this model shows
 fs.writeFileSync(path.join(out, 'missing.json'), JSON.stringify(Object.fromEntries(miss), null, 1));   // what the language lacks: { fingerprint: English }
 fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 1)); console.log(`${lang}: ${seen.size - miss.size} of ${seen.size} pieces translated, ${miss.size} still English; description ${desc.length} characters; ${Object.keys(names).length} files`);

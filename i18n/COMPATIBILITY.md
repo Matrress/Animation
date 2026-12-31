@@ -17,7 +17,7 @@ The model loader and the language loader do not know each other: the model page 
 
 ## Rules for new code (a model, a section, a function, a new look)
 1. Write English only. No language, no translated word and no `if it` in the code.
-2. Recognise a choice by its key, place or data attribute, never by the words on the screen. In a model, tests on the shop's words are put back into English by the build; in a page section nothing does that.
+2. Recognise a choice by its key, place or data attribute, never by the words on the screen. In a model, tests on the shop's words are put back into English by the build (the list `SHOPTEST` in `rules.mjs`); a new word that a program tests goes into that list in the same change. In a page section nothing does that.
 3. A sentence is one string. Do not build it from halves that another grammar cannot follow; numbers and names may be joined in.
 4. Leave room: +30 % in length, two lines in buttons, no fixed height around text. No words inside pictures.
 5. Write links to the shop's own pages as normal links in `href`.
@@ -43,6 +43,9 @@ A limit that is found later is written here in the same change. A file for the o
 ## The gate for a model: `tools/models.py`
     python3 -I i18n/tools/models.py <reads> <store> <work>
 For every model: without translations the build is the live English again; a made-up language leaves no English word on the computer or phone screen; the same clicks give the same choices, prices and bag. It runs before every release of a language and after every change of a tool. On its first run (31 December 2026) it found fifteen small words, "sizes" among them, that had been English on the Italian pages; all 17 models pass since.
+
+## The gate for a language: `tools/prepare.py`, and the rehearsal
+The gate above, plus texts, guides, pages and layout, for one language: `READY` or a list. Italian passes it since 31 December 2026. `tools/rehearse.py` does the same with an invented language; run it after a new model, page or tool, so that a fault is found before any real language meets it.
 
 ## How a change travels
 1. The owner or a session changes a model, a page or the shop.

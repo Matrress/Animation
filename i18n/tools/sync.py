@@ -2,12 +2,13 @@
 """The bridge between the live models and their translations: what changed in English, what each language still lacks, and the files ready to publish.
 Nothing here writes to the shop or the media server.
 
-  python3 -I i18n/tools/sync.py <reads> <dictionaries> <work> [--record <id,id>]
+  python3 -I i18n/tools/sync.py <reads> <dictionaries> <work> [--record <id,id>] [--lang <lang>]
 
 <reads>         folder with saved product reads ({"product":..,"snapshot_sha256":..}); the newest read of each product counts
 Every language is built every time and compared with what the shop shows in that language now. So a changed model, a corrected translation, a better tool or a
 page somebody overwrote are all found the same way, and what is already right is left alone.
-<dictionaries>  private folder: <lang>.json per language and state.json (never in this repository)
+<dictionaries>  private folder: <lang>.json per language, languages.json (which are live), uses.json (which text belongs to which model) and state.json
+--lang          one language that is still being prepared; without it only the live languages are built, so an unfinished one never disturbs the daily run
 <work>          per product and language: in/, out/ (files to publish), and pending.json / publish.json at the top
 --record        after publishing: remember these products' current English as done in every language built clean
 """
@@ -27,6 +28,10 @@ def english(p):
             'options': [[o.get('name'), [c.get('text') for c in o.get('choices', [])]] for o in p.get('options', [])],
             'description': p.get('description'), 'tv': tv_names(p.get('description') or '')}
 fingerprint = lambda p: hashlib.sha256(json.dumps(english(p), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+def live_languages(dicts):
+    """Only these are written, checked every day and changed together with the English."""
+    return sorted(k for k, v in json.loads((pathlib.Path(dicts) / 'languages.json').read_text()).items() if v['state'] == 'live')
 
 def newest(reads):
     live = {}
@@ -79,8 +84,10 @@ def differs(p, out, lang):
 def main():
     args = sys.argv[1:]; record = None
     if '--record' in args: i = args.index('--record'); record = args[i + 1].split(','); del args[i:i + 2]
+    one = None
+    if '--lang' in args: i = args.index('--lang'); one = args[i + 1]; del args[i:i + 2]
     reads, dicts, work = map(pathlib.Path, args); work.mkdir(parents=True, exist_ok=True)
-    langs = sorted(p.stem for p in dicts.glob('??.json') if p.stem != 'en')
+    langs = [one] if one else live_languages(dicts)
     state = json.loads((dicts / 'state.json').read_text()) if (dicts / 'state.json').exists() else {}
     live = newest(reads)
     if record:
@@ -88,6 +95,7 @@ def main():
             for lang in langs: state.setdefault(i, {})[lang] = fingerprint(live[i]['product'])
         (dicts / 'state.json').write_text(json.dumps(state, indent=1, sort_keys=True)); print('recorded', len(record)); return
     loader = (ROOT / 'ddtv-loader/ddtv-loader-v3.0.js').read_text(); pending, publish = {}, {}
+    E = json.loads((dicts / 'en.json').read_text()); known = len(E); uses = json.loads((dicts / 'uses.json').read_text()) if (dicts / 'uses.json').exists() else {}
     for i, d in sorted(live.items()):
         p = d['product']; fp = fingerprint(p)
         for lang in langs:
@@ -99,6 +107,7 @@ def main():
                 if not (src / n).exists(): fetch(n, src / n)
             r = subprocess.run(['node', str(ROOT / 'i18n/tools/build.mjs'), str(src), str(dicts / (lang + '.json')), lang, str(out)], capture_output=True, text=True, cwd=ROOT / 'i18n')
             if r.returncode: print(i, lang, 'BUILD FAILED', r.stderr.strip()[-400:]); continue
+            pieces = json.loads((out / 'pieces.json').read_text()); uses[i] = sorted(pieces); E.update({k: v for k, v in pieces.items() if k not in E})
             lacking = json.loads((out / 'missing.json').read_text()); fields(p, out, json.loads((dicts / (lang + '.json')).read_text()), lang, lacking)
             if lacking: pending.setdefault(lang, {}).update(lacking); print(i, lang, 'needs', len(lacking), 'texts'); continue
             stem = re.sub(r'-tv-[0-9a-f]{20}\.js$', '', next(n for n in names if re.search(r'-tv-[0-9a-f]{20}\.js$', n)))
@@ -107,6 +116,8 @@ def main():
             if not parts: print(i, lang, 'live and right'); state.setdefault(i, {})[lang] = fp; continue
             publish.setdefault(i, {})[lang] = {'dir': str(out), 'files': sorted(files), 'parts': parts, 'snapshot_sha256': d.get('snapshot_sha256')}
             print(i, lang, 'ready:', ', '.join(parts))
+    (dicts / 'uses.json').write_text(json.dumps(uses, separators=(',', ':'), sort_keys=True))
+    if len(E) > known: (dicts / 'en.json').write_text(json.dumps(E, ensure_ascii=False, indent=1) + '\n'); print('new English texts', len(E) - known)
     (work / 'pending.json').write_text(json.dumps(pending, ensure_ascii=False, indent=1))
     (work / 'publish.json').write_text(json.dumps(publish, indent=1))
     print('languages', langs, '| ready', sum(map(len, publish.values())), '| texts to translate', {k: len(v) for k, v in pending.items()})
