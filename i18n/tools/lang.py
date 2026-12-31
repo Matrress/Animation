@@ -211,7 +211,7 @@ def job(repo, op, name, data, note):
     (d / 'payload.b64').write_bytes(base64.b64encode(data)); return j, sha
 def release(st, lang, layer, repo):
     """First the layer; the pointer only once the layer answers on the media server."""
-    data = pathlib.Path(layer).read_bytes(); assert f"L = '{lang}'".encode() in data, 'this layer is of another language'
+    data = pathlib.Path(layer).read_bytes(); assert re.search(rb"\bL ?= ?['\"]" + lang.encode() + rb"['\"]", data), 'this layer is of another language'
     live = load(st.r / 'site/live.json'); name = f'site-{lang}-{hashlib.sha256(data).hexdigest()[:20]}.js'
     try: up = get('https://media.divinedunlop.com/ddtv/' + name).encode() == data
     except Exception: up = False
