@@ -11,6 +11,7 @@ export const PATCHES = {
     /* a firmness the program made from the shop's choice, shown as a word */
     ["esc(f.value) + (f.note", "esc(({ 'Extra Firm': __P('Extra Firm'), Firm: __P('Firm'), Medium: __P('Medium'), Soft: __P('Soft') })[f.value] || f.value) + (f.note"],
     ["aria-live=\"polite\"><h2>' + esc(L.h)", "aria-live=\"polite\"><h2>' + esc(String(L.h).split(' + ').map(function (x) { return ({ 'Extra Firm': __P('Extra Firm'), Firm: __P('Firm'), Medium: __P('Medium'), Soft: __P('Soft') })[x] || x; }).join(' + '))"],
+    ["'Your choice: <b>' + esc(S.firmness) + '</b>.'", "'Your choice: <b>' + esc(({ 'Extra Firm': __P('Extra Firm'), Firm: __P('Firm'), Medium: __P('Medium'), Soft: __P('Soft') })[S.firmness] || S.firmness) + '</b>.'"],
     ["html = '<b>' + esc(L.h)", "html = '<b>' + esc(String(L.h).split(' + ').map(function (x) { return ({ 'Extra Firm': __P('Extra Firm'), Firm: __P('Firm'), Medium: __P('Medium'), Soft: __P('Soft') })[x] || x; }).join(' + '))"],
   ],
   phone: [

@@ -26,7 +26,7 @@ All commands: `python3 -I i18n/tools/lang.py S <command> L`.
 4. **Translate** by meaning: the English says what is meant, the Italian shows how it was solved in that place, the profile gives the words. A file from the owner may come as it is: TSV, CSV or JSON, by our `id` or by the English text.
 5. **`take L file --dry`**, then without `--dry`. Each text is checked and filed where it belongs, repeated texts everywhere at once. Refused ones are in `file.report.json` with the reason: correct them there and take them again until `status` is complete.
 6. **`audit L`**: zero faults. Read the "look" list once.
-7. **Build**: products with `sync.py`, guides with `category.mjs`, pages with `site.py ... --store S` (see `BRIDGE.md`). Then `test/screens.cjs` and `test/site.cjs` at 1440, 1112, 834 and 390 px. A word that does not fit is shortened; the design is not changed.
+7. **Build**: products with `sync.py`, guides with `category.mjs`, pages with `site.py ... --store S` (see `BRIDGE.md`). Every model passes the gate `models.py ... --lang L` (see `COMPATIBILITY.md`). Then `test/screens.cjs` and `test/site.cjs` at 1440, 1112, 834 and 390 px. A word that does not fit is shortened; the design is not changed.
 8. **Publish** in this order: media files, products, collections (each with a fresh fingerprint and its backup), then the pages: `release L <layer.js> <bridge repo>` once for the layer, once more for the pointer. The loader in the shop is the same for every language and is pasted only once.
 9. **The owner's part, in one message:** `editor L sheet.html` (every text with a copy button) and the legal pages. He pastes and presses Publish.
 10. **`verify L`** reads every address of the live site map: language, canonical, hreflang, titles, descriptions, English leftovers, links out of the language. Only then is it reported as live. Finish with one bag and checkout look up to the order summary; BORICA is never touched.
@@ -61,6 +61,8 @@ All commands: `python3 -I i18n/tools/lang.py S <command> L`.
 | Descriptions above the shop's limit | `slim.py` in the build |
 | The layer did nothing on the live page although the test passed | Test on the whole page: the shop puts a `lang-` class on `body` |
 | Links and pop-ups led back to English | The layer rewrites links, `verify` counts what is left |
+| Small words ("sizes", "photos") stayed English in all models | The builder knows a visible word by its place; `models.py` proves it with a made-up language |
+| A page looked changed though nothing was | The detector believes only repeated reads |
 | Search titles too long | 60 characters are refused above, 155 for descriptions are shown |
 | Every correction needed a new paste in the editor | One loader with a pointer: paste once |
 | The first section spoke formally, the rest informally | `hero` in `site.L.rules.json` repairs it. That section knows de, sv, fr, es, pt, el, fi, it by itself; for another language add its English texts to `hero` |

@@ -17,10 +17,10 @@ const A = { a: 'å', e: 'é', i: 'ï', o: 'ö', u: 'ü', c: 'ç', n: 'ñ', y: '�
 const fake = (t) => t.replace(/(<[^>]*>|&[a-z0-9#]+;)|([A-Za-z]+)/gi, (m, tag, w) => tag || (/^(cm|kg|mm|st|ILD|OEKO|TEX|ISO)$/.test(w) ? w : w.replace(/[aeioucnyAEIOUC]/g, (c) => A[c]) + (w.length > 3 ? 'ëx'.slice(0, Math.round(w.length * 0.3)) : '')));
 const miss = new Map(), used = new Map(), seen = new Set(), bad = new Map();
 const norm = (t) => t.replace(/\s+/g, ' ').trim();
-function tr(t, where, drawn) { const v = norm(t); if (ignored(v, where, drawn)) return t; const k = id(v); seen.add(k); if (pseudo) { const r = fake(v); used.set(r, v); return r; }
+function tr(t, where, drawn, sure) { const v = norm(t); if (ignored(v, where, drawn, sure)) return t; const k = id(v); seen.add(k); if (pseudo) { const r = fake(v); used.set(r, v); return r; }
   if (T[k] == null) { if (!M.has(k)) throw new Error('not in the master: ' + v); miss.set(k, v); return t; }
   const f = fault(v, T[k]); if (f) bad.set(k, f + ' | ' + v.slice(0, 70)); used.set(T[k], v); return T[k]; }
-function put(x, where, opt, drawn) { const S = segments(x, opt); let r = '', at = 0; for (const g of S) { r += x.slice(at, g.s) + tr(g.t, where, g.drawn || drawn); at = g.e; } return r + x.slice(at); }
+function put(x, where, opt, drawn) { const S = segments(x, opt); let r = '', at = 0; for (const g of S) { r += x.slice(at, g.s) + tr(g.t, where, g.drawn || drawn, g.sure); at = g.e; } return r + x.slice(at); }
 
 /* a longer word on a photograph keeps its letter spacing and ends where the English word ended, so it stays on the mattress */
 const wider = (a, b, d) => { if (b.length <= a.length) return {}; const n = Math.round(d.len * b.length / a.length * 0.9), g = d.mid ? 0 : n - d.len, r = (d.a || 0) * Math.PI / 180, k = d.end ? 0 : 1; return { len: n, x: Math.round(d.x - k * g * Math.cos(r)), y: Math.round(d.y - k * g * Math.sin(r)) }; };
@@ -49,7 +49,7 @@ function program(f) {
       if (re ? SHOPTEST.test(re) && !NOTSHOP.test(re) : true) { if (re) tests.push(new RegExp(re, o.regex.flags)); edits.push([n.arguments[0].start, n.arguments[0].start, '__ddEn('], [n.arguments[0].end, n.arguments[0].end, ')']); } } });
   for (const o of L) { if (KEYFN.test(fn.get(o.n.start) || '')) continue; let v;
     if (o.json) { const J = JSON.parse(o.v); for (const x of jsonStrings(J)) { let c = J; for (const p of x.path.slice(0, -1)) c = c[p]; const w = put(x.v, where, undefined, x.path.includes('words')); c[x.path.at(-1)] = w;
-      if (c.len && x.path.at(-1) === 't') Object.assign(c, wider(x.v, w, c)); } v = JSON.stringify(J); } else v = put(o.v, where, { fragment: true });
+      if (c.len && x.path.at(-1) === 't') Object.assign(c, wider(x.v, w, c)); } v = JSON.stringify(J); } else v = put(o.v, where, { fragment: true, word: o.word, spoken: o.spoken, at: o.at });
     if (v !== o.v) edits.push([o.n.start, o.n.end, JSON.stringify(v).replace(/\u2028|\u2029/g, '')]); }
   edits.sort((a, b) => b[0] - a[0] || b[1] - a[1]); for (const [s, e, t] of edits) src = src.slice(0, s) + t + src.slice(e);
   return { f, src: unmark(src), tests };

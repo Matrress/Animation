@@ -1,4 +1,4 @@
-/* Divine DunlopDreams site language layer 1.1
+/* Divine DunlopDreams site language layer 1.2
    The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
    each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
    English pages never load it. A text without a translation stays as it is. Logos, icons, the shop and products are left alone.
@@ -52,6 +52,8 @@
   var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
   function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; d.head.appendChild(e); } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
     new MutationObserver(function (M) { M.forEach(function (m) { if (m.type === 'childList') [].forEach.call(m.addedNodes, function (n) { q.push(n); }); else q.push(m.target); }); if (!busy && q.length) { busy = 1; Promise.resolve().then(flush); } }).observe(d.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'href'] });
+    /* the shop changes the title by itself when the visitor moves between products */
+    new MutationObserver(title).observe(d.head, { subtree: true, childList: true, characterData: true });
     /* sections that fit their lines to the width measure once more */
     [60, 900, 2500].forEach(function (t) { setTimeout(function () { title(); try { w.dispatchEvent(new Event('resize')); } catch (e) {} }, t); }); }
   if (d.body && d.readyState !== 'loading') start(); else d.addEventListener('DOMContentLoaded', start);

@@ -1,0 +1,36 @@
+# One system: models, pages, design and languages
+
+The owner's rule of 31 December 2026: a language is not a separate copy. Every model, section, function and design, present or future, works in every switched-on language, and a change in one place carries itself through.
+
+## Who carries what
+
+| Part | English source | How a language gets it | Who sees a change |
+|---|---|---|---|
+| Product models (Experience TV, phone, Classic page) | description + program files on the media host | the same finished files, words replaced by fingerprint (`sync.py`) | the watcher; `sync.py` compares with the live shop |
+| Names, options, search texts | shop fields | translated fields | `sync.py` |
+| Collection guides | collection description + `ddc.js` | `category.mjs`; pop-ups by the page layer | the watcher |
+| Code sections of pages | section code from this repository | the page layer (`site-lang.js`), whatever the section is called | the watcher names the new section or release |
+| Links | English addresses | `links.mjs` in the build, the layer on the page | `lang.py verify` |
+| Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | the watcher |
+
+The model loader and the language loader do not know each other: the model page names its own language files in its pointer; the page layer leaves the model screens alone. Either can change without the other.
+
+## Rules for new code (a model, a section, a function, a new look)
+1. Write English only. No language, no translated word and no `if it` in the code.
+2. Recognise a choice by its key, place or data attribute, never by the words on the screen. In a model, tests on the shop's words are put back into English by the build; in a page section nothing does that.
+3. A sentence is one string. Do not build it from halves that another grammar cannot follow; numbers and names may be joined in.
+4. Leave room: +30 % in length, two lines in buttons, no fixed height around text. No words inside pictures.
+5. Write links to the shop's own pages as normal links in `href`.
+6. A part that must stay as it is gets `translate="no"`. Logos and icons need nothing.
+7. Release a model under new file names with its pointer, as always. Nothing else is needed for the languages.
+
+## The gate for a model: `tools/models.py`
+    python3 -I i18n/tools/models.py <reads> <store> <work>
+For every model: without translations the build is the live English again; a made-up language leaves no English word on the computer or phone screen; the same clicks give the same choices, prices and bag. It runs before every release of a language and after every change of a tool. On its first run (31 December 2026) it found fifteen small words, "sizes" among them, that had been English on the Italian pages; all 17 models pass since.
+
+## How a change travels
+1. The owner or a session changes a model, a page or the shop.
+2. The watcher (`language-watch` in the bridge repository) reads the public pages every hour of the day and after every release of media files. A change is taken seriously only when repeated reads agree.
+3. It writes what changed on pull request #209 of the bridge repository. That wakes the session that looks after the languages; the noon check stays as the safety net.
+4. The session runs `BRIDGE.md`: reads the product, translates what is new, runs the gate, publishes files, then the shop. Until then the page shows the previous complete version of that language, never a half-translated one.
+A session that itself changes a model does steps 3 and 4 in the same release, without waiting for the watcher.

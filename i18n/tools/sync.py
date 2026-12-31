@@ -5,11 +5,13 @@ Nothing here writes to the shop or the media server.
   python3 -I i18n/tools/sync.py <reads> <dictionaries> <work> [--record <id,id>]
 
 <reads>         folder with saved product reads ({"product":..,"snapshot_sha256":..}); the newest read of each product counts
+Every language is built every time and compared with what the shop shows in that language now. So a changed model, a corrected translation, a better tool or a
+page somebody overwrote are all found the same way, and what is already right is left alone.
 <dictionaries>  private folder: <lang>.json per language and state.json (never in this repository)
 <work>          per product and language: in/, out/ (files to publish), and pending.json / publish.json at the top
 --record        after publishing: remember these products' current English as done in every language built clean
 """
-import hashlib, json, os, pathlib, re, shutil, subprocess, sys, urllib.request
+import hashlib, html, json, os, pathlib, re, shutil, subprocess, sys, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from slim import slim, rules
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MEDIA = 'https://media.divinedunlop.com/ddtv/'
@@ -41,7 +43,7 @@ def fetch(name, to):
 def page(out, stem, lang, loader):
     """The description within the shop's limit; if it still does not fit, the end of its first style block becomes a file."""
     d = (out / 'description.html').read_text(); files = [p.name for p in out.glob('*.js')]
-    d, _ = slim(d, loader + ''.join(p.read_text() for p in out.glob('*.js')))
+    if len(d) > LIMIT: d, _ = slim(d, loader + ''.join(p.read_text() for p in out.glob('*.js')))   # a description that fits stays as it is
     if len(d) > LIMIT:
         m = re.search(r'(<style[^>]*>)([\s\S]*?)</style>', d); R = rules(m[2]); n, k = 0, len(R)
         join = lambda r: ''.join(h + '{' + b + '}' for h, b in r)
@@ -64,6 +66,16 @@ def fields(p, out, T, lang, lacking):
     f['options'] = [{'name': o['name'], 'value': o['nameTranslated'][lang], 'choices': [{'text': c['text'], 'value': c['textTranslated'][lang]} for c in o.get('choices', [])]} for o in built.get('options', [])]
     (out / 'staged-fields.json').write_text(json.dumps(f, ensure_ascii=False))
 
+plain = lambda t: re.sub(r'\s+', ' ', html.unescape(html.unescape(t or ''))).replace('> <', '><').strip()
+def differs(p, out, lang):
+    """Which parts of the live language are not what was just built."""
+    d = []; f = json.loads((out / 'staged-fields.json').read_text()); tr = lambda o, k: (o.get(k + 'Translated') or {}).get(lang) or ''
+    if plain(tr(p, 'description')) != plain((out / 'description.final.html').read_text()): d.append('description')
+    d += [k for k in ('name', 'seoTitle', 'seoDescription', 'subtitle') if k in f and (k != 'subtitle' or 'subtitleTranslated' in p) and plain(tr(p, k)) != plain(f[k])]
+    live = {o['name']: o for o in p.get('options', [])}
+    if any(plain(tr(live[o['name']], 'name')) != plain(o['value']) or any(plain((next(x for x in live[o['name']]['choices'] if x['text'] == c['text']).get('textTranslated') or {}).get(lang)) != plain(c['value']) for c in o['choices']) for o in f['options']): d.append('options')
+    return d
+
 def main():
     args = sys.argv[1:]; record = None
     if '--record' in args: i = args.index('--record'); record = args[i + 1].split(','); del args[i:i + 2]
@@ -79,7 +91,6 @@ def main():
     for i, d in sorted(live.items()):
         p = d['product']; fp = fingerprint(p)
         for lang in langs:
-            if state.get(i, {}).get(lang) == fp: continue
             out, src = work / i / lang, work / i / 'in'
             src.mkdir(parents=True, exist_ok=True); json.dump(p, open(src / 'product.json', 'w'), ensure_ascii=False)
             names = tv_names(p['description'])
@@ -92,8 +103,10 @@ def main():
             if lacking: pending.setdefault(lang, {}).update(lacking); print(i, lang, 'needs', len(lacking), 'texts'); continue
             stem = re.sub(r'-tv-[0-9a-f]{20}\.js$', '', next(n for n in names if re.search(r'-tv-[0-9a-f]{20}\.js$', n)))
             files = page(out, stem, lang, loader)
-            publish.setdefault(i, {})[lang] = {'dir': str(out), 'files': sorted(files), 'snapshot_sha256': d.get('snapshot_sha256')}
-            print(i, lang, 'ready')
+            parts = differs(p, out, lang)
+            if not parts: print(i, lang, 'live and right'); state.setdefault(i, {})[lang] = fp; continue
+            publish.setdefault(i, {})[lang] = {'dir': str(out), 'files': sorted(files), 'parts': parts, 'snapshot_sha256': d.get('snapshot_sha256')}
+            print(i, lang, 'ready:', ', '.join(parts))
     (work / 'pending.json').write_text(json.dumps(pending, ensure_ascii=False, indent=1))
     (work / 'publish.json').write_text(json.dumps(publish, indent=1))
     print('languages', langs, '| ready', sum(map(len, publish.values())), '| texts to translate', {k: len(v) for k, v in pending.items()})

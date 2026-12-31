@@ -5,7 +5,7 @@ const [, , A, B, SHOT] = process.argv; if (SHOT) fs.mkdirSync(SHOT, { recursive:
 const st = () => { const s = [...document.querySelectorAll('.details-product-option select')].map((x) => x.selectedIndex).join(','); return s + ' ' + (document.querySelector('.details-product-price__value') || {}).textContent; };
 const run = async (b, root, kind) => {
   const p = await b.newPage({ viewport: kind === 'tv' ? { width: 1440, height: 1000 } : { width: 390, height: 844 } }), er = [], log = [];
-  p.on('pageerror', (e) => er.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load|CORS/.test(m.text())) er.push(m.text()); });
+  p.on('pageerror', (e) => er.push(e.message)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load|CORS|Fetch API cannot load file/.test(m.text())) er.push(m.text()); });
   await p.goto('file://' + path.resolve(root, kind, 'index.html') + '?mode=' + kind); await p.waitForTimeout(1800);
   const all = (sel) => p.evaluate((q) => { const o = []; const walk = (r) => { r.querySelectorAll(q).forEach((x) => o.push(x)); r.querySelectorAll('*').forEach((x) => x.shadowRoot && walk(x.shadowRoot)); }; walk(document); window.__f = o; return o.length; }, sel);
   const press = async (i) => { await p.evaluate((n) => window.__f[n].click(), i); await p.waitForTimeout(kind === 'tv' ? 90 : 160); };

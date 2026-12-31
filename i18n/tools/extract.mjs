@@ -11,12 +11,12 @@ export const part = (f) => (/-(tv|phone|assist-custom|assist)-/.exec(f) || [])[1
 
 export function extract(dir) {
   const P = JSON.parse(fs.readFileSync(path.join(dir, 'product.json'), 'utf8')), M = new Map();
-  const add = (t, where, ctx, drawn) => { const v = t.replace(/\s+/g, ' ').trim(); if (ignored(v, where, drawn)) { if (suspicious(v)) console.log('left out, please look: ' + v); return; } const k = id(v); if (!M.has(k)) M.set(k, { en: v, where: [], ctx }); const e = M.get(k); if (!e.where.includes(where)) e.where.push(where); };
+  const add = (t, where, ctx, drawn, sure) => { const v = t.replace(/\s+/g, ' ').trim(); if (ignored(v, where, drawn, sure)) { if (suspicious(v)) console.log('left out, please look: ' + v); return; } const k = id(v); if (!M.has(k)) M.set(k, { en: v, where: [], ctx }); const e = M.get(k); if (!e.where.includes(where)) e.where.push(where); };
   add(P.name, 'shop.name'); add(P.seoTitle, 'shop.seoTitle'); add(P.seoDescription, 'shop.seoDescription'); if (P.subtitle) add(P.subtitle, 'shop.subtitle'); if (P.ribbon && P.ribbon.text) add(P.ribbon.text, 'shop.ribbon');
   for (const o of P.options) { add(o.name, 'shop.option'); for (const c of o.choices || []) add(c.text, 'shop.choice', o.name); }
   for (const g of segments(P.description)) add(g.t, 'classic', '', g.drawn);
   for (const f of pointerFiles(P.description)) { const w = part(f), src = patched(fs.readFileSync(path.join(dir, f), 'utf8'), w);
-    for (const o of literals(src).out) { if (o.json) for (const x of jsonStrings(JSON.parse(o.v))) for (const g of segments(x.v)) add(g.t, w, x.path.join('.'), g.drawn || x.path.includes('words')); else for (const g of segments(o.v, { fragment: true })) add(g.t, w, o.near.replace(/\s+/g, ' '), g.drawn); } }
+    for (const o of literals(src).out) { if (o.json) for (const x of jsonStrings(JSON.parse(o.v))) for (const g of segments(x.v)) add(g.t, w, x.path.join('.'), g.drawn || x.path.includes('words')); else for (const g of segments(o.v, { fragment: true, word: o.word, spoken: o.spoken, at: o.at })) add(g.t, w, o.near.replace(/\s+/g, ' '), g.drawn, g.sure); } }
   return { P, M };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

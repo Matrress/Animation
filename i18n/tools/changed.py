@@ -3,11 +3,14 @@
 Product cards in "related products" are left out: the shop shuffles them, and every product has its own page here.
 Reads only the public pages (no shop access, no sign-in). Prices, stock and reviews do not count.
 
-  python3 -I i18n/tools/changed.py <state.json> [--record]
+  python3 -I i18n/tools/changed.py <state.json> [--record] [--signal <file>]
+
+It also keeps the list of the programs on each page (model screens, code sections, loaders), so a new section or a new release is named as such.
+--signal <file> writes a short report for the watcher when something changed.
 
 state.json lives in the private translation store. Without --record it prints what is new, changed or gone.
 With --record it remembers the pages as they are now: run it only after the translations are published and checked."""
-import hashlib, html, json, re, sys, time, urllib.request
+import concurrent.futures, hashlib, html, json, re, sys, time, urllib.request
 from html.parser import HTMLParser
 
 SITE = 'https://divinedunlop.com'
@@ -63,6 +66,28 @@ def fingerprint(url):
     assert len(words) > 1, 'nothing to read on ' + url
     return hashlib.sha256('\n'.join(words).encode()).hexdigest()[:20], words
 
+PROGRAM = re.compile(r'(?:media\.divinedunlop\.com/ddtv/|gh/Matrress/Animation@)([a-z0-9./-]+?\.(?:js|css))\b|data-ddtv-(?:tv|phone)="([^"]*)"|gh/Matrress/Animation@[0-9a-z]+/([a-z0-9-]+(?:/[a-z0-9-]+)*/[0-9]+\.[0-9.]+[a-z0-9.-]*)/')
+def programs(h):
+    r = set()
+    for a, b, c in PROGRAM.findall(h):
+        for x in (a + ' ' + b + ' ' + c).split():
+            if not re.match(r'site-(langs|[a-z]{2}-[0-9a-f])', x): r.add(re.sub(r'^[0-9a-f]{40}/', '', x))
+    return sorted(r)
+def settled(url, old):
+    """The shop sometimes sends a product page without its options, for one request. A page counts as changed only when three reads agree,
+    and the fullest read is the one remembered."""
+    e, w = entry(url)
+    if old and old.get('w') is not None and set(e['w']) == set(old['w']) and e['p'] == old['p']: return old, w
+    best = (e, w); same = 0
+    for i in range(3):
+        time.sleep(3); e, w = entry(url)
+        if old and old.get('w') is not None and set(e['w']) == set(old['w']) and e['p'] == old['p']: return old, w
+        if len(w) > len(best[1]): best = (e, w)
+    return best
+def entry(url):
+    f, words = fingerprint(url)
+    return {'f': f, 'w': sorted({hashlib.sha256(w.encode()).hexdigest()[:8] for w in words}), 'p': programs(get(url))}, words
+
 def addresses():
     u = re.findall(r'<loc>([^<]+)</loc>', get(SITE + '/sitemap.xml'))
     assert len(u) > 20, 'the sitemap looks broken'
@@ -70,23 +95,36 @@ def addresses():
     return [html.unescape(x) for x in u if not any(s in x for s in skip) and x.rstrip('/') != SITE] + [SITE + '/']
 
 def main():
-    record = '--record' in sys.argv; path = [a for a in sys.argv[1:] if a != '--record'][0]
-    try: old = json.load(open(path))
+    a = sys.argv[1:]; record = '--record' in a; signal = a[a.index('--signal') + 1] if '--signal' in a else None
+    path = [x for x in a if not x.startswith('--') and x != signal][0]
+    try: old = {u: v if isinstance(v, dict) else {'f': v, 'w': None, 'p': None} for u, v in json.load(open(path)).items()}
     except FileNotFoundError: old = {}
-    new, failed = {}, []
-    for u in addresses():
-        try: new[u] = fingerprint(u)[0]
-        except Exception as e:  # a page that cannot be read is reported, never counted as unchanged
-            failed.append((u, str(e)[:120]))
-            if u in old: new[u] = old[u]
-    changed = [u for u in new if u in old and new[u] != old[u]]; added = [u for u in new if u not in old]; gone = [u for u in old if u not in new]
-    print('pages', len(new), '| changed', len(changed), '| new', len(added), '| gone', len(gone), '| unread', len(failed))
-    for name, lst in (('CHANGED', changed), ('NEW', added), ('GONE', gone)):
-        for u in lst: print(name, u)
-    for u, e in failed: print('UNREAD', u, e)
+    new, failed, words = {}, [], {}
+    def one(u):
+        try: return u, settled(u, old.get(u)), None
+        except Exception as e: return u, None, str(e)[:120]
+    with concurrent.futures.ThreadPoolExecutor(4) as ex:
+        for u, r, e in ex.map(one, addresses()):
+            if e is None: new[u], words[u] = r
+            else:  # a page that cannot be read is reported, never counted as unchanged
+                failed.append((u, e))
+                if u in old: new[u] = old[u]
+    out = []; say = lambda *x: out.append(' '.join(map(str, x)))
+    changed = [u for u in new if u in old and new[u]['f'] != old[u]['f']]; added = [u for u in new if u not in old]; gone = [u for u in old if u not in new]
+    swapped = [u for u in new if u in old and old[u]['p'] is not None and new[u]['p'] != old[u]['p']]
+    say('pages', len(new), '| changed', len(changed), '| new', len(added), '| gone', len(gone), '| programs changed', len(swapped), '| unread', len(failed))
+    for u in changed:
+        say('CHANGED', u); w = old[u]['w']
+        for x in [x for x in words.get(u, []) if w is not None and hashlib.sha256(x.encode()).hexdigest()[:8] not in w][:12]: say('    now:', x[:160])
+    for u in added: say('NEW', u)
+    for u in gone: say('GONE', u)
+    for u in swapped: say('PROGRAMS', u, '| new:', *[x for x in new[u]['p'] if x not in old[u]['p']][:8], '| gone:', *[x for x in old[u]['p'] if x not in new[u]['p']][:8])
+    for u, e in failed: say('UNREAD', u, e)
+    print('\n'.join(out)); moved = changed + added + gone + swapped
+    if signal and moved: open(signal, 'w').write('\n'.join(out)[:6000] + '\nmark ' + hashlib.sha256(json.dumps([[u, (new.get(u) or {}).get('f'), (new.get(u) or {}).get('p')] for u in sorted(set(moved))]).encode()).hexdigest()[:16] + '\n')
     if record:
         assert not failed, 'not recorded: some pages could not be read'
-        json.dump(new, open(path, 'w'), indent=1, sort_keys=True); print('recorded', len(new))
+        json.dump(new, open(path, 'w'), separators=(',', ':'), sort_keys=True); print('recorded', len(new))
     sys.exit(2 if failed else 0)
 
 if __name__ == '__main__': main()

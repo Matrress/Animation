@@ -1,4 +1,4 @@
-# The daily synchronisation (also run when the owner says "има промяна" / "there is a change")
+# The synchronisation (once a day around noon, when the watcher reports a change, and when the owner says "има промяна" / "there is a change")
 
 Owner's decision of 30 December 2026: once a day around noon, and at once whenever he says something changed. Italian is the only language switched on.
 
@@ -8,14 +8,17 @@ Owner's decision of 30 December 2026: once a day around noon, and at once whenev
 
 ## 1. Cheap check first
     python3 -I i18n/tools/changed.py <store>/translations/pages.state.json
-`changed 0 | new 0 | gone 0 | unread 0`: stop here. Say nothing but one line; write nothing.
+All zeros: stop here. Say nothing but one line; write nothing.
 
 ## 2. Only for what changed
-**A product page** (or a new product):
-1. Read it with the Divine DunlopDreams Ecwid Bridge `ecwid_get_product` and save the whole answer as a file in `<reads>/`.
-2. `python3 -I i18n/tools/sync.py <reads> <store>/translations <work>`; translate only what `pending.json` lists, add it to `it.json`, run again until it is `ready`.
-3. Publish: program files of `publish.json` through `.ddtv/media-inbox/<job>/` (`job.ready.json` + `payload.b64`) in a pull request to `main` of the bridge repository that holds nothing else; squash-merge; check each file answers on media.divinedunlop.com with its hash. Then the description and the fields with `ecwid_create_html_upload_ticket` and `ecwid_apply_staged_html`, `language=it`, confirmation `APPLY_PRODUCT_<id>_IT`, `expected_sha256` = `snapshot_sha256` of a fresh read.
-4. Read the product again: the Italian is there and the English is as before. Then `sync.py ... --record <id>`.
+**A product page** (or a new product), in every active language in the same pass:
+1. Read it with the Divine DunlopDreams Ecwid Bridge `ecwid_get_product`; `python3 -I i18n/tools/collect.py <folder of saved answers> <reads>` stores the answers.
+2. `python3 -I i18n/tools/sync.py <reads> <store>/translations <work>`. It builds every language and compares it with what the shop shows now: `live and right`, `ready: <parts>` or `needs n texts`. Translate only what `pending.json` lists, add it to `<lang>.json`, run again.
+3. Gate: `python3 -I i18n/tools/models.py <reads> <store>/translations <work2> --only <ids> --lang <lang>` must say `to look at 0`.
+4. Publish: `python3 -I i18n/tools/jobs.py <work>/publish.json <bridge repo>` packs the missing program files into the media inbox; pull request to `main` with nothing else, squash-merge; `jobs.py ... --wait` answers 0 when every file is up with its hash. Then only the parts that differ, with `ecwid_create_html_upload_ticket` and `ecwid_apply_staged_html`, `language=<lang>`, confirmation `APPLY_PRODUCT_<id>_<LANG>`, `expected_sha256` = `snapshot_sha256` of a fresh read.
+5. Look at the live page: the new file names are there and the English is as before. Then `sync.py ... --record <id>`.
+
+When a tool or a translation was corrected, and on the first check of each month, run steps 1 to 5 for all products: the comparison finds whatever is not as it should be.
 
 **An Instant Site page:** fetch the public page, render it with `i18n/test/site.cjs`, add the missing wording to `site/site.it.tsv`, build with `i18n/tools/site.py ... --store <store>/translations`, then `lang.py <store> release <lang> <file> <bridge repo>`: the first run packs the file, the second, once it answers, packs the pointer. No paste is needed once the shared loader is in the shop and the bridge accepts the pointer; until then give the owner `site/loader.html`.
 

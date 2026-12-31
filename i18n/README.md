@@ -1,6 +1,6 @@
 # One catalogue, 14 languages: the shared tools
 
-**A new language starts in [LANGUAGE-PLAYBOOK.md](LANGUAGE-PLAYBOOK.md)**: one route and one command, `tools/lang.py`. This page describes the single tools it uses.
+**A new language starts in [LANGUAGE-PLAYBOOK.md](LANGUAGE-PLAYBOOK.md)**: one route and one command, `tools/lang.py`. [COMPATIBILITY.md](COMPATIBILITY.md) holds the rules that keep models, pages and languages one system. This page describes the single tools it uses.
 
 One English program, one small dictionary per language. No model is ever programmed again for a language.
 This repository is public: **translations are never committed here**. They live in a private folder, one `<language>.json` per model (`{ "<fingerprint>": "translation" }`).
