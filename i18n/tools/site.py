@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Builds the Instant Site language file: site/site-lang.js filled with one language.
 
-  python3 -I i18n/tools/site.py <lang> <texts.json ...> --out <file.js>
+  python3 -I i18n/tools/site.py <lang> <texts.json ...> --out <file.js> --store <translations folder>
 
 texts.json comes from the page reader: {page: {"texts": [[section, text, kind, whole sentence, hero], ...]}} read on the ENGLISH wording.
-Translations come from locales/all/<lang>.json (fingerprint: text), locales/site.<lang>.tsv (English <tab> translation, wins),
-locales/site.<lang>.blocks.tsv (a sentence cut by bold words: English <tab> pieces divided by |) and locales/site.<lang>.rules.json (names, combinations, texts with numbers).
+Translations come from the private store: <lang>.json (fingerprint: text), site/site.<lang>.tsv (English <tab> translation, wins),
+site/site.<lang>.blocks.tsv (a sentence cut by bold words: English <tab> pieces divided by |), site/site.<lang>.rules.json (names, combinations, texts with numbers)
+and site/seo.<lang>.json (title and description of the pages the bridge cannot write).
 Only texts that occur on the pages or in the section scripts go into the file. Texts without a translation are listed, never guessed."""
 import hashlib, itertools, json, os, re, sys
 
@@ -42,9 +43,9 @@ def combos(R):
     return out
 
 def main():
-    a = sys.argv[1:]; out = a[a.index('--out') + 1]; a = a[:a.index('--out')]; lang, files = a[0], a[1:]
-    T = json.load(open(f'{I18N}/locales/all/{lang}.json', encoding='utf-8')); X = tsv(f'{I18N}/locales/site.{lang}.tsv'); R = json.load(open(f'{I18N}/locales/site.{lang}.rules.json', encoding='utf-8'))
-    C = combos(R); X = {**C, **X, **R.get('names', {})}; known = set(map(norm, T.values())) | set(map(norm, X.values()))
+    a = sys.argv[1:]; i = a.index('--store'); store = a[i + 1]; del a[i:i + 2]; out = a[a.index('--out') + 1]; a = a[:a.index('--out')]; lang, files = a[0], a[1:]
+    T = json.load(open(f'{store}/{lang}.json', encoding='utf-8')); X = tsv(f'{store}/site/site.{lang}.tsv'); R = json.load(open(f'{store}/site/site.{lang}.rules.json', encoding='utf-8'))
+    C = combos(R); X = {**C, **X, **R.get('names', {}), **{norm(k): v for k, v in R.get('hero', {}).items()}}; known = set(map(norm, T.values())) | set(map(norm, X.values()))
     D, miss, sents = {}, {}, {}
     def tr(t): return X[t] if t in X else T.get(key(t))
     for t, v in X.items(): D[sid(t)] = v
@@ -60,11 +61,13 @@ def main():
     clash = {}
     for t in list(X) : clash.setdefault(sid(t), set()).add(t)
     assert all(len(v) == 1 for v in clash.values()), 'fingerprints collide'
-    B = {sid(t): v.split('|') for t, v in tsv(f'{I18N}/locales/site.{lang}.blocks.tsv').items()}
+    p = f'{store}/site/seo.{lang}.json'; seo = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    S = {k.rstrip('/') or '/': [v['en']['title'], v[lang]['title'], v[lang]['description']] for k, v in seo.items() if v.get('layer')}
+    B = {sid(t): v.split('|') for t, v in tsv(f'{store}/site/site.{lang}.blocks.tsv').items()}
     js = open(f'{I18N}/site/site-lang.js', encoding='utf-8').read(); j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    head, body = js.split('*/', 1); head = head.replace('__LANG__', lang).replace('__DICT__', 'the texts').replace('__BLOCKS__', 'the sentences').replace('__RULES__', 'the rules').replace('__CSS__', 'the styles')
-    body = body.replace('__CSS__', j(R.get('css', ''))).replace('__RULES__', j(R['rules'])).replace('__BLOCKS__', j(B)).replace("'__LANG__'", j(lang)).replace('__DICT__', j(D))
+    head, body = js.split('*/', 1); head = head.replace('__LANG__', lang).replace('__DICT__', 'the texts').replace('__BLOCKS__', 'the sentences').replace('__RULES__', 'the rules').replace('__CSS__', 'the styles').replace('__SEO__', 'the search texts')
+    body = body.replace('__CSS__', j(R.get('css', ''))).replace('__RULES__', j(R['rules'])).replace('__BLOCKS__', j(B)).replace("'__LANG__'", j(lang)).replace('__SEO__', j(S)).replace('__DICT__', j(D))
     open(out, 'w', encoding='utf-8').write(head + '*/' + body)
     json.dump(miss, open(out + '.missing.json', 'w'), ensure_ascii=False, indent=1)
-    print(f'{lang}: {len(D)} texts, {len(B)} sentences, {len(R["rules"])} rules, {os.path.getsize(out)} bytes; without translation {len(miss)}')
+    print(f'{lang}: {len(D)} texts, {len(B)} sentences, {len(R["rules"])} rules, {len(S)} search texts, {os.path.getsize(out)} bytes; without translation {len(miss)}')
 if __name__ == '__main__': main()

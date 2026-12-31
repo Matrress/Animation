@@ -17,7 +17,7 @@ Owner's decision of 30 December 2026: once a day around noon, and at once whenev
 3. Publish: program files of `publish.json` through `.ddtv/media-inbox/<job>/` (`job.ready.json` + `payload.b64`) in a pull request to `main` of the bridge repository that holds nothing else; squash-merge; check each file answers on media.divinedunlop.com with its hash. Then the description and the fields with `ecwid_create_html_upload_ticket` and `ecwid_apply_staged_html`, `language=it`, confirmation `APPLY_PRODUCT_<id>_IT`, `expected_sha256` = `snapshot_sha256` of a fresh read.
 4. Read the product again: the Italian is there and the English is as before. Then `sync.py ... --record <id>`.
 
-**An Instant Site page:** fetch the public page, render it with `i18n/test/site.cjs`, add the missing wording to `site/site.it.tsv`, build with `i18n/tools/site.py`, publish the new file the same way, and give the owner the new loader line. The page stays as it was until he pastes it and presses Publish.
+**An Instant Site page:** fetch the public page, render it with `i18n/test/site.cjs`, add the missing wording to `site/site.it.tsv`, build with `i18n/tools/site.py ... --store <store>/translations`, then `lang.py <store> release <lang> <file> <bridge repo>`: the first run packs the file, the second, once it answers, packs the pointer. No paste is needed once the shared loader is in the shop and the bridge accepts the pointer; until then give the owner `site/loader.html`.
 
 ### Collection pages (the two buying guides)
 
@@ -31,7 +31,7 @@ missing (listed in `<out>.missing.json`): translate them first. Write `<out.html
 The guide's popups are drawn by its script; their lines are translated by the Instant Site layer (`site.<lang>.tsv`).
 
 ## 3. Finish
-Run `changed.py ... --record`, commit the private store and push. Tell the owner in Bulgarian, in a few lines: what changed, what was written, what he has to do.
+Run `lang.py <store> verify <lang>` for each active language, then `changed.py ... --record`, commit the private store and push. Tell the owner in Bulgarian, in a few lines: what changed, what was written, what he has to do.
 
 ## Rules
 - **Law of 30 December 2026 (the owner's words):** when he says there is a change, it is made in every active language at once, without asking him. Only switched-on languages are written (Italian now). Instant Site editor items (announcement bar, page texts) cannot be written by the tools: prepare the text in every active language and tell him where to paste it.

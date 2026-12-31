@@ -1,14 +1,14 @@
-/* Divine DunlopDreams site language layer 1.0
+/* Divine DunlopDreams site language layer 1.1
    The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
    each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
-   English pages never load it. A text without a translation stays as it is. Logos, icons, the shop, products and the hero's own dictionary are left alone.
+   English pages never load it. A text without a translation stays as it is. Logos, icons, the shop and products are left alone.
    Built per language by i18n/tools/site.py, which fills __LANG__, __DICT__ (fingerprint: text), __BLOCKS__ (whole sentence: its pieces) __RULES__ (texts with numbers)
-   and __CSS__ (room for longer words). */
+   __CSS__ (room for longer words) and __SEO__ (page: English title, title, description), used only while the shop still serves the English title. */
 (function (w, d) {
   if (w.__ddSiteLang) return; w.__ddSiteLang = 1;
-  var L = '__LANG__', T = __DICT__, B = __BLOCKS__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
+  var L = '__LANG__', T = __DICT__, B = __BLOCKS__, S = __SEO__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
   if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() !== L) return;
-  var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-ddh-t],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"],[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
+  var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"],[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
   /* the shop's own area is left alone, except the collection guides: our code, shown inside it */
   var GUIDE = '.ddc,.ddc-ov,[class^="ddc__"],[class*=" ddc__"]';
   function off(e) { var s = e.closest(SKIP); return s && !(s.matches('.ec-store,.ecwid') && e.closest(GUIDE)); }
@@ -31,19 +31,28 @@
   function pieces(e) { var o = [], k = d.createTreeWalker(e, 4), n; while ((n = k.nextNode())) if (norm(n.nodeValue) && !n.parentElement.closest(e.closest('svg') ? 'script,style' : 'script,style,svg')) o.push(n); return o; }
   /* in a drawing only its written labels are translated, never a logo or an icon */
   function label(p) { return !p.closest('svg') || !!p.closest('text'); }
-  function text(n) { if (LEGAL || done.get(n) === n.nodeValue || !/[A-Za-z]{2}/.test(n.nodeValue)) return; var p = n.parentElement, e, i, P, b; if (!p || off(p) || !label(p)) return;
+  function text(n) { if (LEGAL || done.get(n) === n.nodeValue || !/[A-Za-z]{2}/.test(n.nodeValue)) return; var p = n.parentElement, e, i, P, b, v; if (!p || off(p) || !label(p)) return;
+    /* the first section has its own dictionary: only exact texts are touched here (wording repairs, or its English where it lacks a language) */
+    if (p.closest('[data-ddh-t]')) { v = T[id(norm(n.nodeValue))]; if (v != null) put(n, v); return; }
     /* a sentence that is cut by bold words is translated as a whole where the dictionary has it so */
     for (e = p, i = 0; e && i < 3 && e.childNodes.length < 14; e = e.parentElement, i++) { if (e.textContent.length > 700) break; b = B[id(norm(e.textContent))]; if (b) { P = pieces(e); if (P.length === b.length) { P.forEach(function (x, j) { put(x, b[j]); }); return; } } }
-    var v = find(n.nodeValue); if (v != null) put(n, v); }
+    v = find(n.nodeValue); if (v != null) put(n, v); }
   var AT = ['alt', 'aria-label', 'placeholder', 'title', 'data-label', 'data-title'];
-  function attrs(e) { var i, v, t; var x = e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]'); if (x && !(x.matches('.ec-store') && e.closest(GUIDE))) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
+  /* the shop writes the addresses of its product cards and of the path above a product without the language; they open the same place, in the language of the page */
+  var CARD = /^(https?:\/\/(?:www\.)?divinedunlop\.com)?\/((?:products(?:\/(?!(?:account|cart|checkout|search|pages)\b)[a-z0-9][a-z0-9-]*)?)?)(?=$|[?#\/])/i;
+  function card(e) { var v = e.tagName === 'A' && e.closest('.grid-product,.ec-breadcrumbs') && e.getAttribute('href'), t = v && v.replace(CARD, '$1/' + L + '/$2'); if (t && t !== v) e.setAttribute('href', t); }
+  function attrs(e) { var i, v, t; card(e); var x = e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]'); if (x && !(x.matches('.ec-store') && e.closest(GUIDE))) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
     if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest(SWITCH)) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
   function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
-  function title() { var v = LEGAL ? null : find(d.title); if (v) d.title = v; }
+  /* title and description for search engines: whatever is set in the editor wins, the page's own English is replaced */
+  function meta(q, v) { [].forEach.call(d.querySelectorAll(q), function (m) { if (m.getAttribute('content') !== v) m.setAttribute('content', v); }); }
+  function title() { if (LEGAL) return; var s = S[w.location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '').replace(/\/$/, '') || '/'], v;
+    if (s && norm(d.title) === norm(s[0])) { d.title = s[1]; meta('meta[property="og:title"],meta[name="twitter:title"]', s[1]); meta('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]', s[2]); return; }
+    v = s ? null : find(d.title); if (v) d.title = v; }
   var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
   function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; d.head.appendChild(e); } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
     new MutationObserver(function (M) { M.forEach(function (m) { if (m.type === 'childList') [].forEach.call(m.addedNodes, function (n) { q.push(n); }); else q.push(m.target); }); if (!busy && q.length) { busy = 1; Promise.resolve().then(flush); } }).observe(d.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'href'] });
     /* sections that fit their lines to the width measure once more */
-    [60, 900, 2500].forEach(function (t) { setTimeout(function () { try { w.dispatchEvent(new Event('resize')); } catch (e) {} }, t); }); }
+    [60, 900, 2500].forEach(function (t) { setTimeout(function () { title(); try { w.dispatchEvent(new Event('resize')); } catch (e) {} }, t); }); }
   if (d.body && d.readyState !== 'loading') start(); else d.addEventListener('DOMContentLoaded', start);
 })(window, document);

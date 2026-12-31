@@ -1,5 +1,7 @@
 # One catalogue, 14 languages: the shared tools
 
+**A new language starts in [LANGUAGE-PLAYBOOK.md](LANGUAGE-PLAYBOOK.md)**: one route and one command, `tools/lang.py`. This page describes the single tools it uses.
+
 One English program, one small dictionary per language. No model is ever programmed again for a language.
 This repository is public: **translations are never committed here**. They live in a private folder, one `<language>.json` per model (`{ "<fingerprint>": "translation" }`).
 
@@ -36,8 +38,9 @@ followed by `--record <ids>`. A new language is one more `<language>.json` in th
 
 ## The Instant Site pages (home, quality, firmness and the rest)
 
-`site/site-lang.js` is one small layer for a whole language: it runs only on that language's pages, replaces every known English text of the code sections, follows what the calculators and pop-ups add later, keeps links inside the language, and leaves logos, the shop, the products, the hero's own dictionary and the legal pages alone. A text it does not know stays as it is.
+`site/site-lang.js` is one small layer for a whole language: it runs only on that language's pages, replaces every known English text of the code sections, follows what the calculators and pop-ups add later, keeps links inside the language, and leaves logos, the shop, the products and the legal pages alone. A text it does not know stays as it is.
 
-    python3 -I i18n/tools/site.py it <page texts.json ...> --out site-it.js
+    python3 -I i18n/tools/site.py it <page texts.json ...> --out site-it.js --store <store>/translations
 
-The wording lives outside this repository (`translations/site/` in the private store): `site.<lang>.tsv` (text, wins over the shared dictionary), `site.<lang>.blocks.tsv` (sentences cut by bold words, pieces divided by `|`), `site.<lang>.rules.json` (firmness combinations, texts with numbers, wording repairs, room for longer words). The builder lists every text without a translation in `<out>.missing.json`. The finished file goes to the media server, and the site-wide code field of the Instant Site loads it with one line per language.
+The wording lives outside this repository (`translations/site/` in the private store): `site.<lang>.tsv` (text, wins over the shared dictionary), `site.<lang>.blocks.tsv` (sentences cut by bold words, pieces divided by `|`), `site.<lang>.rules.json` (firmness combinations, texts with numbers, wording repairs, room for longer words). The builder lists every text without a translation in `<out>.missing.json`. `seo.<lang>.json` holds the search title and description of the pages the bridge cannot write; it is used only while the page still shows the English title.
+The finished file goes to the media server. `site/loader.js` is pasted once into the site-wide code field and serves every language: a small pointer on the media server (`site-langs.js`) names the newest file of each one, and the list inside the loader is used when the pointer does not answer.
