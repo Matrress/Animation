@@ -67,6 +67,7 @@ def main():
     js = open(f'{I18N}/site/site-lang.js', encoding='utf-8').read(); j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     head, body = js.split('*/', 1); head = head.replace('__LANG__', lang).replace('__DICT__', 'the texts').replace('__BLOCKS__', 'the sentences').replace('__RULES__', 'the rules').replace('__CSS__', 'the styles').replace('__SEO__', 'the search texts')
     fonts = json.load(open(f'{I18N}/site/fonts.json', encoding='utf-8'))['companion'].get(lang, {}).get('css', '')
+    body = body.replace('__PAINTED__', open(f'{I18N}/site/painted.js', encoding='utf-8').read())
     body = body.replace('__CSS__', j(fonts + R.get('css', ''))).replace('__RULES__', j(R['rules'])).replace('__BLOCKS__', j(B)).replace("'__LANG__'", j(lang)).replace('__SEO__', j(S)).replace('__DICT__', j(D))
     open(out, 'w', encoding='utf-8').write(head + '*/' + body)
     json.dump(miss, open(out + '.missing.json', 'w'), ensure_ascii=False, indent=1)

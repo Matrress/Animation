@@ -1,4 +1,4 @@
-/* Divine DunlopDreams site language layer 1.4
+/* Divine DunlopDreams site language layer 1.5
    The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
    each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
    English pages never load it. A text without a translation stays as it is. Logos, icons, the shop and products are left alone.
@@ -56,16 +56,16 @@
   function card(e) { var v = e.tagName === 'A' && e.closest('.grid-product,.ec-breadcrumbs') && e.getAttribute('href'), t = v && v.replace(CARD, '$1/' + L + '/$2'); if (t && t !== v) e.setAttribute('href', t); }
   function attrs(e) { var i, v, t; card(e); var x = e.closest('script,style,.ec-store,[data-ddtv-product],[translate="no"],[id^="tile-header"]'); if (x && !(x.matches('.ec-store') && e.closest(GUIDE))) return; if (!LEGAL) for (i = 0; i < AT.length; i++) if ((v = e.getAttribute(AT[i]))) { t = find(v); if (t != null && t !== v) e.setAttribute(AT[i], t); }
     if (e.tagName === 'A' && (v = e.getAttribute('href')) && !e.closest(SWITCH)) { t = v.replace(HOST, ''); if ((t !== v || v.charAt(0) === '/') && v.slice(0, 2) !== '//') { if (!t || t.charAt(0) !== '/') t = '/' + t; if (!PRE.test(t) && !/\.(pdf|jpe?g|png|webp|xml|json|mp4)([?#]|$)/i.test(t)) e.setAttribute('href', '/' + L + (t === '/' ? '/' : t)); } } }
-  function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
+__PAINTED__  function walk(r) { if (r.nodeType === 3) return text(r); if (r.nodeType !== 1 && r.nodeType !== 9) return; var k = d.createTreeWalker(r, 5), n = r.nodeType === 1 ? r : k.nextNode(), a = []; for (; n; n = k.nextNode()) a.push(n); a.forEach(function (x) { if (x.nodeType === 3) text(x); else if (x.nodeType === 1) attrs(x); }); }
   /* title and description for search engines: whatever is set in the editor wins, the page's own English is replaced */
   function meta(q, v) { [].forEach.call(d.querySelectorAll(q), function (m) { if (m.getAttribute('content') !== v) m.setAttribute('content', v); }); }
   function title() { if (LEGAL) return; var s = S[w.location.pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '').replace(/\/$/, '') || '/'], v;
     if (s && norm(d.title) === norm(s[0])) { d.title = s[1]; meta('meta[property="og:title"],meta[name="twitter:title"]', s[1]); meta('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]', s[2]); return; }
     v = s ? null : find(d.title); if (v) d.title = v; }
-  var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
+  var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); painted(); }
   function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; (c.indexOf('@font-face') < 0 ? d.head : d.documentElement).appendChild(e); /* a companion font must stand after every other sheet */ } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
     new MutationObserver(function (M) { M.forEach(function (m) { if (m.type === 'childList') [].forEach.call(m.addedNodes, function (n) { q.push(n); }); else q.push(m.target); }); if (!busy && q.length) { busy = 1; Promise.resolve().then(flush); } }).observe(d.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'href'] });
-    first(); [].forEach.call(d.querySelectorAll('.ddh'), function (h) { new MutationObserver(first).observe(h, { childList: true, attributes: true, attributeFilter: ['data-ddh-lang'] }); });
+    painted(); first(); [].forEach.call(d.querySelectorAll('.ddh'), function (h) { new MutationObserver(first).observe(h, { childList: true, attributes: true, attributeFilter: ['data-ddh-lang'] }); });
     /* the shop changes the title by itself when the visitor moves between products */
     new MutationObserver(title).observe(d.head, { subtree: true, childList: true, characterData: true });
     /* sections that fit their lines to the width measure once more */

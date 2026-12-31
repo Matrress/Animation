@@ -11,6 +11,8 @@ The owner's rule of 31 December 2026: a language is not a separate copy. Every m
 | Collection guides | collection description + `ddc.js` | `category.mjs`; pop-ups by the page layer | the watcher |
 | Code sections of pages | section code from this repository | the page layer (`site-lang.js`), whatever the section is called | the watcher names the new section or release |
 | First section of the home page (`divine-hero`) | its English copy and `sheets/en.html` | the page layer, one dictionary for all languages; its own files for eight languages are not used on our pages | the watcher names a new release; collect its texts again |
+| Words painted into the photograph of the first section (four benefits, Engineering, Sleep System) and LATEX above the certificate | the photograph, a list for screen readers | `site/painted.js`: clean patches and live letters in every other language; the drawn NATURAL LATEX, the brand and "organic" on the mattress stay. A new photograph needs new patches | `test/first-section.cjs` |
+| Other pictures that hold words (posters, charts) | the owner's pictures | not translated yet; the list is `site/pictures-with-words.json` in the store | read again after new pictures |
 | Letters of the font (Chillax) | Latin only | `site/fonts.json`: companion font for a missing script | `prepare.py` |
 | Links | English addresses | `links.mjs` in the build, the layer on the page | `lang.py verify` |
 | Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | `ddtv-loader/field.py live` |
