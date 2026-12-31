@@ -4,16 +4,18 @@
 const { chromium } = require('playwright'), fs = require('fs'), { execFileSync } = require('child_process'), S = (process.env.SITE_DIR || '.').replace(/\/?$/, '/');
 const [, , lang, layer, W, shots, ...pages] = process.argv; const paths = JSON.parse(fs.readFileSync(S + 'paths.json'));
 (async () => { const b = await chromium.launch(), out = {};
-  for (const n of pages) { const c = await b.newContext({ viewport: { width: +W, height: 1000 }, locale: 'en-GB', isMobile: +W < 600, hasTouch: +W < 600 }), p = await c.newPage(), er = [];
+  for (const n of pages) { const c = await b.newContext({ viewport: { width: +W, height: 1000 }, locale: process.env.BROWSER_LANG || 'en-GB', isMobile: +W < 600, hasTouch: +W < 600 }), p = await c.newPage(), er = [];
     p.on('pageerror', (e) => er.push(e.message.slice(0, 160)));
     let html = fs.readFileSync(S + n + '.' + lang + '.html', 'utf8').replace(/<script[^>]*src="[^"]*(googletagmanager|vuega|app\.ecwid)[^"]*"[^>]*><\/script>/g, '');
     if (layer !== '-') html = html.replace('</body>', '<script>' + fs.readFileSync(layer, 'utf8').replace(/<\/script/g, '<\\/script') + '</script></body>');
     const url = 'https://divinedunlop.com/' + (lang === 'en' ? '' : lang + '/') + paths[n];
     await p.route('**/*', (r) => { const u = r.request().url(); if (r.request().isNavigationRequest() && r.request().frame() === p.mainFrame()) return r.fulfill({ contentType: 'text/html; charset=utf-8', body: html });
-      if (!/jsdelivr|cloudfront|divinedunlop\.com\/|fontshare/.test(u) || /\.mp4/.test(u)) return r.abort();
+      if (!/jsdelivr|cloudfront|divinedunlop\.com\/|fontshare|gstatic/.test(u) || /\.mp4/.test(u)) return r.abort();
       try { const f = execFileSync('bash', [__dirname + '/fetch.sh', S + 'net', u]).toString().trim(), h = fs.readFileSync(f + '.h', 'utf8'), t = (h.match(/content-type: *([^\r\n]+)/ig) || ['']).pop().replace(/^[^:]*: */, ''); r.fulfill({ contentType: t || undefined, body: fs.readFileSync(f), headers: { 'access-control-allow-origin': '*' } }); } catch (e) { r.abort(); } });
     await p.goto(url, { waitUntil: 'load', timeout: 60000 }).catch((e) => er.push(String(e).slice(0, 100))); await p.waitForTimeout(1500);
     await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } scrollTo(0, 0); }); await p.waitForTimeout(1200);
+    /* the panels of the first section arrive only when somebody reaches for them */
+    await p.evaluate(() => { const q = document.querySelector('.ddh__points'); if (q) ['pointermove', 'focusin'].forEach((t) => q.dispatchEvent(new Event(t, { bubbles: true }))); }); await p.waitForTimeout(700);
     const grab = () => p.evaluate(() => { const o = [], k = document.createTreeWalker(document.body, 4); let n; const seen = new Set();
       while ((n = k.nextNode())) { const v = n.nodeValue.replace(/\s+/g, ' ').trim(), e = n.parentElement; if (!/[A-Za-z]{2}/.test(v) || e.closest('script,style,noscript')) continue; const t = e.closest('[id^="tile-"]'); let bl = e; while (bl && getComputedStyle(bl).display.startsWith('inline') && bl.parentElement) bl = bl.parentElement;
         const r = [t ? t.id : '', v, e.closest('svg') ? 'svg' : '', bl.textContent.replace(/\s+/g, ' ').trim().slice(0, 700), e.closest('[data-ddh-t]') ? 'hero' : '']; const q = r.join('|'); if (!seen.has(q)) { seen.add(q); o.push(r); } }

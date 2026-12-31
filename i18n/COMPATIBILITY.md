@@ -10,6 +10,8 @@ The owner's rule of 31 December 2026: a language is not a separate copy. Every m
 | Names, options, search texts | shop fields | translated fields | `sync.py` |
 | Collection guides | collection description + `ddc.js` | `category.mjs`; pop-ups by the page layer | the watcher |
 | Code sections of pages | section code from this repository | the page layer (`site-lang.js`), whatever the section is called | the watcher names the new section or release |
+| First section of the home page (`divine-hero`) | its English copy and `sheets/en.html` | the page layer, one dictionary for all languages; its own files for eight languages are not used on our pages | the watcher names a new release; collect its texts again |
+| Letters of the font (Chillax) | Latin only | `site/fonts.json`: companion font for a missing script | `prepare.py` |
 | Links | English addresses | `links.mjs` in the build, the layer on the page | `lang.py verify` |
 | Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | `ddtv-loader/field.py live` |
 

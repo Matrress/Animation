@@ -4,7 +4,9 @@
   python3 -I i18n/tools/lang.py <store> status  <lang>                     what the language has and lacks, module by module
   python3 -I i18n/tools/lang.py <store> pack    <lang> <out.tsv> [--module m] [--limit n]   the work file: every text still to translate
                                                                            --product id,id = only what these models show; --split n = files of about n words
-  python3 -I i18n/tools/lang.py <store> state   <lang> <preparing|live>    a language counts as live only when it is complete, without faults and open in the shop
+  python3 -I i18n/tools/lang.py <store> board                              every language on one page: state, how much is done, the next step
+  python3 -I i18n/tools/lang.py <store> next    <lang> <folder> [--words n] the next portion to translate, with the words of the profile; hand it in with take
+  python3 -I i18n/tools/lang.py <store> state   <lang> <planned|preparing|live>    a language counts as live only when it is complete, without faults and open in the shop
   python3 -I i18n/tools/lang.py <store> take    <lang> <file> [--dry]     checks a returned file (TSV, CSV or JSON) and files each text where it belongs
   python3 -I i18n/tools/lang.py <store> audit   <lang>                     checks everything already stored
   python3 -I i18n/tools/lang.py <store> editor  <lang> <out.html>          the sheet for the few places only the shop's editor can fill
@@ -160,14 +162,44 @@ def status(st, lang):
 
 def languages(st): return load(st.r / 'languages.json')
 def state(st, lang, new):
-    A = languages(st); assert new in ('preparing', 'live'), 'preparing or live'
+    A = languages(st); assert new in ('planned', 'preparing', 'live'), 'planned, preparing or live'
+    assert A.get(lang, {}).get('state') != 'excluded', 'the owner left this language out'
     if new == 'live':
         if status(st, lang) or not audit(st, lang): print('not live: texts are missing or faulty'); return False
         u = urllib.request.urlopen(urllib.request.Request(f'{SITE}/{lang}/quality', headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).geturl()
         if f'/{lang}/' not in u: print('not live: the shop does not open', lang, 'yet'); return False
     A[lang] = {**A.get(lang, {}), 'state': new}; save(st.r / 'languages.json', A); print(lang, new); return True
 
-def pack(st, lang, out, module=None, limit=None, product=None, split=None):
+def letters(st, lang):
+    """Letters of this language that the shop's font does not hold: they would appear in a foreign font."""
+    F = load(HERE.parent / 'site/fonts.json'); R = F['has'] + ([F['companion'][lang]['range']] if lang in F['companion'] else [])
+    seen = {c for v in st.items(lang).values() if v['have'] for c in v['have'] if ord(c) > 126 and c.isalpha() and c not in v['en']} | {c for c in json.dumps(st.profile(lang), ensure_ascii=False) if ord(c) > 126 and c.isalpha()}
+    return sorted(c for c in seen if not any(a <= ord(c) <= b for a, b in R))
+
+def board(st):
+    """The one list of tasks. It is counted from the store each time, so it cannot fall behind."""
+    print(f"{'':3} {'language':11}{'state':11}{'done':>7}{'words left':>12}   next step")
+    for l, x in sorted(languages(st).items(), key=lambda x: x[1].get('order', 99)):
+        if x['state'] == 'excluded': continue
+        it = st.items(l); P = st.profile(l); seen = set(); left = 0; have = sum(v['have'] is not None for v in it.values())
+        for v in it.values():
+            t = (norm(v['en']), v['base'])
+            if v['have'] is None and t not in seen: seen.add(t); left += len(v['en'].split())
+        no = letters(st, l) if P else []
+        step = 'profile' if not P else 'font lacks ' + ''.join(no[:12]) if no else f'next {l}: translate' if left else 'nothing: kept up to date by the daily check' if x['state'] == 'live' else f'prepare.py until READY, then the owner opens it in Ecwid'
+        print(f"{l:3} {P.get('name', ''):11}{x['state']:11}{have * 100 // len(it):6}%{left:12}   {step}")
+    return True
+
+def nxt(st, lang, folder, words):
+    if not st.profile(lang): print('first the profile'); return False
+    A = languages(st)
+    if A.get(lang, {}).get('state', 'planned') == 'planned': state(st, lang, 'preparing')
+    pathlib.Path(folder).mkdir(parents=True, exist_ok=True); f = str(pathlib.Path(folder) / f'{lang}.tsv'); pack(st, lang, f, words=words); P = st.profile(lang)
+    print(f"address: {P['address']} | decimals: {P['decimals']} | firmness: " + ', '.join(f'{a} = {b}' for a, b in P['firmness'].items())); print('words: ' + ', '.join(f'{a} = {b}' for a, b in P['terms'].items()))
+    for a, b in P.get('avoid', {}).items(): print(f'avoid {a}: {b}')
+    print(f'fill the last column of {f}, keep tags, numbers, x and cm, names and the greatest length; then: take {lang} {f}'); return True
+
+def pack(st, lang, out, module=None, limit=None, product=None, split=None, words=None):
     it = st.items(lang); seen, rows = {}, []; uses = load(st.r / 'uses.json'); often = {}
     for v in uses.values():
         for k in v: often[k] = often.get(k, 0) + 1
@@ -181,6 +213,11 @@ def pack(st, lang, out, module=None, limit=None, product=None, split=None):
             if t in seen: continue                                            # the same words with the same Italian are asked for once
             seen[t] = k; rows.append([k, v['kind'], v['max'] or '', v['en'].replace('\t', ' ').replace('\n', ' '), (v['base'] or '').replace('\t', ' ').replace('\n', ' '), ''])
     rows = rows[:limit]
+    if words:
+        n = 0
+        for i, r in enumerate(rows):
+            n += len(r[3].split())
+            if n > words and i: rows = rows[:i]; break
     parts, n = [[]], 0
     for r in rows:
         w = len(r[3].split())
@@ -300,11 +337,12 @@ def verify(st, lang):
 
 def main():
     a = sys.argv[1:]
+    if a[1:2] == ['board']: sys.exit(0 if board(Store(a[0])) else 2)
     if len(a) < 3: raise SystemExit(__doc__)
     st, cmd, lang, rest = Store(a[0]), a[1], a[2], a[3:]
     opt = lambda n: rest[rest.index(n) + 1] if n in rest else None
     if not re.fullmatch('[a-z]{2}', lang) or lang == 'en': raise SystemExit('language?')
-    ok = {'status': lambda: status(st, lang) == 0, 'pack': lambda: pack(st, lang, rest[0], opt('--module'), int(opt('--limit') or 0) or None, opt('--product'), int(opt('--split') or 0) or None) or True, 'state': lambda: state(st, lang, rest[0]), 'take': lambda: take(st, lang, rest[0], '--dry' in rest),
+    ok = {'next': lambda: nxt(st, lang, rest[0], int(opt('--words') or 2500)), 'status': lambda: status(st, lang) == 0, 'pack': lambda: pack(st, lang, rest[0], opt('--module'), int(opt('--limit') or 0) or None, opt('--product'), int(opt('--split') or 0) or None) or True, 'state': lambda: state(st, lang, rest[0]), 'take': lambda: take(st, lang, rest[0], '--dry' in rest),
           'audit': lambda: audit(st, lang), 'editor': lambda: editor(st, lang, rest[0]) or True, 'verify': lambda: verify(st, lang), 'release': lambda: release(st, lang, rest[0], rest[1])}[cmd]()
     sys.exit(0 if ok else 2)
 if __name__ == '__main__': main()

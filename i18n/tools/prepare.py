@@ -29,7 +29,7 @@ def pages(store, lang, work, widths=(1440, 390)):
         h = re.sub(r"<script>\(function\(w,d\)\{var m=/\^[\s\S]*?__ddLangLoader[\s\S]*?</script>", '', h); h, n = re.subn(r'(<html\b[^>]*\blang=")en[^"]*', r'\g<1>' + lang, h, count=1); assert n == 1, x[0] + ': no language on the page'
         (d / f'{x[0]}.{lang}.html').write_text(h)
     with concurrent.futures.ThreadPoolExecutor(4) as ex: list(ex.map(fetch, PAGES.items()))
-    env = {**__import__('os').environ, 'SITE_DIR': str(d)}
+    env = {**__import__('os').environ, 'SITE_DIR': str(d), 'BROWSER_LANG': 'fr-FR' if lang == 'de' else 'de-DE'}  # a visitor whose browser speaks another language than the page
     for w in widths:
         r = run('node', I / 'test/site.cjs', lang, js, w, '-', *PAGES, env=env); f = d / f'texts.{lang}.layer.{w}.json'
         if r.returncode or not f.exists(): todo.append(f'pages {w}: {r.stderr.strip()[-300:]}'); continue
@@ -52,6 +52,7 @@ def main():
     todo += guides(store, lang, work); st = L.Store(store)
     if L.status(st, lang): todo.append('texts are missing: lang.py pack'); 
     if not L.audit(st, lang): todo.append('faults in the texts: lang.py audit')
+    if L.letters(st, lang): todo.append('the font has no ' + ' '.join(L.letters(st, lang)) + ': add a companion in site/fonts.json')
     r = run('python3', '-I', H / 'sync.py', reads, store, work / 'models', '--lang', lang); print(r.stdout[-1400:] or r.stderr[-600:]); ids = sorted(sync.newest(reads))
     n = len(re.findall(rf'^\d+ {lang} (?:ready|live and right)', r.stdout, re.M))
     if r.returncode or n < len(ids): todo.append(f'models built {n} of {len(ids)}')

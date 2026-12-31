@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Does the whole route carry a language nobody has tried yet? Two stand-ins go through it from the empty work file to the finished shop, in a copy of the store:
-  long    German-like: words a third longer, with umlauts           (does everything fit, are the choices still recognised)
+  long    in place of Dutch: words a third longer, with umlauts         (does everything fit, are the choices still recognised)
   letters Greek-like: another alphabet                              (every Latin word left on a screen is a text no language would reach)
   python3 -I i18n/tools/rehearse.py <store> <reads> <work> <long|letters> [--quick] [--texts]
 The words mean nothing. Run it after a larger change of the tools or of the models' design; nothing leaves the work folder."""
@@ -8,7 +8,7 @@ import csv, json, pathlib, re, shutil, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H)); import lang as L
 NAMES = r'Divine DunlopDreams|Dunlop ?Dreams|DunlopDreams?|BioDunlop|Dunlop|Botanic(?: Original)?(?: Dual Plush)?|Bio Comfort(?: Dual Plush)?|Ambient|Bio Support(?: Dual)?|Bio Anatomic|OEKO-TEX\S*|ECO-Institut|Hohenstein|Intertek|Control Union|Eurogarant|ISO|Ecwid|YouTube|WhatsApp|GOTS|GOLS|CO2|ILD|BIO|King|Queen|Emperor|Super King'
 KEEP = re.compile(r'(<[^>]*>|&#?\w+;|\$\d!?|\{\w\}|\*\*|https?://\S+|\S+@\S+|\d[\d.,/×x]*(?:[”″]? x (?=\d))?(?:[Cc]m|mm|kg|D)?|\b(?:' + NAMES + r')\b|\b(?:[Cc]m|CM|mm|kg|lb|st|ft|in|m|D)\b)')
-GREEK = str.maketrans('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', 'αβψδεφγηιξκλμνοπχρστθωшχυζΑΒΨΔΕΦΓΗΙΞΚΛΜΝΟΠΧΡΣΤΘΩШΧΥΖ')
+GREEK = str.maketrans('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', 'αβψδεφγηιξκλμνοπχρστθωϋχυζΑΒΨΔΕΦΓΗΙΞΚΛΜΝΟΠΧΡΣΤΘΩΫΧΥΖ')
 UML = str.maketrans('aouAOU', 'äöüÄÖÜ')
 def fake(t, kind):
     def word(w):
@@ -28,7 +28,7 @@ def tight(store, lang, work):
                         for k, v in x: out[k] = max(len(v['en']), len(v['base'] or ''))
     L.save(work / 'tight.json', out); print('tight places:', len(out), '->', work / 'tight.json', '(copy into the store: pack shows them as the greatest length)')
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]; src, reads, work, kind = pathlib.Path(a[0]), a[1], pathlib.Path(a[2]).resolve(), a[3]; lang = {'long': 'de', 'letters': 'el'}[kind]
+    a = [x for x in sys.argv[1:] if not x.startswith('--')]; src, reads, work, kind = pathlib.Path(a[0]), a[1], pathlib.Path(a[2]).resolve(), a[3]; lang = {'long': 'nl', 'letters': 'el'}[kind]                      # Dutch: a language the first section does not know itself
     shutil.rmtree(work, ignore_errors=True); store = work / 'store'; shutil.copytree(src, store); [f.unlink() for f in store.rglob(f'*{lang}.*') if f.is_file() and f.name.split('.')[-2] == lang]; (store / 'tight.json').unlink(missing_ok=True)
     (store / f'profiles/{lang}.json').write_text('{"name": "stand-in"}'); f = work / 'work.tsv'
     for turn in range(3):                                          # like a real translator: hand in, read the refusals, hand in again

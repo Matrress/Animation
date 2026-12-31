@@ -21,13 +21,18 @@ Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field hol
 | editor | menu, footer, announcement, native sections | the owner, from the prepared sheet |
 | legal | five legal pages | the owner, from the prepared pages |
 
+## The tasks
+`python3 -I i18n/tools/lang.py S board` is the only list of tasks: every language, how much is done, the words left and the next step. It is counted from the store, so it cannot fall behind; keep no second list. The order stands in `languages.json`; excluded languages are there too and no command opens them.
+`lang.py S next L <folder> [--words 2500]` hands out the next portion with the words of that language's profile, most used texts first. Fill the last column, `take`, commit the store, `next` again. A session may stop after any portion.
+All ten profiles are ready, and `profiles/glossary.tsv` holds the 53 most repeated labels in all ten languages side by side (already filed).
+
 ## The route
 Customers see a language only when it is whole: everything is prepared and tested while the language is still switched off.
 
 **Prepare (nothing touches the shop)**
 1. **`state L preparing`** in `languages.json`. The daily synchronisation leaves such a language alone.
-2. **Profile.** Copy `i18n/languages/profile.template.json` to `S/profiles/L.json` and fill it: address, firmness words, terms, words people really search. Everything after it follows these words.
-3. **`status`** says what is missing, part by part. **`pack L work.tsv`** writes one file with every missing text once: place, greatest length, English, Italian, empty column. The most used texts come first. `--module`, `--product <id>`, `--limit` and `--split <words>` cut it into pieces.
+2. **Profile.** Ready for sv, de, nl, fr, da, no, es, fi, pt, el in `S/profiles/`; for another language copy `i18n/languages/profile.template.json`. It holds the address, firmness words, terms and search words. Everything after it follows these words, so correct the profile first if a native reader prefers another word.
+3. **`next L`** gives the next portion; `status` says what is missing, part by part. **`pack L work.tsv`** writes one file with every missing text once: place, greatest length, English, Italian, empty column. The most used texts come first. `--module`, `--product <id>`, `--limit` and `--split <words>` cut it into pieces.
 4. **Translate** by meaning: the English says what is meant, the Italian shows how it was solved in that place, the profile gives the words. The column `max` matters: it also holds the 103 places where the rehearsal showed that a longer word does not fit. A file from the owner may come as it is: TSV, CSV or JSON, by our `id` or by the English text.
 5. **`take L file --dry`**, then without `--dry`. Each text is checked and filed where it belongs, repeated texts everywhere at once. Refused ones are in `file.report.json` with the reason: correct them there and take them again until `status` is complete.
 6. **`python3 -I i18n/tools/prepare.py S L <reads> <work>`**, the one command that decides: texts, guides, all 17 models with the same clicks, the pages at 1440 and 390 px, the layout on four screens. It ends with `READY` or with a list of what to correct (`--quick` leaves the layout out). A word that does not fit is shortened; the design is not changed. Nothing goes on before `READY`.
@@ -42,7 +47,7 @@ Customers see a language only when it is whole: everything is prepared and teste
 12. **`state L live`** (refused while anything is missing or the shop does not answer), `sync.py --record`, `changed.py --record`, commit the store, correct `BRIDGE.md` and the memory notes. From then on the daily synchronisation keeps the language up to date with the others.
 
 ## The rehearsal: finding faults before a language exists
-`python3 -I i18n/tools/rehearse.py S <reads> <work> long|letters` invents a language and sends it through the whole route. `letters` writes Greek letters and lists every text that no dictionary reaches; `long` makes the words a third longer and writes `tight.json`, the greatest length for each narrow place. Run both after a new model, a new page or a change of the tools; copy `tight.json` into the store. They need no translation and never touch the shop.
+`python3 -I i18n/tools/rehearse.py S <reads> <work> long|letters` invents a language and sends it through the whole route. `letters` writes Greek letters and lists every text that no dictionary reaches; `long` (standing in for Dutch) makes the words a third longer and writes `tight.json`, the greatest length for each narrow place. Run both after a new model, a new page or a change of the tools; copy `tight.json` into the store. They need no translation and never touch the shop.
 
 ## Questions already answered: do not ask again
 
@@ -83,7 +88,8 @@ Customers see a language only when it is whole: everything is prepared and teste
 | One line of the first page stayed English: its class resembles the chat's | The layer knows it by its place; `rehearse.py letters` lists such lines |
 | A language would have been open and empty while it was translated | Prepared whole first, switched on last |
 | Every correction needed a new paste in the editor | One loader with a pointer: paste once |
-| The first section spoke formally, the rest informally | `hero` in `site.L.rules.json` repairs it. That section knows de, sv, fr, es, pt, el, fi, it by itself; for another language add its English texts to `hero` |
+| The first section had its own words for eight languages, showed a Dutch visitor English or his browser's German, and spoke formally | The page layer starts it from its English in every language; its texts (`first-section` in `pages.en.json`) are in the one dictionary. `test/first-section.cjs` proves it on a fast and on a slow line |
+| Chillax has no Greek letters: words would have come out in mixed fonts | `site/fonts.json` lists the letters the font holds and a companion of the same character for Greek. `prepare.py` stops a language whose letters are missing |
 
 ## Limits, said openly
 - Search texts of the Instant Site pages come from the language file, after the page has loaded. Google reads such pages, other services may not. If the editor offers these fields per language, fill them: the file steps aside by itself.

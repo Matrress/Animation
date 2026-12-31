@@ -1,4 +1,4 @@
-/* Divine DunlopDreams site language layer 1.3
+/* Divine DunlopDreams site language layer 1.4
    The site's own code sections and any section not yet translated in the editor are written in English. On a page of another language this file replaces
    each English text by its translation (found by fingerprint), keeps internal links inside the language and follows what the sections' scripts add later.
    English pages never load it. A text without a translation stays as it is. Logos, icons, the shop and products are left alone.
@@ -7,7 +7,20 @@
 (function (w, d) {
   if (w.__ddSiteLang) return; w.__ddSiteLang = 1;
   var L = '__LANG__', T = __DICT__, B = __BLOCKS__, S = __SEO__, R = __RULES__.map(function (r) { return [new RegExp(r[0]), r[1]]; });
-  if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase() !== L) return;
+  if ((d.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase().replace(/^n[bn]$/, 'no') !== L) return;
+  /* the first section brings its own words for eight languages and falls back to the visitor's browser. Here it starts from its English like every other
+     section, so all languages, those eight included, take their words from one dictionary and one glossary. */
+  var F = w.fetch, OWN = /(\/divine-hero\/[^?#]*\/)(sheets|i18n)\/[a-z]{2}\.(html|json)/;
+  if (F) w.fetch = function (u) { var a = [].slice.call(arguments), m = typeof u === 'string' && OWN.exec(u); if (m && m[2] === 'i18n') return Promise.reject(new Error('words come from the language file')); if (m) a[0] = u.replace(OWN, '$1sheets/en.html'); return F.apply(w, a); };
+  /* on a slow line the section may already have taken the browser's language, a different one from the page: its English is put back, its copy from the page
+     itself and its panels from its own English file. Copy and panels have the same elements in every language, so texts go back in place and nothing is rebuilt. */
+  var other = 0, paired = 0;
+  function back(a, b) { if (a.length !== b.length) return; [].forEach.call(a, function (e, i) { var T3 = function (x) { return [].filter.call(x.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }); }, o = T3(b[i]), n = T3(e); n.forEach(function (x, k) { x.nodeValue = o[k] ? o[k].nodeValue : ''; });
+    if (o.length > n.length) o.slice(n.length).forEach(function (x) { e.appendChild(d.createTextNode(x.nodeValue)); }); ['aria-label', 'alt'].forEach(function (k) { if (b[i].getAttribute(k)) e.setAttribute(k, b[i].getAttribute(k)); }); e.removeAttribute('lang'); }); }
+  function read(u, f) { F.call(w, u).then(function (r) { return r.text(); }).then(function (t) { f(new DOMParser().parseFromString(t, 'text/html')); }).catch(function () {}); }
+  function first() { var h = d.querySelector('[data-ddh-lang]'), P = '[id^="ddh-sheet-"]', Q = '[data-ddh-copy],[data-ddh-t]', m; if (!h || !F) return;
+    if (h.getAttribute('data-ddh-lang') !== L) { other = 1; h.setAttribute('data-ddh-lang', L); read(w.location.pathname, function (o) { o = o.querySelectorAll('.ddh ' + Q.split(',').join(',.ddh ')); var n = h.querySelectorAll(Q); if (o.length === n.length) [].forEach.call(n, function (e, i) { e.innerHTML = o[i].innerHTML; e.removeAttribute('lang'); }); }); }
+    if (other && !paired && d.querySelector(P) && (m = h.querySelector('.ddh__img'))) { paired = 1; read(m.getAttribute('src').replace(/assets\/[^\/]*$/, 'sheets/en.html'), function (o) { [].forEach.call(d.querySelectorAll(P), function (e) { var b = o.getElementById(e.id); if (b) back(e.querySelectorAll('*'), b.querySelectorAll('*')); }); }); } }
   var SKIP = 'script,style,noscript,textarea,select,[contenteditable],[translate="no"],[data-dd-site-lang="off"],[id*="borika" i],[class*="borika" i],[class*="chat-widget"],[data-ddtv-product],.ddtv,.ec-store,.ecwid,[class^="ddb"]:not(p.ddb-line),[class*=" ddb"],[id^="tile-header"],[id^="tile-announcement"]';
   /* the shop's own area is left alone, except the collection guides: our code, shown inside it */
   var GUIDE = '.ddc,.ddc-ov,[class^="ddc__"],[class*=" ddc__"]';
@@ -50,8 +63,9 @@
     if (s && norm(d.title) === norm(s[0])) { d.title = s[1]; meta('meta[property="og:title"],meta[name="twitter:title"]', s[1]); meta('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]', s[2]); return; }
     v = s ? null : find(d.title); if (v) d.title = v; }
   var q = [], busy = 0; function flush() { busy = 0; var a = q; q = []; a.forEach(function (n) { if (n.isConnected) walk(n); }); }
-  function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; d.head.appendChild(e); } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
+  function start() { var c = __CSS__, e; if (c) { e = d.createElement('style'); e.textContent = c; (c.indexOf('@font-face') < 0 ? d.head : d.documentElement).appendChild(e); /* a companion font must stand after every other sheet */ } walk(d.body); title(); d.documentElement.setAttribute('data-dd-site-lang', L);
     new MutationObserver(function (M) { M.forEach(function (m) { if (m.type === 'childList') [].forEach.call(m.addedNodes, function (n) { q.push(n); }); else q.push(m.target); }); if (!busy && q.length) { busy = 1; Promise.resolve().then(flush); } }).observe(d.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'alt', 'href'] });
+    first(); [].forEach.call(d.querySelectorAll('.ddh'), function (h) { new MutationObserver(first).observe(h, { childList: true, attributes: true, attributeFilter: ['data-ddh-lang'] }); });
     /* the shop changes the title by itself when the visitor moves between products */
     new MutationObserver(title).observe(d.head, { subtree: true, childList: true, characterData: true });
     /* sections that fit their lines to the width measure once more */
