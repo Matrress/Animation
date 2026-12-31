@@ -30,6 +30,9 @@ Files: `<model>-tv|phone|assist-...-<20 hex>.js`. `data-ddtv-channel="test"` sho
 
 Later: one shared film for Bio Comfort and Bio Comfort Dual Plush. It belongs to the two televisions, not to the loader. The owner wants all models built to the standard first.
 
+## The field, 3.2 (ready, waits for the owner's paste)
+`CUSTOM-JS-FIELD-PASTE-v3.2-SLOW-LINES.html`: the language loader waits 6 s instead of 1.5 s for its pointer and falls back to the newest Italian file. On a slow line 3.1 takes the old file written in the field. Nothing else differs; 5954 characters. Until it is pasted `field.py live` says "differs: languages".
+
 ## Checks
 
 `node ddtv-loader/test/loader30.test.cjs`: 44 of 44 (3.0 against 2.9, the open rule, a walk without a reload). On the real shop with the loader swapped in the browser: the six televisions open; Baby's real pointer opens by the open rule and stays shut with another product number.

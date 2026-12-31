@@ -12,7 +12,7 @@ The owner's rule of 31 December 2026: a language is not a separate copy. Every m
 | Code sections of pages | section code from this repository | the page layer (`site-lang.js`), whatever the section is called | the watcher names the new section or release |
 | First section of the home page (`divine-hero`) | its English copy and `sheets/en.html` | the page layer, one dictionary for all languages; its own files for eight languages are not used on our pages | the watcher names a new release; collect its texts again |
 | Words painted into the photograph of the first section (four benefits, Engineering, Sleep System) and LATEX above the certificate | the photograph, a list for screen readers | `site/painted.js`: clean patches and live letters in every other language; the drawn NATURAL LATEX, the brand and "organic" on the mattress stay. A new photograph needs new patches | `test/first-section.cjs` |
-| Other pictures that hold words (posters, charts) | the owner's pictures | not translated yet; the list is `site/pictures-with-words.json` in the store | read again after new pictures |
+| Other pictures that hold words (firmness tiles, zones, charts, covers) | the owner's pictures | `site/pictures.json` says which text stands where; `tools/pictures.py` cleans the words away and writes them again from the one dictionary; the page layer exchanges the picture, shop cards included. The 114 posters that stand only in product galleries are not done yet (list: `site/pictures-with-words.json` in the store) | `pictures.py S new` names every picture nobody has looked at |
 | Letters of the font (Chillax) | Latin only | `site/fonts.json`: companion font for a missing script | `prepare.py` |
 | Links | English addresses | `links.mjs` in the build, the layer on the page | `lang.py verify` |
 | Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | `ddtv-loader/field.py live` |
@@ -23,7 +23,7 @@ The model loader and the language loader do not know each other: the model page 
 1. Write English only. No language, no translated word and no `if it` in the code.
 2. Recognise a choice by its key, place or data attribute, never by the words on the screen. In a model, tests on the shop's words are put back into English by the build (the list `SHOPTEST` in `rules.mjs`); a new word that a program tests goes into that list in the same change. In a page section nothing does that.
 3. A sentence is one string. Do not build it from halves that another grammar cannot follow; numbers and names may be joined in.
-4. Leave room: +30 % in length, two lines in buttons, no fixed height around text. No words inside pictures.
+4. Leave room: +30 % in length, two lines in buttons, no fixed height around text. Rather no words inside pictures; a picture that has them needs a recipe in `site/pictures.json`, then every language gets it.
 5. Write links to the shop's own pages as normal links in `href`.
 6. A part that must stay as it is gets `translate="no"`. Logos and icons need nothing.
 7. Release a model under new file names with its pointer, as always. Nothing else is needed for the languages.

@@ -15,3 +15,4 @@ description: Use when a language is added to the Divine DunlopDreams shop, when 
 
 
 Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field holds 6000 characters and is full) and the rules for models and code.
+Words inside pictures are part of the language: module `pictures`, playbook section "Words inside pictures". `pictures.py <store> new` in each synchronisation.

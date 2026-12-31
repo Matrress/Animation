@@ -21,7 +21,7 @@ BASE = 'it'; SITE = 'https://divinedunlop.com'; HERE = pathlib.Path(__file__).re
 norm = lambda t: re.sub(r'\s+', ' ', t.replace('\u00a0', ' ')).strip()
 uid = lambda t: hashlib.sha256(norm(t).encode()).hexdigest()[:12]
 TITLE, DESC = 60, 155
-ORDER = ['shop', 'seo', 'site', 'blocks', 'rules', 'category', 'editor', 'products', 'legal']
+ORDER = ['shop', 'seo', 'site', 'blocks', 'pictures', 'rules', 'category', 'editor', 'products', 'legal']
 
 def load(p, d=None): return json.loads(p.read_text('utf-8')) if p.exists() else ({} if d is None else d)
 def save(p, o): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(o, ensure_ascii=False, indent=1) + '\n', 'utf-8')
@@ -33,7 +33,7 @@ class Store:
     def __init__(s, root): s.r = pathlib.Path(root); assert (s.r / 'en.json').exists(), 'this is not the translation store'
     def f(s, kind, lang):
         return s.r / {'products': f'{lang}.json', 'site': f'site/site.{lang}.tsv', 'blocks': f'site/site.{lang}.blocks.tsv', 'rules': f'site/site.{lang}.rules.json', 'seo': f'site/seo.{lang}.json',
-                      'category': f'category.{lang}.json', 'legal': f'legal/legal.{lang}.json', 'editor': f'site/editor.{lang}.tsv', 'profile': f'profiles/{lang}.json'}[kind]
+                      'category': f'category.{lang}.json', 'legal': f'legal/legal.{lang}.json', 'editor': f'site/editor.{lang}.tsv', 'pictures': f'site/pictures.{lang}.tsv', 'profile': f'profiles/{lang}.json'}[kind]
     def profile(s, lang): return load(s.f('profile', lang))
     def items(s, lang):
         """{key: {'en','base','have','module','kind','max'}}"""
@@ -59,6 +59,8 @@ class Store:
         for m in ('site', 'blocks', 'editor'):
             b, l = tsv(s.f(m, BASE)), tsv(s.f(m, lang))
             for en, v in b.items(): add(m, uid(en), en, v, l.get(en), 'pieces divided by |, keep their number' if m == 'blocks' else 'typed into the shop editor' if m == 'editor' else 'page')
+        b, l = tsv(s.f('pictures', BASE)), tsv(s.f('pictures', lang))         # words painted in the owner's pictures: the recipes say which, pictures.py writes them
+        for en in dict.fromkeys(norm(t['en']) for p in load(HERE.parent / 'site/pictures.json').values() for t in p['texts']): add('pictures', uid(en), en, b.get(en), l.get(en), 'painted in a picture: as short as the English, ** marks the strong words')
         Rb, Rl = load(s.f('rules', BASE)), load(s.f('rules', lang))
         fb, fl = dict(map(tuple, Rb.get('firmness', []))), dict(map(tuple, Rl.get('firmness', [])))
         for en, v in fb.items(): add('rules', f'firmness.{en}', en, v, fl.get(en), 'firmness word inside a sentence, small letters')
@@ -88,7 +90,7 @@ class Store:
                 S, b = load(s.f('seo', lang)), load(s.f('seo', BASE))
                 for k, (en, v) in d.items(): p, fld = k.rsplit('.', 1); e = S.setdefault(p, {'layer': b[p].get('layer', False), 'en': b[p]['en'], lang: {}}); e[lang][fld] = v
                 save(s.f('seo', lang), S)
-            elif m in ('site', 'blocks', 'editor'):
+            elif m in ('site', 'blocks', 'editor', 'pictures'):
                 T = tsv(s.f(m, lang)); T.update({en: v for en, v in d.values()}); save_tsv(s.f(m, lang), T)
             elif m in ('category', 'legal'):
                 T = load(s.f(m, lang)); T.update({en: v for en, v in d.values()}); save(s.f(m, lang), T)

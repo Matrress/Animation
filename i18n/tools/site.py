@@ -64,12 +64,13 @@ def main():
     p = f'{store}/site/seo.{lang}.json'; seo = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
     S = {k.rstrip('/') or '/': [v['en']['title'], v[lang]['title'], v[lang]['description']] for k, v in seo.items() if v.get('layer')}
     B = {sid(t): v.split('|') for t, v in tsv(f'{store}/site/site.{lang}.blocks.tsv').items()}
+    p = f'{store}/site/pictures.{lang}.json'; G = {k: [v['file']] + ([v['small']] if 'small' in v else []) for v in (json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}).values() for k in v['files']}
     js = open(f'{I18N}/site/site-lang.js', encoding='utf-8').read(); j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    head, body = js.split('*/', 1); head = head.replace('__LANG__', lang).replace('__DICT__', 'the texts').replace('__BLOCKS__', 'the sentences').replace('__RULES__', 'the rules').replace('__CSS__', 'the styles').replace('__SEO__', 'the search texts')
+    head, body = js.split('*/', 1); head = head.replace('__LANG__', lang).replace('__DICT__', 'the texts').replace('__BLOCKS__', 'the sentences').replace('__RULES__', 'the rules').replace('__CSS__', 'the styles').replace('__SEO__', 'the search texts').replace('__PICS__', 'the pictures')
     fonts = json.load(open(f'{I18N}/site/fonts.json', encoding='utf-8'))['companion'].get(lang, {}).get('css', '')
     body = body.replace('__PAINTED__', open(f'{I18N}/site/painted.js', encoding='utf-8').read())
-    body = body.replace('__CSS__', j(fonts + R.get('css', ''))).replace('__RULES__', j(R['rules'])).replace('__BLOCKS__', j(B)).replace("'__LANG__'", j(lang)).replace('__SEO__', j(S)).replace('__DICT__', j(D))
+    body = body.replace('__CSS__', j(fonts + R.get('css', ''))).replace('__RULES__', j(R['rules'])).replace('__BLOCKS__', j(B)).replace("'__LANG__'", j(lang)).replace('__SEO__', j(S)).replace('__PICS__', j(G)).replace('__DICT__', j(D))
     open(out, 'w', encoding='utf-8').write(head + '*/' + body)
     json.dump(miss, open(out + '.missing.json', 'w'), ensure_ascii=False, indent=1)
-    print(f'{lang}: {len(D)} texts, {len(B)} sentences, {len(R["rules"])} rules, {len(S)} search texts, {os.path.getsize(out)} bytes; without translation {len(miss)}')
+    print(f'{lang}: {len(D)} texts, {len(B)} sentences, {len(R["rules"])} rules, {len(S)} search texts, {len(G)} picture files, {os.path.getsize(out)} bytes; without translation {len(miss)}')
 if __name__ == '__main__': main()

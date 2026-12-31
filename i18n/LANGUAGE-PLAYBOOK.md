@@ -26,6 +26,16 @@ Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field hol
 `lang.py S next L <folder> [--words 2500]` hands out the next portion with the words of that language's profile, most used texts first. Fill the last column, `take`, commit the store, `next` again. A session may stop after any portion.
 All ten profiles are ready, and `profiles/glossary.tsv` holds the 53 most repeated labels in all ten languages side by side (already filed).
 
+## Words inside pictures
+Part of every language from its first portion: the module `pictures` stands in `board`, `next`, `pack`, `take` and `audit` like any other text, so there is nothing extra to remember.
+- `site/pictures.json` holds one recipe per picture: the files of the shop that show it (all sizes) and each text with place, size, font and colour. The shop's own picture is the only source.
+- `python3 -I i18n/tools/pictures.py S L <work>` cleans the English words away, writes the translated ones in the same place, makes them smaller only where they do not fit, and files the names in `S/site/pictures.L.json`. Unchanged pictures are not drawn again. `prepare.py` runs it, names a word that would come out under 55 % of its size, and counts pictures that are still English on the pages.
+- Order when publishing: `jobs.py <work>/publish.json` (pictures), then `release L` (layer), then the pointer. If a translated picture is missing on the server, the shop's own comes back by itself.
+- `pictures.py S new` compares the shop's pictures with those already looked through. Look at each it names; one with words gets a recipe, then `new --record`. Do this in every daily synchronisation that changed something.
+- `node i18n/test/pictures.cjs L <work>` opens the live pages and counts: in the language, still English, not loaded.
+- "Organic" in a picture follows the wording law like any text (natural for latex). Names and marks (Bio Comfort, Botanic, Hotel Line, Dual Plush, Dunlop Technology, Siemens Monitoring) and size names stay.
+- Needs `opencv-python-headless`, `numpy`, `pillow`.
+
 ## The route
 Customers see a language only when it is whole: everything is prepared and tested while the language is still switched off.
 
@@ -94,4 +104,4 @@ Customers see a language only when it is whole: everything is prepared and teste
 ## Limits, said openly
 - Search texts of the Instant Site pages come from the language file, after the page has loaded. Google reads such pages, other services may not. If the editor offers these fields per language, fill them: the file steps aside by itself.
 - Menu, footer and legal pages have no tool; they are the owner's paste.
-- Texts inside pictures and films are not translated.
+- Texts inside films are not translated. Pictures: section "Words inside pictures"; small prints in perspective on a mattress side and the posters that stand only in product galleries stay English for now.
