@@ -17,6 +17,8 @@ SITE = 'https://divinedunlop.com'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 MONEY = re.compile(r'\(?\s*[+\u2212-]?\s*(£|€|\$)\s?[\d\s.,]+\)?')
 
+DELIVERY = re.compile(r'Shipping: \d+(\s?[\u2013-]\s?\d+)? days?$')   # the shop reckons this line anew each day and writes it in every language itself
+
 PARTS = re.compile(r'(^| )(product-details__description|product-details-module__title|product-details__product-title|details-product-option__title|'
                    r'form-control__inline-label|form-control__select|product-details__subtitle|ec-page-title|grid__description)( |$)')
 
@@ -62,7 +64,7 @@ def get(url):
 def fingerprint(url):
     p = Page(); p.feed(get(url))
     words = [re.sub(r'\s+', ' ', MONEY.sub('', x)).strip() for x in p.out]
-    words = [x for x in words if x]
+    words = [x for x in words if x and not DELIVERY.match(x)]
     assert len(words) > 1, 'nothing to read on ' + url
     return hashlib.sha256('\n'.join(words).encode()).hexdigest()[:20], words
 
