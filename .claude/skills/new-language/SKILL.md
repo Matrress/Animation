@@ -11,3 +11,6 @@ description: Use when a language is added to the Divine DunlopDreams shop, when 
 4. If the owner gave a file, start with `take <lang> <file> --dry` and report how much of the shop it covers.
 5. Say which model and effort the phase needs before a long phase: translation can run on a lighter model, publishing and code on the strongest.
 6. Collect everything the owner must do into one message, once. Speak Bulgarian, briefly. Report as live only what `verify` or a look at the live page has shown.
+
+
+Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field holds 6000 characters and is full) and the rules for models and code.

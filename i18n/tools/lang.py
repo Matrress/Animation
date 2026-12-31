@@ -6,7 +6,7 @@
   python3 -I i18n/tools/lang.py <store> take    <lang> <file> [--dry]     checks a returned file (TSV, CSV or JSON) and files each text where it belongs
   python3 -I i18n/tools/lang.py <store> audit   <lang>                     checks everything already stored
   python3 -I i18n/tools/lang.py <store> editor  <lang> <out.html>          the sheet for the few places only the shop's editor can fill
-  python3 -I i18n/tools/lang.py <store> release <lang> <layer.js> <bridge repo>   packs a finished layer for the media server and writes the pointer and the loader
+  python3 -I i18n/tools/lang.py <store> release <lang> <layer.js> <bridge repo>   packs a finished layer for the media server and writes the pointer; the shop's code field is never touched
   python3 -I i18n/tools/lang.py <store> verify  <lang>                     reads the live shop in that language: addresses, search texts, links, leftovers
 
 <store> is the private folder translations/. The base language is Italian: where a text differs by place, its Italian shows it, and its length is the measure.
@@ -218,8 +218,7 @@ def release(st, lang, layer, repo):
     if not up: print('step 1: publish', job(repo, 'publish', f'site-{lang}.js', data, f'{lang} site layer')[0], '->', name, '| then run this command again'); return True
     live[lang] = name; save(st.r / 'site/live.json', live); m = json.dumps(live, sort_keys=True, separators=(',', ':'))
     print('step 2: pointer', job(repo, 'pointer', 'site-langs.js', f'window.__ddLangs={m};\n'.encode(), 'which layer each language uses')[0], live)
-    t = re.sub(r'/\*[\s\S]*?\*/', '', (HERE.parent / 'site/loader.js').read_text('utf-8')); t = re.sub(r'\n\s*', '', t).replace('__BAKED__', m)
-    (st.r / 'site/loader.html').write_text('<script>' + t + '</script>\n', 'utf-8'); print('loader:', st.r / 'site/loader.html'); return True
+    print('nothing to paste: the code field stays as it is'); return True
 
 # ---------- the live shop ----------
 def get(u):

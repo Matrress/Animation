@@ -1,4 +1,6 @@
-/* The one line in the shop's site-wide code field, for every language. __BAKED__ is the list of files known when it was pasted; the pointer on the media
+/* Readable form; the pasted form is loader.min.html (the owner's shortened version, live since 31 Dec 2026) and goes out only through ddtv-loader/field.py.
+   __BAKED__ stays with Italian alone: every further language comes from the pointer, because the field has no room for a list.
+   The one line in the shop's site-wide code field, for every language. __BAKED__ is the list of files known when it was pasted; the pointer on the media
    server (ddtv/site-langs.js) names the newer ones, so new wording and new languages need no new paste. Only names of our own language files are accepted. */
 (function (w, d) {
   var m = /^\/([a-z]{2})(?:\/|$)/i.exec(w.location.pathname), l = m && m[1].toLowerCase(), H = 'https://media.divinedunlop.com/ddtv/', B = __BAKED__, went = 0;

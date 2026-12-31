@@ -11,7 +11,7 @@ The owner's rule of 31 December 2026: a language is not a separate copy. Every m
 | Collection guides | collection description + `ddc.js` | `category.mjs`; pop-ups by the page layer | the watcher |
 | Code sections of pages | section code from this repository | the page layer (`site-lang.js`), whatever the section is called | the watcher names the new section or release |
 | Links | English addresses | `links.mjs` in the build, the layer on the page | `lang.py verify` |
-| Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | the watcher |
+| Loaders in the site-wide code field | collection loader, model loader, language loader | one shared language loader, one pointer | `ddtv-loader/field.py live` |
 
 The model loader and the language loader do not know each other: the model page names its own language files in its pointer; the page layer leaves the model screens alone. Either can change without the other.
 
@@ -23,6 +23,22 @@ The model loader and the language loader do not know each other: the model page 
 5. Write links to the shop's own pages as normal links in `href`.
 6. A part that must stay as it is gets `translate="no"`. Logos and icons need nothing.
 7. Release a model under new file names with its pointer, as always. Nothing else is needed for the languages.
+
+## What the platform allows
+Read this table before anything is made for the shop, and check the finished file against it, not the plan.
+
+| Place | Limit | Who checks |
+|---|---|---|
+| Site-wide Custom JS field (three loaders together) | 6000 characters, 5954 used | `ddtv-loader/field.py` refuses more |
+| A description, in every language | 250 000 characters | `sync.py` (keeps under 249 500), the bridge refuses more |
+| One request to the bridge, one staged file | 2 MiB | the bridge |
+| A name through the bridge | 220 characters | the bridge |
+| Options of one product | 100 | the bridge |
+| An Instant Site section through the bridge | 85 000 bytes | the bridge |
+| Search title and description | about 60 and 155 characters are shown | `lang.py audit`, `verify` |
+| A model's pointer | at most 4 files for a screen, names `<model>-...-<20 hex>.js` | the model loader ignores anything else |
+
+A limit that is found later is written here in the same change. A file for the owner to paste is always the complete content of its field, made by its tool.
 
 ## The gate for a model: `tools/models.py`
     python3 -I i18n/tools/models.py <reads> <store> <work>

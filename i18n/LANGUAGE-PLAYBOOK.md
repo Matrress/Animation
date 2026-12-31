@@ -6,6 +6,9 @@ Italian is the base: every text of the shop is known by its fingerprint, with it
 `L` = the language (two letters), `S` = the private store `translations/` (branch `claude/translation-store` of the bridge repository, never public).
 All commands: `python3 -I i18n/tools/lang.py S <command> L`.
 
+
+Read `i18n/COMPATIBILITY.md` first: what the platform allows (the code field holds 6000 characters and is full) and the rules for models and code.
+
 ## The nine parts of the shop
 
 | Part | What it is | How it gets to the shop |
