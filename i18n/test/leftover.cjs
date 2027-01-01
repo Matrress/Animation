@@ -1,7 +1,7 @@
 /* What a model still says in English when every known text is replaced by a made-up language: node i18n/test/leftover.cjs <preview of the made-up language> [...]
    A new function whose words the tools do not see shows up here, before any customer meets it. Answers {folder: {kind: [texts]}}. */
 const { chromium } = require('playwright'), path = require('path');
-const OWN = /^(Dunlop|Divine|DunlopDreams|Dreams|OEKO|TEX|ISO|BioDunlop|Bio|Botanic|Comfort|Plush|Dual|Support|Ambient|Hohenstein|Intertek|Siemens|Eurogarant|Control|Union|ECO|Institut|Experience|Classic|Original|STANDARD|OHSAS|Anatomic|King|Super|Euro|Emperor|Queen|Ecwid|WhatsApp|Google|Email|Share|Facebook|Pinterest)$/i;
+const OWN = /^(YouTube|Dunlop|Divine|DunlopDreams|Dreams|OEKO|TEX|ISO|BioDunlop|Bio|Botanic|Comfort|Plush|Dual|Support|Ambient|Hohenstein|Intertek|Siemens|Eurogarant|Control|Union|ECO|Institut|Experience|Classic|Original|STANDARD|OHSAS|Anatomic|King|Super|Euro|Emperor|Queen|Ecwid|WhatsApp|Google|Email|Share|Facebook|Pinterest)$/i;
 (async () => { const b = await chromium.launch(), out = {};
   for (const root of process.argv.slice(2)) { out[path.basename(path.dirname(root))] = {};
     for (const kind of ['tv', 'phone']) { const p = await b.newPage({ viewport: kind === 'tv' ? { width: 1440, height: 1000 } : { width: 390, height: 844 } }), er = [], all = new Set(); p.on('pageerror', (e) => er.push('ERROR ' + e.message.slice(0, 120)));
