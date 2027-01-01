@@ -94,6 +94,7 @@ Customers see a language only when it is whole: everything is prepared and teste
 | Sizes stopped matching when `x` or `cm` was written in another alphabet | `check.mjs` refuses it |
 | Baby showed the wrong heights: the program looks for "Junior" in the size | The beginning of a known choice is recognised too |
 | Pieces of code were offered for translation | `rules.mjs` leaves them out |
+| A translator who works beside the Italian leaves a line in Italian, and it passed | `take` refuses a long line left in Italian or English and names a short one |
 | Long words were met one language at a time | `rehearse.py long`: known in advance as greatest lengths |
 | One line of the first page stayed English: its class resembles the chat's | The layer knows it by its place; `rehearse.py letters` lists such lines |
 | A language would have been open and empty while it was translated | Prepared whole first, switched on last |

@@ -137,7 +137,10 @@ def judge(st, lang, texts, items):
         o = P.get('organic')
         if o and m != 'legal':
             if re.search(o, t, re.I) and not re.search(r'organic|bio\b|certif', en, re.I): bad[k] = 'says "organic" where the English does not'
-        if m != 'legal' and norm(t) == norm(en) and i['base'] and norm(i['base']) != norm(en) and not re.search(r'\d ?[x×] ?\d', en): warn[k] = 'still the English'
+        if m != 'legal' and norm(t) == norm(en) and i['base'] and norm(i['base']) != norm(en) and not re.search(r'\d ?[x×] ?\d', en): (bad if len(en.split()) >= 6 else warn)[k] = 'still the English'
+        # the translator works with the Italian beside the English: a line left in Italian is the likeliest mistake
+        if lang != BASE and i['base'] and norm(i['base']) != norm(en) and norm(t).lower() == norm(i['base']).lower() and len(t.split()) >= 2:
+            (bad if len(t.split()) >= 4 else warn)[k] = 'still the Italian'
     # the shop shows the English search title again when the translated one equals the name
     for i in load(st.r / 'categories.json'):
         n, t = (texts.get(f'shop:category.{i}.{x}') or (items[f'shop:category.{i}.{x}']['have'] if f'shop:category.{i}.{x}' in items else None) for x in ('name', 'seoTitle'))
