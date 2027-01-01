@@ -1,0 +1,1 @@
+{ "name": "ddtv-i18n", "private": true, "type": "module", "dependencies": { "acorn": "^8.0.0", "acorn-walk": "^8.0.0" } }

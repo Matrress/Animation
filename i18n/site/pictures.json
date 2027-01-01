@@ -1,0 +1,2893 @@
+{
+ "zones-mattress": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/categories/168882347/4743151434.webp",
+  "files": [
+   "4743151434",
+   "4743158864"
+  ],
+  "texts": [
+   {
+    "en": "Head",
+    "x": 128,
+    "b": 425,
+    "w": 49,
+    "cap": 13,
+    "a": "c",
+    "r": 100,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Shoulders",
+    "x": 224,
+    "b": 425,
+    "w": 96,
+    "cap": 13,
+    "a": "c",
+    "r": 104,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Back",
+    "x": 357,
+    "b": 425,
+    "w": 47,
+    "cap": 13,
+    "a": "c",
+    "r": 104,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Pelvic",
+    "x": 470,
+    "b": 425,
+    "w": 60,
+    "cap": 13,
+    "a": "c",
+    "r": 104,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Knees",
+    "x": 582,
+    "b": 425,
+    "w": 68,
+    "cap": 13,
+    "a": "c",
+    "r": 112,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Legs",
+    "x": 702,
+    "b": 425,
+    "w": 51,
+    "cap": 13,
+    "a": "c",
+    "r": 106,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   },
+   {
+    "en": "Ankle",
+    "x": 813,
+    "b": 425,
+    "w": 61,
+    "cap": 13,
+    "a": "c",
+    "r": 100,
+    "up": 1,
+    "font": "figtree",
+    "wt": 500
+   }
+  ]
+ },
+ "topper-zones": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/categories/168884373/4331261249.webp",
+  "files": [
+   "4331261249",
+   "4331276073"
+  ],
+  "texts": [
+   {
+    "en": "zones body support",
+    "x": 213,
+    "b": 167,
+    "w": 140,
+    "cap": 20,
+    "r": 150,
+    "lines": 3,
+    "lh": 32,
+    "font": "arimo",
+    "wt": 400,
+    "col": "#1c6fae",
+    "low": 1,
+    "eh": [
+     143,
+     233
+    ]
+   },
+   {
+    "en": "Soft",
+    "x": 712,
+    "b": 134,
+    "w": 64,
+    "cap": 18,
+    "a": "c",
+    "r": 118,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 699,
+    "b": 210,
+    "w": 92,
+    "cap": 18,
+    "a": "c",
+    "r": 118,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 718,
+    "b": 297,
+    "w": 54,
+    "cap": 17,
+    "a": "c",
+    "r": 118,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   }
+  ]
+ },
+ "bio-comfort-dual": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/categories/168878898/4707511504.webp",
+  "files": [
+   "4707511504",
+   "4707513023"
+  ],
+  "texts": [
+   {
+    "en": "**Latest design** latex mattresses",
+    "x": 158,
+    "b": 233,
+    "w": 727,
+    "cap": 27,
+    "font": "arimo",
+    "wt": 400,
+    "bw": 700,
+    "up": 1,
+    "r": 735
+   },
+   {
+    "en": "Light & airy support",
+    "x": 632,
+    "b": 675,
+    "w": 222,
+    "cap": 19,
+    "lines": 2,
+    "lh": 27.5,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "r": 235,
+    "eh": [
+     645,
+     697
+    ]
+   },
+   {
+    "en": "Anatomical orthopaedic comfort",
+    "x": 630,
+    "b": 777,
+    "w": 198,
+    "cap": 18,
+    "lines": 3,
+    "lh": 24.3,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "r": 240,
+    "eh": [
+     757,
+     828
+    ]
+   },
+   {
+    "en": "Hypoallergenic best ventilation",
+    "x": 624,
+    "b": 911,
+    "w": 254,
+    "cap": 18,
+    "lines": 2,
+    "lh": 25,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "r": 275,
+    "eh": [
+     890,
+     938
+    ]
+   },
+   {
+    "en": "Breathable",
+    "x": 175,
+    "b": 914,
+    "w": 250,
+    "cap": 27,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 290
+   }
+  ]
+ },
+ "dual-plush-corner": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/categories/180765928/5498089447.webp",
+  "files": [
+   "5498089442",
+   "5498089447"
+  ],
+  "texts": [
+   {
+    "en": "Latex Topper",
+    "x": 457,
+    "b": 533,
+    "w": 326,
+    "cap": 38,
+    "font": "arimo",
+    "wt": 400,
+    "r": 480,
+    "eh": [
+     492,
+     548
+    ]
+   },
+   {
+    "en": "Latex Mattress",
+    "x": 457,
+    "b": 598,
+    "w": 362,
+    "cap": 38,
+    "font": "arimo",
+    "wt": 400,
+    "r": 480
+   }
+  ]
+ },
+ "partners-night": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/categories/183376502/5496457202.webp",
+  "files": [
+   "5496457202",
+   "5496457485",
+   "5723689966",
+   "5723689967",
+   "5723689968",
+   "5723689969",
+   "5723689970"
+  ],
+  "texts": [
+   {
+    "en": "Mattress for **partners**",
+    "x": 164,
+    "b": 64,
+    "w": 672,
+    "cap": 20,
+    "font": "chillax",
+    "wt": 400,
+    "bw": 600,
+    "up": 1,
+    "ls": 0.3,
+    "r": 690,
+    "col": "#fff"
+   },
+   {
+    "en": "Zone for **him**",
+    "x": 231,
+    "b": 491.5,
+    "w": 212,
+    "cap": 21,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "col": "#fff",
+    "bc": "#19dcff",
+    "r": 250
+   },
+   {
+    "en": "Zone for **her**",
+    "x": 518,
+    "b": 491.5,
+    "w": 226,
+    "cap": 21,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "col": "#fff",
+    "bc": "#ffb0e6",
+    "r": 250
+   },
+   {
+    "en": "**Different body** proportions demand **individual** comfort **solutions**",
+    "x": 137,
+    "b": 544.5,
+    "w": 700,
+    "cap": 17,
+    "a": "c",
+    "dil": 3,
+    "font": "chillax",
+    "wt": 400,
+    "bw": 600,
+    "r": 780,
+    "col": "#fff"
+   },
+   {
+    "en": "Latex Topper",
+    "x": 406,
+    "b": 619,
+    "w": 181,
+    "cap": 16,
+    "eh": [
+     603,
+     626
+    ],
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 260,
+    "col": "#fff",
+    "sh": 2
+   },
+   {
+    "en": "Additional comfort",
+    "x": 280,
+    "b": 635,
+    "w": 91,
+    "cap": 5,
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "r": 170,
+    "col": "#fff"
+   },
+   {
+    "en": "100% natural latex",
+    "x": 644,
+    "b": 634.5,
+    "w": 78,
+    "cap": 4.2,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "r": 150,
+    "col": "#fff"
+   },
+   {
+    "en": "100% natural latex",
+    "x": 642,
+    "b": 675.5,
+    "w": 78,
+    "cap": 4.2,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "r": 150,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 353,
+    "b": 697,
+    "w": 60,
+    "cap": 16,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 95,
+    "col": "#fff",
+    "sh": 2
+   },
+   {
+    "en": "Medium",
+    "x": 525,
+    "b": 696,
+    "w": 118,
+    "cap": 16,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 118,
+    "col": "#fff",
+    "sh": 2
+   }
+  ]
+ },
+ "botanic-dual-plush": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/775209252/5235627483.webp",
+  "files": [
+   "5235627483",
+   "5235627484",
+   "5235627485",
+   "5235627486",
+   "5235627487"
+  ],
+  "texts": [
+   {
+    "en": "100% natural",
+    "x": 139,
+    "b": 152,
+    "w": 455,
+    "cap": 34,
+    "font": "montserrat",
+    "wt": 500,
+    "up": 1,
+    "r": 470,
+    "eh": [
+     109,
+     163
+    ],
+    "thr": 3,
+    "dil": 5
+   },
+   {
+    "en": "2 combined firmnesses",
+    "x": 121,
+    "b": 708,
+    "w": 358,
+    "cap": 20,
+    "font": "chillax",
+    "wt": 400,
+    "r": 400
+   },
+   {
+    "en": "Support & Comfort in One Conception",
+    "x": 544,
+    "b": 677,
+    "w": 308,
+    "cap": 24,
+    "a": "r",
+    "lines": 2,
+    "lh": 37,
+    "font": "chillax",
+    "wt": 600,
+    "col": "#fff",
+    "sh": 3,
+    "r": 330,
+    "eh": [
+     646,
+     722
+    ],
+    "thr": 6,
+    "dil": 7
+   }
+  ]
+ },
+ "bio-comfort": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/644897086/5392744462.webp",
+  "files": [
+   "5392744462",
+   "5392744463",
+   "5392744464",
+   "5392744465",
+   "5392744466"
+  ],
+  "texts": [
+   {
+    "en": "**Latest design** latex mattresses",
+    "x": 99,
+    "b": 151,
+    "w": 470,
+    "cap": 18.5,
+    "font": "arimo",
+    "wt": 400,
+    "bw": 700,
+    "up": 1,
+    "r": 480
+   },
+   {
+    "en": "Firmness options",
+    "x": 781,
+    "b": 206,
+    "w": 128,
+    "cap": 15.5,
+    "lines": 2,
+    "lh": 21.5,
+    "font": "arimo",
+    "wt": 700,
+    "up": 1,
+    "r": 165,
+    "eh": [
+     191,
+     231
+    ]
+   },
+   {
+    "en": "Soft",
+    "x": 810,
+    "b": 364,
+    "w": 68,
+    "cap": 23,
+    "a": "c",
+    "r": 108,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 795,
+    "b": 490,
+    "w": 99,
+    "cap": 22,
+    "a": "c",
+    "r": 108,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 814,
+    "b": 638,
+    "w": 60,
+    "cap": 21,
+    "a": "c",
+    "r": 116,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Best",
+    "x": 350,
+    "b": 587,
+    "w": 150,
+    "cap": 24,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "ls": 0.18,
+    "r": 172
+   },
+   {
+    "en": "Bio",
+    "x": 574,
+    "b": 587,
+    "w": 80,
+    "cap": 24,
+    "a": "r",
+    "font": "chillax",
+    "wt": 600,
+    "up": 1,
+    "ls": 0.1,
+    "r": 95
+   },
+   {
+    "en": "Adaptation",
+    "x": 349,
+    "b": 621,
+    "w": 303,
+    "cap": 23,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "ls": 0.18,
+    "r": 310
+   }
+  ]
+ },
+ "covers": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/670336950/4368321060.webp",
+  "files": [
+   "4368321059",
+   "4368321060",
+   "4368321061",
+   "4368321062"
+  ],
+  "texts": [
+   {
+    "en": "100% natural cotton",
+    "x": 21,
+    "b": 130.5,
+    "w": 146,
+    "cap": 12.6,
+    "a": "r",
+    "lines": 2,
+    "lh": 29,
+    "font": "arimo",
+    "wt": 400,
+    "up": 1,
+    "r": 160,
+    "col": "#fff",
+    "eh": [
+     110,
+     168
+    ],
+    "keep": [
+     10,
+     66,
+     136,
+     190
+    ]
+   },
+   {
+    "en": "Aloe vera cotton viscose",
+    "x": 430,
+    "b": 126,
+    "w": 101,
+    "cap": 15,
+    "a": "c",
+    "lines": 3,
+    "lh": 20.3,
+    "font": "arimo",
+    "wt": 400,
+    "up": 1,
+    "r": 101,
+    "col": "#fff",
+    "eh": [
+     107,
+     173
+    ]
+   },
+   {
+    "en": "Cashmere",
+    "x": 702,
+    "b": 122.7,
+    "w": 133,
+    "cap": 13,
+    "a": "c",
+    "font": "arimo",
+    "wt": 400,
+    "up": 1,
+    "r": 145,
+    "col": "#fff",
+    "dil": 2
+   },
+   {
+    "en": "silver ions",
+    "x": 700,
+    "b": 172.7,
+    "w": 133,
+    "cap": 12,
+    "a": "c",
+    "font": "arimo",
+    "wt": 400,
+    "low": 1,
+    "r": 145,
+    "col": "#fff"
+   }
+  ]
+ },
+ "partners-dark": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/830495507/5747931908.webp",
+  "files": [
+   "5747931908",
+   "5747931909",
+   "5747931910",
+   "5747931911",
+   "5747931912"
+  ],
+  "texts": [
+   {
+    "en": "Partners",
+    "x": 343,
+    "b": 240,
+    "w": 313,
+    "cap": 26,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "ls": 0.3,
+    "r": 420,
+    "col": "#9aa1ab",
+    "sh": 2,
+    "eh": [
+     204,
+     260
+    ],
+    "thr": 4,
+    "dil": 7
+   },
+   {
+    "en": "Zone for **her**",
+    "x": 220,
+    "b": 532,
+    "w": 158,
+    "cap": 18,
+    "eh": [
+     505,
+     545
+    ],
+    "thr": 6,
+    "dil": 4,
+    "a": "c",
+    "font": "chillax",
+    "wt": 400,
+    "bw": 600,
+    "r": 156,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 221,
+    "b": 567,
+    "w": 156,
+    "cap": 20,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "ls": 0.22,
+    "r": 166,
+    "col": "#fff8b8"
+   },
+   {
+    "en": "Zone for **him**",
+    "x": 602,
+    "b": 538,
+    "w": 162,
+    "cap": 18,
+    "eh": [
+     511,
+     551
+    ],
+    "thr": 10,
+    "dil": 3,
+    "a": "c",
+    "font": "chillax",
+    "wt": 400,
+    "bw": 600,
+    "r": 164,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 643,
+    "b": 579,
+    "w": 100,
+    "cap": 20,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "ls": 0.22,
+    "r": 166,
+    "col": "#fff8b8",
+    "cx": 686
+   },
+   {
+    "en": "rubber foam",
+    "x": 325,
+    "b": 662,
+    "w": 332,
+    "cap": 37,
+    "a": "c",
+    "font": "chillax",
+    "wt": 400,
+    "low": 1,
+    "r": 430,
+    "col": "#e4ebea",
+    "sh": 3,
+    "dil": 7
+   },
+   {
+    "en": "Organic",
+    "x": 325,
+    "b": 699,
+    "w": 333,
+    "cap": 24,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "ls": 0.5,
+    "r": 420,
+    "col": "#eef3f2",
+    "sh": 3,
+    "dil": 6
+   }
+  ]
+ },
+ "partners-layers": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/830495507/5716987312.webp",
+  "files": [
+   "5716987312",
+   "5716987313",
+   "5716987314",
+   "5716987315",
+   "5716987316"
+  ],
+  "texts": [
+   {
+    "en": "Latex Topper",
+    "x": 341,
+    "b": 417,
+    "w": 304,
+    "cap": 27,
+    "eh": [
+     386,
+     428
+    ],
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 430,
+    "col": "#fff",
+    "sh": 3,
+    "dil": 6
+   },
+   {
+    "en": "Additional comfort",
+    "x": 127,
+    "b": 446,
+    "w": 155,
+    "cap": 9,
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "r": 290,
+    "col": "#fff"
+   },
+   {
+    "en": "100% natural latex",
+    "x": 740,
+    "b": 444,
+    "w": 130,
+    "cap": 7,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "r": 250,
+    "col": "#fff"
+   },
+   {
+    "en": "100% natural latex",
+    "x": 736,
+    "b": 519,
+    "w": 131,
+    "cap": 7,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 400,
+    "r": 250,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 235,
+    "b": 553,
+    "w": 103,
+    "cap": 27,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 190,
+    "col": "#fff",
+    "sh": 3,
+    "eh": [
+     518,
+     561
+    ],
+    "thr": 5,
+    "dil": 6
+   },
+   {
+    "en": "Medium",
+    "x": 540,
+    "b": 553,
+    "w": 200,
+    "cap": 27,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.03,
+    "r": 200,
+    "col": "#fff",
+    "sh": 3,
+    "eh": [
+     518,
+     574
+    ],
+    "thr": 5,
+    "dil": 6
+   }
+  ]
+ },
+ "partners-topper": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/830537767/6563422128.webp",
+  "files": [
+   "6563422128",
+   "6563422129",
+   "6563422130",
+   "6563422131",
+   "6563422133"
+  ],
+  "texts": [
+   {
+    "en": "Medium",
+    "x": 206,
+    "b": 618,
+    "w": 154,
+    "cap": 17,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.02,
+    "ls": 0.2,
+    "r": 260
+   },
+   {
+    "en": "Firm",
+    "x": 667,
+    "b": 618,
+    "w": 92,
+    "cap": 17,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.02,
+    "ls": 0.2,
+    "r": 260
+   }
+  ]
+ },
+ "bio-support-dual": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/644988233/6563767326.webp",
+  "files": [
+   "6563767326",
+   "6563767327",
+   "6563767328",
+   "6563767329",
+   "6563767331"
+  ],
+  "texts": [
+   {
+    "en": "100% organic latex",
+    "x": 229,
+    "b": 147,
+    "w": 219,
+    "cap": 15,
+    "font": "chillax",
+    "wt": 500,
+    "cap1": 1,
+    "r": 240
+   },
+   {
+    "en": "Zones of support",
+    "x": 352,
+    "b": 271,
+    "w": 97,
+    "cap": 19,
+    "lines": 2,
+    "lh": 33,
+    "font": "chillax",
+    "wt": 400,
+    "cap1": 1,
+    "r": 140,
+    "eh": [
+     249,
+     315
+    ]
+   },
+   {
+    "en": "Soft",
+    "x": 537,
+    "b": 187,
+    "w": 94,
+    "cap": 26,
+    "a": "c",
+    "r": 116,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 706,
+    "b": 184,
+    "w": 108,
+    "cap": 26,
+    "a": "c",
+    "r": 112,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 535,
+    "b": 293,
+    "w": 110,
+    "cap": 26,
+    "a": "c",
+    "r": 114,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 706,
+    "b": 289,
+    "w": 90,
+    "cap": 25,
+    "a": "c",
+    "r": 128,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   }
+  ]
+ },
+ "bio-support": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/647618428/6563070446.webp",
+  "files": [
+   "6563070446",
+   "6563070447",
+   "6563070448",
+   "6563070449",
+   "6563070450",
+   "6563070451"
+  ],
+  "texts": [
+   {
+    "en": "100% organic latex",
+    "x": 388,
+    "b": 120,
+    "w": 214,
+    "cap": 16,
+    "font": "chillax",
+    "wt": 500,
+    "cap1": 1,
+    "r": 240
+   },
+   {
+    "en": "Zones of support",
+    "x": 511,
+    "b": 616,
+    "w": 95,
+    "cap": 18,
+    "lines": 2,
+    "lh": 32,
+    "font": "chillax",
+    "wt": 400,
+    "cap1": 1,
+    "r": 140,
+    "eh": [
+     595,
+     655
+    ]
+   },
+   {
+    "en": "Soft",
+    "x": 689,
+    "b": 462,
+    "w": 53,
+    "cap": 18,
+    "a": "c",
+    "r": 84,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Medium",
+    "x": 678,
+    "b": 557,
+    "w": 77,
+    "cap": 16,
+    "a": "c",
+    "r": 84,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   },
+   {
+    "en": "Firm",
+    "x": 693,
+    "b": 669,
+    "w": 46,
+    "cap": 16,
+    "a": "c",
+    "r": 90,
+    "font": "arimo",
+    "wt": 700,
+    "col": "#fff"
+   }
+  ]
+ },
+ "botanic": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/831592302/5139577102.webp",
+  "files": [
+   "5139577102",
+   "5139577104",
+   "5499471048",
+   "5499471049",
+   "5499471050"
+  ],
+  "texts": [
+   {
+    "en": "100% natural",
+    "x": 160,
+    "b": 147,
+    "w": 466,
+    "cap": 34,
+    "font": "montserrat",
+    "wt": 500,
+    "up": 1,
+    "r": 480,
+    "eh": [
+     105,
+     160
+    ],
+    "thr": 3,
+    "dil": 5
+   }
+  ]
+ },
+ "orthopaedic-heights": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/644846882/5823988419.jpg",
+  "files": [
+   "5823988417",
+   "5823988418",
+   "5823988419",
+   "5823988420",
+   "5823988421",
+   "orthopaedic-4437832ed52257232743"
+  ],
+  "texts": [
+   {
+    "en": "Choose Your Orthopaedic Mattress Height",
+    "x": 100,
+    "b": 82,
+    "w": 830,
+    "cap": 32,
+    "a": "c",
+    "font": "figtree",
+    "wt": 500,
+    "r": 900
+   },
+   {
+    "en": "Three build options. Same orthopaedic logic. Different profile and internal depth.",
+    "x": 138,
+    "b": 120,
+    "w": 726,
+    "cap": 16,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 900
+   },
+   {
+    "en": "17 cm mattress",
+    "x": 97,
+    "b": 481,
+    "w": 162,
+    "cap": 16,
+    "font": "figtree",
+    "wt": 600,
+    "r": 240
+   },
+   {
+    "en": "20 cm mattress",
+    "x": 411,
+    "b": 481,
+    "w": 166,
+    "cap": 16,
+    "font": "figtree",
+    "wt": 600,
+    "r": 240
+   },
+   {
+    "en": "25 cm mattress",
+    "x": 725,
+    "b": 481,
+    "w": 170,
+    "cap": 16,
+    "font": "figtree",
+    "wt": 600,
+    "r": 240
+   },
+   {
+    "en": "15 cm core + approx. 2 cm cover",
+    "x": 96,
+    "b": 501,
+    "w": 180,
+    "cap": 9.6,
+    "font": "figtree",
+    "wt": 400,
+    "r": 255
+   },
+   {
+    "en": "18 cm core + approx. 2 cm cover",
+    "x": 411,
+    "b": 501,
+    "w": 180,
+    "cap": 9.6,
+    "font": "figtree",
+    "wt": 400,
+    "r": 255
+   },
+   {
+    "en": "23 cm core + approx. 2 cm cover",
+    "x": 725,
+    "b": 501,
+    "w": 180,
+    "cap": 9.6,
+    "font": "figtree",
+    "wt": 400,
+    "r": 255
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 116,
+    "b": 531.2,
+    "w": 142,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 116,
+    "b": 551.2,
+    "w": 107,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "6 cm safe latex foam",
+    "x": 116,
+    "b": 570.8,
+    "w": 170,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 430,
+    "b": 531.2,
+    "w": 142,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 430,
+    "b": 551.2,
+    "w": 107,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "9 cm safe latex foam",
+    "x": 430,
+    "b": 570.8,
+    "w": 170,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 745,
+    "b": 531.2,
+    "w": 142,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 745,
+    "b": 551.2,
+    "w": 107,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "3 cm intermediate latex foam",
+    "x": 745,
+    "b": 570.8,
+    "w": 170,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "3 cm additional coconut coir",
+    "x": 745,
+    "b": 590.8,
+    "w": 166,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "8 cm safe latex foam",
+    "x": 745,
+    "b": 610.4,
+    "w": 124,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 215
+   },
+   {
+    "en": "Lower profile. Clear orthopaedic structure.",
+    "x": 96,
+    "b": 647,
+    "w": 210,
+    "cap": 8.8,
+    "font": "figtree",
+    "wt": 400,
+    "r": 235,
+    "a": "c"
+   },
+   {
+    "en": "More depth underneath the same upper support logic.",
+    "x": 409,
+    "b": 646.6,
+    "w": 167,
+    "cap": 8.8,
+    "a": "c",
+    "lines": 2,
+    "lh": 18.2,
+    "font": "figtree",
+    "wt": 400,
+    "r": 240,
+    "eh": [
+     634,
+     668
+    ]
+   },
+   {
+    "en": "Most advanced internal progression.",
+    "x": 720,
+    "b": 647,
+    "w": 179,
+    "cap": 8.8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 235
+   },
+   {
+    "en": "All heights include the quilted cover. The cover adds about 1 cm above and 1 cm below the core.",
+    "x": 270,
+    "b": 715,
+    "w": 486,
+    "cap": 9.4,
+    "font": "figtree",
+    "wt": 400,
+    "r": 640
+   }
+  ]
+ },
+ "orthopaedic-two-sides": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/644846882/5824002188.jpg",
+  "files": [
+   "5824002186",
+   "5824002187",
+   "5824002188",
+   "5824002189",
+   "5824002190",
+   "orthopaedic-bdaa9dd259ecdcd1b34c"
+  ],
+  "texts": [
+   {
+    "en": "Choose Your Orthopaedic Mattress Height",
+    "x": 138,
+    "b": 51,
+    "w": 757,
+    "cap": 28,
+    "a": "c",
+    "font": "figtree",
+    "wt": 500,
+    "r": 850
+   },
+   {
+    "en": "Same orthopaedic structure. Two usable sides. Firm Side and Safe Side.",
+    "x": 220,
+    "b": 79.6,
+    "w": 556,
+    "cap": 13,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 780
+   },
+   {
+    "en": "17 cm mattress",
+    "x": 109,
+    "b": 113,
+    "w": 112,
+    "cap": 11,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 200
+   },
+   {
+    "en": "15 cm core + approx. 2 cm cover",
+    "x": 96,
+    "b": 128,
+    "w": 141,
+    "cap": 7.4,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 190
+   },
+   {
+    "en": "20 cm mattress",
+    "x": 419,
+    "b": 113,
+    "w": 112,
+    "cap": 11,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 200
+   },
+   {
+    "en": "18 cm core + approx. 2 cm cover",
+    "x": 404,
+    "b": 128,
+    "w": 141,
+    "cap": 7.4,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 190
+   },
+   {
+    "en": "25 cm mattress",
+    "x": 726,
+    "b": 113,
+    "w": 112,
+    "cap": 11,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 200
+   },
+   {
+    "en": "23 cm core + approx. 2 cm cover",
+    "x": 711,
+    "b": 128,
+    "w": 141,
+    "cap": 7.4,
+    "a": "c",
+    "font": "figtree",
+    "wt": 400,
+    "r": 190
+   },
+   {
+    "en": "A) Original firm side",
+    "x": 104,
+    "b": 160.1,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     103.4,
+     147.6,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "B) Flipped safe side",
+    "x": 103.3,
+    "b": 374.7,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     102.7,
+     362.2,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "A) Original firm side",
+    "x": 407.8,
+    "b": 160.1,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     407.2,
+     147.6,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "B) Flipped safe side",
+    "x": 400.4,
+    "b": 377.4,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     399.79999999999995,
+     364.9,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "A) Original firm side",
+    "x": 715.6,
+    "b": 160.1,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     715.0,
+     147.6,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "B) Flipped safe side",
+    "x": 711.6,
+    "b": 380.09999999999997,
+    "w": 121,
+    "cap": 8,
+    "a": "c",
+    "font": "figtree",
+    "wt": 600,
+    "r": 114,
+    "col": "#fff",
+    "pill": [
+     711.0,
+     367.59999999999997,
+     122.6,
+     18.2,
+     4,
+     "#3c2115"
+    ]
+   },
+   {
+    "en": "Flip",
+    "x": 145,
+    "b": 333,
+    "w": 24,
+    "cap": 9,
+    "a": "c",
+    "font": "figtree",
+    "wt": 500,
+    "r": 60,
+    "box": [
+     141,
+     320,
+     31,
+     18
+    ]
+   },
+   {
+    "en": "Flip",
+    "x": 441,
+    "b": 341,
+    "w": 24,
+    "cap": 9,
+    "a": "c",
+    "font": "figtree",
+    "wt": 500,
+    "r": 60,
+    "box": [
+     437,
+     328,
+     31,
+     18
+    ]
+   },
+   {
+    "en": "Flip",
+    "x": 756,
+    "b": 345,
+    "w": 24,
+    "cap": 9,
+    "a": "c",
+    "font": "figtree",
+    "wt": 500,
+    "r": 60,
+    "box": [
+     752,
+     332,
+     31,
+     18
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 248,
+    "b": 212,
+    "w": 52,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "eh": [
+     203,
+     227
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 248,
+    "b": 244.6,
+    "w": 72,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     235.6,
+     248.6
+    ]
+   },
+   {
+    "en": "6 cm safe latex foam",
+    "x": 248,
+    "b": 269,
+    "w": 46,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "eh": [
+     260,
+     284
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 553,
+    "b": 214,
+    "w": 51,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 80,
+    "eh": [
+     205,
+     229
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 553,
+    "b": 247,
+    "w": 72,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     238,
+     251
+    ]
+   },
+   {
+    "en": "9 cm safe latex foam",
+    "x": 553,
+    "b": 271,
+    "w": 46,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 80,
+    "eh": [
+     262,
+     286
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 892,
+    "b": 193,
+    "w": 54,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     184,
+     208
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 892,
+    "b": 225,
+    "w": 74,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     216,
+     229
+    ]
+   },
+   {
+    "en": "3 cm intermediate latex foam",
+    "x": 892,
+    "b": 246,
+    "w": 72,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     237,
+     261
+    ]
+   },
+   {
+    "en": "3 cm additional coconut coir",
+    "x": 892,
+    "b": 277,
+    "w": 62,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     268,
+     292
+    ]
+   },
+   {
+    "en": "8 cm safe latex foam",
+    "x": 892,
+    "b": 309,
+    "w": 47,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     300,
+     324
+    ]
+   },
+   {
+    "en": "6 cm safe latex foam",
+    "x": 248,
+    "b": 422.5,
+    "w": 46,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "eh": [
+     413.5,
+     437.5
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 248,
+    "b": 457.5,
+    "w": 72,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     448.5,
+     461.5
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 248,
+    "b": 482,
+    "w": 52,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "eh": [
+     473,
+     497
+    ]
+   },
+   {
+    "en": "9 cm safe latex foam",
+    "x": 553,
+    "b": 428,
+    "w": 47,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 80,
+    "eh": [
+     419,
+     443
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 553,
+    "b": 461.3,
+    "w": 72,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 78,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     452.3,
+     465.3
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 553,
+    "b": 484,
+    "w": 51,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 80,
+    "eh": [
+     475,
+     499
+    ]
+   },
+   {
+    "en": "8 cm safe latex foam",
+    "x": 892,
+    "b": 407,
+    "w": 47,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     398,
+     422
+    ]
+   },
+   {
+    "en": "3 cm additional coconut coir",
+    "x": 892,
+    "b": 438,
+    "w": 63,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     429,
+     453
+    ]
+   },
+   {
+    "en": "3 cm intermediate latex foam",
+    "x": 892,
+    "b": 469,
+    "w": 73,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     460,
+     484
+    ]
+   },
+   {
+    "en": "5 cm coconut coir",
+    "x": 892,
+    "b": 501,
+    "w": 74,
+    "cap": 7,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "lines": 2,
+    "lh": 11,
+    "top": 1,
+    "eh": [
+     492,
+     505
+    ]
+   },
+   {
+    "en": "4 cm surface latex foam",
+    "x": 892,
+    "b": 520.4,
+    "w": 54,
+    "cap": 7,
+    "lines": 2,
+    "lh": 12.2,
+    "top": 1,
+    "font": "figtree",
+    "wt": 400,
+    "r": 98,
+    "eh": [
+     511.4,
+     535.4
+    ]
+   },
+   {
+    "en": "Flip to Safe Side for more latex comfort above the coir.",
+    "x": 88,
+    "b": 540,
+    "w": 134,
+    "cap": 8,
+    "r": 250,
+    "eh": [
+     530,
+     556
+    ],
+    "font": "figtree",
+    "wt": 400,
+    "a": "c",
+    "lines": 2,
+    "lh": 13
+   },
+   {
+    "en": "Same upper orthopaedic logic, with deeper adaptive support when flipped.",
+    "x": 359,
+    "b": 546,
+    "w": 187,
+    "cap": 8,
+    "r": 290,
+    "eh": [
+     536,
+     563
+    ],
+    "font": "figtree",
+    "wt": 400,
+    "a": "c",
+    "lines": 2,
+    "lh": 13
+   },
+   {
+    "en": "Most advanced build with a stronger firm side and a richer Safe Side backup option.",
+    "x": 681,
+    "b": 554,
+    "w": 207,
+    "cap": 8,
+    "r": 290,
+    "eh": [
+     544,
+     571
+    ],
+    "font": "figtree",
+    "wt": 400,
+    "a": "c",
+    "lines": 2,
+    "lh": 13
+   },
+   {
+    "en": "**Firm Side** = the original orthopaedic side with coir closer to the top.",
+    "x": 131,
+    "b": 606,
+    "w": 350,
+    "cap": 9,
+    "font": "figtree",
+    "wt": 400,
+    "bw": 600,
+    "r": 490
+   },
+   {
+    "en": "**Safe Side** = the flipped backup side. More latex foam sits above the coir, creating a more adaptive and slightly softer comfort feel without losing the mattress’s stable orthopaedic support.",
+    "x": 131,
+    "b": 632,
+    "w": 378,
+    "cap": 9,
+    "font": "figtree",
+    "wt": 400,
+    "bw": 600,
+    "r": 490,
+    "lines": 3,
+    "lh": 13,
+    "eh": [
+     620,
+     663
+    ]
+   },
+   {
+    "en": "This dual-usage concept exists in all three mattress heights.",
+    "x": 131,
+    "b": 682,
+    "w": 314,
+    "cap": 9,
+    "font": "figtree",
+    "wt": 400,
+    "r": 490
+   },
+   {
+    "en": "All heights include the quilted cover. The cover adds about 1 cm above and 1 cm below the core.",
+    "x": 706,
+    "b": 625,
+    "w": 185,
+    "cap": 9,
+    "font": "figtree",
+    "wt": 400,
+    "r": 255,
+    "lines": 3,
+    "lh": 16.5,
+    "eh": [
+     614,
+     660
+    ]
+   }
+  ]
+ },
+ "pillow-super-king": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/670344884/4370874106.webp",
+  "files": [
+   "4370874106",
+   "5499236835",
+   "5499236836",
+   "5499236837"
+  ],
+  "texts": [
+   {
+    "en": "Super King size",
+    "x": 320,
+    "b": 239,
+    "w": 360,
+    "cap": 33,
+    "a": "c",
+    "font": "arimo",
+    "wt": 400,
+    "up": 1,
+    "r": 620
+   },
+   {
+    "en": "technology",
+    "x": 442,
+    "b": 863,
+    "w": 116,
+    "cap": 20,
+    "a": "l",
+    "font": "arimo",
+    "wt": 400,
+    "low": 1,
+    "r": 150,
+    "eh": [
+     842,
+     868
+    ]
+   }
+  ]
+ },
+ "topper-sides": {
+  "source": "https://cdn.jsdelivr.net/gh/Matrress/Animation@3a8e911443653073a11341ebd5b6b78ccbf3dbc8/divine-collection/release/3.15.0/assets/t-partners-sides.webp",
+  "files": [
+   "t-partners-sides"
+  ],
+  "texts": [
+   {
+    "en": "Medium",
+    "x": 167,
+    "b": 300,
+    "w": 173,
+    "cap": 18,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.02,
+    "ls": 0.2,
+    "r": 260
+   },
+   {
+    "en": "Firm",
+    "x": 691,
+    "b": 300,
+    "w": 102,
+    "cap": 18,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 600,
+    "bold": 0.02,
+    "ls": 0.2,
+    "r": 260
+   }
+  ]
+ },
+ "firmness-body": {
+  "source": "https://d2gt4h1eeousrn.cloudfront.net/100333285/image-text-w7acZi/WP97juR-2000x2000.webp",
+  "files": [
+   "WP97juR"
+  ],
+  "texts": [
+   {
+    "en": "**Firmness** as defined by the **proportions** of the **body**",
+    "x": 342,
+    "b": 86,
+    "w": 388,
+    "cap": 31,
+    "lines": 4,
+    "lh": 45.5,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "r": 440,
+    "col": "#fff",
+    "bc": "#27f5e8",
+    "eh": [
+     48,
+     225
+    ]
+   },
+   {
+    "en": "max **47 kg.**",
+    "x": 227,
+    "b": 346,
+    "w": 233,
+    "cap": 34,
+    "font": "chillax",
+    "r": 300,
+    "col": "#fff",
+    "wt": 400,
+    "bw": 600
+   },
+   {
+    "en": "between",
+    "x": 534,
+    "b": 300,
+    "w": 215,
+    "cap": 32,
+    "font": "chillax",
+    "r": 300,
+    "col": "#fff",
+    "wt": 400,
+    "low": 1
+   },
+   {
+    "en": "Soft",
+    "x": 226,
+    "b": 512,
+    "w": 117,
+    "cap": 39,
+    "font": "chillax",
+    "r": 250,
+    "col": "#fff",
+    "wt": 600
+   },
+   {
+    "en": "Medium",
+    "x": 534,
+    "b": 512,
+    "w": 241,
+    "cap": 39,
+    "font": "chillax",
+    "r": 300,
+    "col": "#fff",
+    "wt": 600
+   },
+   {
+    "en": "between",
+    "x": 224,
+    "b": 617,
+    "w": 205,
+    "cap": 30,
+    "font": "chillax",
+    "r": 300,
+    "col": "#fff",
+    "wt": 400,
+    "low": 1
+   },
+   {
+    "en": "Firm",
+    "x": 231,
+    "b": 825,
+    "w": 122,
+    "cap": 43,
+    "font": "chillax",
+    "r": 290,
+    "col": "#fff",
+    "wt": 600
+   },
+   {
+    "en": "over **120 kg.**",
+    "x": 530,
+    "b": 664,
+    "w": 252,
+    "cap": 30,
+    "font": "chillax",
+    "r": 330,
+    "col": "#fff",
+    "wt": 600,
+    "bw": 600
+   },
+   {
+    "en": "Extra Firm",
+    "x": 528,
+    "b": 828,
+    "w": 242,
+    "cap": 40,
+    "font": "chillax",
+    "r": 400,
+    "col": "#fff",
+    "wt": 600
+   }
+  ]
+ },
+ "botanic-breathable": {
+  "source": "https://d2gt4h1eeousrn.cloudfront.net/100333285/global/vjbCJEm-1200x1200.jpg",
+  "files": [
+   "vjbCJEm"
+  ],
+  "texts": [
+   {
+    "en": "100% natural latex",
+    "x": 46,
+    "b": 160,
+    "w": 246,
+    "cap": 17,
+    "font": "chillax",
+    "wt": 600,
+    "cap1": 1,
+    "col": "#fff",
+    "r": 330,
+    "eh": [
+     118,
+     170
+    ]
+   },
+   {
+    "en": "Best responsive adaptation",
+    "x": 748,
+    "b": 60,
+    "w": 216,
+    "cap": 22.5,
+    "lines": 3,
+    "lh": 35.7,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "col": "#fff",
+    "r": 214,
+    "eh": [
+     36,
+     136
+    ],
+    "dil": 2
+   },
+   {
+    "en": "breathable",
+    "x": 371,
+    "b": 700,
+    "w": 296,
+    "cap": 37,
+    "a": "c",
+    "font": "chillax",
+    "wt": 600,
+    "low": 1,
+    "r": 560,
+    "col": "#1c5068",
+    "dil": 5
+   }
+  ]
+ },
+ "sleeper-dual-plush": {
+  "source": "https://d2gt4h1eeousrn.cloudfront.net/100333285/feature-list-rfUDNx/KXVhk2a-2000x2000.webp",
+  "files": [
+   "KXVhk2a"
+  ],
+  "texts": [
+   {
+    "en": "Stretching effect",
+    "x": 499,
+    "b": 304,
+    "w": 265,
+    "cap": 6.5,
+    "font": "chillax",
+    "wt": 500,
+    "up": 1,
+    "ls": 0.5,
+    "r": 270,
+    "col": "#8fe0d0"
+   },
+   {
+    "en": "Latex Topper",
+    "x": 49,
+    "b": 380,
+    "w": 276,
+    "cap": 17,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "ls": 0.25,
+    "r": 400,
+    "col": "#cdbcb0"
+   },
+   {
+    "en": "Latex Mattress",
+    "x": 49,
+    "b": 431,
+    "w": 329,
+    "cap": 17,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "ls": 0.25,
+    "r": 400,
+    "col": "#cdbcb0"
+   },
+   {
+    "en": "Comfort",
+    "x": 478,
+    "b": 379.5,
+    "w": 104,
+    "cap": 17,
+    "font": "chillax",
+    "wt": 500,
+    "r": 220
+   },
+   {
+    "en": "Support",
+    "x": 478,
+    "b": 430,
+    "w": 104,
+    "cap": 17,
+    "font": "chillax",
+    "wt": 500,
+    "r": 220
+   },
+   {
+    "en": "Dual firmness",
+    "x": 743,
+    "b": 380,
+    "w": 179,
+    "cap": 14,
+    "font": "chillax",
+    "wt": 400,
+    "ls": 0.08,
+    "cap1": 1,
+    "r": 235
+   },
+   {
+    "en": "System",
+    "x": 743,
+    "b": 431,
+    "w": 180,
+    "cap": 18,
+    "font": "chillax",
+    "wt": 400,
+    "up": 1,
+    "ls": 0.25,
+    "r": 235,
+    "col": "#ecd2a8"
+   }
+  ]
+ },
+ "hotel-layers": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/655176002/4686170141.webp",
+  "files": [
+   "4686170141",
+   "4686170142",
+   "4686170143"
+  ],
+  "texts": [
+   {
+    "en": "Corresponding to firmness **firm**",
+    "x": 199,
+    "b": 258,
+    "w": 682,
+    "cap": 25,
+    "eh": [
+     212,
+     290
+    ],
+    "thr": 6,
+    "a": "c",
+    "up": 1,
+    "font": "chillax",
+    "wt": 500,
+    "bw": 600,
+    "r": 790,
+    "col": "#22305c",
+    "dil": 5,
+    "sh": 2
+   },
+   {
+    "en": "1 **shredded** latex",
+    "x": 66,
+    "b": 564,
+    "w": 358,
+    "cap": 24,
+    "eh": [
+     532,
+     586
+    ],
+    "thr": 5,
+    "up": 1,
+    "font": "chillax",
+    "wt": 500,
+    "bw": 600,
+    "r": 470,
+    "col": "#22305c",
+    "dil": 5,
+    "sh": 2
+   },
+   {
+    "en": "2 comfort latex layer",
+    "x": 540,
+    "b": 604,
+    "w": 427,
+    "cap": 23,
+    "eh": [
+     572,
+     622
+    ],
+    "thr": 5,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 500,
+    "r": 530,
+    "col": "#22305c",
+    "dil": 5,
+    "sh": 2
+   },
+   {
+    "en": "3 comfort latex layer",
+    "x": 540,
+    "b": 647,
+    "w": 427,
+    "cap": 23,
+    "eh": [
+     616,
+     668
+    ],
+    "thr": 5,
+    "a": "r",
+    "up": 1,
+    "font": "chillax",
+    "wt": 500,
+    "r": 530,
+    "col": "#22305c",
+    "dil": 5,
+    "sh": 2
+   }
+  ]
+ },
+ "support-zones": {
+  "source": "https://cdn.jsdelivr.net/gh/Matrress/Animation@main/divine-quality/release/1.0.0/assets/support-zones-1400.webp",
+  "files": [
+   "support-zones-1400",
+   "support-zones-700"
+  ],
+  "texts": [
+   {
+    "en": "Head",
+    "x": 80,
+    "b": 322,
+    "w": 57,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 120,
+    "col": "#fff"
+   },
+   {
+    "en": "Shoulders",
+    "x": 189,
+    "b": 322,
+    "w": 110,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 125,
+    "col": "#fff"
+   },
+   {
+    "en": "Back",
+    "x": 340,
+    "b": 322,
+    "w": 54,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 122,
+    "col": "#fff"
+   },
+   {
+    "en": "Pelvic",
+    "x": 469,
+    "b": 322,
+    "w": 67,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Knees",
+    "x": 596,
+    "b": 322,
+    "w": 78,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Legs",
+    "x": 733,
+    "b": 322,
+    "w": 58,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 122,
+    "col": "#fff"
+   },
+   {
+    "en": "Ankle",
+    "x": 858,
+    "b": 322,
+    "w": 72,
+    "cap": 17.5,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 120,
+    "col": "#fff"
+   },
+   {
+    "en": "Head",
+    "x": 72,
+    "b": 528,
+    "w": 68,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Shoulders",
+    "x": 177,
+    "b": 528,
+    "w": 117,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Back",
+    "x": 329,
+    "b": 528,
+    "w": 55,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Pelvic",
+    "x": 454,
+    "b": 528,
+    "w": 68,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Knees",
+    "x": 580,
+    "b": 528,
+    "w": 79,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Legs",
+    "x": 725,
+    "b": 528,
+    "w": 59,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   },
+   {
+    "en": "Ankle",
+    "x": 851,
+    "b": 528,
+    "w": 72,
+    "cap": 19,
+    "a": "c",
+    "up": 1,
+    "font": "figtree",
+    "wt": 500,
+    "r": 126,
+    "col": "#fff"
+   }
+  ]
+ },
+ "all-sizes": {
+  "source": "https://d2gt4h1eeousrn.cloudfront.net/100333285/global/eYLnwpP-1200x1200.jpg",
+  "files": [
+   "IXVkVlR",
+   "eYLnwpP",
+   "wta7AxB"
+  ],
+  "texts": [
+   {
+    "en": "All Latex Mattress Sizes",
+    "x": 210,
+    "b": 84,
+    "w": 560,
+    "cap": 34,
+    "a": "c",
+    "font": "nunito",
+    "wt": 500,
+    "r": 820
+   },
+   {
+    "en": "Single sizes",
+    "x": 62,
+    "b": 159.5,
+    "w": 177,
+    "cap": 16,
+    "font": "nunito",
+    "wt": 500,
+    "up": 1,
+    "r": 700
+   },
+   {
+    "en": "Double sizes",
+    "x": 62,
+    "b": 343,
+    "w": 187,
+    "cap": 16,
+    "font": "nunito",
+    "wt": 500,
+    "up": 1,
+    "r": 700
+   },
+   {
+    "en": "King sizes",
+    "x": 62,
+    "b": 524.5,
+    "w": 142,
+    "cap": 16,
+    "font": "nunito",
+    "wt": 500,
+    "up": 1,
+    "r": 700
+   },
+   {
+    "en": "Super King sizes",
+    "x": 62,
+    "b": 703.5,
+    "w": 232,
+    "cap": 16,
+    "font": "nunito",
+    "wt": 500,
+    "up": 1,
+    "r": 700
+   },
+   {
+    "en": "Emperor sizes",
+    "x": 62,
+    "b": 889,
+    "w": 205,
+    "cap": 16,
+    "font": "nunito",
+    "wt": 500,
+    "up": 1,
+    "r": 700
+   }
+  ]
+ },
+ "pillow-king": {
+  "source": "https://d2j6dbq0eux0bg.cloudfront.net/images/100333285/products/670336950/4370854938.webp",
+  "files": [
+   "4370854938",
+   "5499236839",
+   "5499236840",
+   "5499236841"
+  ],
+  "texts": [
+   {
+    "en": "King size",
+    "x": 386.7,
+    "b": 181.3,
+    "w": 201.3,
+    "cap": 32.0,
+    "a": "l",
+    "r": 500,
+    "font": "arimo",
+    "wt": 400,
+    "up": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "language name in its own words",
+  "address": "how the customer is addressed on the site (Italian: tu); legal texts are formal",
+  "decimals": "comma or point in running text (Italian: comma); shop sizes keep their numbers",
+  "firmness": { "Soft": "", "Medium": "", "Firm": "", "Extra Firm": "" },
+  "terms": { "mattress": "", "topper": "", "pillow": "", "cover": "", "Organic Cotton (cover)": "", "Natural Wool": "", "natural latex": "", "support": "", "firmness": "", "depth": "", "size": "", "couples / partners": "" },
+  "organic": "pattern of the word for organic in this language; allowed only where the English says it",
+  "avoid": { "pattern of a wrong or stiff wording": "what to use instead" },
+  "search_words": "how people of that country really search for mattresses, toppers and pillows; use them in the search titles"
+}

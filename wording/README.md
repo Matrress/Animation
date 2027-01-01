@@ -18,6 +18,10 @@ Published 24 Dec 2026 (media: divine-siteground-bridge PR 155). Each file equals
 Rollback: publish the matching file from `rollback/`; the earlier television files are still on the media host.
 The private translations of these sentences are now stale.
 
+**Stricter since 27 Dec 2026** (owner): "Organic" stays only in the product title and for the cotton of covers and pillow cases ("Organic Cotton", also beside wool). Section headings, body text, alt texts and collection pages say "Natural", wool included.
+The shop's cover options read "100% Organic Cotton" and "100% Organic Cotton Other Side 100% Natural Wool". Live on all models and collection pages since 27 Dec 2026; the collection texts in `divine-collection/src/data.mjs` (branch claude/divine-collection) still carry the older words, so change them there before the next build. `titles-only.py` applies the rule and `--check` lists anything left; run the check before building a language.
+Release record with backups and script names: `RELEASE-2026-12-27.md`.
+
 ## Body weights in the texts, 24 Dec 2026
 
 `weights.py`: the older figures in the Bio Comfort text (47 / 47 to 88 / 85 to 120 / 88 to 110 / over 120 kg) and the Firm card of Botanic Original (83 to 114, Soft 7.5 st) now follow the table 48 / 49 to 83 / 84 to 114 / 115 kg and over. **Run it after `natural-latex.py` on later builds of these two pages.**

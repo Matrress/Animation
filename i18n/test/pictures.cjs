@@ -1,0 +1,19 @@
+/* Live check of the pictures that hold words: opens real pages of a language with the live loader and counts what a visitor sees.
+   node i18n/test/pictures.cjs <lang> <work folder> [width] [address ...]      e.g. node i18n/test/pictures.cjs it /tmp/w 1440 explore abouteus products/latex-mattresses-collection
+   ONLY_LAYER=1 leaves the shop's own programs out: the cards of a collection then stay as the server sent them.
+   Prints per page: pictures in the language / still English / not loaded, and saves <page>.<width>.png. Exit 1 when one is English or missing. */
+const { chromium } = require('playwright'), fs = require('fs'), run = require('util').promisify(require('child_process').execFile);
+const [, , lang, out, W = '1440', ...list] = process.argv, pages = list.length ? list : ['', 'quality', 'firmnesses', 'abouteus', 'explore', 'contacts', 'customsizes', 'latex-mattress-sizes/', 'products/latex-mattresses-collection', 'products/latex-toppers-collection'];
+const R = JSON.parse(fs.readFileSync(__dirname + '/../site/pictures.json')), KEYS = [].concat(...Object.values(R).map((x) => x.files)); fs.mkdirSync(out, { recursive: true });
+const get = async (u) => { const f = (await run('bash', [__dirname + '/fetch.sh', out + '/net', u])).stdout.trim(), h = fs.readFileSync(f + '.h', 'utf8'); return { b: fs.readFileSync(f), t: (h.match(/content-type: *([^\r\n]+)/ig) || ['']).pop().replace(/^[^:]*: */, '') }; };
+(async () => { const b = await chromium.launch(); let bad = 0;
+  for (const n of pages) { const c = await b.newContext({ viewport: { width: +W, height: 1000 }, isMobile: +W < 600, hasTouch: +W < 600 }), p = await c.newPage(), er = []; p.on('pageerror', (e) => er.push(e.message.slice(0, 120)));
+    await p.route('**/*', async (r) => { const u = r.request().url(); if (r.request().method() !== 'GET' || !/jsdelivr|cloudfront|divinedunlop\.com\/|fontshare|gstatic/.test(u) || /\.mp4/.test(u) || (process.env.ONLY_LAYER && r.request().resourceType() === 'script' && !/media\.divinedunlop/.test(u))) return r.abort(); try { const x = await get(u); await r.fulfill({ body: x.b, contentType: x.t || undefined, headers: { 'access-control-allow-origin': '*' } }); } catch (e) { r.abort().catch(() => 0); } });
+    await p.goto('https://divinedunlop.com/' + lang + '/' + n, { waitUntil: 'load', timeout: 90000 }).catch((e) => er.push(String(e).slice(0, 80))); await p.waitForTimeout(2000);
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 150)); } scrollTo(0, 0); }); await p.waitForTimeout(1500);
+    /* a picture keeps its old address until the new one has arrived: wait for that before counting */
+    await p.waitForFunction(() => [...document.images].every((i) => !/\/pic-[a-z]{2}-/.test((i.getAttribute('srcset') || '') + (i.getAttribute('src') || '')) || /\/pic-[a-z]{2}-/.test(i.currentSrc)), null, { timeout: 25000 }).catch(() => 0);
+    const v = await p.evaluate((K) => { const I = [...document.querySelectorAll('img')], u = I.map((i) => i.currentSrc || i.src), ours = I.filter((i, k) => /\/pic-[a-z]{2}-/.test(u[k])); return [ours.length, u.filter((x) => K.some((k) => x.includes('/' + k + '.') || x.includes('/' + k + '-'))).length, ours.filter((i) => i.complete && !i.naturalWidth).length, document.documentElement.getAttribute('data-dd-site-lang')]; }, KEYS);
+    if (v[1] || v[2]) bad = 1; console.log('/' + lang + '/' + n, 'in the language', v[0], '| still English', v[1], '| not loaded', v[2], '| layer', v[3], er.filter((x) => !/OnPageLoaded|onEcommerceReady/.test(x)).slice(0, 2).join(' ; '));
+    await p.screenshot({ path: out + '/' + (n.replace(/\W+/g, '-') || 'home') + '.' + W + '.png', fullPage: true }); await c.close(); }
+  await b.close(); process.exit(bad); })();

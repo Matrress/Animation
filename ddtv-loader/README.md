@@ -1,6 +1,12 @@
 # Experience TV loader
 
-**Give the owner:** `CUSTOM-JS-FIELD-PASTE-v3.0-ALL-MODELS.html` (5491 characters, the Ecwid Custom JS field keeps 6000). It replaces the whole field: the collection 3.15.0 block plus the loader. **Live since 24 Dec 2026** (pasted by the owner; both blocks read back whole on ten product pages; six televisions open; Ambient also on iPad, Classic page on the phone). Way back: the v2.8 file.
+**The field has room for 6000 characters and holds three loaders: collection, models, languages.** Live since 31 Dec 2026: `CUSTOM-JS-FIELD-PASTE-v3.1-MODELS-COLLECTION-LANGUAGES.html`, 5954 characters. The owner had to have it shortened because a file of 6451 characters was sent to him without reading this page first. Therefore:
+
+- A file for the owner is made only by `python3 -I ddtv-loader/field.py build <out.html>`. It refuses more than 6000 characters and a file without one of the three loaders.
+- `python3 -I ddtv-loader/field.py live` says whether the live field is the same as the parts here.
+- The field is full (46 left). Nothing new goes into it: a model comes through its pointer in the description, a language through `site-langs.js`, a page section through its own code block. If a loader itself must grow, make room in the same change.
+
+Before that: v3.0 (collection and models only, 5491 characters, live from 24 Dec 2026); way back: that file, which has no languages.
 
 From 3.0 a new model needs **no new paste**. Put this at the top of its product description, with its own number and file:
 
@@ -23,6 +29,9 @@ Files: `<model>-tv|phone|assist-...-<20 hex>.js`. `data-ddtv-channel="test"` sho
 | Baby | `baby` | 876311857 (its present test pointer names a file that is no longer on the media host) |
 
 Later: one shared film for Bio Comfort and Bio Comfort Dual Plush. It belongs to the two televisions, not to the loader. The owner wants all models built to the standard first.
+
+## The field, 3.2 (ready, waits for the owner's paste)
+`CUSTOM-JS-FIELD-PASTE-v3.2-SLOW-LINES.html`: the language loader waits 6 s instead of 1.5 s for its pointer and falls back to the newest Italian file. On a slow line 3.1 takes the old file written in the field. Nothing else differs; 5954 characters. Until it is pasted `field.py live` says "differs: languages".
 
 ## Checks
 
