@@ -7,7 +7,7 @@ The words mean nothing. Run it after a larger change of the tools or of the mode
 import csv, json, pathlib, re, shutil, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H)); import lang as L
 NAMES = r'Divine DunlopDreams|Dunlop ?Dreams|DunlopDreams?|BioDunlop|Dunlop|Botanic(?: Original)?(?: Dual Plush)?|Bio Comfort(?: Dual Plush)?|Ambient|Bio Support(?: Dual)?|Bio Anatomic|OEKO-TEX\S*|ECO-Institut|Hohenstein|Intertek|Control Union|Eurogarant|ISO|Ecwid|YouTube|WhatsApp|GOTS|GOLS|CO2|ILD|BIO|King|Queen|Emperor|Super King'
-KEEP = re.compile(r'(<[^>]*>|&#?\w+;|\$\d!?|\{\w\}|\*\*|https?://\S+|\S+@\S+|\d[\d.,/×x]*(?:[”″]? x (?=\d))?(?:[Cc]m|mm|kg|D)?|\b(?:' + NAMES + r'|YouTube)\b|\b(?:[Cc]m|CM|mm|kg|lb|st|ft|in|m|D)\b)')
+KEEP = re.compile(r'(<[^>]*>|&#?\w+;|\$\d!?|\{\w\}|\*\*|https?://\S+|\S+@\S+|\d[\d.,/×x]*(?:[”″]? x (?=\d))?(?:[Cc]m|mm|kg|D)?|\b(?:' + NAMES + r')\b|\b(?:[Cc]m|CM|mm|kg|lb|st|ft|in|m|D)\b)')
 GREEK = str.maketrans('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', 'αβψδεφγηιξκλμνοπχρστθωϋχυζΑΒΨΔΕΦΓΗΙΞΚΛΜΝΟΠΧΡΣΤΘΩΫΧΥΖ')
 UML = str.maketrans('aouAOU', 'äöüÄÖÜ')
 def fake(t, kind):
